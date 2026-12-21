@@ -41,4 +41,4 @@ dort abhaken.
 ## 5. Abschluss
 
 - [x] 5.1 `pytest`, `python -m nachweis pruefen` und `python -m nachweis validiere` grün, ohne Lücke
-- [ ] 5.2 Version 1.7.0, CHANGELOG, Mutationsvermerk erneuern (letzter Commit, im PR der Version)
+- [x] 5.2 Version 1.7.0, CHANGELOG, Mutationsvermerk erneuern (letzter Commit, im PR der Version)
