@@ -3,7 +3,7 @@
 Alle wesentlichen Änderungen an `nachweis`. Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX.Y.Z` auf dem Merge-Commit.
 
-## 1.8.0 – 2026-12-17
+## 1.8.0 – 2026-12-21
 
 - **Klärungsliste (#12):** Offene Punkte, die nicht das Team erledigt, sondern der Auftraggeber oder ein anderer
   klären oder liefern muss – Fragen, Annahmen, Widersprüche, Zulieferungen –, stehen in einer Markdown-Tabelle,
@@ -28,7 +28,7 @@ Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX
   Abschnitt als Kommentar, Beispielprojekt mit einer kleinen Klärungsliste. Ohne Abschnitt `[klaerungen]` ändert
   sich nichts.
 
-## 1.7.0 – 2026-12-17
+## 1.7.0 – 2026-12-21
 
 - **Verbindlichkeit in Worten vor der Aussage (#10):** Freigabedokument und Prüfzeugnis setzen fett „Muss:“,
   „Darf nicht:“, „Soll:“, „Soll nicht:“ oder „Darf:“ vor jede Aussage. Die Aussage einer `MUST NOT`-Anforderung
