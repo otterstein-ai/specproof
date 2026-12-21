@@ -481,3 +481,126 @@ def test_zuordnung_mit_gleichem_eintrag_doppelt_in_matrix_ignoriert_entfallene()
     m = mit_kunde([zeile("SAF-0001", matrix.ERFUELLT, "LH-003")])  # pruefen meldet das; die Zuordnung bleibt „entfällt“
     assert m.kundendokument.zeilen[1].ergebnis == kundendokument.ENTFAELLT and m.kundendokument.zeilen[1].anforderungen == ()
 
+
+
+# ---------------------------------------------------------------- KUN-0008, KUN-0009: Bewusst nicht übernommen (1.7.0)
+
+NICHT_UEBERNOMMEN = "Kennung;Vorgabe;Grund\nLH-002;Akustischer Alarm zusätzlich zur Anzeige;spätere Phase\n"
+
+
+def mit_nicht_uebernommen(tmp_path: Path, inhalt: str | bytes | None, mit_liste: bool = True) -> Path:
+    """Projekt mit Liste (LH-001 entfällt, LH-002 greift SAF-0001 auf) und Schlüssel nicht_uebernommen; ``inhalt=None``
+    legt die Datei nicht an."""
+    wurzel = projekt(tmp_path, anforderung_neu("req~SAF-0001~1", "Alarm", kundenkennung="LH-002"))
+    if not mit_liste:
+        (wurzel / "nachweis.toml").write_text(
+            '[kuerzel]\nSAF = "Safety"\n\n[kundendokument]\nname = "Lastenheft Muster GmbH"\n', encoding="utf-8"
+        )
+    toml = (wurzel / "nachweis.toml").read_text(encoding="utf-8")
+    (wurzel / "nachweis.toml").write_text(toml + 'nicht_uebernommen = "kunde/nicht-uebernommen.csv"\n', encoding="utf-8")
+    if inhalt is not None:
+        datei = wurzel / "kunde/nicht-uebernommen.csv"
+        datei.parent.mkdir(exist_ok=True)
+        datei.write_bytes(inhalt if isinstance(inhalt, bytes) else inhalt.encode("utf-8"))
+    return wurzel
+
+
+def befunde_zur_datei(ergebnis: pruefung.Ergebnis) -> list[str]:
+    return [b for b in ergebnis.befunde if "nicht-uebernommen.csv" in b or "nicht_uebernommen" in b]
+
+
+# [utest~test_nicht_uebernommen_mit_kennung_ohne_befund~1->req~KUN-0008~1]
+def test_nicht_uebernommen_mit_kennung_ohne_befund(tmp_path):
+    ergebnis = pruefe(mit_nicht_uebernommen(tmp_path, NICHT_UEBERNOMMEN), "SAF-0001")
+    assert ergebnis.ok and ergebnis.befunde == []
+
+
+# [utest~test_nicht_uebernommen_ohne_kennung_ohne_befund~1->req~KUN-0008~1]
+def test_nicht_uebernommen_ohne_kennung_ohne_befund(tmp_path):
+    wurzel = mit_nicht_uebernommen(tmp_path, "Kennung;Vorgabe;Grund\n;Schnittstelle zum Altsystem;nicht Teil des Auftrags\n")
+    assert pruefe(wurzel, "SAF-0001").befunde == []
+    konfig = pruefung.lies_konfiguration(wurzel)
+    dokument, _ = kundendokument.lies(konfig.kundendokument, wurzel, wurzel / "nachweis.toml")
+    assert dokument.nicht_uebernommen == (
+        kundendokument.Vorgabe("", "Schnittstelle zum Altsystem", "nicht Teil des Auftrags", 2),
+    )
+
+
+# [utest~test_nicht_uebernommen_unbekannte_kennung~1->req~KUN-0008~1]
+def test_nicht_uebernommen_unbekannte_kennung(tmp_path):
+    ergebnis = pruefe(mit_nicht_uebernommen(tmp_path, "Kennung;Vorgabe;Grund\nLH-099;Export;später\n"), "SAF-0001")
+    (befund,) = befunde_zur_datei(ergebnis)
+    assert "kunde/nicht-uebernommen.csv:2:" in befund and "LH-099" in befund
+    assert not ergebnis.ok
+
+
+# [utest~test_nicht_uebernommen_grund_fehlt~1->req~KUN-0008~1]
+def test_nicht_uebernommen_grund_fehlt(tmp_path):
+    ergebnis = pruefe(mit_nicht_uebernommen(tmp_path, "Kennung;Vorgabe;Grund\nLH-002;Export;\n;;Grund ohne Vorgabe\n"), "SAF-0001")
+    gemeldet = befunde_zur_datei(ergebnis)
+    assert any(":2:" in b and "kein Grund" in b for b in gemeldet)
+    assert any(":3:" in b and "leere Vorgabe" in b for b in gemeldet)
+    assert not ergebnis.ok
+
+
+# [utest~test_nicht_uebernommen_fehlerhafte_datei~1->req~KUN-0008~1]
+@pytest.mark.parametrize("inhalt, teil", [
+    (None, "nicht gefunden"),
+    ("Kennung;Vorgabe\nLH-002;Export\n", "Spalte „Grund“"),
+    ("Kennung;Grund\nLH-002;später\n", "Spalte „Vorgabe“"),
+    ("Kennung;Vorgabe;Grund\nLH-002;Übergröße;später\n".encode("cp1252"), "nicht in UTF-8"),
+])
+def test_nicht_uebernommen_fehlerhafte_datei(tmp_path, inhalt, teil):
+    ergebnis = pruefe(mit_nicht_uebernommen(tmp_path, inhalt), "SAF-0001")
+    (befund,) = befunde_zur_datei(ergebnis)
+    assert teil in befund and not ergebnis.ok
+
+
+# [utest~test_nicht_uebernommen_ohne_liste~1->req~KUN-0008~1]
+def test_nicht_uebernommen_ohne_liste(tmp_path):
+    ergebnis = pruefe(mit_nicht_uebernommen(tmp_path, NICHT_UEBERNOMMEN, mit_liste=False), "SAF-0001")
+    assert any("nicht_uebernommen, aber keine Liste" in b for b in ergebnis.befunde) and not ergebnis.ok
+
+
+def freigabe_mit(tmp_path: Path, vorgaben) -> str:
+    anforderungen = lies(anforderung_neu("req~SAF-0001~1", "Alarm", kundenkennung="LH-017"))
+    dokument = kundendokument.Kundendokument("Lastenheft Muster GmbH", DOKUMENT.datei, DOKUMENT.eintraege, vorgaben)
+    abdeckung = kundendokument.abdeckung_der_freigabe(dokument, anforderungen)
+    datei = dokumente.schreibe_freigabe(anforderungen, SAUBER, "baseline/1.0", PROJEKT, tmp_path / "f.pdf", kundendokument=abdeckung)
+    return pdf_text(datei)
+
+
+# [utest~test_bewusst_nicht_uebernommen_im_freigabedokument~1->req~KUN-0009~1]
+def test_bewusst_nicht_uebernommen_im_freigabedokument(tmp_path):
+    text = freigabe_mit(tmp_path, (
+        kundendokument.Vorgabe("LH-017", "Akustischer Alarm zusätzlich zur Anzeige", "spätere Phase", 2),
+        kundendokument.Vorgabe("", "Schnittstelle zum Altsystem", "nicht Teil des Auftrags", 3),
+    ))
+    # Erste Baseline: keine Änderungen, der Teil steht trotzdem da – nach „Nicht aufgegriffen“, in der Reihenfolge der Datei.
+    assert "Änderungen gegenüber" not in text
+    teil = text[text.index(dokumente.NICHT_UEBERNOMMEN):]
+    assert text.index("Nicht aufgegriffen") < text.index(dokumente.NICHT_UEBERNOMMEN)
+    assert dokumente.NICHT_UEBERNOMMEN_SATZ in teil
+    assert "LH-017 Akustischer Alarm zusätzlich zur Anzeige spätere Phase" in teil
+    assert "– Schnittstelle zum Altsystem nicht Teil des Auftrags" in teil
+    assert teil.index("LH-017 Akustischer") < teil.index("Schnittstelle zum Altsystem")
+
+
+# [utest~test_bewusst_nicht_uebernommen_leer_und_ohne_schluessel~1->req~KUN-0009~1]
+def test_bewusst_nicht_uebernommen_leer_und_ohne_schluessel(tmp_path):
+    leer = freigabe_mit(tmp_path / "leer", ())
+    assert "Keine." in leer[leer.index(dokumente.NICHT_UEBERNOMMEN):]
+    assert dokumente.NICHT_UEBERNOMMEN not in freigabe_mit(tmp_path / "ohne", None)
+
+
+# [utest~test_bewusst_nicht_uebernommen_im_projekt~1->req~KUN-0009~1]
+def test_bewusst_nicht_uebernommen_im_projekt(git_repo, tmp_path):
+    from nachweis import stand
+
+    wurzel = projekt_mit_kundendokument(git_repo, "Kennung;Titel;Entfällt\nLH-017;Genauigkeit;\n")
+    toml = (wurzel / "nachweis.toml").read_text(encoding="utf-8")
+    git_repo.schreibe("nachweis.toml", toml + 'nicht_uebernommen = "kunde/nicht-uebernommen.csv"\n')
+    git_repo.schreibe("kunde/nicht-uebernommen.csv", "Kennung;Vorgabe;Grund\nLH-017;Anzeige in Fahrenheit;spätere Phase\n")
+    datei, _, _ = generator.freigabe(wurzel, stand.git_lauf(wurzel), "baseline/1.0", tmp_path / "aus")
+    text = pdf_text(datei)
+    assert "LH-017 Anzeige in Fahrenheit spätere Phase" in text[text.index(dokumente.NICHT_UEBERNOMMEN):]

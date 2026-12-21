@@ -197,8 +197,8 @@ def test_bereich_je_anforderung_in_der_pdf(tmp_path):
     einzeln = einzeln[einzeln.index("Anforderungen im Einzelnen"):]
     anmeldung = einzeln[einzeln.index("Anmeldung"):einzeln.index("Alarm")]
     alarm = einzeln[einzeln.index("Alarm"):]
-    assert "Bereich Security · Stufe MUST" in anmeldung
-    assert "Bereich" not in alarm and "Stufe MUST" in alarm
+    assert "Bereich Security · Verbindlichkeit MUST" in anmeldung
+    assert "Bereich" not in alarm and "Verbindlichkeit MUST" in alarm
 
 
 # [utest~test_belege_aus_tests_nur_name_und_ergebnis~1->req~PRZ-0005~4]
@@ -457,7 +457,7 @@ def test_nachweis_und_seite_in_der_uebersicht(tmp_path):
     )
     _, texte = pdf_aus(m, [], tmp_path / "p.pdf")
     uebersicht = flach(texte[1])
-    assert "Kennung Anforderung Stufe Nachweis Seite Ergebnis" in uebersicht
+    assert "Kennung Anforderung Verbind- lichkeit Nachweis Seite Ergebnis" in uebersicht
     assert "SAF-0001 Rev. 1 Alarm MUST 2 Tests 3 erfüllt" in uebersicht
     assert "SAF-0002 Rev. 1 Grenze MUST 2 Tests, Messung 3 erfüllt" in uebersicht
     assert "SAF-0001 Rev. 1 Alarm" in flach(texte[2])
@@ -482,7 +482,7 @@ def test_seiten_stimmen_bei_vielen_anforderungen(tmp_path):
 def test_uebersicht_ohne_einzelheiten_ohne_seite(tmp_path):
     _, texte = pdf_aus(mit_bereichen(), [], tmp_path / "p.pdf", gestaltung.Gestaltung(einzelheiten=False))
     text = flach(" ".join(texte))
-    assert "Kennung Anforderung Stufe Nachweis Ergebnis" in text and "Seite Ergebnis" not in text
+    assert "Kennung Anforderung Verbind- lichkeit Nachweis Ergebnis" in text and "Seite Ergebnis" not in text
     assert pdf.WORTLAUT_IM_FREIGABEDOKUMENT in text
     assert "FNC-0001 Rev. 1 Messung MUST Test erfüllt" in text
     assert verweise(tmp_path / "p.pdf") == []
@@ -520,6 +520,24 @@ def test_wortlaut_in_den_einzelheiten(tmp_path):
         assert teil in alarm, teil
     assert alarm.index("THEN b") < alarm.index("BELEGE") < alarm.index("test_alarm")
     assert pdf.WORTLAUT_FEHLT not in einzeln
+
+
+# [utest~test_verbot_steht_im_pruefzeugnis_vor_der_aussage~1->req~ABN-0009~3]
+def test_verbot_steht_im_pruefzeugnis_vor_der_aussage(tmp_path):
+    daten, _ = mit_wortlaut(tmp_path / "p.pdf")
+    daten["anforderungen"][0]["stufe"] = "MUST NOT"
+    daten["anforderungen"][0]["aussage"] = "Das System versendet Erklärungen automatisch."
+    text = flach(" ".join(seiten(pdf.schreibe(daten, tmp_path / "verbot.pdf"))))
+    assert "Darf nicht: Das System versendet Erklärungen automatisch." in text
+    assert "Verbindlichkeit MUST NOT" in text
+
+
+# [utest~test_bezeichnung_verbindlichkeit_im_pruefzeugnis~1->req~ABN-0009~3]
+def test_bezeichnung_verbindlichkeit_im_pruefzeugnis(tmp_path):
+    _, texte = mit_wortlaut(tmp_path / "p.pdf")
+    text = " ".join(texte)
+    assert "Verbind- lichkeit" in texte[1] and "Verbindlichkeit MUST" in text and "Muss: Das System speichert den Wert." in text
+    assert "Stufe" not in text
 
 
 # [utest~test_wortlaut_im_bericht~1->req~PRZ-0010~1]

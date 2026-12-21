@@ -29,6 +29,7 @@ logo_auftragnehmer = "docs/logos/beispiel-entwicklung.png"
 [kundendokument]
 name = "Lastenheft Muster GmbH, Fassung 1"
 liste = "kunde/lastenheft.csv"
+nicht_uebernommen = "kunde/nicht-uebernommen.csv"
 
 # Bereichskürzel: Jede Anforderung heißt <KÜRZEL>-<NNNN>, etwa req~SEC-0001~1 (docs/konventionen.md Abschnitt 2).
 # Die nächste freie Kennung nennt: python -m nachweis kennung SEC

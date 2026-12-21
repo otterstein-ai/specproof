@@ -27,7 +27,7 @@ from .matrix import BEGRUENDET, ERFUELLT, METHODEN, NICHT_ERFUELLT, OPTIONAL, Ma
 from .satz import (
     BREITE, H2, H3, KLEIN, OHNE_BEREICH, ZELLE, ZELLE_FETT, Kopf, abweichung, angekreuzt, aussagen, erste_seite,
     gruppenkopf, kacheln, kennung_text, kennung_zelle, kunden_text, lesbar, logos, mit_symbol, ohne_rand, p, setze,
-    soll_ist, spalten, tabelle, untereinander, unterschriften, urteil, wortlaut, zeitpunkt,
+    soll_ist, spalten, tabelle, untereinander, unterschriften, urteil, verbindlichkeit_merkmal, wortlaut, zeitpunkt,
 )
 from .stand import Stand, entwurfsgrund
 
@@ -179,6 +179,7 @@ def _entfallen_und_offen(ab: Abdeckung) -> list:
 
 
 # [impl->req~KUN-0007~1]
+# [impl->req~KUN-0009~1]
 def _abdeckung(ab: Abdeckung) -> list:
     """Abschnitt Kundendokument im Freigabedokument: je Kennung Titel und aufgreifende Anforderungen, dann die
     entfallenen mit Grund und die nicht aufgegriffenen gesondert."""
@@ -200,7 +201,32 @@ def _abdeckung(ab: Abdeckung) -> list:
                for z in aufgegriffen],
             [30, None, 40],
         ))
-    return teile + _entfallen_und_offen(ab)
+    return teile + _entfallen_und_offen(ab) + _nicht_uebernommen(ab)
+
+
+NICHT_UEBERNOMMEN = "Bewusst nicht übernommen"
+NICHT_UEBERNOMMEN_SATZ = (
+    "Diese Vorgaben des Kundendokuments sind bewusst keine Anforderung dieses Stands; mit der Freigabe bestätigt der "
+    "Auftraggeber das."
+)
+
+
+# [impl->req~KUN-0009~1]
+def _nicht_uebernommen(ab: Abdeckung) -> list:
+    """Teil „Bewusst nicht übernommen“ in der Reihenfolge der Datei; ohne Schlüssel nicht_uebernommen fehlt er."""
+    if ab.nicht_uebernommen is None:
+        return []
+    teile: list = [Spacer(1, 4), p(NICHT_UEBERNOMMEN, H3), Spacer(1, 2)]
+    if not ab.nicht_uebernommen:
+        return teile + [p("Keine.", KLEIN)]
+    return teile + [
+        p(NICHT_UEBERNOMMEN_SATZ, KLEIN), Spacer(1, 3),
+        tabelle(
+            [spalten("Kennung", "Vorgabe", "Grund")]
+            + [[p(v.kennung or "–", ZELLE_FETT), p(v.vorgabe, ZELLE), p(v.grund, ZELLE)] for v in ab.nicht_uebernommen],
+            [30, None, 60],
+        ),
+    ]
 
 
 def _anforderung(a: kennungen.Anforderung, bereich: str) -> list:
@@ -208,11 +234,13 @@ def _anforderung(a: kennungen.Anforderung, bereich: str) -> list:
     kennung, revision = a.kennungen[0].rsplit("~", 1)
     # [impl->req~KUN-0005~1]
     kunde = [kunden_text(a.kundenkennungen)] if a.kundenkennungen else []
-    merkmale = kunde + ([f"Bereich {bereich}"] if bereich else []) + [f"Stufe {a.stufe}"] + (["intern"] if a.intern else [])
+    merkmale = kunde + ([f"Bereich {bereich}"] if bereich else []) + [verbindlichkeit_merkmal(a.stufe)]
+    merkmale += ["intern"] if a.intern else []
     text = wortlaut(
         ohne_markdown(t.aussage),
         t.needs,
         [(ohne_markdown(s.titel), [(w, ohne_markdown(x)) for w, x in s.schritte]) for s in t.szenarien],
+        verbindlichkeit=a.stufe,
     )
     anfang = [p(f"{kennung_text(kennung, revision)}  {a.titel}", H3), p(" · ".join(merkmale), KLEIN), Spacer(1, 4)]
     return [CondPageBreak(35 * mm), KeepTogether(anfang + text[:1]), *text[1:], Spacer(1, 10)]
@@ -220,7 +248,7 @@ def _anforderung(a: kennungen.Anforderung, bereich: str) -> list:
 
 # [impl->req~ABN-0001~2]
 # [impl->req~ABN-0007~1]
-# [impl->req~ABN-0009~2]
+# [impl->req~ABN-0009~3]
 # [impl->req~KUN-0005~1]
 # [impl->req~KUN-0007~1]
 # [impl->req~ABN-0012~1]

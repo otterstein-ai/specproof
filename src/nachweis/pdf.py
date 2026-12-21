@@ -34,7 +34,8 @@ from .satz import (  # noqa: F401 – ERKLAERUNG_*, SCHWARZ, Symbol, form, nicht
     BREITE, ERKLAERUNG_BASELINE, ERKLAERUNG_COMMIT, ETIKETT, H2, H3, KLEIN, OHNE_BEREICH, PRUEFSUMME, PUNKT, SCHWARZ,
     ZELLE, ZELLE_FETT, Kopf, Symbol, abweichung, erste_seite, form, gruppenkopf, kacheln, kennung_text, kennung_zelle,
     kunden_text, lesbar, logos, untereinander,
-    mit_symbol, nicht_darstellbar, ohne_rand, p, setze, soll_ist, spalten, stil, tabelle, urteil, wortlaut, zeitpunkt,
+    mit_symbol, nicht_darstellbar, ohne_rand, p, setze, soll_ist, spalten, stil, tabelle, urteil, verbindlichkeit_kopf,
+    verbindlichkeit_merkmal, wortlaut, zeitpunkt,
 )
 from .satz import datum as _datum
 
@@ -226,14 +227,17 @@ def _testlauf(daten: dict, kopf: Kopf) -> str:
 # [impl->req~PRZ-0005~4]
 # [impl->req~PRZ-0008~2]
 # [impl->req~KUN-0005~1]
+# [impl->req~ABN-0009~3]
 def _uebersicht(daten: dict, kopf: Kopf, gestaltung: Gestaltung, seiten: dict[str, int]) -> list:
     """Je Anforderung eine Zeile: wie sie belegt ist und auf welcher Seite ihre Einzelheiten stehen."""
     mit_seite = gestaltung.einzelheiten
     gruppen = _gruppen(daten, gestaltung.nach_bereich)
     gruppiert = len(gruppen) > 1 or bool(gruppen[0][0])
-    namen = ["Kennung", "Anforderung", "Stufe", "Nachweis", *(["Seite"] if mit_seite else []), "Ergebnis"]
+    namen = ["Kennung", "Anforderung", "Verbindlichkeit", "Nachweis", *(["Seite"] if mit_seite else []), "Ergebnis"]
     breiten: list = [30, None, 16, 27, *([11] if mit_seite else []), 34]
-    zeilen: list[list] = [spalten(*namen)]
+    kopfzeile = spalten(*namen)
+    kopfzeile[2] = verbindlichkeit_kopf()
+    zeilen: list[list] = [kopfzeile]
     hoehen: list = [None]
     extra: list = []
     for bereich, liste in gruppen:
@@ -316,19 +320,21 @@ def _szenarien(a: dict) -> list[tuple[str, list[tuple[str, str]]]]:
 # [impl->req~PRZ-0007~1]
 # [impl->req~PRZ-0010~1]
 # [impl->req~KUN-0005~1]
+# [impl->req~ABN-0009~3]
+# [impl->req~ABN-0013~1]
 def _einzelheiten(daten: dict, seiten: dict[str, int]) -> list:
     teile: list = [PageBreak(), p("Anforderungen im Einzelnen", H2)]
     for a in daten["anforderungen"]:
         # Bereich nur mit Legende; ein Bericht der Formatversion 1 hat das Feld nicht.
         merkmale = [kunden_text(_kunde(a))] if _kunde(a) else []
         merkmale += [f"Bereich {a['bereich']}"] if a.get("bereich") else []
-        merkmale += [f"Stufe {a['stufe']}"] + (["intern"] if a["intern"] else [])
+        merkmale += [verbindlichkeit_merkmal(a["stufe"])] + (["intern"] if a["intern"] else [])
         titel = Paragraph(escape(lesbar(f"{kennung(a)}  {a['titel']}")), H3)
         kopf = Table([[titel, mit_symbol(a["ergebnis"], ZELLE_FETT)]], colWidths=[BREITE - 44 * mm, 44 * mm])
         kopf.setStyle(ohne_rand(("BOTTOMPADDING", (0, 0), (-1, -1), 1)))
         anfang: list = [Marke(_anker(a), seiten), kopf, p(" · ".join(merkmale), KLEIN), Spacer(1, 4)]
         if a.get("aussage") or a.get("szenarien"):  # Formatversion 1 hat die Felder nicht, leer heißt unbekannt
-            text = wortlaut(a["aussage"], a["nachweisarten"], _szenarien(a))
+            text = wortlaut(a["aussage"], a["nachweisarten"], _szenarien(a), verbindlichkeit=a["stufe"])
         else:
             text = [p(WORTLAUT_FEHLT, KLEIN)]
         rest: list = [Spacer(1, 5), p("BELEGE", ETIKETT), Spacer(1, 2)]

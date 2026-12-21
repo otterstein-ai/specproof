@@ -262,6 +262,9 @@ Anforderung ihm zu, und die Liste sorgt dafür, dass keine Kennung verloren geht
    zur Abnahme bleibt sie ein offener Punkt.
 5. Ändert der Auftraggeber sein Dokument, zieht die Liste nach; die nächste Freigabe zeigt die geänderte
    Zuordnung.
+6. Wird ein Teil einer Vorgabe bewusst keine Anforderung, etwa weil der Auftraggeber ihn einer späteren Phase
+   zuordnet, steht er mit Grund in der Datei `nicht_uebernommen` (Kopfzeile `Kennung;Vorgabe;Grund`), nicht nur
+   im `proposal.md`: Nur so sieht ihn der Auftraggeber im Freigabedokument. Den Grund bestätigt ein Mensch.
 
 ## Befehle
 
@@ -313,6 +316,7 @@ aus der Vorlage von `python -m nachweis init`.
 | `[pruefzeugnis]` | `interne` | Anforderungen mit `Sichtbarkeit: intern` aufnehmen; `false` = Auszug für den Kunden | `false` |
 | `[kundendokument]` | `name` | Bezeichnung des Kundendokuments in Freigabedokument und Prüfzeugnis | `"Lastenheft Muster GmbH, Fassung 3"` |
 | `[kundendokument]` | `liste` | Liste seiner Kennungen: CSV UTF-8 mit Semikolon, Kopfzeile `Kennung;Titel;Entfällt` | `"kunde/lastenheft.csv"` |
+| `[kundendokument]` | `nicht_uebernommen` | Wahlweise: bewusst nicht übernommene Vorgaben, CSV wie die Liste mit Kopfzeile `Kennung;Vorgabe;Grund`; das Freigabedokument führt sie unter „Bewusst nicht übernommen“ | `"kunde/nicht-uebernommen.csv"` |
 | `[kuerzel]` | je Kürzel ein Eintrag | Legende der Bereichskürzel: drei Großbuchstaben und der Bereich | `SEC = "Security"` |
 | `[mutation]` | `berichte` | Mutationsberichte im offenen Format (StrykerJS, Mull) | `["reports/mutation/mutation.json"]` |
 | `[mutation]` | `mutmut` | Arbeitsordner von mutmut nach `mutmut run` | `["mutants"]` |

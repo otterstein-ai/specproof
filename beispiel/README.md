@@ -24,7 +24,8 @@ Die Einstellungen stehen in `nachweis.toml`, die Regeln in den
 `LH-1.2` greift `req~FNC-0001` auf, beide über die Zeile `Kundenkennung:`. `LH-1` ist eine Kapitelüberschrift
 und entfällt mit diesem Grund. Ohne eine dieser Zeilen meldete `python -m nachweis pruefen` die
 Kennung als nicht aufgegriffen, und die Abnahme bliebe offen. Freigabedokument und Prüfzeugnis zeigen die
-Zuordnung in einem eigenen Abschnitt.
+Zuordnung in einem eigenen Abschnitt. Der akustische Alarm zu `LH-1.1` ist bewusst nicht übernommen; das steht
+mit Grund in `kunde/nicht-uebernommen.csv`, und das Freigabedokument führt es unter „Bewusst nicht übernommen“.
 
 **Bestandteil.** Das Sensormodul entsteht in einem eigenen Repository und weist seine Anforderungen selbst mit
 `nachweis` nach; an jedes Release hängt es sein Prüfzeugnis. Die Stückliste `bestandteile.toml` nennt Version,

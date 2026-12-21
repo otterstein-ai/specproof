@@ -133,7 +133,9 @@ def test_beispiel_bis_zur_abnahme(tmp_path):
     for name in ("pruefzeugnis.pdf", "freigabe-baseline-1.0.pdf"):
         text = pdf_text(ausgabe / name)
         assert "Kundendokument: Lastenheft Muster GmbH, Fassung 1" in text and "Kunde LH-1.1" in text, name
-    assert "LH-1 Allgemeines Kapitelüberschrift ohne eigene Anforderung" in pdf_text(ausgabe / "freigabe-baseline-1.0.pdf")
+    freigabe = pdf_text(ausgabe / "freigabe-baseline-1.0.pdf")
+    assert "LH-1 Allgemeines Kapitelüberschrift ohne eigene Anforderung" in freigabe
+    assert "LH-1.1 Akustischer Alarm zusätzlich zur Anzeige vom Auftraggeber einer späteren Phase zugeordnet" in freigabe
 
 
 # [itest~test_beispiel_mutationslauf~1->req~EIN-0007~6]

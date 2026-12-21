@@ -81,7 +81,7 @@ def test_erste_baseline_ohne_aenderungen(tmp_path):
 # [utest~test_umformulierung_steht_gesondert~1->req~ABN-0004~2]
 def test_umformulierung_steht_gesondert(tmp_path):
     a = aenderungen.Aenderungen("baseline/1.0", "abc", text_geaendert=[aenderungen.Eintrag("req~alarm", "Alarm", "2", "2")])
-    abschnitt = teil(pdf_text(freigabe(tmp_path, a=a)), "Änderungen gegenüber baseline/1.0", "alarm Rev. 2 Alarm Stufe")
+    abschnitt = teil(pdf_text(freigabe(tmp_path, a=a)), "Änderungen gegenüber baseline/1.0", "alarm Rev. 2 Alarm Verbindlichkeit")
     assert "Text geändert, Revision gleich" in abschnitt and "bitte prüfen, ob die Bedeutung gleich geblieben ist" in abschnitt
     assert "alarm Rev. 2 Alarm" in abschnitt
 
@@ -112,24 +112,90 @@ def lies(*bloecke: str, name: str = "x") -> list[kennungen.Anforderung]:
     return kennungen.lies_anforderungen(spec_md(*bloecke, name=name), Path(f"openspec/specs/{name}/spec.md"))
 
 
-# [utest~test_feldformat_lesbar_im_freigabedokument~1->req~ABN-0009~2]
+# [utest~test_feldformat_lesbar_im_freigabedokument~1->req~ABN-0009~3]
 def test_feldformat_lesbar_im_freigabedokument(tmp_path):
     (a,) = lies(anforderung_neu("req~a~1", "A", "MUST", "Das Gerät **speichert** den Wert `x`."))
     t = pdf_text(freigabe(tmp_path, [a]))
     block = teil(t, "a Rev. 1 A", "Freigabe Der Auftraggeber")
-    assert "Stufe MUST" in block
-    assert "Das Gerät speichert den Wert x." in block
+    assert "Verbindlichkeit MUST" in block
+    assert "Muss: Das Gerät speichert den Wert x." in block
     assert "Nachweis: Umsetzung, automatischer Test" in block
     assert "Szenario: S WHEN a THEN b" in block
     for zeichen in ("**", "`", "Needs:"):
         assert zeichen not in t
 
 
-# [utest~test_alte_schreibweise_lesbar_mit_stufe_must~1->req~ABN-0009~2]
-def test_alte_schreibweise_lesbar_mit_stufe_must(tmp_path):
+# [utest~test_verbot_steht_vor_der_aussage~1->req~ABN-0009~3]
+def test_verbot_steht_vor_der_aussage(tmp_path):
+    (a,) = lies(anforderung_neu("req~a~1", "A", "MUST NOT", "Das System versendet Erklärungen automatisch."))
+    t = pdf_text(freigabe(tmp_path, [a]))
+    assert "Darf nicht: Das System versendet Erklärungen automatisch." in t
+    assert "Verbindlichkeit MUST NOT" in t
+
+
+# [utest~test_jede_verbindlichkeit_in_worten~1->req~ABN-0009~3]
+def test_jede_verbindlichkeit_in_worten(tmp_path):
+    stufen = ("MUST", "MUST NOT", "SHOULD", "SHOULD NOT", "MAY")
+    anforderungen = lies(*(anforderung_neu(f"req~a{i}~1", f"A{i}", s, f"Aussage {i}.") for i, s in enumerate(stufen)))
+    t = pdf_text(freigabe(tmp_path, anforderungen))
+    for i, wort in enumerate(("Muss", "Darf nicht", "Soll", "Soll nicht", "Darf")):
+        assert f"{wort}: Aussage {i}." in t, wort
+    assert [t.index(f"Aussage {i}.") for i in range(5)] == sorted(t.index(f"Aussage {i}.") for i in range(5))
+
+
+# [utest~test_bezeichnung_verbindlichkeit_im_freigabedokument~1->req~ABN-0009~3]
+def test_bezeichnung_verbindlichkeit_im_freigabedokument(tmp_path):
+    t = pdf_text(freigabe(tmp_path))
+    assert t.count("Verbindlichkeit MUST") == 3
+    assert "Stufe" not in t
+
+
+# [utest~test_alte_schreibweise_mit_muss~1->req~ABN-0009~3]
+def test_alte_schreibweise_mit_muss(tmp_path):
     t = pdf_text(freigabe(tmp_path, DREI[1:2]))
-    assert "Stufe MUST" in t
-    assert "Das Gerät SHALL jede Minute messen." in t
+    assert "Verbindlichkeit MUST" in t
+    assert "Muss: Das Gerät SHALL jede Minute messen." in t
+
+
+# [utest~test_aussage_mit_aufzaehlung_wort_als_eigene_zeile~1->req~ABN-0009~3]
+def test_aussage_mit_aufzaehlung_wort_als_eigene_zeile(tmp_path):
+    (a,) = lies(anforderung_neu("req~a~1", "A", "SHOULD", "- erstens\n- zweitens"))
+    datei = freigabe(tmp_path, [a])
+    zeilen = [z.strip() for seite in PdfReader(str(datei)).pages for z in seite.extract_text().splitlines()]
+    assert "Soll:" in zeilen and "- erstens" in zeilen
+    assert zeilen.index("Soll:") < zeilen.index("- erstens")
+
+
+def _mit_absaetzen(anzahl: int, szenario: str = "#### Scenario: S\n- **WHEN** a\n- **AND** c\n- **THEN** b\n") -> str:
+    aussage = "\n\n".join(f"Absatz {i}." for i in range(anzahl))
+    return (
+        f"### Requirement: A\n`req~a~1`\n\nVerbindlichkeit: MUST\n\n{aussage}\n\nNeeds: impl, utest\n\n{szenario}"
+    )
+
+
+# [utest~test_szenario_am_seitenende_beginnt_auf_der_naechsten_seite~1->req~ABN-0013~1]
+def test_szenario_am_seitenende_beginnt_auf_der_naechsten_seite(tmp_path):
+    # Die Länge der Aussage wächst Absatz um Absatz; irgendwo liegt das Szenario am Seitenende. Dort muss es ganz auf
+    # die nächste Seite rücken, statt WHEN und THEN zu trennen.
+    verschoben = 0
+    for anzahl in range(30, 80):
+        (a,) = lies(_mit_absaetzen(anzahl))
+        seiten = pdf_seiten(freigabe(tmp_path, [a]))
+        (nr,) = [i for i, s in enumerate(seiten) if "Szenario: S" in s]
+        assert "WHEN a" in seiten[nr] and "AND c" in seiten[nr] and "THEN b" in seiten[nr], anzahl
+        letzter = [i for i, s in enumerate(seiten) if f"Absatz {anzahl - 1}." in s][0]
+        verschoben += letzter < nr
+    assert verschoben, "kein Fall, in dem das Szenario auf die nächste Seite rücken musste"
+
+
+# [utest~test_langes_szenario_erscheint_vollstaendig~1->req~ABN-0013~1]
+def test_langes_szenario_erscheint_vollstaendig(tmp_path):
+    schritte = "".join(f"- **AND** Schritt {i}\n" for i in range(120))
+    (a,) = lies(_mit_absaetzen(1, "#### Scenario: Lang\n- **WHEN** a\n" + schritte + "- **THEN** b\n"))
+    datei = freigabe(tmp_path, [a])
+    t = pdf_text(datei)
+    assert all(f"Schritt {i} " in t + " " for i in range(120))
+    assert sum("Schritt" in s for s in pdf_seiten(datei)) >= 2
 
 
 def test_freigabe_nach_bereich_gruppiert(tmp_path):
@@ -139,7 +205,7 @@ def test_freigabe_nach_bereich_gruppiert(tmp_path):
     )
     t = pdf_text(datei)
     assert "Anforderungen je Bereich" in t and "SAF Safety 1" in t and "FNC Funktion 1" in t
-    assert "Bereich Safety · Stufe MUST" in t
+    assert "Bereich Safety · Verbindlichkeit MUST" in t
 
 
 # ---------------------------------------------------------------- Abnahmeprotokoll
@@ -339,5 +405,5 @@ def test_umbruch_der_quelle_ist_kein_umbruch_im_dokument(tmp_path):
     (a,) = lies(anforderung_neu("req~a~1", "A", "MUST", "Das Gerät misst\nden Wert.\n\nZweiter Absatz:\n- erstens\n- zweitens"))
     datei = freigabe(tmp_path, [a])
     zeilen = [z for seite in PdfReader(str(datei)).pages for z in seite.extract_text().splitlines()]
-    assert "Das Gerät misst den Wert." in zeilen
+    assert "Muss: Das Gerät misst den Wert." in zeilen
     assert "- erstens" in zeilen and "- zweitens" in zeilen

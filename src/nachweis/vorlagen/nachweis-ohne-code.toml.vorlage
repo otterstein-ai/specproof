@@ -46,10 +46,11 @@ interne = true
 
 # Kundendokument (docs/konventionen.md Abschnitt 13): Liste der Kennungen aus dem Dokument des Auftraggebers,
 # etwa einem Lastenheft. Anforderungen nennen sie in der Zeile „Kundenkennung: LH-017“; python -m nachweis pruefen
-# meldet, welche Kennung keine Anforderung aufgreift. Zum Einschalten die Raute vor den drei Zeilen entfernen.
+# meldet, welche Kennung keine Anforderung aufgreift. Zum Einschalten die Raute vor den ersten drei Zeilen entfernen, vor der vierten nur bei Bedarf.
 # [kundendokument]
 # name = "Lastenheft Muster GmbH, Fassung 3"
 # liste = "kunde/lastenheft.csv"   # CSV UTF-8 mit Semikolon, Kopfzeile Kennung;Titel;Entfällt
+# nicht_uebernommen = "kunde/nicht-uebernommen.csv"   # wahlweise: Kennung;Vorgabe;Grund
 
 # Bereichskürzel: Jede Anforderung heißt <KÜRZEL>-<NNNN>, etwa req~SEC-0001~1 (docs/konventionen.md Abschnitt 2).
 # Die nächste freie Kennung nennt: python -m nachweis kennung SEC

@@ -168,10 +168,14 @@ def p(text: object, art: ParagraphStyle = TEXT) -> Paragraph:
     return Paragraph(escape(lesbar(str(text))), art)
 
 
+def absaetze(text: str) -> list[str]:
+    """Die Absätze eines Texts als Markup für ``Paragraph``: Leerzeilen trennen Absätze, einfache Umbrüche bleiben."""
+    return ["<br/>".join(escape(lesbar(z)) for z in a.splitlines()) for a in re.split(r"\n\s*\n", text.strip()) if a.strip()]
+
+
 def mehrzeilig(text: str, art: ParagraphStyle = TEXT) -> list[Paragraph]:
     """Ein Text mit Absätzen: Leerzeilen trennen Absätze, einfache Umbrüche bleiben Umbrüche."""
-    absaetze = [a for a in re.split(r"\n\s*\n", text.strip()) if a.strip()]
-    return [Paragraph("<br/>".join(escape(lesbar(z)) for z in a.splitlines()), art) for a in absaetze]
+    return [Paragraph(a, art) for a in absaetze(text)]
 
 
 def ohne_rand(*weitere: tuple) -> TableStyle:
@@ -585,14 +589,45 @@ def kacheln(anzahl: dict[str, int], breite: float = BREITE) -> Table:
 # ------------------------------------------------------------------------------------------------ Bausteine
 
 
-# [impl->req~ABN-0009~2]
+# Die Verbindlichkeit in Worten vor der Aussage – die Spalte „heißt“ der Konventionen, Abschnitt 2.
+IN_WORTEN = {"MUST": "Muss", "MUST NOT": "Darf nicht", "SHOULD": "Soll", "SHOULD NOT": "Soll nicht", "MAY": "Darf"}
+AUFZAEHLUNG = re.compile(r"^[ \t]*(?:[-*+]|\d+\.)[ \t]")
+
+
+# [impl->req~ABN-0009~3]
+def verbindlichkeit_merkmal(stufe: str) -> str:
+    """Die Verbindlichkeit in der Merkmalszeile, mit dem Schlüsselwort aus der Anforderung."""
+    return f"Verbindlichkeit {stufe}"
+
+
+# [impl->req~ABN-0009~3]
+def verbindlichkeit_kopf(art: ParagraphStyle = KOPF) -> Paragraph:
+    """Spaltenkopf „Verbindlichkeit“ für eine schmale Spalte, getrennt wie in der Nachweismatrix."""
+    return Paragraph("Verbind-<br/>lichkeit", art)
+
+
+# [impl->req~ABN-0009~3]
+def aussage_mit_verbindlichkeit(fliesstext: str, verbindlichkeit: str | None) -> list[Paragraph]:
+    """Die Absätze der Aussage; vor dem ersten steht fett die Verbindlichkeit in Worten, vor einer Aufzählung als
+    eigene Zeile. Ohne Aussage gibt es kein Wort."""
+    teile = absaetze(fliesstext) if fliesstext else []
+    wort = IN_WORTEN.get(verbindlichkeit or "")
+    if teile and wort is not None:
+        marke = f"<b>{escape(wort)}:</b>"
+        teile = [marke, *teile] if AUFZAEHLUNG.match(fliesstext) else [f"{marke} {teile[0]}", *teile[1:]]
+    return [Paragraph(a, TEXT) for a in teile]
+
+
+# [impl->req~ABN-0009~3]
+# [impl->req~ABN-0013~1]
 # [impl->req~PRZ-0010~1]
-def wortlaut(aussage: str, nachweisarten, szenarien, breite: float = BREITE) -> list:
-    """Was eine Anforderung verlangt: Aussage, verlangte Nachweisarten in Worten, Szenarien mit Schlüsselwort und
-    Text. ``szenarien`` ist eine Liste aus (Name, [(Schlüsselwort, Text), …])."""
+def wortlaut(aussage: str, nachweisarten, szenarien, breite: float = BREITE, verbindlichkeit: str | None = None) -> list:
+    """Was eine Anforderung verlangt: Verbindlichkeit in Worten, Aussage, verlangte Nachweisarten in Worten,
+    Szenarien mit Schlüsselwort und Text. ``szenarien`` ist eine Liste aus (Name, [(Schlüsselwort, Text), …]).
+    Ein Szenario, das auf eine Seite passt, trennt kein Seitenumbruch."""
     # Ein einfacher Umbruch im Markdown ist nur Zeilenlänge der Quelle; Absätze und Aufzählungen bleiben.
     fliesstext = re.sub(r"[ \t]*\n(?![ \t]*\n|[ \t]*(?:[-*+]|\d+\.)[ \t])[ \t]*", " ", aussage.strip())
-    teile: list = [*mehrzeilig(fliesstext)] if fliesstext else []
+    teile: list = aussage_mit_verbindlichkeit(fliesstext, verbindlichkeit)
     if nachweisarten:
         teile.append(p(f"Nachweis: {nachweisarten_in_worten(nachweisarten)}", KLEIN))
     for name, schritte in szenarien:
@@ -609,7 +644,9 @@ def wortlaut(aussage: str, nachweisarten, szenarien, breite: float = BREITE) -> 
             ("LEFTPADDING", (0, 0), (-1, -1), 3),
             ("RIGHTPADDING", (0, 0), (-1, -1), 3),
         ]))
-        teile += [Spacer(1, 3), t]
+        # KeepTogether: passt das Szenario nicht mehr auf die Seite, beginnt es auf der nächsten; ist es länger als
+        # eine Seite, teilt ReportLab es wie sonst auch.
+        teile.append(KeepTogether([Spacer(1, 3), t]))
     return teile
 
 

@@ -92,11 +92,17 @@ Jede Stufe hat einen klaren Abschluss. Bis dahin ist die Anforderung **offen**.
   also Datensatz mit Begründung. „Die Ladezeit übersteigt 5 Sekunden“ (`SHOULD NOT`) – sonst umsetzen und
   mit Test belegen.
 
+**In Freigabedokument und Prüfzeugnis** steht die Verbindlichkeit fett und in Worten unmittelbar vor der
+Aussage – „Muss:“, „Darf nicht:“, „Soll:“, „Soll nicht:“ oder „Darf:“, die Spalte „heißt“ oben – und in der
+Merkmalszeile als „Verbindlichkeit MUST“ (ab 1.7.0). Die Aussage einer `MUST NOT`-Anforderung beschreibt das
+verbotene Verhalten; mit dem Wort davor liest sie niemand als Zusage. Ein Szenario, das auf eine Seite passt,
+steht dort ungeteilt.
+
 ### Alte Schreibweise
 
 Eine Anforderung ohne Zeile `Verbindlichkeit:` mit `SHALL` im Satz (Format bis 1.0) gilt in allen
 Versionen 1.x weiter, mit der Stufe `MUST`. Die Schlüsselwortprüfung der Aussage gilt nur für Anforderungen
-mit Feldzeile.
+mit Feldzeile. Freigabedokument und Prüfzeugnis setzen auch vor diesen Satz „Muss:“.
 
 ### Bereichskürzel
 
@@ -718,6 +724,7 @@ die Kennung bewusst keine Anforderung bekommt, etwa eine Kapitelüberschrift.
 | Kundenkennung einer Anforderung entfällt laut Liste | Befund mit Grund, scheitert | – |
 | Kennung der Liste von keiner Anforderung aufgegriffen | Hinweis, besteht | offen: nicht abgeschlossen |
 | Kennung entfällt mit Grund | – | zählt nicht |
+| Datei `nicht_uebernommen` fehlt, ist nicht UTF-8, hat keine Spalte `Vorgabe` oder `Grund`, leere Vorgabe oder leerer Grund, Kennung nicht in der Liste, Schlüssel ohne `liste` | Befund mit Datei und Zeile, scheitert | Dokumente ohne Zuordnung, mit Hinweis |
 
 Eine nicht aufgegriffene Kennung lässt `pruefen` bestehen: Solange ein Projekt seine Anforderungen schreibt,
 sind viele Kennungen offen. Bei der Abnahme zählt sie wie eine offene Anforderung – das Urteil „abgeschlossen“
@@ -740,6 +747,23 @@ optional, erfüllt. Eine Kundenanforderung ist erst erfüllt, wenn alles erfüll
 - Das **Prüfzeugnis** hat nach der Übersicht einen Abschnitt „Kundendokument: <Name>“ mit Titel, Anforderungen
   und Ergebnis je Kennung, auch im Auszug; das Abnahmeprotokoll und das Deckblatt des Prüfzeugnisses nennen die
   nicht aufgegriffenen Kennungen unter den offenen Punkten.
+
+**Bewusst nicht übernommen** (ab 1.7.0): Teile einer Vorgabe, die bewusst keine Anforderung werden – etwa weil
+der Auftraggeber sie einer späteren Phase zuordnet –, stehen in einer zweiten CSV-Datei im selben Format:
+
+    [kundendokument]
+    nicht_uebernommen = "kunde/nicht-uebernommen.csv"   # wahlweise
+
+    Kennung;Vorgabe;Grund
+    LH-017;Akustischer Alarm zusätzlich zur Anzeige;vom Auftraggeber einer späteren Phase zugeordnet
+    ;Schnittstelle zum Altsystem;mündlich gewünscht, nicht Teil des Auftrags
+
+`Vorgabe` und `Grund` sind Pflicht – ohne Grund ist ein Eintrag eine Lücke, keine Entscheidung. `Kennung` darf
+leer sein; steht dort eine, muss sie in der Liste stehen. Eine eigene Datei statt einer Spalte der Liste, weil
+zu einer Kennung oft mehrere Teile nicht übernommen sind. Das **Freigabedokument** führt jede Zeile bei jeder
+Baseline im Abschnitt „Kundendokument“ unter „Bewusst nicht übernommen“ auf, in der Reihenfolge der Datei; mit
+der Unterschrift bestätigt der Auftraggeber auch, was nicht dazugehört. Ganz weggefallene Kennungen bleiben
+„entfällt“ in der Liste. Auf das Urteil wirkt die Datei nicht.
 
 **Liste anlegen:** aus dem Kundendokument eine Zeile je Kennung; Kapitelüberschriften und reine Erläuterungen
 mit Grund unter `Entfällt`. Ein KI-Assistent darf die Liste vorschlagen (Abschnitt 11), ein Mensch bestätigt
