@@ -1,6 +1,6 @@
 ---
 name: nachweis
-description: Anforderungen mit Kennung anlegen und ändern, Code und Tests mit ihnen verknüpfen, die Nachweiskette prüfen und Freigabe- und Abnahmeunterlagen erzeugen, mit python -m nachweis. Nutzen, wenn eine Anforderung angelegt, geändert oder umgesetzt wird, wenn python -m nachweis pruefen oder validiere Befunde meldet, wenn eine Inspektion, Messung, Demonstration oder Analyse belegt werden soll, vor einer Freigabe oder Abnahme, wenn das Prüfzeugnis eines Bestandteils gesichtet werden soll, wenn eine Einstellung in nachweis.toml geändert werden soll – etwa Logo, Kopf- oder Fußzeile des Prüfzeugnisses –, wenn eine bestehende Planung in Anforderungen übernommen wird und wenn ein Kundendokument wie ein Lastenheft mit seinen Kennungen übernommen oder zugeordnet werden soll.
+description: Anforderungen mit Kennung anlegen und ändern, Code und Tests mit ihnen verknüpfen, die Nachweiskette prüfen und Freigabe- und Abnahmeunterlagen erzeugen, mit python -m nachweis. Nutzen, wenn eine Anforderung angelegt, geändert oder umgesetzt wird, wenn python -m nachweis pruefen oder validiere Befunde meldet, wenn eine Inspektion, Messung, Demonstration oder Analyse belegt werden soll, vor einer Freigabe oder Abnahme, wenn das Prüfzeugnis eines Bestandteils gesichtet werden soll, wenn eine Einstellung in nachweis.toml geändert werden soll – etwa Logo, Kopf- oder Fußzeile des Prüfzeugnisses –, wenn eine bestehende Planung in Anforderungen übernommen wird wenn ein Kundendokument wie ein Lastenheft mit seinen Kennungen übernommen oder zugeordnet werden soll und wenn offene Fragen, Annahmen oder Zulieferungen mit Zuständigem in der Klärungsliste geführt werden sollen.
 license: CC0-1.0
 metadata:
   author: nachweis
@@ -38,6 +38,9 @@ Die Kette: Anforderung → Umsetzung → Beleg.
   reine Umformulierung behält sie. Im Zweifel erhöhen.
 - Den Mutationsvermerk `nachweise/mutation.json` schreibt das Werkzeug (`python -m nachweis mutation`), nicht
   ein Mensch; er ist kein Datensatz im Sinne der ersten Regel.
+- **Klärungsliste:** Punkte anlegen und ihren Text ändern darf der Assistent. Eine **Antwort** trägt er nur ein,
+  wenn ein Mensch sie gegeben hat, und immer mit Quelle („laut Mail vom …“, „im Gespräch am …“). Eine erfundene
+  Antwort sähe aus wie eine Zusage des Auftraggebers.
 
 ## Abläufe
 
@@ -142,6 +145,9 @@ Für `insp`, `meas`, `demo` und `anal` braucht es einen Datensatz unter `nachwei
    zweiten Baseline vorn mit den Änderungen gegenüber der letzten freigegebenen; die Ausgabe nennt sie auch.
 2. Der Auftraggeber unterschreibt. Ein Mensch legt das unterschriebene Dokument und den Freigabedatensatz unter
    `freigaben/` ab und setzt den Tag (Konventionen, Abschnitt 7).
+3. Mit einer Klärungsliste zeigt das Freigabedokument die offenen Punkte, die Annahmen, die der Auftraggeber mit
+   der Unterschrift bestätigt, und die seit der letzten Baseline geklärten Punkte; die Ausgabe nennt die mit
+   dieser Freigabe fälligen. Danach die bestätigten Annahmen nachtragen (Ablauf 10, Schritt 5).
 
 ### 6. Abnahme
 
@@ -164,7 +170,9 @@ einem Zug.
 1. Die Planung lesen und jeden Punkt einordnen:
    - prüfbare Eigenschaft → Anforderung;
    - getroffene Entscheidung mit Begründung → ADR unter `docs/adr/`;
-   - offene Frage oder Aufgabe → Issue.
+   - offene Frage an den Auftraggeber oder an Dritte, Annahme, Widerspruch, fehlende Unterlage → Klärungsliste
+     (Ablauf 10); gibt es noch keine, dem Menschen vorschlagen, sie einzurichten, und bis dahin ein Issue;
+   - eigene Aufgabe des Teams → Issue.
 2. Je Fähigkeit einen kleinen Vorschlag anlegen (Ablauf 1). Die Herkunft jeder Anforderung, etwa die alte
    Nummer, steht in `proposal.md`.
 3. Verbindlichkeit und Needs mit dem Menschen klären, wo die Planung sie nicht hergibt. Was sich nicht prüfen
@@ -266,6 +274,23 @@ Anforderung ihm zu, und die Liste sorgt dafür, dass keine Kennung verloren geht
    zuordnet, steht er mit Grund in der Datei `nicht_uebernommen` (Kopfzeile `Kennung;Vorgabe;Grund`), nicht nur
    im `proposal.md`: Nur so sieht ihn der Auftraggeber im Freigabedokument. Den Grund bestätigt ein Mensch.
 
+### 10. Klärungen führen
+
+Was nicht das Team erledigt, sondern ein anderer klären oder liefern muss, steht in der Klärungsliste
+(Konventionen, Abschnitt 14): `[klaerungen] datei` in `nachweis.toml`, eine Markdown-Tabelle.
+
+1. Punkt anlegen: nächste freie Nummer (`K-001`, nie wiederverwenden), Art (`Frage`, `Annahme`, `Widerspruch`,
+   `Zulieferung`), Punkt in einem Satz, Bezug auf Anforderungen (`SAF-0001`) oder Kennungen des Kundendokuments
+   (`LH-017`), Zuständiger, Frist (Datum oder `baseline/1.0`), Status `offen`.
+2. `python -m nachweis pruefen` aufrufen; Befunde zur Liste beheben. Überfällige Punkte nennt sie als Hinweis.
+3. Übersicht für einen Zuständigen: `python -m nachweis klaerungen --zustaendig "Muster GmbH"` – die PDF
+   verschickt ein Mensch.
+4. Kommt eine Antwort: Status `geklärt` (oder `entfällt`) und die Antwort **mit Quelle**, so wie der Mensch sie
+   gegeben hat. Ändert sie eine Anforderung, läuft das als Vorschlag (Ablauf 1). Ein Punkt wird nie gelöscht.
+5. Nach einer Freigabe: Annahmen, die zum Freigabedokument offen waren, hat der Auftraggeber mit seiner
+   Unterschrift bestätigt; `pruefen` nennt sie als Hinweis. Sie auf `geklärt` setzen, mit der Antwort
+   „bestätigt mit der Freigabe von baseline/1.0“ – die Quelle ist der Freigabedatensatz.
+
 ## Befehle
 
 Jeder Befehl außer `sichte` und `oft` nimmt `--wurzel PFAD` (Vorgabe: aktueller Ordner); `--help` nennt alle
@@ -279,6 +304,7 @@ Optionen.
 | `python -m nachweis matrix [--junit DATEI] [--streng]` | Nachweismatrix als PDF und CSV |
 | `python -m nachweis abnahme [--junit DATEI] [--streng]` | Abnahmeprotokoll, Nachweismatrix und Prüfzeugnis aus einem Lauf |
 | `python -m nachweis freigabe --baseline NAME` | Freigabedokument des aktuellen Anforderungsstands mit den Änderungen seit der letzten Baseline |
+| `python -m nachweis klaerungen [--zustaendig NAME]` | offene Punkte der Klärungsliste je Zuständigem, überfällige zuerst, als PDF zum Verschicken; mit `--zustaendig` nur die eines Zuständigen |
 | `python -m nachweis mutation [--bericht DATEI] [--mutmut ORDNER]` | Ergebnis eines Mutationslaufs als Vermerk ablegen |
 | `python -m nachweis sichte DATEI` | Prüfzeugnis `pruefzeugnis.json` prüfen – Format und Prüfsumme – und seine Angaben in fester Reihenfolge ausgeben |
 | `python -m nachweis kennung KÜRZEL` | nächste freie Kennung eines Bereichskürzels ausgeben, etwa `req~SEC-0004~1` |
@@ -317,6 +343,8 @@ aus der Vorlage von `python -m nachweis init`.
 | `[kundendokument]` | `name` | Bezeichnung des Kundendokuments in Freigabedokument und Prüfzeugnis | `"Lastenheft Muster GmbH, Fassung 3"` |
 | `[kundendokument]` | `liste` | Liste seiner Kennungen: CSV UTF-8 mit Semikolon, Kopfzeile `Kennung;Titel;Entfällt` | `"kunde/lastenheft.csv"` |
 | `[kundendokument]` | `nicht_uebernommen` | Wahlweise: bewusst nicht übernommene Vorgaben, CSV wie die Liste mit Kopfzeile `Kennung;Vorgabe;Grund`; das Freigabedokument führt sie unter „Bewusst nicht übernommen“ | `"kunde/nicht-uebernommen.csv"` |
+| `[klaerungen]` | `datei` | Klärungsliste: Markdown-Tabelle mit `Nr`, `Art`, `Punkt`, `Zuständig`, `Status`, wahlweise `Bezug`, `Frist`, `Antwort` | `"docs/klaerungen.md"` |
+| `[klaerungen]` | `beteiligte` | Wahlweise: die erlaubten Zuständigen; jeder andere ist ein Befund | `["Muster GmbH", "Auftragnehmer"]` |
 | `[kuerzel]` | je Kürzel ein Eintrag | Legende der Bereichskürzel: drei Großbuchstaben und der Bereich | `SEC = "Security"` |
 | `[mutation]` | `berichte` | Mutationsberichte im offenen Format (StrykerJS, Mull) | `["reports/mutation/mutation.json"]` |
 | `[mutation]` | `mutmut` | Arbeitsordner von mutmut nach `mutmut run` | `["mutants"]` |

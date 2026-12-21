@@ -27,6 +27,16 @@ Kennung als nicht aufgegriffen, und die Abnahme bliebe offen. Freigabedokument u
 Zuordnung in einem eigenen Abschnitt. Der akustische Alarm zu `LH-1.1` ist bewusst nicht übernommen; das steht
 mit Grund in `kunde/nicht-uebernommen.csv`, und das Freigabedokument führt es unter „Bewusst nicht übernommen“.
 
+**Klärungsliste.** Was der Auftraggeber noch klären muss, steht in `docs/klaerungen.md` (in `nachweis.toml` unter
+`[klaerungen]`): eine offene Frage zum Alarm mit der Frist `baseline/1.0`, eine offene Annahme zur
+Messgenauigkeit und eine geklärte Frage zur Knopfzelle. Die offenen Punkte je Zuständigem gibt
+
+```bash
+python -m nachweis klaerungen
+```
+
+aus, als `ausgabe/klaerungen.pdf` zum Verschicken; mit `--zustaendig` nur die eines Zuständigen.
+
 **Bestandteil.** Das Sensormodul entsteht in einem eigenen Repository und weist seine Anforderungen selbst mit
 `nachweis` nach; an jedes Release hängt es sein Prüfzeugnis. Die Stückliste `bestandteile.toml` nennt Version,
 Fundort und Prüfsumme – die Adressen sind Muster. Ein Prüfer hat den Bericht heruntergeladen, neben den
@@ -78,8 +88,10 @@ Nachweisarten und Szenarien – und hat ein Unterschriftsfeld für den Auftragge
 python -m nachweis freigabe --baseline baseline/1.0
 ```
 
-Der Auftraggeber unterschreibt `ausgabe/freigabe-baseline-1.0.pdf`. Im Beispiel steht die erzeugte Datei
-für das unterschriebene Dokument:
+Die Ausgabe nennt `K-001` als fällig mit dieser Freigabe. Das Freigabedokument führt unter „Klärungen“ die
+offenen Punkte auf, die Annahme `K-002` als „mit dieser Freigabe bestätigt“ und die geklärte Frage `K-003` mit
+ihrer Antwort. Der Auftraggeber unterschreibt `ausgabe/freigabe-baseline-1.0.pdf`. Im Beispiel steht die
+erzeugte Datei für das unterschriebene Dokument:
 
 ```bash
 mkdir freigaben
@@ -114,7 +126,9 @@ python -m nachweis ci
 
 Ergebnis: vier erfüllt, kein Entwurfsvermerk. `ausgabe/abnahmeprotokoll.pdf` und
 `ausgabe/nachweismatrix.pdf` sind abnahmefähig, daneben `ausgabe/nachweismatrix.csv` zum Auswerten. Das Protokoll führt `req~PFM-0001` unter „Begründete
-Abweichungen“ mit der Begründung aus der Analyse und nennt „1 optionale Anforderung nicht umgesetzt“.
+Abweichungen“ mit der Begründung aus der Analyse und nennt „1 optionale Anforderung nicht umgesetzt“. Unter den
+offenen Punkten stehen `K-001` und `K-002` als „Offene Klärungen (ohne Einfluss auf das Urteil)“; die Prüfung
+erinnert daran, die mit der Freigabe bestätigte Annahme `K-002` als geklärt nachzutragen.
 
 Im selben Lauf entsteht das Prüfzeugnis: `ausgabe/pruefzeugnis.pdf` für Menschen, `ausgabe/pruefzeugnis.json`
 für Werkzeuge. Es nennt je Anforderung den Wortlaut und die Belege; die Übersicht sagt, wie jede belegt ist

@@ -90,6 +90,10 @@ def test_beispiel_bis_zur_abnahme(tmp_path):
     # 3. Freigabe
     freigabe = _befehl(projekt, "python -m nachweis freigabe --baseline baseline/1.0")
     assert freigabe.returncode == 0, freigabe.stdout + freigabe.stderr
+    assert "K-001 fällig mit dieser Freigabe" in freigabe.stdout
+    klaerungen = _befehl(projekt, "python -m nachweis klaerungen")
+    assert klaerungen.returncode == 0, klaerungen.stdout + klaerungen.stderr
+    assert "Muster GmbH (2)" in klaerungen.stdout and (projekt / "ausgabe/klaerungen.pdf").is_file()
     (projekt / "freigaben").mkdir()
     shutil.copy(projekt / "ausgabe/freigabe-baseline-1.0.pdf", projekt / "freigaben/baseline-1.0-unterschrieben.pdf")
     assert "cp ausgabe/freigabe-baseline-1.0.pdf freigaben/baseline-1.0-unterschrieben.pdf" in ANLEITUNG
@@ -107,6 +111,9 @@ def test_beispiel_bis_zur_abnahme(tmp_path):
     assert "ENTWURF" not in abnahme.stdout
     protokoll = pdf_text(projekt / "ausgabe/abnahmeprotokoll.pdf")
     assert "Entwurf" not in protokoll and "ENTWURF" not in protokoll
+    klaerungen = protokoll[protokoll.index("Offene Klärungen (ohne Einfluss auf das Urteil)"):]
+    assert "K-001" in klaerungen and "K-002" in klaerungen and "K-003" not in klaerungen
+    assert "Annahme K-002 ist mit der Freigabe von baseline/1.0 bestätigt" in abnahme.stdout
     sichte = _befehl(projekt, "python -m nachweis sichte ausgabe/pruefzeugnis.json")
     assert sichte.returncode == 0, sichte.stdout + sichte.stderr
     assert "Prüfsumme: passt (" in sichte.stdout and "Abnahmefähig: ja\n" in sichte.stdout
@@ -136,6 +143,10 @@ def test_beispiel_bis_zur_abnahme(tmp_path):
     freigabe = pdf_text(ausgabe / "freigabe-baseline-1.0.pdf")
     assert "LH-1 Allgemeines Kapitelüberschrift ohne eigene Anforderung" in freigabe
     assert "LH-1.1 Akustischer Alarm zusätzlich zur Anzeige vom Auftraggeber einer späteren Phase zugeordnet" in freigabe
+    # Die Klärungsliste: fällige Frage, bestätigte Annahme, geklärte Frage mit Antwort
+    teil = freigabe[freigabe.index("Fällig mit dieser Freigabe"):]
+    assert teil.index("K-001") < teil.index("Mit dieser Freigabe bestätigte Annahmen") < teil.index("K-002")
+    assert "K-003 Frage Welche Knopfzelle ist vorgesehen? geklärt CR2032, laut Mail vom 01.12.2026" in teil
 
 
 # [itest~test_beispiel_mutationslauf~1->req~EIN-0007~6]

@@ -31,6 +31,11 @@ name = "Lastenheft Muster GmbH, Fassung 1"
 liste = "kunde/lastenheft.csv"
 nicht_uebernommen = "kunde/nicht-uebernommen.csv"
 
+# Klärungsliste: offene Fragen, Annahmen und Zulieferungen mit Zuständigem (docs/konventionen.md Abschnitt 14).
+[klaerungen]
+datei = "docs/klaerungen.md"
+beteiligte = ["Muster GmbH", "Beispiel Entwicklung"]
+
 # Bereichskürzel: Jede Anforderung heißt <KÜRZEL>-<NNNN>, etwa req~SEC-0001~1 (docs/konventionen.md Abschnitt 2).
 # Die nächste freie Kennung nennt: python -m nachweis kennung SEC
 # Bereiche frei wählbar; ohne diesen Abschnitt gelten Kurznamen ohne Kürzel wie req~alarm~1.

@@ -4,6 +4,7 @@
     python -m nachweis matrix  [--wurzel PFAD] [--junit DATEI ...] [--baseline NAME] [--ausgabe ORDNER] [--streng]
     python -m nachweis abnahme [--wurzel PFAD] [--junit DATEI ...] [--baseline NAME] [--ausgabe ORDNER] [--streng]
     python -m nachweis freigabe --baseline NAME [--wurzel PFAD] [--ausgabe ORDNER]
+    python -m nachweis klaerungen [--wurzel PFAD] [--ausgabe ORDNER] [--zustaendig NAME]   # offene Klärungen
     python -m nachweis ci      [--wurzel PFAD] [--junit DATEI ...] [--baseline NAME] [--ausgabe ORDNER] [--release-anhang DATEI]
     python -m nachweis sichte DATEI            # Prüfzeugnis pruefzeugnis.json prüfen und ausgeben
     python -m nachweis kennung KÜRZEL [--wurzel PFAD]   # nächste freie Kennung, etwa req~SEC-0004~1
@@ -13,7 +14,7 @@
     python -m nachweis oft [ARGUMENTE ...]     # OpenFastTrace in der festgelegten Version
 
 Rückgabewerte: 0 = in Ordnung, 1 = Befunde (bei matrix und abnahme nur mit --streng; bei sichte: Prüfsumme passt
-nicht), 2 = Werkzeug- oder Eingabefehler.
+nicht; bei klaerungen: Befunde in der Klärungsliste), 2 = Werkzeug- oder Eingabefehler.
 """
 
 from __future__ import annotations
@@ -33,6 +34,7 @@ from . import (
     grundausstattung,
     junit,
     kennungen,
+    klaerungen,
     dokumente,
     kuerzel,
     manuell,
@@ -47,7 +49,7 @@ from . import (
 
 FEHLER = (
     oft.OftFehler, junit.JunitFehler, manuell.ManuellFehler, freigaben.FreigabeFehler, staende.StandFehler,
-    mutation.MutationFehler, pruefzeugnis.PruefzeugnisFehler, kuerzel.KuerzelFehler,
+    mutation.MutationFehler, pruefzeugnis.PruefzeugnisFehler, kuerzel.KuerzelFehler, klaerungen.KlaerungenFehler,
 )
 
 
@@ -145,9 +147,10 @@ def _abnahme_lauf(argumente: argparse.Namespace) -> tuple[int, matrix.Matrix, li
     wurzel = Path(argumente.wurzel).resolve()
     junit_dateien = [Path(j).resolve() for j in argumente.junit] if argumente.junit else None
     gestaltung: list[str] = []
+    zu_klaerungen: list[str] = []
     m, gruende, dateien = generator.abnahme(
         wurzel, _oft_lauf(wurzel), stand.git_lauf(wurzel), _ordner(argumente, wurzel), junit_dateien, argumente.baseline,
-        gestaltung.append,
+        gestaltung.append, zu_klaerungen.append,
     )
     anzahl = m.anzahl()
     print(f"Abnahmeprotokoll · Baseline {m.stand.baseline} · Commit {m.stand.commit}")
@@ -159,6 +162,9 @@ def _abnahme_lauf(argumente: argparse.Namespace) -> tuple[int, matrix.Matrix, li
     _nicht_aufgegriffen_ausgeben(m)
     for h in m.hinweise:
         print(f"  Hinweis: {h}")
+    # [impl->req~KLA-0012~1]
+    for k in zu_klaerungen:
+        print(f"  Klärungsliste: {k}")
     # [impl->req~PRZ-0009~2]
     for g in gestaltung:
         print(f"  Gestaltung der Dokumente: {g}")
@@ -170,12 +176,13 @@ def _abnahme_lauf(argumente: argparse.Namespace) -> tuple[int, matrix.Matrix, li
 
 # [impl->req~ABN-0007~1]
 # [impl->req~PRZ-0009~2]
+# [impl->req~KLA-0008~1]
 def _freigabe(argumente: argparse.Namespace) -> int:
     wurzel = Path(argumente.wurzel).resolve()
     gestaltung: list[str] = []
-    datei, s, aend = generator.freigabe(
-        wurzel, stand.git_lauf(wurzel), argumente.baseline, _ordner(argumente, wurzel), gestaltung.append
-    )
+    git = stand.git_lauf(wurzel)
+    datei, s, aend = generator.freigabe(wurzel, git, argumente.baseline, _ordner(argumente, wurzel), gestaltung.append)
+    teil, fehlerhaft = generator.klaerungen_der_freigabe(wurzel, git, argumente.baseline)
     print(f"Freigabedokument · {argumente.baseline} · Commit {s.commit}" + (" · ENTWURF" if s.entwurf else ""))
     if s.entwurf:
         print(f"  {stand.entwurfsgrund(s)}")
@@ -185,10 +192,47 @@ def _freigabe(argumente: argparse.Namespace) -> int:
             print(f"  ! {x.kennung}~{x.revision_neu}: Text geändert bei gleicher Revision – Bedeutung prüfen")
     else:
         print("Erste Baseline: keine frühere Baseline mit gültigem Freigabedatensatz")
+    if fehlerhaft:
+        print(f"  Hinweis: {generator.KLAERUNGEN_FEHLERHAFT}")
+    if teil is not None:
+        print(f"Klärungen: {klaerungen.satz_der_ersten_seite(teil)}")
+        for x in teil.faellig:
+            print(f"  ! {x.nr} fällig mit dieser Freigabe: {x.punkt} ({x.zustaendig})")
     for g in gestaltung:
         print(f"  Gestaltung der Dokumente: {g}")
     print()
     print(datei)
+    return 0
+
+
+# [impl->req~KLA-0006~1]
+def _klaerungen(argumente: argparse.Namespace) -> int:
+    wurzel = Path(argumente.wurzel).resolve()
+    gestaltung: list[str] = []
+    u = generator.klaerungen_uebersicht(
+        wurzel, stand.git_lauf(wurzel), _ordner(argumente, wurzel), argumente.zustaendig or "", melde=gestaltung.append
+    )
+    if u is None:
+        print(f"Fehler: {klaerungen.EINRICHTEN}", file=sys.stderr)
+        return 2
+    if u.befunde:
+        print(f"Klärungsliste mit {len(u.befunde)} Befund(en) – keine PDF erzeugt:")
+        for befund in u.befunde:
+            print(f"  - {befund}")
+        return 1
+    anzahl = sum(len(punkte) for _, punkte in u.gruppen)
+    print(f"Offene Klärungen · Commit {u.stand.commit}" + (" · ENTWURF" if u.stand.entwurf else "") + f" · {anzahl} offen")
+    if not anzahl:
+        print("Keine offenen Punkte.")
+    for name, punkte in u.gruppen:
+        print(f"\n{name} ({len(punkte)})")
+        for x in punkte:
+            frist = f" · Frist {x.frist.anzeige}" + (f" {u.zustaende[x.nr]}" if x.nr in u.zustaende else "") if x.frist.text else ""
+            print(f"  - {x.nr} {x.art}: {x.punkt}{frist}")
+    for g in gestaltung:
+        print(f"  Gestaltung der Dokumente: {g}")
+    print()
+    print(u.datei)
     return 0
 
 
@@ -360,6 +404,7 @@ def main(argv: list[str] | None = None) -> int:
         "sichte": _sichte,
         "kennung": _kennung,
         "mutation": _mutation,
+        "klaerungen": _klaerungen,
         "init": _init,
     }
     try:
@@ -426,6 +471,12 @@ def parser() -> argparse.ArgumentParser:
     f.add_argument("--baseline", required=True, help="Bezeichnung der neuen Baseline, z. B. baseline/1.0")
     f.add_argument("--wurzel", default=".", help="Projektordner (Vorgabe: aktueller Ordner)")
     f.add_argument("--ausgabe", help="Ausgabeordner (Vorgabe aus nachweis.toml)")
+    kl = unter.add_parser(
+        "klaerungen", help="offene Punkte der Klärungsliste je Zuständigem ausgeben und als PDF zum Verschicken schreiben"
+    )
+    kl.add_argument("--wurzel", default=".", help="Projektordner (Vorgabe: aktueller Ordner)")
+    kl.add_argument("--ausgabe", help="Ausgabeordner (Vorgabe aus nachweis.toml)")
+    kl.add_argument("--zustaendig", metavar="NAME", help="nur die Punkte dieses Zuständigen, in eine eigene PDF")
     unter.add_parser("oft", help="OpenFastTrace in der festgelegten Version direkt aufrufen")
     return parser
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import re
 import subprocess
 import tempfile
@@ -11,7 +12,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Iterator
 
-from . import freigaben, gestaltung, grundausstattung, kennungen, kuerzel, kundendokument, manuell, matrix, oft, stand
+from . import (
+    freigaben, gestaltung, grundausstattung, kennungen, klaerungen, kuerzel, kundendokument, manuell, matrix, oft, stand,
+)
 from .dokumente import Projekt
 
 KONFIGDATEI = "nachweis.toml"
@@ -59,6 +62,7 @@ class Konfiguration:
     legende: kuerzel.Legende | None = None  # Abschnitt [kuerzel]; None ohne Abschnitt
     gestaltung: gestaltung.Einstellungen = gestaltung.Einstellungen()  # Logos und [pruefzeugnis]
     kundendokument: kundendokument.Einstellung | None = None  # Abschnitt [kundendokument]; None ohne Abschnitt
+    klaerungen: klaerungen.Einstellung | None = None  # Abschnitt [klaerungen]; None ohne Abschnitt
 
 
 def lies_konfiguration(wurzel: Path) -> Konfiguration:
@@ -69,6 +73,7 @@ def lies_konfiguration(wurzel: Path) -> Konfiguration:
     legende = None
     einstellungen = gestaltung.Einstellungen()
     kunde = None
+    klaerung = None
     datei = wurzel / KONFIGDATEI
     if datei.is_file():
         with datei.open("rb") as f:
@@ -80,6 +85,7 @@ def lies_konfiguration(wurzel: Path) -> Konfiguration:
         legende = kuerzel.aus_toml(inhalt)
         einstellungen = gestaltung.aus_toml(inhalt)
         kunde = kundendokument.aus_toml(inhalt)
+        klaerung = klaerungen.aus_toml(inhalt)
     return Konfiguration(
         spezifikationen=werte["spezifikationen"],
         quellen=tuple(werte["quellen"]),
@@ -98,6 +104,7 @@ def lies_konfiguration(wurzel: Path) -> Konfiguration:
         legende=legende,
         gestaltung=einstellungen,
         kundendokument=kunde,
+        klaerungen=klaerung,
     )
 
 
@@ -230,14 +237,49 @@ def ausnahmen(
     return ergebnis
 
 
-def pruefe_projekt(wurzel: Path, oft_lauf: OftLauf, git: stand.GitLauf | None = None) -> Ergebnis:
+def kunden_der_liste(dokument: kundendokument.Kundendokument | None, konfig: Konfiguration) -> set[str] | None:
+    """Die Kennungen des Kundendokuments für die Bezüge der Klärungsliste: ohne Abschnitt keine, mit fehlerhafter
+    Liste None (nicht prüfbar)."""
+    if konfig.kundendokument is None:
+        return set()
+    return {e.kennung for e in dokument.eintraege} if dokument is not None else None
+
+
+# [impl->req~KLA-0002~1]
+# [impl->req~KLA-0005~1]
+# [impl->req~KLA-0010~1]
+def pruefe_klaerungen(
+    wurzel: Path, konfig: Konfiguration, anforderungen: list[kennungen.Anforderung], kunden: set[str] | None,
+    git: stand.GitLauf, freigaben_: list[freigaben.Freigabe], heute: dt.date,
+) -> tuple[list[str], list[str]]:
+    """Befunde und Hinweise zur Klärungsliste; ohne Abschnitt [klaerungen] keine."""
+    if konfig.klaerungen is None:
+        return [], []
+    liste, befunde = klaerungen.lies_und_pruefe(konfig.klaerungen, wurzel, wurzel / KONFIGDATEI, anforderungen, kunden)
+    if liste is None:
+        return [str(b) for b in befunde], []
+    hinweise = klaerungen.hinweise_zu_fristen(liste, heute, {f.baseline for f in freigaben_})
+    frueher = [
+        (b.name, alt)
+        for b in reversed(freigaben.gueltige(freigaben.baselines(git), freigaben_))
+        for alt in [klaerungen.liste_im_stand(git, b.name)]
+        if alt is not None
+    ]
+    hinweise += klaerungen.hinweise_zu_annahmen(liste, frueher)
+    return [str(b) for b in befunde], hinweise
+
+
+def pruefe_projekt(
+    wurzel: Path, oft_lauf: OftLauf, git: stand.GitLauf | None = None, heute: dt.date | None = None
+) -> Ergebnis:
     konfig = lies_konfiguration(wurzel)
     ergebnis = Ergebnis()
     # [impl->req~EIN-0011~1]
     ergebnis.hinweise += grundausstattung.veraltete_anweisungen(wurzel)
     git = git or stand.git_lauf(wurzel)
     # Keine Baseline ohne belegte Freigabe (docs/konventionen.md Abschnitt 7).
-    ergebnis.befunde += freigaben.pruefe(freigaben.baselines(git), freigaben.lies(wurzel / konfig.freigaben))
+    freigaben_ = freigaben.lies(wurzel / konfig.freigaben)
+    ergebnis.befunde += freigaben.pruefe(freigaben.baselines(git), freigaben_)
 
     anforderungen = kennungen.sammle(wurzel / konfig.spezifikationen)
     ergebnis.anforderungen = len(anforderungen)
@@ -247,6 +289,7 @@ def pruefe_projekt(wurzel: Path, oft_lauf: OftLauf, git: stand.GitLauf | None = 
         ergebnis.befunde += [str(b) for b in kuerzel.pruefe_kurznamen(anforderungen, konfig.legende)]
     # [impl->req~KUN-0002~1]
     # [impl->req~KUN-0003~1]
+    dokument = None
     if konfig.kundendokument is not None:  # ohne Abschnitt kein Abgleich, nur die Zeilen selbst (kennungen)
         dokument, befunde = kundendokument.lies(konfig.kundendokument, wurzel, wurzel / KONFIGDATEI)
         ergebnis.befunde += [str(b) for b in befunde]
@@ -255,6 +298,11 @@ def pruefe_projekt(wurzel: Path, oft_lauf: OftLauf, git: stand.GitLauf | None = 
             ergebnis.befunde += [str(b) for b in befunde]
             if offen:
                 ergebnis.hinweise.append(kundendokument.hinweis(dokument, offen))
+    befunde_, hinweise_ = pruefe_klaerungen(
+        wurzel, konfig, anforderungen, kunden_der_liste(dokument, konfig), git, freigaben_, heute or dt.date.today()
+    )
+    ergebnis.befunde += befunde_
+    ergebnis.hinweise += hinweise_
     # [impl->req~PRZ-0009~2]
     ergebnis.befunde += [str(b) for b in gestaltung.pruefe(konfig.gestaltung, wurzel, wurzel / KONFIGDATEI)]
     ergebnis.hinweise += gestaltung.hinweise(konfig.gestaltung)

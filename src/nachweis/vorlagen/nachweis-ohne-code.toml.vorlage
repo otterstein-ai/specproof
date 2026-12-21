@@ -52,6 +52,13 @@ interne = true
 # liste = "kunde/lastenheft.csv"   # CSV UTF-8 mit Semikolon, Kopfzeile Kennung;Titel;Entfällt
 # nicht_uebernommen = "kunde/nicht-uebernommen.csv"   # wahlweise: Kennung;Vorgabe;Grund
 
+# Klärungsliste (docs/konventionen.md Abschnitt 14): offene Fragen, Annahmen, Widersprüche und Zulieferungen, die
+# ein anderer klären oder liefern muss, als Markdown-Tabelle mit Zuständigem und Frist. python -m nachweis klaerungen
+# zeigt je Zuständigem, was offen ist. Zum Einschalten die Raute vor den ersten zwei Zeilen entfernen.
+# [klaerungen]
+# datei = "docs/klaerungen.md"
+# beteiligte = ["Muster GmbH", "Auftragnehmer"]   # wahlweise: nur diese Zuständigen sind erlaubt
+
 # Bereichskürzel: Jede Anforderung heißt <KÜRZEL>-<NNNN>, etwa req~SEC-0001~1 (docs/konventionen.md Abschnitt 2).
 # Die nächste freie Kennung nennt: python -m nachweis kennung SEC
 # Bereiche frei wählbar; ohne diesen Abschnitt gelten Kurznamen ohne Kürzel wie req~alarm~1.
