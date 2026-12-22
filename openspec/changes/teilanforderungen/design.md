@@ -209,6 +209,6 @@ außer dem Feld `teil_von` (`null`) im Bericht. Das ist eine Nebenversion: 1.9.0
 
 ## Open Questions
 
-Zu entscheiden, jeweils mit Empfehlung (PR-Text, Abschnitt „Zu entscheiden“): Verbindlichkeit der Teile
-frei (Entscheidung 5), Tiefe unbegrenzt mit Empfehlung (7), gleiche Spezifikation und Sichtbarkeit (6), `Needs: req`
-ausdrücklich (3), Backticks Pflicht (1), geänderte Zerlegung sichtbar statt Befund (8), Formatversion 4 (10).
+Keine. Entschieden am 22.12.2026, jeweils wie empfohlen: Verbindlichkeit der Teile frei (Entscheidung 5), Tiefe
+unbegrenzt mit Empfehlung (7), gleiche Spezifikation und Sichtbarkeit (6), `Needs: req` ausdrücklich (3), Backticks
+Pflicht (1), geänderte Zerlegung sichtbar statt Befund (8), Formatversion 4 (10).
