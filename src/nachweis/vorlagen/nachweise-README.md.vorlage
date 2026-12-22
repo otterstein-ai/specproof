@@ -1,7 +1,7 @@
 # Manuelle Nachweise
 
 Je Inspektion, Messung, Demonstration oder Analyse eine TOML-Datei in diesem Ordner. Format und Regeln:
-`docs/konventionen.md`, Abschnitt 5.
+`{{KONVENTIONEN}}`, Abschnitt 5.
 
     kennung = "req~kurzname~1"          # Kennung MIT Revision
     methode = "messung"                 # inspektion | messung | demonstration | analyse

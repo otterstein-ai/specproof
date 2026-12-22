@@ -2,8 +2,8 @@
 drei Schalter für das Prüfzeugnis.
 
     [projekt]
-    logo_auftraggeber  = "docs/logos/muster-gmbh.png"   # PNG oder JPG, Pfad ab der Wurzel
-    logo_auftragnehmer = "docs/logos/beispiel.png"
+    logo_auftraggeber  = "nachweis/logos/muster-gmbh.png"   # PNG oder JPG, Pfad ab der Wurzel
+    logo_auftragnehmer = "nachweis/logos/beispiel.png"
     kopfzeile          = ""   # eine Zeile Klartext auf jeder Seite jedes Dokuments, höchstens 100 Zeichen
     fusszeile          = ""
 

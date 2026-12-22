@@ -11,8 +11,8 @@ metadata:
 
 Gepflegt von `python -m nachweis init` (nachweis {{VERSION}}, CC0-1.0). Änderungen an dieser Datei gehen beim
 nächsten Aktualisieren verloren; eigene Regeln des Projekts gehören in `AGENTS.md`, außerhalb des Abschnitts zu
-`nachweis`. Verbindlich sind die Konventionen in `docs/konventionen.md`. Dieser Skill erklärt, wie man nach
-ihnen arbeitet.
+`nachweis`. Verbindlich sind die Konventionen in `{{KONVENTIONEN}}`. Dieser Skill erklärt, wie man
+nach ihnen arbeitet.
 
 ## Worum es geht
 
@@ -23,20 +23,20 @@ Die Kette: Anforderung → Umsetzung → Beleg.
 |---|---|---|
 | OpenSpec | Was soll gelten? | Anforderungen in `openspec/specs/`, Änderungen als Vorschlag in `openspec/changes/` |
 | OpenFastTrace | Ist alles verknüpft? | Verweise in Code und Tests auf die Kennungen |
-| `nachweis` | Hat der Beleg bestanden? | Testergebnisse (JUnit-XML), Datensätze in `nachweise/`, Freigaben in `freigaben/` |
+| `nachweis` | Hat der Beleg bestanden? | Testergebnisse (JUnit-XML), Datensätze in `{{NACHWEISE}}`, Freigaben in `{{FREIGABEN}}` |
 
 ## Grenzen
 
-- **Datensätze unter `nachweise/` und `freigaben/` legt nur ein Mensch an.** Ein Nachweisdatensatz bezeugt, dass
-  eine Person geprüft hat; ein Freigabedatensatz, dass der Auftraggeber unterschrieben hat. Ein erfundener
-  Datensatz stünde im Abnahmeprotokoll wie ein echter. Stattdessen: beschreiben, was zu prüfen ist, und den
-  Inhalt des Datensatzes mit Platzhaltern im Gespräch vorschlagen, nicht als Datei.
+- **Datensätze unter `{{NACHWEISE}}` und `{{FREIGABEN}}` legt nur ein Mensch an.** Ein
+  Nachweisdatensatz bezeugt, dass eine Person geprüft hat; ein Freigabedatensatz, dass der Auftraggeber
+  unterschrieben hat. Ein erfundener Datensatz stünde im Abnahmeprotokoll wie ein echter. Stattdessen: beschreiben,
+  was zu prüfen ist, und den Inhalt des Datensatzes mit Platzhaltern im Gespräch vorschlagen, nicht als Datei.
 - **Tags setzt nur ein Mensch**, Baseline-Tags (`baseline/*`) wie Versionstags.
 - **Anforderungen nie direkt in `openspec/specs/` ändern.** Jede Änderung läuft als Vorschlag, der freigegeben
   wird, bevor Code entsteht.
 - **Revision:** Ändert sich die Bedeutung, steigt die Revision (`~1` → `~2`), und alle Verweise ziehen mit. Eine
   reine Umformulierung behält sie. Im Zweifel erhöhen.
-- Den Mutationsvermerk `nachweise/mutation.json` schreibt das Werkzeug (`python -m nachweis mutation`), nicht
+- Den Mutationsvermerk (`vermerk` unter `[mutation]`) schreibt das Werkzeug (`python -m nachweis mutation`), nicht
   ein Mensch; er ist kein Datensatz im Sinne der ersten Regel.
 - **Klärungsliste:** Punkte anlegen und ihren Text ändern darf der Assistent. Eine **Antwort** trägt er nur ein,
   wenn ein Mensch sie gegeben hat, und immer mit Quelle („laut Mail vom …“, „im Gespräch am …“). Eine erfundene
@@ -136,7 +136,7 @@ Fehler im Code oder im Test, kein Befund der Kette.
 
 ### 4. Manuellen Nachweis vorbereiten
 
-Für `insp`, `meas`, `demo` und `anal` braucht es einen Datensatz unter `nachweise/`, den ein Mensch anlegt
+Für `insp`, `meas`, `demo` und `anal` braucht es einen Datensatz unter `{{NACHWEISE}}`, den ein Mensch anlegt
 (Format: Konventionen, Abschnitt 5).
 
 1. Eine Prüfanweisung schreiben: was geprüft wird, womit, und woran man „bestanden“ erkennt, abgeleitet aus
@@ -162,7 +162,7 @@ Für `insp`, `meas`, `demo` und `anal` braucht es einen Datensatz unter `nachwei
    geänderten Anforderung zeigt es den Änderungsgrund und die bisherige über der neuen Fassung. Vorher
    `python -m nachweis pruefen` aufrufen: Ein Hinweis nennt, wo der Grund noch fehlt.
 2. Der Auftraggeber unterschreibt. Ein Mensch legt das unterschriebene Dokument und den Freigabedatensatz unter
-   `freigaben/` ab und setzt den Tag (Konventionen, Abschnitt 7).
+   `{{FREIGABEN}}` ab und setzt den Tag (Konventionen, Abschnitt 7).
 3. Mit einer Klärungsliste zeigt das Freigabedokument die offenen Punkte, die Annahmen, die der Auftraggeber mit
    der Unterschrift bestätigt, und die seit der letzten Baseline geklärten Punkte; die Ausgabe nennt die mit
    dieser Freigabe fälligen. Danach die bestätigten Annahmen nachtragen (Ablauf 10, Schritt 5).
@@ -278,7 +278,7 @@ Anforderung ihm zu, und die Liste sorgt dafür, dass keine Kennung verloren geht
    ```
 
 2. **Ein Mensch bestätigt die Liste**, vor allem jede entfallene Kennung: Sie ist die Grundlage dafür, dass
-   nichts verloren geht. Erst danach die Datei anlegen, etwa unter `kunde/`, und in `nachweis.toml` den
+   nichts verloren geht. Erst danach die Datei anlegen, etwa unter `{{ORDNER}}kundendokument/`, und in `nachweis.toml` den
    Abschnitt `[kundendokument]` mit `name` und `liste` setzen.
 3. Jede bestehende Anforderung, die eine Kennung aufgreift, bekommt die Zeile `Kundenkennung:` – als
    Vorschlag wie in Ablauf 1, denn die Spezifikation ändert sich. Die Revision bleibt.
@@ -454,7 +454,8 @@ Optionen.
 | `python -m nachweis sichte DATEI` | Prüfzeugnis `pruefzeugnis.json` prüfen – Format und Prüfsumme – und seine Angaben in fester Reihenfolge ausgeben |
 | `python -m nachweis historie [KENNUNG …] [--bis STAND]` | wer hat eine Anforderung wann und warum geändert, aus der Git-Historie, mit den Freigaben; ohne Kennung alle. PDF und CSV sind intern, nicht für den Auftraggeber |
 | `python -m nachweis kennung KÜRZEL` | nächste freie Kennung eines Bereichskürzels ausgeben, etwa `req~SEC-0004~1` |
-| `python -m nachweis init [--ohne-code]` | Grundausstattung anlegen; aktualisiert diesen Skill und den Abschnitt in `AGENTS.md` |
+| `python -m nachweis init [--ohne-code]` | Grundausstattung anlegen; aktualisiert diesen Skill und den Abschnitt in `AGENTS.md`, auch nach einer Änderung der Pfade in `nachweis.toml` |
+| `python -m nachweis umziehen [--ordner NAME]` | in einem bestehenden Projekt Nachweise, Freigaben, Konventionen, Kundendokument, Klärungsliste, Umstellungslisten und Logos nach `nachweis/` verschieben und `nachweis.toml` umstellen; ändert nur das Arbeitsverzeichnis, ein Mensch gibt den Pull Request frei |
 | `python -m nachweis oft …` | OpenFastTrace in der festgelegten Version direkt aufrufen |
 
 Rückgabewerte: 0 in Ordnung, 1 Befunde (bei `matrix` und `abnahme` nur mit `--streng`, bei `sichte`: Prüfsumme
@@ -464,7 +465,8 @@ volle Git-Historie mit Tags, `validiere` braucht Node.js. Die Ergebnisse landen 
 ## Einstellungen
 
 Alle Einstellungen stehen in `nachweis.toml` im Wurzelordner des Projekts. Fehlt ein Schlüssel, gilt die Vorgabe
-aus der Vorlage von `python -m nachweis init`.
+aus der Vorlage von `python -m nachweis init`. Ausnahme sind `nachweise`, `freigaben`, `konventionen` und
+`vermerk`: Fehlen sie, gelten die Orte von vor 1.12.0 (Konventionen, Abschnitt 17).
 
 | Abschnitt | Einstellung | Bedeutung | Beispiel |
 |---|---|---|---|
@@ -472,36 +474,37 @@ aus der Vorlage von `python -m nachweis init`.
 | `[trace]` | `quellen` | was OpenFastTrace nach Verweisen durchsucht: Anforderungen, Code, Tests | `["openspec/specs", "src", "tests"]` |
 | `[trace]` | `weitere_dateitypen` | weitere Dateitypen mit Verweisen: mit Punkt eine Endung, sonst ein Dateiname | `[".vhi", "README.txt"]` |
 | `[matrix]` | `junit` | Testergebnisse als JUnit-XML | `["ausgabe/junit.xml"]` |
-| `[matrix]` | `nachweise` | Ordner der manuellen Nachweise | `"nachweise"` |
+| `[matrix]` | `nachweise` | Ordner der manuellen Nachweise | `"{{NACHWEISE}}"` |
 | `[matrix]` | `ausgabe` | Ordner der erzeugten Dokumente | `"ausgabe"` |
 | `[matrix]` | `titel` | Überschrift der Nachweismatrix | `"Nachweismatrix Temperaturlogger"` |
 | `[projekt]` | `name` | Projektname in allen Dokumenten | `"Temperaturlogger"` |
 | `[projekt]` | `auftraggeber` | Auftraggeber auf der ersten Seite jedes Dokuments | `"Muster GmbH"` |
 | `[projekt]` | `auftragnehmer` | Auftragnehmer, ebenso; bei gleichem Namen steht er einmal da | `"Beispiel Entwicklung"` |
-| `[projekt]` | `freigaben` | Ordner der Freigabedatensätze | `"freigaben"` |
-| `[projekt]` | `logo_auftraggeber` | Logo links auf der ersten Seite jedes Dokuments, PNG oder JPG im Repository; leer = keins | `"docs/logos/muster-gmbh.png"` |
-| `[projekt]` | `logo_auftragnehmer` | Logo rechts; zeigen beide auf dasselbe Bild, erscheint es einmal | `"docs/logos/beispiel.png"` |
+| `[projekt]` | `freigaben` | Ordner der Freigabedatensätze | `"{{FREIGABEN}}"` |
+| `[projekt]` | `konventionen` | Datei der Konventionen; `AGENTS.md` und dieser Skill verweisen darauf | `"{{KONVENTIONEN}}"` |
+| `[projekt]` | `logo_auftraggeber` | Logo links auf der ersten Seite jedes Dokuments, PNG oder JPG im Repository; leer = keins | `"{{ORDNER}}logos/muster-gmbh.png"` |
+| `[projekt]` | `logo_auftragnehmer` | Logo rechts; zeigen beide auf dasselbe Bild, erscheint es einmal | `"{{ORDNER}}logos/beispiel.png"` |
 | `[projekt]` | `kopfzeile` | eigene Zeile oben auf jeder Seite jedes Dokuments, Klartext, höchstens 100 Zeichen | `"Vertraulich"` |
 | `[projekt]` | `fusszeile` | eigene Zeile unten auf jeder Seite, ebenso | `"Bestellung 4500012345"` |
 | `[pruefzeugnis]` | `nach_bereich` | Übersicht des Prüfzeugnisses nach Bereich gruppieren; wirkt nur mit `[kuerzel]` | `true` |
 | `[pruefzeugnis]` | `einzelheiten` | Teil „Anforderungen im Einzelnen“ mit Wortlaut und Belegen je Anforderung | `false` |
 | `[pruefzeugnis]` | `interne` | Anforderungen mit `Sichtbarkeit: intern` aufnehmen; `false` = Auszug für den Kunden | `false` |
 | `[kundendokument]` | `name` | Bezeichnung des Kundendokuments in Freigabedokument und Prüfzeugnis | `"Lastenheft Muster GmbH, Fassung 3"` |
-| `[kundendokument]` | `liste` | Liste seiner Kennungen: CSV UTF-8 mit Semikolon, Kopfzeile `Kennung;Titel;Entfällt` | `"kunde/lastenheft.csv"` |
-| `[kundendokument]` | `nicht_uebernommen` | Wahlweise: bewusst nicht übernommene Vorgaben, CSV wie die Liste mit Kopfzeile `Kennung;Vorgabe;Grund`; das Freigabedokument führt sie unter „Bewusst nicht übernommen“ | `"kunde/nicht-uebernommen.csv"` |
-| `[klaerungen]` | `datei` | Klärungsliste: Markdown-Tabelle mit `Nr`, `Art`, `Punkt`, `Zuständig`, `Status`, wahlweise `Bezug`, `Frist`, `Antwort` | `"docs/klaerungen.md"` |
+| `[kundendokument]` | `liste` | Liste seiner Kennungen: CSV UTF-8 mit Semikolon, Kopfzeile `Kennung;Titel;Entfällt` | `"{{ORDNER}}kundendokument/lastenheft.csv"` |
+| `[kundendokument]` | `nicht_uebernommen` | Wahlweise: bewusst nicht übernommene Vorgaben, CSV wie die Liste mit Kopfzeile `Kennung;Vorgabe;Grund`; das Freigabedokument führt sie unter „Bewusst nicht übernommen“ | `"{{ORDNER}}kundendokument/nicht-uebernommen.csv"` |
+| `[klaerungen]` | `datei` | Klärungsliste: Markdown-Tabelle mit `Nr`, `Art`, `Punkt`, `Zuständig`, `Status`, wahlweise `Bezug`, `Frist`, `Antwort` | `"{{ORDNER}}klaerungen.md"` |
 | `[klaerungen]` | `beteiligte` | Wahlweise: die erlaubten Zuständigen; jeder andere ist ein Befund | `["Muster GmbH", "Auftragnehmer"]` |
-| `[historie]` | `umstellungen` | Wahlweise: CSV-Dateien mit den Spalten `alt` und `neu`; die Historie führt eine umgestellte Kennung unter der neuen fort | `["docs/umstellung.csv"]` |
+| `[historie]` | `umstellungen` | Wahlweise: CSV-Dateien mit den Spalten `alt` und `neu`; die Historie führt eine umgestellte Kennung unter der neuen fort | `["{{ORDNER}}umstellung.csv"]` |
 | `[kuerzel]` | je Kürzel ein Eintrag | Legende der Bereichskürzel: drei Großbuchstaben und der Bereich | `SEC = "Security"` |
 | `[mutation]` | `berichte` | Mutationsberichte im offenen Format (StrykerJS, Mull) | `["reports/mutation/mutation.json"]` |
 | `[mutation]` | `mutmut` | Arbeitsordner von mutmut nach `mutmut run` | `["mutants"]` |
-| `[mutation]` | `vermerk` | Datei des Mutationsvermerks; wird eingecheckt | `"nachweise/mutation.json"` |
+| `[mutation]` | `vermerk` | Datei des Mutationsvermerks; wird eingecheckt | `"{{NACHWEISE}}mutation.json"` |
 
 Bittet ein Mensch darum, eine Einstellung zu ändern – „setz unser Logo ins Prüfzeugnis“, „Fußzeile mit der
 Bestellnummer“ –, dann:
 
 1. Den Schlüssel im genannten Abschnitt von `nachweis.toml` setzen; fehlt der Abschnitt, ihn anlegen. Ein Logo
-   legt der Mensch als PNG oder JPG ins Repository, etwa unter `docs/logos/`; der Assistent trägt den Pfad ein.
+   legt der Mensch als PNG oder JPG ins Repository, etwa unter `{{ORDNER}}logos/`; der Assistent trägt den Pfad ein.
 2. `python -m nachweis pruefen` aufrufen. Meldet sie einen Befund mit `nachweis.toml` und Zeile, ihn beheben.
 3. Bei der Gestaltung des Prüfzeugnisses `python -m nachweis abnahme` aufrufen und den Menschen die PDF
    ansehen lassen.

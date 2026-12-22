@@ -7,4 +7,4 @@ addopts = "-q"
 # Nur der Produktivcode wird mutiert; die Tests laufen gegen die Mutanten.
 source_paths = ["src/"]
 # Dateien, die die Tests lesen; mutmut kopiert sonst nur src/ und tests/ in seinen Arbeitsordner.
-also_copy = ["bestandteile.toml", "nachweise/"]
+also_copy = ["bestandteile.toml", "nachweis/nachweise/"]

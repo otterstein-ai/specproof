@@ -15,22 +15,21 @@ from typing import Callable, Iterable, Iterator
 
 from . import (
     aenderungen, freigaben, gestaltung, grundausstattung, historie, kennungen, klaerungen, kuerzel, kundendokument,
-    manuell, matrix, oft, staende, stand,
+    manuell, matrix, oft, pfade, staende, stand,
 )
 from .dokumente import Projekt
 
-KONFIGDATEI = "nachweis.toml"
+KONFIGDATEI = pfade.KONFIGDATEI
 VORGABEN = {
     "spezifikationen": "openspec/specs",
     "quellen": ["openspec/specs", "src", "tests"],
 }
 MATRIX_VORGABEN = {
     "junit": ["ausgabe/junit.xml"],
-    "nachweise": "nachweise",
     "ausgabe": "ausgabe",
     "titel": "Nachweismatrix",
 }
-PROJEKT_VORGABEN = {"name": "", "auftraggeber": "", "auftragnehmer": "", "freigaben": "freigaben"}
+PROJEKT_VORGABEN = {"name": "", "auftraggeber": "", "auftragnehmer": ""}
 MUTATION_VORGABEN = {"berichte": [], "mutmut": [], "vermerk": "nachweise/mutation.json"}
 ZUSAMMENFASSUNG = re.compile(r"^(not ok|ok) - \d+ total")
 DEFEKTE = re.compile(r"^not ok - \d+ total, (\d+) direct, (\d+) transitive defects")
@@ -52,11 +51,10 @@ class Konfiguration:
     spezifikationen: str
     quellen: tuple[str, ...]
     junit: tuple[str, ...] = tuple(MATRIX_VORGABEN["junit"])
-    nachweise: str = MATRIX_VORGABEN["nachweise"]
+    pfade: pfade.Pfade = pfade.VORGABE  # Nachweise, Freigaben, Konventionen
     ausgabe: str = MATRIX_VORGABEN["ausgabe"]
     titel: str = MATRIX_VORGABEN["titel"]
     projekt: Projekt = Projekt()
-    freigaben: str = PROJEKT_VORGABEN["freigaben"]
     weitere_dateitypen: tuple[str, ...] = ()
     mutation_berichte: tuple[str, ...] = ()
     mutation_mutmut: tuple[str, ...] = ()
@@ -66,6 +64,14 @@ class Konfiguration:
     kundendokument: kundendokument.Einstellung | None = None  # Abschnitt [kundendokument]; None ohne Abschnitt
     klaerungen: klaerungen.Einstellung | None = None  # Abschnitt [klaerungen]; None ohne Abschnitt
     historie: historie.Einstellung = historie.Einstellung()  # Abschnitt [historie]
+
+    @property
+    def nachweise(self) -> str:
+        return self.pfade.nachweise
+
+    @property
+    def freigaben(self) -> str:
+        return self.pfade.freigaben
 
 
 def lies_konfiguration(wurzel: Path) -> Konfiguration:
@@ -78,6 +84,7 @@ def lies_konfiguration(wurzel: Path) -> Konfiguration:
     kunde = None
     klaerung = None
     verlauf = historie.Einstellung()
+    orte = pfade.VORGABE
     datei = wurzel / KONFIGDATEI
     if datei.is_file():
         with datei.open("rb") as f:
@@ -91,17 +98,17 @@ def lies_konfiguration(wurzel: Path) -> Konfiguration:
         kunde = kundendokument.aus_toml(inhalt)
         klaerung = klaerungen.aus_toml(inhalt)
         verlauf = historie.aus_toml(inhalt)
+        orte = pfade.aus_toml(inhalt)
     return Konfiguration(
         spezifikationen=werte["spezifikationen"],
         quellen=tuple(werte["quellen"]),
         junit=tuple(matrix["junit"]),
-        nachweise=matrix["nachweise"],
+        pfade=orte,
         ausgabe=matrix["ausgabe"],
         titel=matrix["titel"],
         projekt=Projekt(
             name=str(projekt["name"]), auftraggeber=str(projekt["auftraggeber"]), auftragnehmer=str(projekt["auftragnehmer"])
         ),
-        freigaben=str(projekt["freigaben"]),
         weitere_dateitypen=tuple(str(t) for t in werte.get("weitere_dateitypen", ())),
         mutation_berichte=tuple(str(b) for b in mutation["berichte"]),
         mutation_mutmut=tuple(str(m) for m in mutation["mutmut"]),
@@ -431,8 +438,8 @@ def pruefe_projekt(
 ) -> Ergebnis:
     konfig = lies_konfiguration(wurzel)
     ergebnis = Ergebnis()
-    # [impl->req~EIN-0011~1]
-    ergebnis.hinweise += grundausstattung.veraltete_anweisungen(wurzel)
+    # [impl->req~EIN-0011~2]
+    ergebnis.hinweise += grundausstattung.veraltete_anweisungen(wurzel, konfig.pfade)
     git = git or stand.git_lauf(wurzel)
     # Keine Baseline ohne belegte Freigabe (docs/konventionen.md Abschnitt 7).
     freigaben_ = freigaben.lies(wurzel / konfig.freigaben)

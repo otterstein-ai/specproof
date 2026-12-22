@@ -3,6 +3,24 @@
 Alle wesentlichen Änderungen an `nachweis`. Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX.Y.Z` auf dem Merge-Commit.
 
+## 1.12.0 – 2026-12-22
+
+- **Ein Ordner `nachweis/` (#11):** In einem neuen Projekt liegt alles, was `nachweis` liest und ein Mensch anlegt, unter
+  `nachweis/`: Konventionen, Nachweise, Freigaben, dazu nach Bedarf Kundendokument, Klärungsliste, Umstellungsliste und
+  Logos. `openspec/` und `nachweis.toml` bleiben im Wurzelordner.
+- **Bestehende Projekte ändern nichts.** Ohne die neuen Pfade in `nachweis.toml` gelten die bisherigen Ordner.
+- **Umziehen mit einem Befehl:** `python -m nachweis umziehen` verschiebt die Dateien mit `git mv`, stellt `nachweis.toml`
+  und `openspec/config.yaml` um, erneuert die Anweisungen für KI-Assistenten und nennt jede Stelle, die einen alten Pfad
+  noch enthält. Baselines bleiben belegt. Der Befehl verlangt einen sauberen Stand und committet nicht. Offene Branches
+  am besten vorher zusammenführen.
+- **Ort der Konventionen als Einstellung:** neu `konventionen` unter `[projekt]`, ohne den Schlüssel wie bisher
+  `docs/konventionen.md`.
+- **Anweisungen für KI-Assistenten nennen die eingestellten Pfade.** Abschnitt in `AGENTS.md` und Skill nannten bisher
+  immer `nachweise/` und `freigaben/`, auch wenn das Projekt andere Ordner eingestellt hatte. `init` erneuert beide jetzt
+  auch, wenn sie vom Text der installierten Version abweichen, und `pruefen` weist darauf hin. Änderungen von Hand
+  zwischen den Marken gehen damit verloren, wie es die Anfangsmarke sagt.
+- Konventionen mit dem neuen Abschnitt 17, README mit dem Aufbau eines Projekts, Beispielprojekt umgezogen.
+
 ## 1.11.0 – 2026-12-22
 
 - **Historie je Anforderung (#18):** `python -m nachweis historie SAF-0001` zeigt aus der Git-Historie, wer eine

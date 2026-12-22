@@ -326,12 +326,12 @@ def projekt_mit_kundendokument(git_repo: GitRepo, liste: str) -> Path:
     toml = (wurzel / "nachweis.toml").read_text(encoding="utf-8")
     git_repo.schreibe("nachweis.toml", toml + '\n[kundendokument]\nname = "Lastenheft"\nliste = "kunde/lastenheft.csv"\n')
     git_repo.schreibe("kunde/lastenheft.csv", liste)
-    git_repo.schreibe("nachweise/mp-01.toml", messprotokoll("req~FNC-0001~1"))
+    git_repo.schreibe("nachweis/nachweise/mp-01.toml", messprotokoll("req~FNC-0001~1"))
     git_repo.commit("Projekt mit Kundendokument")
     freigegeben = git_repo.git("rev-parse", "--short=12", "HEAD").strip()
-    git_repo.schreibe("freigaben/baseline-1.0-unterschrieben.pdf", "Platzhalter\n")
+    git_repo.schreibe("nachweis/freigaben/baseline-1.0-unterschrieben.pdf", "Platzhalter\n")
     git_repo.schreibe(
-        "freigaben/baseline-1.0.toml",
+        "nachweis/freigaben/baseline-1.0.toml",
         f'baseline = "baseline/1.0"\ncommit = "{freigegeben}"\ndatum = 2026-12-14\n'
         'freigegeben_von = "M. Muster"\ndokument = "baseline-1.0-unterschrieben.pdf"\n',
     )

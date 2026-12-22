@@ -31,7 +31,7 @@ def _feldzeilen() -> set[str]:
 
 
 def _punkte() -> tuple[klaerungen.Punkt, ...]:
-    datei = BEISPIEL / "docs/klaerungen.md"
+    datei = BEISPIEL / "nachweis/klaerungen.md"
     liste, befunde = klaerungen.lies_text(datei.read_text(encoding="utf-8"), datei)
     assert liste is not None and befunde == []
     return liste.punkte
@@ -64,7 +64,7 @@ def gezeigt() -> dict[str, set[str]]:
     """Alle Möglichkeiten, die in den Dateien des Beispiels vorkommen."""
     anforderungen = kennungen.sammle(BEISPIEL / "openspec/specs")
     spezifikation = (BEISPIEL / "openspec/specs/temperaturlogger/spec.md").read_text(encoding="utf-8")
-    datensaetze = manuell.lies(BEISPIEL / "nachweise")
+    datensaetze = manuell.lies(BEISPIEL / "nachweis/nachweise")
     versuche = _teil("Ausprobieren")
     schritt_2 = ANLEITUNG[ANLEITUNG.index("**2. Tests und Nachweis.**"):ANLEITUNG.index("**3. Freigabe.**")]
     einstellungen = {
@@ -124,7 +124,7 @@ def test_anforderungen_des_beispiels():
 
 # [utest~test_nachbesserung_loest_nicht_bestandene_messung_ab~1->req~EIN-0019~1]
 def test_nachbesserung_loest_nicht_bestandene_messung_ab():
-    datensaetze = manuell.lies(BEISPIEL / "nachweise")
+    datensaetze = manuell.lies(BEISPIEL / "nachweis/nachweise")
     durchgefallen = [n for n in datensaetze if n.urteil == manuell.NICHT_BESTANDEN]
     assert durchgefallen
     for alt in durchgefallen:

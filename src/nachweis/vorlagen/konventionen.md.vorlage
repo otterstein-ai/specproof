@@ -236,8 +236,8 @@ OpenFastTrace liest sie auch aus Zeichenketten.
 
 ## 5. Manuelle Nachweise
 
-Inspektion, Messung, Demonstration und Analyse werden als je eine TOML-Datei unter `nachweise/` abgelegt
-und im Git versioniert. Beispiel: [`tests/daten/mp-01-messgenauigkeit.toml`](../tests/daten/mp-01-messgenauigkeit.toml).
+Inspektion, Messung, Demonstration und Analyse werden als je eine TOML-Datei im Ordner der Nachweise abgelegt
+(`nachweis/nachweise/`, Abschnitt 17) und im Git versioniert. Beispiel: [`tests/daten/mp-01-messgenauigkeit.toml`](../tests/daten/mp-01-messgenauigkeit.toml).
 
     kennung = "req~FNC-0001~1"   # Pflicht: Kennung MIT Revision
     methode = "messung"                 # Pflicht: inspektion | messung | demonstration | analyse
@@ -343,11 +343,11 @@ auf dem Commit, den der Auftraggeber freigegeben hat. **Ein Tag ohne Freigabe is
    Wert. Eine entfallene Anforderung steht mit ihrer letzten Fassung da. Bei nicht committeten Änderungen trägt es
    auf jeder Seite den Vermerk „Entwurf – nicht freigabefähig“.
 2. Der Auftraggeber unterschreibt. Das unterschriebene Dokument (PDF oder Freigabe-Mail) und ein
-   **Freigabedatensatz** kommen per PR nach `freigaben/`.
+   **Freigabedatensatz** kommen per PR in den Ordner der Freigaben (`nachweis/freigaben/`, Abschnitt 17).
 3. Ein Mensch setzt den Tag `baseline/1.0` auf den Commit, den Dokument und Datensatz nennen.
    Das Werkzeug setzt nie Tags.
 
-Freigabedatensatz `freigaben/baseline-1.0.toml` (Beispiel:
+Freigabedatensatz `baseline-1.0.toml` in diesem Ordner (Beispiel:
 [`tests/daten/freigaben/baseline-1.0.toml`](../tests/daten/freigaben/baseline-1.0.toml)):
 
     baseline        = "baseline/1.0"                     # Pflicht
@@ -360,7 +360,7 @@ Die Prüfung meldet jeden Tag `baseline/*`, zu dem kein Datensatz vorliegt, dess
 Commit nennt (verschobener Tag) oder dessen Dokument fehlt. Ein Datensatz ohne Tag ist kein Befund – das
 ist der Zustand zwischen Unterschrift und Tag.
 
-**Lesezugriff:** `freigaben/` enthält vom Auftraggeber unterschriebene Dokumente. Wer das Repository
+**Lesezugriff:** Der Ordner der Freigaben enthält vom Auftraggeber unterschriebene Dokumente. Wer das Repository
 lesen darf, sieht sie. Kundenprojekte sind deshalb private Repositories.
 
 ## 8. Abnahme und Dokumente
@@ -400,8 +400,8 @@ Projektangaben und Gestaltung aller Dokumente stehen in `nachweis.toml`:
     auftraggeber       = "Muster GmbH"
     auftragnehmer      = "…"
     freigaben          = "freigaben"                    # Ordner der Freigabedatensätze (Vorgabe)
-    logo_auftraggeber  = "docs/logos/muster-gmbh.png"   # erste Seite jedes Dokuments; PNG oder JPG, leer = keins
-    logo_auftragnehmer = "docs/logos/…png"
+    logo_auftraggeber  = "nachweis/logos/muster-gmbh.png"   # erste Seite jedes Dokuments; PNG oder JPG, leer = keins
+    logo_auftragnehmer = "nachweis/logos/…png"
     kopfzeile          = "Vertraulich"                  # eigene Zeile oben auf jeder Seite; höchstens 100 Zeichen
     fusszeile          = "Bestellung 4500012345"        # eigene Zeile unten auf jeder Seite
 
@@ -566,7 +566,7 @@ erkannte Mutanten ändern den Rückgabewert nicht. Voreinstellungen stehen in `n
     [mutation]
     berichte = ["reports/mutation/mutation.json"]   # offenes Berichtsformat: StrykerJS, Mull
     mutmut   = ["mutants"]                          # Arbeitsordner von mutmut 3.10
-    vermerk  = "nachweise/mutation.json"            # Vorgabe
+    vermerk  = "nachweis/nachweise/mutation.json"   # wird eingecheckt
 
 Ablauf als nächtlicher Job: Werkzeug laufen lassen, `python -m nachweis mutation`, Vermerk über einen PR
 einchecken.
@@ -664,7 +664,7 @@ ist ein Hinweis an das Team – Test ergänzen oder bewusst hinnehmen –, kein 
 | `CLAUDE.md` | die Zeile `@AGENTS.md`, damit Claude Code `AGENTS.md` liest | dem Projekt |
 | `.claude/skills/nachweis/SKILL.md` und `.agents/skills/nachweis/SKILL.md` | Skill `nachweis`: alle Befehle und die Abläufe von der Anforderung bis zur Abnahme, auch die Übernahme einer bestehenden Planung und das Sichten des Prüfzeugnisses eines Bestandteils | dem Werkzeug |
 
-- **Grenzen:** Ein KI-Assistent legt keine Datensätze unter `nachweise/` und `freigaben/` an, ändert keine
+- **Grenzen:** Ein KI-Assistent legt keine Nachweis- und Freigabedatensätze an, ändert keine
   (Abschnitte 5 und 7) und setzt keine Tags. Diese Datensätze bezeugen, dass ein Mensch geprüft oder
   unterschrieben hat. Der Assistent schlägt ihren Inhalt als Text vor; den Datensatz legt der Mensch an.
 - **Klärungsliste:** Der Assistent legt Punkte an und ändert ihren Text, trägt eine Antwort aber nur ein, wenn
@@ -673,8 +673,9 @@ ist ein Hinweis an das Team – Test ergänzen oder bewusst hinnehmen –, kein 
 - **Prüfzeugnis eines Bestandteils:** Der Assistent prüft es mit `python -m nachweis sichte`, vergleicht die
   Prüfsumme mit der Stückliste, fasst es in fester Form zusammen und schlägt den Inspektionsdatensatz als Text
   vor (Abschnitt 12) – Schritt für Schritt im Skill, Ablauf 8.
-- **Aktuell halten:** Abschnitt und Skill tragen die Werkzeugversion. Stammen sie von einer älteren Version,
-  ersetzt `python -m nachweis init` den Skill und in `AGENTS.md` nur den Text zwischen den Marken;
+- **Aktuell halten:** Abschnitt und Skill tragen die Werkzeugversion und nennen die Pfade aus `nachweis.toml`. Stammen
+  sie von einer älteren Version oder weichen sie davon ab, etwa weil sich ein Pfad geändert hat, ersetzt
+  `python -m nachweis init` den Skill und in `AGENTS.md` nur den Text zwischen den Marken;
   `python -m nachweis pruefen` weist darauf hin, ohne dass es ein Befund ist. Gibt es `AGENTS.md` oder
   `CLAUDE.md` schon ohne diese Inhalte, bleiben sie unverändert, und `init` gibt aus, was zu übernehmen ist.
   Fehlt die Endmarke, gilt der Abschnitt als vom Projekt geändert und bleibt stehen.
@@ -748,7 +749,7 @@ des Kundendokuments sorgt dafür, dass keine davon verloren geht.
 
     [kundendokument]
     name  = "Lastenheft Muster GmbH, Fassung 3"   # erscheint in Freigabedokument und Prüfzeugnis
-    liste = "kunde/lastenheft.csv"               # relativ zum Projektordner
+    liste = "nachweis/kundendokument/lastenheft.csv"   # relativ zum Projektordner
 
 Die **Liste** ist eine CSV-Datei mit Semikolon und Kopfzeile, in UTF-8 mit oder ohne Byte-Order-Mark – so
 speichert Excel sie als „CSV UTF-8 (durch Trennzeichen getrennt)“:
@@ -799,7 +800,7 @@ optional, erfüllt. Eine Kundenanforderung ist erst erfüllt, wenn alles erfüll
 der Auftraggeber sie einer späteren Phase zuordnet –, stehen in einer zweiten CSV-Datei im selben Format:
 
     [kundendokument]
-    nicht_uebernommen = "kunde/nicht-uebernommen.csv"   # wahlweise
+    nicht_uebernommen = "nachweis/kundendokument/nicht-uebernommen.csv"   # wahlweise
 
     Kennung;Vorgabe;Grund
     LH-017;Akustischer Alarm zusätzlich zur Anzeige;vom Auftraggeber einer späteren Phase zugeordnet
@@ -826,7 +827,7 @@ auf Anforderungen. Eigene Aufgaben des Teams bleiben Issues. Der Auftraggeber si
 was er klären soll, erreicht ihn über die Übersicht und das Freigabedokument.
 
     [klaerungen]
-    datei = "docs/klaerungen.md"
+    datei = "nachweis/klaerungen.md"
     beteiligte = ["Muster GmbH", "Auftragnehmer"]   # wahlweise
 
 Die Datei ist Markdown; gelesen wird ihre erste Tabelle, deren Kopfzeile alle Pflichtspalten enthält. Text davor
@@ -1011,7 +1012,7 @@ Kennungen als Ganzes umstellt, etwa auf Bereichskürzel. Eine CSV in UTF-8 mit S
 hält das fest:
 
     [historie]
-    umstellungen = ["docs/umstellung.csv"]
+    umstellungen = ["nachweis/umstellung.csv"]
 
     alt;neu
     req~alarm;req~SAF-0001
@@ -1025,3 +1026,56 @@ eine Kennung, die zweimal umgestellt wird, bricht den Befehl mit einer Meldung a
 Änderungen fehlen; das Protokoll ist dann als Entwurf gekennzeichnet. Sie liest `nachweis.toml` und die Spezifikationen
 ab der Wurzel des Repositorys, wie der Vergleich mit einer Baseline; liegt das Projekt in einem Unterordner, sagt das ein
 Hinweis.
+
+## 17. Ordner und Pfade
+
+Was `nachweis` liest und ein Mensch anlegt, liegt in einem neuen Projekt unter `nachweis/` (ab 1.12.0). So sieht, wer das
+Repository öffnet, was zusammengehört:
+
+    nachweis.toml          Einstellungen
+    nachweis/
+      konventionen.md      dieses Dokument
+      nachweise/           manuelle Nachweise (Abschnitt 5) und der Mutationsvermerk (Abschnitt 9)
+      freigaben/           Freigabedatensätze und unterschriebene Dokumente (Abschnitt 7)
+      kundendokument/      Listen zum Kundendokument (Abschnitt 13), nur wenn es eines gibt
+      klaerungen.md        Klärungsliste (Abschnitt 14), nur wenn das Projekt eine führt
+      umstellung.csv       nur nach einer Umstellung der Kennungen (Abschnitt 16)
+      logos/               Logos der Dokumente (Abschnitt 8), nur wenn das Projekt welche hat
+    openspec/              Anforderungen und Änderungsvorschläge
+    ausgabe/               erzeugte Dokumente, nicht eingecheckt
+
+`openspec/` und `nachweis.toml` bleiben im Wurzelordner: OpenSpec erwartet seinen Ordner dort, und an `nachweis.toml`
+erkennt das Werkzeug den Projektordner.
+
+**Jeder Pfad ist eine Einstellung** in `nachweis.toml`, relativ zum Projektordner. Abschnitt in `AGENTS.md`, Skill und
+Hinweise nennen die eingestellten Pfade. Nach einer Änderung von Hand bringt `python -m nachweis init` Abschnitt und
+Skill nach; `python -m nachweis pruefen` erinnert daran. Fehlt ein Schlüssel, gilt der Ort von vor 1.12.0. Ein
+bestehendes Projekt läuft also weiter, ohne etwas zu ändern:
+
+| Schlüssel | neues Projekt | ohne den Schlüssel |
+|---|---|---|
+| `[matrix] nachweise` | `nachweis/nachweise` | `nachweise` |
+| `[projekt] freigaben` | `nachweis/freigaben` | `freigaben` |
+| `[projekt] konventionen` | `nachweis/konventionen.md` | `docs/konventionen.md` |
+| `[mutation] vermerk` | `nachweis/nachweise/mutation.json` | `nachweise/mutation.json` |
+
+**Ein bestehendes Projekt umziehen:**
+
+    python -m nachweis umziehen                          # nach nachweis/
+    python -m nachweis umziehen --ordner anforderungen   # oder in einen anderen Ordner
+
+Der Befehl verschiebt mit `git mv` Nachweise, Freigaben, Konventionen, die Listen des Kundendokuments, Klärungsliste,
+Umstellungslisten und Logos, stellt `nachweis.toml` und `openspec/config.yaml` um und erneuert Abschnitt und Skill. Er
+verlangt ein Arbeitsverzeichnis ohne nicht committete Änderungen und committet nicht: Den Umzug gibt ein Mensch als
+eigenen Pull Request frei. Baselines bleiben gültig, weil ihre Freigabedatensätze mitziehen.
+
+- **Es bleibt, wo es ist,** was unter `openspec/` oder außerhalb des Projektordners liegt, was schon unter dem Zielordner
+  liegt, was Werkzeuge erzeugen und was es nicht gibt. Die Einstellung bleibt dann, wie sie ist.
+- **Er bricht ab, ohne etwas zu ändern,** wenn es ein Ziel schon gibt, zwei Dateien dasselbe Ziel hätten, eine Datei
+  nicht eingecheckt ist oder `nachweis.toml` einen Pfad anders schreibt als in einer Zeile `schlüssel = "…"`.
+- **Danach ansehen:** Die Ausgabe nennt jede Zeile, die einen alten Pfad noch enthält, etwa in einem README oder einem
+  CI-Ablauf, und jede Datei, die neben der Liste des Kundendokuments liegen geblieben ist. Beides ändert der Befehl nicht.
+  Dieses Dokument und die README in den beiden Ordnern stammen aus der Vorlage: Hat das Projekt sie nicht geändert,
+  genügt es, sie zu löschen und `python -m nachweis init` aufzurufen.
+- **Vorher offene Branches zusammenführen.** Legt einer danach noch einen Freigabedatensatz am alten Ort ab, findet die
+  Prüfung ihn nicht und meldet die Baseline als nicht freigegeben.

@@ -22,7 +22,7 @@ from nachweis.dokumente import ohne_markdown
 REPO = Path(__file__).resolve().parents[1]
 BEISPIEL = REPO / "beispiel"
 ANLEITUNG = (BEISPIEL / "README.md").read_text(encoding="utf-8")
-BESTANDTEIL = "nachweise/in-02-sensormodul-pruefzeugnis.json"
+BESTANDTEIL = "nachweis/nachweise/in-02-sensormodul-pruefzeugnis.json"
 
 
 def _anforderungen() -> list[kennungen.Anforderung]:
@@ -30,7 +30,7 @@ def _anforderungen() -> list[kennungen.Anforderung]:
 
 
 def _begruendet() -> list[str]:
-    return [n.kennung for n in manuell.lies(BEISPIEL / "nachweise") if n.urteil == manuell.NICHT_UMSETZBAR]
+    return [n.kennung for n in manuell.lies(BEISPIEL / "nachweis/nachweise") if n.urteil == manuell.NICHT_UMSETZBAR]
 
 
 def _umgesetzt() -> set[str]:
@@ -124,11 +124,11 @@ def test_beispiel_bis_zur_abnahme(tmp_path):
     klaerungen = _befehl(projekt, "python -m nachweis klaerungen")
     assert klaerungen.returncode == 0, klaerungen.stdout + klaerungen.stderr
     assert "Muster GmbH (2)" in klaerungen.stdout and (projekt / "ausgabe/klaerungen.pdf").is_file()
-    (projekt / "freigaben").mkdir()
-    shutil.copy(projekt / "ausgabe/freigabe-baseline-1.0.pdf", projekt / "freigaben/baseline-1.0-unterschrieben.pdf")
-    assert "cp ausgabe/freigabe-baseline-1.0.pdf freigaben/baseline-1.0-unterschrieben.pdf" in ANLEITUNG
+    (projekt / "nachweis/freigaben").mkdir()
+    shutil.copy(projekt / "ausgabe/freigabe-baseline-1.0.pdf", projekt / "nachweis/freigaben/baseline-1.0-unterschrieben.pdf")
+    assert "cp ausgabe/freigabe-baseline-1.0.pdf nachweis/freigaben/baseline-1.0-unterschrieben.pdf" in ANLEITUNG
     datensatz = ANLEITUNG.split("```toml\n", 1)[1].split("```", 1)[0].replace("<Commit aus Schritt 1>", freigegeben)
-    (projekt / "freigaben/baseline-1.0.toml").write_text(datensatz, encoding="utf-8", newline="\n")
+    (projekt / "nachweis/freigaben/baseline-1.0.toml").write_text(datensatz, encoding="utf-8", newline="\n")
     _git(repo, "git add -A")
     _git(repo, 'git commit -m "Freigabe baseline/1.0"')
     _git(repo, 'git tag -a baseline/1.0 -m "Freigabe baseline/1.0" HEAD~1')
@@ -188,7 +188,21 @@ def test_beispiel_bis_zur_abnahme(tmp_path):
     assert freigabezeile in historie.stdout and freigabezeile in " ".join(ANLEITUNG.split())
     assert "neu, Revision 1" in historie.stdout and freigegeben in historie.stdout and "SAF-0002" not in historie.stdout
     assert all((ausgabe / f"aenderungsprotokoll.{endung}").is_file() for endung in ("pdf", "csv"))
+    _probiere_umzug(repo, projekt)
     _probiere_historie(repo, projekt)
+
+
+def _probiere_umzug(repo: GitRepo, projekt: Path) -> None:
+    """Der Versuch zu ``umziehen`` aus „Ausprobieren“: Danach nennt die Ausgabe die Stellen, die von Hand folgen."""
+    umzug = _befehl(projekt, "python -m nachweis umziehen --ordner anforderungen")
+    assert umzug.returncode == 0, umzug.stdout + umzug.stderr
+    assert (projekt / "anforderungen/freigaben/baseline-1.0.toml").is_file() and not (projekt / "nachweis").exists()
+    for datei in ("README.md", "pyproject.toml", "tests/test_bestandteile.py"):
+        assert f"\n  {datei}:" in umzug.stdout, datei
+    pruefen = _befehl(projekt, "python -m nachweis pruefen")
+    assert pruefen.returncode == 0, pruefen.stdout + pruefen.stderr  # die Baseline ist weiter belegt
+    _git(repo, "git reset --hard")
+    assert (projekt / "nachweis/freigaben/baseline-1.0.toml").is_file() and repo.git("status", "--porcelain") == ""
 
 
 def _probiere_historie(repo: GitRepo, projekt: Path) -> None:
@@ -231,7 +245,7 @@ def test_beispiel_mutationslauf(tmp_path):
     vermerk = _befehl(projekt, "python -m nachweis mutation")
     assert vermerk.returncode == 0, vermerk.stdout + vermerk.stderr
     assert "req~SAF-0001~1: 1 von 1 erkannt (gesamte Testsuite)" in vermerk.stdout
-    _git(repo, "git add nachweise/mutation.json")
+    _git(repo, "git add nachweis/nachweise/mutation.json")
     _git(repo, 'git commit -m "Mutationsvermerk"')
     assert repo.git("status", "--porcelain") == "", "mutants/ steht in der .gitignore"
 
@@ -298,13 +312,13 @@ def test_beispiel_mit_bestandteil(tmp_path):
     sensormodul = stueckliste()["sensormodul"]
     assert sensormodul["version"] == "2.1.0" and sensormodul["pruefzeugnis"].endswith("/pruefzeugnis.json")
 
-    (inspektion,) = [n for n in manuell.lies(BEISPIEL / "nachweise") if n.kennung == "req~INF-0001~1"]
+    (inspektion,) = [n for n in manuell.lies(BEISPIEL / "nachweis/nachweise") if n.kennung == "req~INF-0001~1"]
     assert inspektion.methode == "inspektion" and inspektion.urteil == manuell.BESTANDEN
     assert inspektion.version == "sensormodul 2.1.0"
-    with (BEISPIEL / "nachweise" / "in-02-sensormodul.toml").open("rb") as f:
+    with (BEISPIEL / "nachweis/nachweise" / "in-02-sensormodul.toml").open("rb") as f:
         anhaenge = tomllib.load(f)["anhaenge"]
     assert anhaenge == ["in-02-sensormodul-pruefzeugnis.json", "in-02-sensormodul-pruefzeugnis.pdf"]
-    assert all((BEISPIEL / "nachweise" / a).is_file() for a in anhaenge)
+    assert all((BEISPIEL / "nachweis/nachweise" / a).is_file() for a in anhaenge)
 
     # Der Bericht stammt aus nachweis 1.4.0 und bleibt in Formatversion 1; sichte liest ihn weiter.
     assert pruefzeugnis.lies(BEISPIEL / BESTANDTEIL)["format"] == 1

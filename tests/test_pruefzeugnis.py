@@ -394,7 +394,7 @@ def test_kein_bericht_endet_mit_2(tmp_path, capsys):
 # ---------------------------------------------------------------- Bereich und Formatversion 2 (1.5.0)
 
 # Ein echter Bericht der Formatversion 1, erzeugt mit nachweis 1.4.0 (Bestandteil des Beispielprojekts).
-BERICHT_1_4_0 = WURZEL / "beispiel" / "nachweise" / "in-02-sensormodul-pruefzeugnis.json"
+BERICHT_1_4_0 = WURZEL / "beispiel" / "nachweis/nachweise" / "in-02-sensormodul-pruefzeugnis.json"
 
 
 # [utest~test_bereich_im_bericht~1->req~PRZ-0001~5]
