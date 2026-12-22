@@ -273,11 +273,13 @@ python -m nachweis pruefen
 python -m nachweis validiere
 ```
 
-Das Repository führt einen eigenen Mutationsvermerk (`nachweise/mutation.json`). Er wird vor jedem Release
-erneuert, als letzter Schritt im Pull Request der Version:
+Das Repository führt einen eigenen Mutationsvermerk (`nachweise/mutation.json`). Der Lauf dafür ist zurzeit
+ausgesetzt, bis die nicht erkannten Mutanten ausgewertet werden und daraus eine Aktion folgt
+([#24](https://github.com/otterstein-ai/specproof/issues/24)). Bis dahin zeigt die Matrix geänderte Stellen als
+„veraltet“. So wird der Vermerk erneuert:
 
 ```bash
-NACHWEIS_CACHE="$PWD/.cache" mutmut run    # rund 20 Minuten; ohne die Variable laden die Tests in mutants/ OpenFastTrace neu
+NACHWEIS_CACHE="$PWD/.cache" mutmut run    # rund 26 Minuten (gemessen am 14.12.2026); ohne die Variable laden die Tests in mutants/ OpenFastTrace neu
 python -m nachweis mutation                # schreibt den Vermerk
 ```
 

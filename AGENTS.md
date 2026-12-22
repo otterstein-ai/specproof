@@ -20,8 +20,9 @@ Gilt für Menschen und KI-Assistenten (Claude Code, Codex, Copilot, …). Einen 
 - Vor jedem PR grün: `pytest`, `python -m nachweis pruefen`, `python -m nachweis validiere`.
   (`validiere` ruft OpenSpec streng auf und übergeht nur die SHALL/MUST-Warnung bei `SHOULD` und `MAY`.)
 - OpenSpec immer mit fester Version und `DO_NOT_TRACK=1` aufrufen.
-- Im Pull Request einer neuen Version als letzten Schritt den Mutationsvermerk `nachweise/mutation.json`
-  erneuern (README, Abschnitt Entwicklung). Nicht erkannte Mutanten sind ein Hinweis, kein Hindernis.
+- Der eigene Mutationslauf ist seit dem 22.12.2026 ausgesetzt: Den Vermerk `nachweise/mutation.json` erst wieder
+  erneuern, wenn die nicht erkannten Mutanten danach ausgewertet werden und daraus eine Aktion folgt (#24). Das
+  gilt auch, wo eine `tasks.md` das Erneuern noch verlangt. „Veraltet“ in der Matrix ist bis dahin kein Hindernis.
 
 ## Grenzen
 
