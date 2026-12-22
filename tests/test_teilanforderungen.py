@@ -454,7 +454,7 @@ def matrix_mit_teilen(tmp_path: Path) -> tuple[matrix.Matrix, list[Path], Path]:
     return m, dateien, tmp_path / "aus"
 
 
-# [utest~test_ein_lauf_mit_teilanforderungen~1->req~TEI-0007~1, req~MAT-0006~7, req~PRZ-0001~5]
+# [utest~test_ein_lauf_mit_teilanforderungen~1->req~TEI-0007~1, req~MAT-0006~8, req~PRZ-0001~5]
 def test_ein_lauf_mit_teilanforderungen(tmp_path):
     m, _, aus = matrix_mit_teilen(tmp_path)
     assert [(kennungen.kurzname(z.kennung), z.nummer, z.ebene) for z in m.zeilen][2:] == [
@@ -501,7 +501,7 @@ def test_nummern_wie_im_freigabedokument(tmp_path):
     assert stellen == sorted(stellen)
 
 
-# [utest~test_tiefe_zerlegung_passt_auf_die_seite~1->req~TEI-0007~1, req~MAT-0006~7]
+# [utest~test_tiefe_zerlegung_passt_auf_die_seite~1->req~TEI-0007~1, req~MAT-0006~8]
 def test_tiefe_zerlegung_passt_auf_die_seite(tmp_path):
     """Neun Ebenen: Der Einzug ist begrenzt, jedes Dokument entsteht vollständig."""
     kette = [ober()] + [teil(10 + i, f"Ebene {i}", von=f"req~FNC-{9 + i:04}~1", needs="req", aussage="Lang " * 60) for i in range(1, 9)]
@@ -512,7 +512,7 @@ def test_tiefe_zerlegung_passt_auf_die_seite(tmp_path):
     t = pdf_text(ausgabe.schreibe_pdf(m, tmp_path / "m.pdf")).replace(" ", "")
     assert "1.1.1.1.1.1.1.1.1" in t and "FNC-0018" in t
     # Auch mit allen Spalten bleibt der Spalte Beleg Platz.
-    m.mit_bereich, m.zeilen[0] = True, replace(m.zeilen[0], kundenkennungen=("LH-017",))
+    m.zeilen[0] = replace(m.zeilen[0], kundenkennungen=("LH-017",))
     breiten = ausgabe._breiten(m, list(ausgabe.BREITEN))
     assert satz.BREITE_QUER / satz.mm - sum(b for b in breiten if b) >= ausgabe.MINDESTENS_BELEG - 0.01
     assert breiten[0] >= 36  # genug für Einzug, Nummer und Kennung der ersten Ebene in einer Zeile

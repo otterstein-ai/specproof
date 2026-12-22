@@ -35,8 +35,8 @@ from .gestaltung import Gestaltung
 from .pruefzeugnis import AUSZUG, TAG_NICHT_IM_BERICHT, ZUSAMMENFASSUNG
 from .satz import (  # noqa: F401 – ERKLAERUNG_*, SCHWARZ, Symbol, form, nicht_darstellbar und zeitpunkt für Tests
     BREITE, ERKLAERUNG_BASELINE, ERKLAERUNG_COMMIT, ETIKETT, H2, H3, KLEIN, OHNE_BEREICH, PRUEFSUMME, PUNKT, SCHWARZ,
-    ZELLE, ZELLE_FETT, Kopf, Symbol, abweichung, einzug, erste_seite, form, gruppenkopf, kacheln, kennung_breite,
-    kennung_text, kennung_zelle, kunden_text, lesbar, logos, untereinander,
+    ZELLE, ZELLE_FETT, Kopf, Symbol, abweichung, einzug, erste_seite, form, gruppenkopf, gruppentitel, kacheln,
+    kennung_breite, kennung_text, kennung_zelle, kunden_text, lesbar, logos, untereinander,
     mit_symbol, nicht_darstellbar, ohne_rand, p, setze, soll_ist, spalten, stil, tabelle, urteil, verbindlichkeit_kopf,
     verbindlichkeit_merkmal, wortlaut, zeitpunkt,
 )
@@ -265,8 +265,9 @@ def _uebersicht(daten: dict, kopf: Kopf, gestaltung: Gestaltung, seiten: dict[st
                 hoehen.append(3.5 * mm)
             abgeschlossen = sum(x.eintrag["ergebnis"] in matrix.ABGESCHLOSSEN for x in liste)
             kurz = _kuerzel(liste[0].eintrag)
-            titel = (f"<font color='#57606a'>{escape(kurz)}</font>&nbsp;&nbsp;" if kurz else "") + escape(lesbar(bereich))
-            zellen, stil_ = gruppenkopf(titel, f"{abgeschlossen} von {len(liste)} abgeschlossen", len(namen), len(zeilen), 2)
+            zellen, stil_ = gruppenkopf(
+                gruppentitel(kurz, bereich), f"{abgeschlossen} von {len(liste)} abgeschlossen", len(namen), len(zeilen), 2,
+            )
             extra += stil_
             zeilen.append(zellen)
             hoehen.append(None)

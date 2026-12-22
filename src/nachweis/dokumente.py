@@ -15,7 +15,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from xml.sax.saxutils import escape
 
 from reportlab.lib.units import mm
 from reportlab.platypus import CondPageBreak, Indenter, KeepTogether, PageBreak, Paragraph, Spacer, Table
@@ -29,8 +28,8 @@ from .kundendokument import NICHT_AUFGEGRIFFEN, Abdeckung, Zuordnung
 from .matrix import BEGRUENDET, ERFUELLT, METHODEN, NICHT_ERFUELLT, OPTIONAL, Matrix, teile_text
 from .satz import (
     BREITE, EINZUG, ENTFERNT, ETIKETT, H2, H3, KLEIN, NEU, OHNE_BEREICH, TEXT, TEXT_FETT, ZELLE, ZELLE_FETT, Kopf,
-    abweichung, angekreuzt, aussagen, einzug, erste_seite, gruppenkopf, kacheln, kennung_text, kennung_zelle,
-    kunden_text, lesbar, logos, markup, mit_symbol, ohne_rand, p, setze, soll_ist, spalten, symbol, tabelle,
+    abweichung, angekreuzt, aussagen, einzug, erste_seite, gruppenkopf, gruppentitel, kacheln, kennung_text,
+    kennung_zelle, kunden_text, logos, markup, mit_symbol, ohne_rand, p, setze, soll_ist, spalten, symbol, tabelle,
     untereinander, unterschriften, urteil, verbindlichkeit_merkmal, wortlaut_in_worten, zeitpunkt,
 )
 from .stand import Stand, entwurfsgrund
@@ -456,8 +455,7 @@ def schreibe_freigabe(
     inhalt.append(PageBreak())
     erste = True
     for name, kurz, liste in gruppen_:
-        titel = (f"<font color='#57606a'>{escape(kurz)}</font>&nbsp;&nbsp;" if kurz else "") + escape(lesbar(name))
-        zellen, stil_ = gruppenkopf(titel, f"{len(liste)} Anforderung{'' if len(liste) == 1 else 'en'}", 2, 0, 0)
+        zellen, stil_ = gruppenkopf(gruppentitel(kurz, name), f"{len(liste)} Anforderung{'' if len(liste) == 1 else 'en'}", 2, 0, 0)
         balken = Table([zellen], colWidths=[BREITE - 45 * mm, 45 * mm])
         balken.setStyle(ohne_rand(*[s for s in stil_ if s[0] != "SPAN" and s[0] != "NOSPLIT"],
                                   ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4),

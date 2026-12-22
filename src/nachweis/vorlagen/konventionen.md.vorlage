@@ -282,14 +282,16 @@ und im Git versioniert. Beispiel: [`tests/daten/mp-01-messgenauigkeit.toml`](../
 
 Erzeugt `ausgabe/nachweismatrix.pdf` (A4 quer, zum Lesen und Ablegen) und `ausgabe/nachweismatrix.csv`
 (Semikolon, UTF-8 mit BOM – öffnet in Excel direkt richtig; zum Filtern und Auswerten). Beide haben dieselben
-Zeilen. Die PDF nennt die Kennung in einer Spalte („SAF-0001 Rev. 1“), bricht lange Zellen um, statt sie
-abzuschneiden, und wiederholt den Tabellenkopf auf jeder Seite; die Spalte Bereich steht nur mit Legende da,
-die Spalte Kundenkennung nur, wenn eine Anforderung eine trägt. Voreinstellungen stehen in `nachweis.toml`
+Zeilen, aber nicht immer dieselbe Reihenfolge: Die CSV folgt der Spezifikation. Die PDF ordnet ab 1.10.0 wie das
+Freigabedokument, mit Legende nach Bereich, sonst nach Fähigkeit; über jeder Gruppe stehen Kürzel, Name und die Zahl der
+abgeschlossenen Anforderungen. Eine Spalte Bereich hat deshalb nur die CSV. Die PDF nennt die Kennung in einer Spalte
+(„SAF-0001 Rev. 1“), bricht lange Zellen um, statt sie abzuschneiden, und wiederholt den Tabellenkopf auf jeder Seite;
+die Spalte Kundenkennung steht nur da, wenn eine Anforderung eine trägt. Voreinstellungen stehen in `nachweis.toml`
 unter `[matrix]`. In der CSV stehen die Spalten Verbindlichkeit, Verlauf, Mutation (Abschnitt 9), Bereich,
 Kundenkennung (Kennungen durch „, “ getrennt) und Teil von (Kennung der Oberanforderung mit Revision) hinter den
 bisherigen, damit Auswertungen nach Spaltenposition weiter stimmen. Teilanforderungen stehen in beiden unmittelbar
-nach ihrer Oberanforderung, in der PDF eingerückt und mit Gliederungsnummer statt der Spalte Teil von
-(Abschnitt 15).
+nach ihrer Oberanforderung, in der PDF eingerückt und mit Gliederungsnummer statt der Spalte Teil von; ein Teil aus
+einem anderen Bereich als seine Oberanforderung nennt ihn unter dem Titel (Abschnitt 15).
 
 Ergebnis je Anforderung:
 

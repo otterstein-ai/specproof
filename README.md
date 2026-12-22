@@ -30,7 +30,7 @@ fest.*
   veraltete Revision – auch aus Assembler, VHDL, Makefiles und weiteren Dateitypen.
 - **Kurze Kennungen mit Bereich:** `SEC-0001`, `SAF-0003` – das Kürzel nennt den Bereich aus einer Legende,
   die jedes Projekt selbst festlegt; `init` legt eine Standardlegende an, `python -m nachweis kennung SEC`
-  nennt die nächste freie Nummer. Matrix und Prüfzeugnis nennen den Bereich je Anforderung.
+  nennt die nächste freie Nummer. Matrix, Freigabedokument und Prüfzeugnis sind nach Bereich gegliedert.
 - **Fünf Stufen der Verbindlichkeit** (`MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT`, `MAY`), jede mit klarem
   Abschluss: Eine `SHOULD`-Anforderung ist offen, bis sie umgesetzt und belegt oder mit Nachweis begründet
   ist; eine `MAY`-Anforderung zählt erst, wenn sie umgesetzt ist.

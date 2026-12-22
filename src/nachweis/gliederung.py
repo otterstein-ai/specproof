@@ -25,7 +25,7 @@ class Platz(Generic[T]):
 
 
 # [impl->req~TEI-0007~1]
-# [impl->req~MAT-0006~7]
+# [impl->req~MAT-0006~8]
 def gliedere(
     eintraege: Iterable[T],
     kennung: Callable[[T], str],

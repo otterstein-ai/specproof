@@ -161,6 +161,8 @@ ZAHL = stil("zahl", fontName=FETT, fontSize=20, leading=24)
 ZAHL_NULL = stil("zahl_null", fontName=FETT, fontSize=20, leading=24, textColor=LINIE)
 GRUPPE = stil("gruppe", fontName=FETT, fontSize=10.5, leading=13)
 GRUPPE_ZAHL = stil("gruppe_zahl", fontSize=8, leading=13, textColor=GRAU, alignment=2)
+GRUPPE_KLEIN = stil("gruppe_klein", fontName=FETT, fontSize=8.5, leading=10.5)  # für Tabellen in kleiner Schrift
+GRUPPE_KLEIN_ZAHL = stil("gruppe_klein_zahl", fontSize=7, leading=10.5, textColor=GRAU, alignment=2)
 PRUEFSUMME = stil("pruefsumme", fontSize=7, leading=9.5, textColor=GRAU)
 PUNKT = stil("punkt", leftIndent=10, bulletIndent=0, spaceAfter=2)
 SCHRITT_WORT = stil("schritt_wort", fontName=FETT, fontSize=7.5, leading=10, textColor=GRAU)
@@ -236,7 +238,7 @@ def einzug(ebene: int) -> float:
 
 
 # [impl->req~TEI-0007~1]
-# [impl->req~MAT-0006~7]
+# [impl->req~MAT-0006~8]
 def kennung_breite(angaben: list[tuple[str, str, int]], mindestens: float, art: ParagraphStyle | None = None) -> float:
     """Breite der Spalte Kennung in mm für (Kennung, Gliederungsnummer, Ebene): ohne Gliederungsnummern
     ``mindestens``, sonst so breit, dass Einzug, Nummer und Kennung in eine Zeile passen."""
@@ -450,6 +452,8 @@ class Tabelle(Table):
 
     Nur eine Zeile, die auch auf einer leeren Seite keinen Platz hätte, wird über die Seiten geteilt, statt den
     Satz abzubrechen; jeder Teil ist mindestens ZEILE_TEILEN_AB hoch. Alle anderen Tabellen stehen wie zuvor.
+    Dasselbe gilt für die erste Zeile unter einer Überschrift (``gruppenkopf``), wenn beide zusammen auf keine Seite
+    passen: Geteilt wird die Zeile, die Überschrift bleibt bei ihrem Anfang.
     """
 
     def split(self, availWidth, availHeight):
@@ -458,6 +462,12 @@ class Tabelle(Table):
         if teile:
             return teile
         spiegel = SATZSPIEGEL_QUER if self._width > BREITE + 1 else SATZSPIEGEL_HOCH
+        zu_hoch = [
+            c for c in self._nosplitCmds
+            if c[1][1] == self.repeatRows and sum(self._rowHeights[:c[2][1] + 1]) > spiegel - 1
+        ]
+        if zu_hoch:
+            return self._teile_unter_ueberschrift(availWidth, availHeight, zu_hoch, leere_seite=availHeight >= spiegel - 1)
         kopf = sum(self._rowHeights[:self.repeatRows])
         if all(kopf + hoehe <= spiegel for hoehe in self._rowHeights[self.repeatRows:]):
             return []  # Passt auf eine neue Seite: Dort beginnt die Tabelle (oder ihr Rest).
@@ -472,6 +482,27 @@ class Tabelle(Table):
             return teile
         finally:
             self.splitInRow = 0
+
+    # [impl->req~MAT-0015~1]
+    def _teile_unter_ueberschrift(self, availWidth, availHeight, zu_hoch: list, leere_seite: bool) -> list:
+        """Teilt die Zeile unter der Überschrift am Anfang der Tabelle. Dafür gilt nur deren Zusammenhalt nicht
+        (``zu_hoch``); alle späteren Gruppen behalten ihn, auch im Rest der Tabelle. Ist vor dem Seitenende zu wenig
+        Platz, beginnt beides auf der nächsten Seite."""
+        alle = self._nosplitCmds
+        self._nosplitCmds = [c for c in alle if c not in zu_hoch]
+        self._calcNoSplitRanges()
+        try:
+            for mindestens in (ZEILE_TEILEN_AB, 1) if leere_seite else (ZEILE_TEILEN_AB,):
+                self.splitInRow = mindestens
+                teile = self._splitRows(availHeight, doInRowSplit=True)
+                if teile:
+                    return teile
+            self.splitInRow = 0
+            return super().split(availWidth, availHeight) if leere_seite else []  # nie den Satz abbrechen
+        finally:
+            self.splitInRow = 0
+            self._nosplitCmds = alle
+            self._calcNoSplitRanges()
 
 
 def tabelle(daten: list[list], breiten_mm: list[float | None], extra: list | None = None,
@@ -498,16 +529,24 @@ def spalten(*namen: str, art: ParagraphStyle = KOPF) -> list[Paragraph]:
     return [p(n, art) for n in namen]
 
 
-def gruppenkopf(titel_html: str, rechts: str, spalten_anzahl: int, zeile: int, links_bis: int) -> tuple[list, list]:
+def gruppentitel(kuerzel: str, name: str) -> str:
+    """Titel einer Gruppe als Markup: das Bereichskürzel grau vor dem Namen, ohne Kürzel nur der Name."""
+    return (f"<font color='#57606a'>{escape(kuerzel)}</font>&nbsp;&nbsp;" if kuerzel else "") + escape(lesbar(name))
+
+
+def gruppenkopf(
+    titel_html: str, rechts: str, spalten_anzahl: int, zeile: int, links_bis: int, klein: bool = False
+) -> tuple[list, list]:
     """Eine Zeile als Überschrift einer Gruppe in einer Tabelle: links der Titel (fertiges Markup), rechts ein
-    kurzer Text; dazu die Einträge für den Stil der Tabelle."""
-    zellen: list = [Paragraph(titel_html, GRUPPE)] + [""] * (spalten_anzahl - 1)
-    zellen[links_bis + 1] = p(rechts, GRUPPE_ZAHL)
+    kurzer Text; dazu die Einträge für den Stil der Tabelle. ``klein`` für Tabellen in kleiner Schrift."""
+    zellen: list = [Paragraph(titel_html, GRUPPE_KLEIN if klein else GRUPPE)] + [""] * (spalten_anzahl - 1)
+    zellen[links_bis + 1] = p(rechts, GRUPPE_KLEIN_ZAHL if klein else GRUPPE_ZAHL)
+    abstand = 2.5 if klein else 5
     stil_ = [
         ("SPAN", (0, zeile), (links_bis, zeile)), ("SPAN", (links_bis + 1, zeile), (-1, zeile)),
         ("BACKGROUND", (0, zeile), (-1, zeile), GRUPPE_FLAECHE),
-        ("LINEABOVE", (0, zeile), (-1, zeile), 1.6, SCHWARZ),
-        ("TOPPADDING", (0, zeile), (-1, zeile), 5), ("BOTTOMPADDING", (0, zeile), (-1, zeile), 5),
+        ("LINEABOVE", (0, zeile), (-1, zeile), *((0.9, GRAU) if klein else (1.6, SCHWARZ))),
+        ("TOPPADDING", (0, zeile), (-1, zeile), abstand), ("BOTTOMPADDING", (0, zeile), (-1, zeile), abstand),
         ("NOSPLIT", (0, zeile), (-1, zeile + 1)),  # keine Überschrift allein am Seitenende
     ]
     return zellen, stil_
@@ -617,7 +656,7 @@ def urteil(
     return aussagen([anforderungen, stand], breite)
 
 
-# [impl->req~MAT-0006~7]
+# [impl->req~MAT-0006~8]
 # [impl->req~ABN-0005~3]
 def kacheln(anzahl: dict[str, int], breite: float = BREITE) -> Table:
     """Je Ergebnis eine Kachel mit Zahl, Symbol und Wort – auch die Ergebnisse, die null Mal vorkommen."""
