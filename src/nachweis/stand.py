@@ -46,7 +46,7 @@ def _pfad(zeile: str) -> str:
 
 # [impl->req~MAT-0005~3]
 # [impl->req~ABN-0007~1]
-# [impl->req~PRZ-0001~4]
+# [impl->req~PRZ-0001~5]
 def ermittle(git: GitLauf, baseline: str | None = None, jetzt: dt.datetime | None = None) -> Stand:
     commit_lauf = git(["rev-parse", "--short=12", "HEAD"])
     commit = commit_lauf.stdout.strip() if commit_lauf.returncode == 0 else "unbekannt"

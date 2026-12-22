@@ -26,7 +26,7 @@ def erzeuge(
     nachweise = manuell.lies(wurzel / konfig.nachweise)
     # Dieselben Quellen wie die Prüfung, damit Umsetzungsverweise aus weiteren Dateitypen zählen.
     with pruefung.trace_quellen(wurzel, konfig, anforderungen, nachweise) as quellen:
-        elemente = oft.lies_aspec(oft_lauf(["trace", "-o", "aspec", *quellen]).stdout)
+        elemente = pruefung.lies_elemente(oft_lauf, quellen)
 
     dateien = junit_dateien if junit_dateien is not None else [wurzel / j for j in konfig.junit]
     fehlend = [d for d in dateien if not d.is_file()]
@@ -40,12 +40,12 @@ def erzeuge(
             f"{ergebnisse.uebergangen} Testergebnis(se) aus Arbeitskopien von Mutationswerkzeugen "
             f"({', '.join(junit.ARBEITSKOPIEN)}) übergangen"
         )
-    m = _mit_kundendokument(_mit_bereich(m, konfig), wurzel, konfig)
+    m = _mit_kundendokument(_mit_gliederung(_mit_bereich(m, konfig), anforderungen, konfig), wurzel, konfig)
     return _mit_mutation(m, wurzel, konfig, elemente)
 
 
-# [impl->req~MAT-0006~6]
-# [impl->req~PRZ-0001~4]
+# [impl->req~MAT-0006~7]
+# [impl->req~PRZ-0001~5]
 def _mit_bereich(m: matrix.Matrix, konfig: pruefung.Konfiguration) -> matrix.Matrix:
     """Bereich je Anforderung aus der Legende der Bereichskürzel; ohne Legende bleibt er leer."""
     if konfig.legende is None:
@@ -53,6 +53,19 @@ def _mit_bereich(m: matrix.Matrix, konfig: pruefung.Konfiguration) -> matrix.Mat
     bereiche = konfig.legende.bereiche
     m.mit_bereich = True
     m.zeilen = [replace(z, bereich=kuerzel.bereich(z.kennung, bereiche)) for z in m.zeilen]
+    return m
+
+
+# [impl->req~MAT-0006~7]
+def _mit_gliederung(
+    m: matrix.Matrix, anforderungen: list[kennungen.Anforderung], konfig: pruefung.Konfiguration
+) -> matrix.Matrix:
+    """Gliederungsnummer und Einrückung je Zeile wie im Freigabedokument; ohne Teilanforderungen bleiben sie leer."""
+    _, gruppen = dokumente.gruppen(anforderungen, konfig.legende.bereiche if konfig.legende is not None else None)
+    plaetze = {kennungen.ohne_revision(x.eintrag.kennungen[0]): x for _, _, liste in gruppen for x in liste}
+    m.zeilen = [
+        replace(z, nummer=x.nummer, ebene=x.ebene) if x is not None else z for z in m.zeilen for x in [plaetze.get(z.kennung)]
+    ]
     return m
 
 
@@ -136,7 +149,7 @@ def mutationsvermerk(
     anforderungen = kennungen.sammle(wurzel / konfig.spezifikationen)
     nachweise = manuell.lies(wurzel / konfig.nachweise)
     with pruefung.trace_quellen(wurzel, konfig, anforderungen, nachweise) as quellen:
-        elemente = oft.lies_aspec(oft_lauf(["trace", "-o", "aspec", *quellen]).stdout)
+        elemente = pruefung.lies_elemente(oft_lauf, quellen)
     auswertungen = mutation.werte_aus(gelesen, mutation.stellen(elemente, wurzel), mutation.Quelltexte(wurzel))
     s = stand.ermittle(git, None)
     daten = mutation.vermerk(auswertungen, [b.werkzeug for b in gelesen], s.commit, s.zeitpunkt, __version__)
@@ -148,7 +161,7 @@ def mutationsvermerk(
 MATRIX_PDF, MATRIX_CSV, ABNAHMEPROTOKOLL = "nachweismatrix.pdf", "nachweismatrix.csv", "abnahmeprotokoll.pdf"
 
 
-# [impl->req~MAT-0006~6]
+# [impl->req~MAT-0006~7]
 def schreibe(
     m: matrix.Matrix,
     ordner: Path,
@@ -211,7 +224,7 @@ def vorbehalte(s: stand.Stand, gueltig: list[freigaben.Baseline]) -> list[str]:
 
 
 # [impl->req~ABN-0005~3]
-# [impl->req~PRZ-0001~4]
+# [impl->req~PRZ-0001~5]
 # [impl->req~PRZ-0005~4]
 # [impl->req~PRZ-0008~2]
 # [impl->req~PRZ-0010~1]
@@ -242,7 +255,7 @@ def abnahme(
     protokoll = dokumente.schreibe_abnahme(m, konfig.projekt, gruende, ordner / ABNAHMEPROTOKOLL, form, offen)
     daten = pruefzeugnis.bericht(m, konfig.projekt, gruende, __version__, anforderungen, form.interne)
     bericht_datei = pruefzeugnis.schreibe(daten, ordner / pruefzeugnis.DATEI)
-    pdf_datei = pdf.schreibe(daten, ordner / pdf.DATEI, form)
+    pdf_datei = pdf.schreibe(daten, ordner / pdf.DATEI, form, [z.kennung for z in m.zeilen])
     return m, gruende, [pdf_datei, bericht_datei, protokoll, matrix_pdf, csv_datei]
 
 

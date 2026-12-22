@@ -19,14 +19,17 @@ Bei ``MUST``/``MUST NOT`` zählt eine Begründung wie ein durchgefallener Beleg.
 ``MAY``-Anforderung umgesetzt, gilt die Regel oben, und eine Begründung wird nur angezeigt.
 
 Je Anforderung und Methode zählt nur der jüngste Nachweisdatensatz; ältere stehen im Verlauf.
+
+Eine **Oberanforderung** (``Needs: req``) hat das ungünstigste Ergebnis ihrer Teile und eigenen Belege, von unten
+nach oben gerechnet (``zusammengefasst``).
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from dataclasses import dataclass, field, replace
+from typing import TYPE_CHECKING, Iterable
 
-from . import junit, kennungen, manuell, oft
+from . import gliederung, junit, kennungen, manuell, oft
 from .stand import Stand
 
 if TYPE_CHECKING:
@@ -50,6 +53,7 @@ METHODEN = {
     "meas": "Messung",
     "demo": "Demonstration",
     "anal": "Analyse",
+    "req": "Teilanforderungen",
 }
 
 # Ergebnis eines einzelnen Belegs
@@ -60,6 +64,7 @@ B_UEBERSPRUNGEN = "übersprungen"
 B_VERALTET = "veraltet"
 B_MEHRDEUTIG = "mehrdeutig"
 B_UNUMSETZBAR = "nicht umsetzbar"
+NICHT_EINGELESEN = "von OpenFastTrace nicht eingelesen"
 
 
 @dataclass(frozen=True)
@@ -92,6 +97,9 @@ class Zeile:
     mutation: str = ""  # Hinweis aus dem Mutationsvermerk; ändert das Ergebnis nicht
     bereich: str = ""  # aus der Legende der Bereichskürzel; leer ohne Legende
     kundenkennungen: tuple[str, ...] = ()  # aus den Zeilen ``Kundenkennung:``
+    teil_von: str = ""  # Oberanforderung mit Revision, aus der Zeile ``Teil von:``
+    nummer: str = ""  # Gliederungsnummer wie im Freigabedokument; leer ohne Teilanforderungen
+    ebene: int = 0  # Einrückung in der PDF
 
     @property
     def offen(self) -> bool:
@@ -193,8 +201,11 @@ def ausnahme(stufe: str, umgesetzt: bool, begruendet: bool) -> str | None:
 # [impl->req~MAT-0007~1]
 # [impl->req~MAT-0012~1]
 def bewerte(
-    verlangt: tuple[str, ...], belege: tuple[Beleg, ...], stufe: str = kennungen.ALTE_STUFE, umgesetzt: bool = True
+    verlangt: tuple[str, ...], belege: tuple[Beleg, ...], stufe: str = kennungen.ALTE_STUFE, umgesetzt: bool = True,
+    mit_teilen: bool = False,
 ) -> str:
+    """Das Ergebnis aus den eigenen Belegen. ``mit_teilen``: Die Anforderung hat Teilanforderungen; verlangt sie
+    keine eigenen Belege, fehlt ihr auch keiner."""
     begruendet = any(b.ergebnis == B_UNUMSETZBAR for b in belege)
     abschluss = ausnahme(stufe, umgesetzt, begruendet)
     if abschluss:
@@ -205,12 +216,85 @@ def bewerte(
         return NICHT_ERFUELLT
     if any(b.ergebnis in (B_KEIN_ERGEBNIS, B_UEBERSPRUNGEN, B_MEHRDEUTIG) for b in belege):
         return NICHT_GEPRUEFT
-    if not verlangt:
+    if not verlangt and not mit_teilen:
         return NICHT_GEPRUEFT
     for art in verlangt:
         if not any(b.art == art and b.ergebnis == B_BESTANDEN for b in belege):
             return NICHT_GEPRUEFT
     return ERFUELLT
+
+
+# [impl->req~TEI-0006~1]
+def zusammengefasst(eigenes: str, teile: list[str]) -> str:
+    """Das Ergebnis einer Oberanforderung aus ihrem eigenen und denen ihrer Teile: das ungünstigste. Ein optionaler
+    oder begründet nicht umgesetzter Teil hält sie nicht offen; sind es alle, erhält sie das ungünstigere davon."""
+    for offen in (NICHT_ERFUELLT, NICHT_GEPRUEFT):
+        if offen in (eigenes, *teile):
+            return offen
+    if ERFUELLT in teile:
+        return ERFUELLT
+    return BEGRUENDET if BEGRUENDET in (eigenes, *teile) else OPTIONAL
+
+
+@dataclass
+class _Vorstufe:
+    """Eine Anforderung mit ihren eigenen Belegen, bevor die Ergebnisse der Teile bekannt sind."""
+
+    zeile: Zeile
+    verlangt: tuple[str, ...]  # ohne Umsetzung
+    umgesetzt: bool
+    teile: list[_Vorstufe] = field(default_factory=list)
+    fertig: tuple[str, bool] | None = None  # (Ergebnis, umgesetzt) samt Teilen
+    in_arbeit: bool = False
+
+    # [impl->req~TEI-0006~1]
+    def bewerte(self) -> tuple[str, bool]:
+        """(Ergebnis, umgesetzt), von unten nach oben. Ein Kreis – ein Befund der Prüfung – bleibt „nicht geprüft“."""
+        if self.in_arbeit:
+            return NICHT_GEPRUEFT, False
+        if self.fertig is None:
+            self.in_arbeit = True
+            unten = [(t, *t.bewerte()) for t in self.teile]
+            self.in_arbeit = False
+            umgesetzt = self.umgesetzt or any(u for _, _, u in unten)
+            z = self.zeile
+            # Ohne Teile bleibt die Nachweisart req verlangt und damit unbelegt.
+            verlangt = tuple(v for v in self.verlangt if v != kennungen.NEEDS_TEILE) if unten else self.verlangt
+            ergebnis = bewerte(verlangt, z.belege, z.stufe, umgesetzt, bool(unten))
+            if unten:
+                ergebnis = zusammengefasst(ergebnis, [self._beitrag(t, e) for t, e, _ in unten])
+            self.fertig = ergebnis, umgesetzt
+        return self.fertig
+
+    def _beitrag(self, teil: _Vorstufe, ergebnis: str) -> str:
+        """Nennt der Teil eine andere Revision, ist die Zerlegung für diese noch nicht bestätigt."""
+        veraltet = teil.zeile.teil_von != f"{self.zeile.kennung}~{self.zeile.revision}"
+        return NICHT_GEPRUEFT if veraltet and ergebnis != NICHT_ERFUELLT else ergebnis
+
+
+# [impl->req~TEI-0006~1]
+# [impl->req~MAT-0006~7]
+def _mit_teilen(vorstufen: list[_Vorstufe]) -> list[Zeile]:
+    """Die Zeilen mit Ergebnis, jeder Teil unmittelbar nach seiner Oberanforderung."""
+    plaetze = [
+        x for _, liste in gliederung.gliedere(vorstufen, lambda v: v.zeile.kennung, lambda v: v.zeile.teil_von) for x in liste
+    ]
+    for x in plaetze:
+        x.eintrag.teile = list(x.teile)
+    zeilen = []
+    for x in plaetze:
+        zeile = replace(x.eintrag.zeile, ergebnis=x.eintrag.bewerte()[0])
+        if x.teile and zeile.hinweis != NICHT_EINGELESEN:
+            zeile = replace(zeile, hinweis="siehe " + teile_text(t.zeile.kennung for t in x.teile))
+        zeilen.append(zeile)
+    return zeilen
+
+
+# [impl->req~TEI-0007~1]
+def teile_text(teile: Iterable[str]) -> str:
+    """„Teile FNC-0011, FNC-0012“ – in jedem Dokument dieselbe Schreibweise."""
+    namen = [kennungen.kurzname(t) for t in teile]
+    return f"{'Teil' if len(namen) == 1 else 'Teile'} {', '.join(namen)}"
 
 
 # [impl->req~MAT-0013~1]
@@ -226,6 +310,7 @@ def erzeuge(
     matrix = Matrix(stand=stand)
     nach_kennung = {e.kennung: e for e in elemente}
     bekannte = set()
+    vorstufen: list[_Vorstufe] = []
 
     for a in anforderungen:
         if len(a.kennungen) != 1:
@@ -234,7 +319,7 @@ def erzeuge(
         ohne_rev = kennungen.ohne_revision(kennung)
         bekannte.add(ohne_rev)
         element = nach_kennung.get(kennung)
-        hinweis = "" if element else "von OpenFastTrace nicht eingelesen"
+        hinweis = "" if element else NICHT_EINGELESEN
         verlangt = tuple(n for n in (element.needs if element else ()) if n not in OHNE_BELEG)
 
         belege: list[Beleg] = []
@@ -247,23 +332,24 @@ def erzeuge(
         belege += [_manueller_beleg(n, kennung) for n in eigene if n.kennung != kennung or n in aktuell]
         if element and not verlangt:
             hinweis = "keine Nachweisart verlangt"
-        stufe = a.stufe
 
-        matrix.zeilen.append(
-            Zeile(
-                kennung=ohne_rev,
-                revision=kennung.rsplit("~", 1)[1],
-                titel=a.titel,
-                methoden=tuple(METHODEN.get(n, n) for n in verlangt),
-                belege=tuple(belege),
-                ergebnis=bewerte(verlangt, tuple(belege), stufe, ist_umgesetzt(element, aktuell)),
-                hinweis=hinweis,
-                stufe=stufe,
-                verlauf=tuple(_manueller_beleg(n, kennung) for n in verlauf),
-                intern=a.intern,
-                kundenkennungen=a.kundenkennungen,
-            )
+        zeile = Zeile(
+            kennung=ohne_rev,
+            revision=kennung.rsplit("~", 1)[1],
+            titel=a.titel,
+            methoden=tuple(METHODEN.get(n, n) for n in verlangt),
+            belege=tuple(belege),
+            ergebnis=NICHT_GEPRUEFT,  # steht erst mit den Teilen fest
+            hinweis=hinweis,
+            stufe=a.stufe,
+            verlauf=tuple(_manueller_beleg(n, kennung) for n in verlauf),
+            intern=a.intern,
+            kundenkennungen=a.kundenkennungen,
+            teil_von=a.teil_von or "",
         )
+        vorstufen.append(_Vorstufe(zeile, verlangt, ist_umgesetzt(element, aktuell)))
+
+    matrix.zeilen = _mit_teilen(vorstufen)
 
     for n in nachweise:
         if kennungen.ohne_revision(n.kennung) not in bekannte:

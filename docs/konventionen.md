@@ -55,6 +55,9 @@ Unter der Überschrift, jeweils auf eigener Zeile:
   genannte Kennung ist ein Befund, ebenso eine Kundenkennung an einer Anforderung mit `Sichtbarkeit: intern`:
   Was der Kunde verlangt hat, gehört in jeden Auszug für ihn. Den Abgleich mit dem Kundendokument beschreibt
   Abschnitt 13.
+- **Teil von** (optional, ab 1.9.0): `` Teil von: `req~FNC-0010~1` `` macht die Anforderung zur Teilanforderung
+  dieser Oberanforderung – höchstens eine Zeile, genau eine Kennung mit Revision in Backticks. Mehr in
+  Abschnitt 15.
 - **Needs** nennt, welche Belege verlangt sind:
 
 | Art | Bedeutung | Beleg |
@@ -67,6 +70,7 @@ Unter der Überschrift, jeweils auf eigener Zeile:
 | `meas` | Messung | Nachweisdatensatz, optional mit Messwert und Grenzen |
 | `demo` | Demonstration im Gebrauch | Nachweisdatensatz |
 | `anal` | Analyse (Berechnung, Simulation, Modell) | Nachweisdatensatz |
+| `req` | Teilanforderungen (Abschnitt 15) | jede Anforderung, die mit `Teil von:` auf sie zeigt, mit ihren eigenen Belegen |
 
 Projekte ohne Software verlangen typischerweise nur `insp`, `meas`, `demo` und `anal`.
 
@@ -146,6 +150,9 @@ ISO/IEC 25010:2023, ergänzt um Schnittstellen und Recht):
 - Eine geänderte Zeile `Kundenkennung:` ändert die Bedeutung nicht und behält die Revision. Weil die Zeile zum
   Text gehört, führt das nächste Freigabedokument die Anforderung unter „Text geändert, Revision gleich“; der
   Auftraggeber sieht die neue Zuordnung also bei der Freigabe.
+- Dasselbe gilt für eine geänderte Zeile `Teil von:`. Steigt die Revision einer Oberanforderung, wird jede ihrer
+  Teilanforderungen angesehen und ihr Verweis angepasst; vorher besteht die Prüfung nicht. Kommt ein Teil hinzu
+  oder fällt einer weg, ändert sich meist die Bedeutung der Oberanforderung: Revision erhöhen (Abschnitt 15).
 
 ## 4. Verweise im Code und in Tests (OpenFastTrace-Tags)
 
@@ -253,9 +260,11 @@ Erzeugt `ausgabe/nachweismatrix.pdf` (A4 quer, zum Lesen und Ablegen) und `ausga
 Zeilen. Die PDF nennt die Kennung in einer Spalte („SAF-0001 Rev. 1“), bricht lange Zellen um, statt sie
 abzuschneiden, und wiederholt den Tabellenkopf auf jeder Seite; die Spalte Bereich steht nur mit Legende da,
 die Spalte Kundenkennung nur, wenn eine Anforderung eine trägt. Voreinstellungen stehen in `nachweis.toml`
-unter `[matrix]`. In der CSV stehen die Spalten Verbindlichkeit, Verlauf, Mutation (Abschnitt 9), Bereich und
-Kundenkennung (Kennungen durch „, “ getrennt) hinter den bisherigen, damit Auswertungen nach Spaltenposition
-weiter stimmen.
+unter `[matrix]`. In der CSV stehen die Spalten Verbindlichkeit, Verlauf, Mutation (Abschnitt 9), Bereich,
+Kundenkennung (Kennungen durch „, “ getrennt) und Teil von (Kennung der Oberanforderung mit Revision) hinter den
+bisherigen, damit Auswertungen nach Spaltenposition weiter stimmen. Teilanforderungen stehen in beiden unmittelbar
+nach ihrer Oberanforderung, in der PDF eingerückt und mit Gliederungsnummer statt der Spalte Teil von
+(Abschnitt 15).
 
 Ergebnis je Anforderung:
 
@@ -266,6 +275,8 @@ Ergebnis je Anforderung:
 | **nicht erfüllt** | ein gültiger Beleg ist durchgefallen (Test fehlgeschlagen oder Fehler, Urteil „nicht bestanden“); oder `MUST`/`MUST NOT` mit Datensatz „nicht umsetzbar“ |
 | **nicht geprüft** | ein verknüpfter Test hat kein Ergebnis, wurde übersprungen oder sein Verweis ist mehrdeutig (auch wenn ein anderer bestanden hat); oder für eine verlangte Nachweisart fehlt ein bestandener, gültiger Beleg; oder es ist gar keine Nachweisart außer `impl` verlangt |
 | **erfüllt** | sonst |
+
+Eine Oberanforderung fasst dazu die Ergebnisse ihrer Teile zusammen (Abschnitt 15).
 
 **Offen** sind „nicht erfüllt“ und „nicht geprüft“, dazu jede Kennung des Kundendokuments, die keine
 Anforderung aufgreift (Abschnitt 13). `--streng` endet mit 1, wenn etwas offen ist; `python -m nachweis ci`
@@ -438,7 +449,7 @@ Bericht trägt `auszug: true`. Freigabedokument, Abnahmeprotokoll und Nachweisma
 
 | Feld | Inhalt |
 |---|---|
-| `format` | Formatversion, Zahl, heute 3. Jede Änderung an Feldern oder ihrer Bedeutung erhöht sie. Formatversion 2 (1.5.x) hat dieselben Felder ohne `anforderungen[].kundenkennungen` und `kundendokument`; Formatversion 1 (bis 1.4.0) hat dazu kein `anforderungen[].bereich`, `stand.tags`, `auszug` und keinen Wortlaut (`aussage`, `nachweisarten`, `szenarien`). `sichte` liest alle drei. |
+| `format` | Formatversion, Zahl, heute 4. Jede Änderung an Feldern oder ihrer Bedeutung erhöht sie. Formatversion 3 (1.6.0 bis 1.8.0) hat dieselben Felder ohne `anforderungen[].teil_von`; Formatversion 2 (1.5.x) hat dazu kein `anforderungen[].kundenkennungen` und `kundendokument`; Formatversion 1 (bis 1.4.0) hat dazu kein `anforderungen[].bereich`, `stand.tags`, `auszug` und keinen Wortlaut (`aussage`, `nachweisarten`, `szenarien`). `sichte` liest alle vier. |
 | `erzeugt_mit` | „nachweis“ und die Werkzeugversion |
 | `projekt.name`, `projekt.auftraggeber`, `projekt.auftragnehmer` | aus `nachweis.toml`; leer, wenn nicht angegeben |
 | `stand.baseline` | Name der Baseline oder „keine Baseline“ |
@@ -456,6 +467,7 @@ Bericht trägt `auszug: true`. Freigabedokument, Abnahmeprotokoll und Nachweisma
 | `anforderungen[].titel` | Überschrift der Anforderung |
 | `anforderungen[].bereich` | Bereich aus der Legende der Bereichskürzel (Abschnitt 2), etwa „Security“; leer ohne Legende |
 | `anforderungen[].kundenkennungen` | Kennungen aus den Zeilen `Kundenkennung:`, etwa `["LH-017"]`; leer ohne Zeile |
+| `anforderungen[].teil_von` | Oberanforderung mit Revision wie in der Zeile `Teil von:`, etwa `req~FNC-0010~1`; `null` ohne Zeile |
 | `anforderungen[].stufe` | `MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT` oder `MAY` |
 | `anforderungen[].intern` | `true` bei `Sichtbarkeit: intern` |
 | `anforderungen[].aussage` | Aussage der Anforderung ohne Markdown-Zeichen; leer, wenn die Spezifikation sie nicht nennt |
@@ -850,3 +862,75 @@ ohne Klärungsliste wären: Eine offene Frage heißt nicht, dass eine Anforderun
 Ohne Abschnitt `[klaerungen]` gibt es nichts davon. `init` legt keine Liste an; die Vorlage von `nachweis.toml`
 nennt den Abschnitt als Kommentar. Eine Liste mit Befunden zeigen Freigabedokument und Abnahmeprotokoll nicht;
 die Ausgabe des Befehls nennt das.
+
+## 15. Teilanforderungen
+
+Verlangt eine Vorgabe mehrere Dinge, die unabhängig voneinander erfüllt oder verfehlt werden können – drei
+Farbtöne, vier Betriebsarten –, wird sie zerlegt: Jede Teilanforderung hat ihre eigene Kennung, ihren eigenen Beleg
+und ihr eigenes Ergebnis; die **Oberanforderung** hält sie zusammen. Nicht zerlegt wird, was nur gemeinsam geprüft
+werden kann: Mehrere Bedingungen desselben Verhaltens sind Szenarien einer Anforderung.
+
+    ### Requirement: Drei Grautöne
+    `req~FNC-0010~1`
+
+    Verbindlichkeit: MUST
+
+    Das Gehäuse ist in drei Grautönen erhältlich.
+
+    Needs: req
+
+    ### Requirement: Hellgrau
+    `req~FNC-0011~1`
+
+    Verbindlichkeit: MUST
+
+    Teil von: `req~FNC-0010~1`
+
+    Das Gehäuse ist in Hellgrau (RAL 7035) erhältlich.
+
+    Needs: insp
+
+- **Schreibweise:** Der Teil nennt die Oberanforderung, nicht umgekehrt: vor dem ersten Szenario eine Zeile
+  `Teil von:` mit genau einer Kennung samt Revision in Backticks. Jede Teilanforderung ist sonst eine gewöhnliche
+  Anforderung mit Szenario, Verbindlichkeit und Needs.
+- **Needs der Oberanforderung:** `req` heißt „belegt durch die Teilanforderungen“. Weitere Arten verlangen eigene
+  Belege, etwa `Needs: req, utest` für einen Test „genau diese drei, kein weiterer“.
+- **Dieselbe Spezifikation, dieselbe Sichtbarkeit** wie die Oberanforderung. Ein anderes Bereichskürzel ist erlaubt.
+- **Verbindlichkeit der Teile ist frei:** Eine Oberanforderung mit `MUST` darf einen Teil mit `MAY` haben („auf
+  Wunsch auch Mattgrau“).
+- **Tiefe:** Ein Teil darf selbst Teile haben. Empfohlen sind **höchstens drei Ebenen**; darüber steckt meist ein
+  eigenes Thema in der Zerlegung. Das Werkzeug begrenzt die Tiefe nicht.
+- **Kundenkennung:** Sie wird nicht vererbt. Die Oberanforderung trägt die Kennung des Kapitels, die Teile auf
+  Wunsch die der Unterpunkte; die Kennung des Kapitels ist erst erfüllt, wenn alle Teile es sind.
+
+**Prüfung** in `python -m nachweis pruefen`, jeder Fall ein Befund mit Datei und Zeile:
+
+| Fall | Abhilfe |
+|---|---|
+| zweite Zeile `Teil von:`; mehrere Kennungen; Kennung ohne Backticks oder ohne Revision | eine Zeile, eine Kennung: `` Teil von: `req~FNC-0010~1` `` |
+| Oberanforderung gibt es nicht, steht in einer anderen `spec.md` oder hat eine andere Sichtbarkeit | Kennung berichtigen oder die Zerlegung ändern |
+| Verweis nennt eine alte Revision der Oberanforderung | den Teil ansehen, dann den Verweis anpassen |
+| Kreis: A ist Teil von B, B Teil von A | eine der beiden Zeilen entfernen |
+| Anforderung mit Teilen ohne `req` in der Needs-Zeile; `req` ohne Teile | Needs-Zeile anpassen |
+| Zeile `Covers:` in einer Anforderung | stattdessen `Teil von:` schreiben |
+
+OpenFastTrace bekommt jede Zeile `Teil von:` als Abdeckung der Oberanforderung durch den Teil, aus einer temporären
+Kopie der Spezifikationen; das Arbeitsverzeichnis bleibt unberührt. Fehlt einem Teil ein Beleg, meldet die
+Nachweiskette deshalb auch die Oberanforderung als lückenhaft.
+
+**Ergebnis der Oberanforderung:** das ungünstigste ihrer Teile und eigenen Belege, in der Reihenfolge nicht erfüllt,
+nicht geprüft, erfüllt. Ein Teil mit dem Ergebnis „optional“ oder „begründet nicht umgesetzt“ hält sie nicht offen;
+haben alle Teile ein solches Ergebnis, erhält sie das ungünstigere, „begründet nicht umgesetzt“ vor „optional“. Ein
+Teil, dessen Verweis eine alte Revision nennt, zählt höchstens als „nicht geprüft“.
+
+**In den Dokumenten** stehen Teile eingerückt unmittelbar unter ihrer Oberanforderung, mit einer Gliederungsnummer je
+Gruppe (Bereich oder Fähigkeit): 3, darunter 3.1 und 3.2. Ein Teil aus einem anderen Bereich steht in der Gruppe
+seiner Oberanforderung. Die Merkmalszeile nennt „Teile FNC-0011, FNC-0012“ oder „Teil von FNC-0010“. Die
+Gliederungsnummer verschiebt sich, sobald ein Teil dazukommt; in Verträgen, Mails und Tickets steht deshalb immer die
+Kennung. Weder CSV noch Bericht enthalten die Nummer. Ohne Teilanforderungen bleiben alle Dokumente, wie sie sind.
+
+**Ändern:** Steigt die Revision der Oberanforderung, meldet die Prüfung jeden Teil mit altem Verweis, bis er
+angesehen und angepasst ist – auch wenn sich an ihm nichts ändert. Der geänderte Verweis allein behält die Revision
+des Teils. Kommt ein Teil hinzu oder fällt einer weg, steigt in der Regel die Revision der Oberanforderung. Bleibt sie
+gleich, führt das nächste Freigabedokument die Oberanforderung unter „Text geändert, Revision gleich“ und nennt die
+hinzugekommenen und weggefallenen Teile; wer freigibt, sieht es.

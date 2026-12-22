@@ -209,7 +209,7 @@ def test_keine_freie_nummer_mehr(tmp_path, capsys):
 # --- Bereich in der Matrix -----------------------------------------------------------------------------------------
 
 
-# [utest~test_bereich_aus_nachweis_toml_in_der_matrix~1->req~MAT-0006~6]
+# [utest~test_bereich_aus_nachweis_toml_in_der_matrix~1->req~MAT-0006~7]
 def test_bereich_aus_nachweis_toml_in_der_matrix(tmp_path):
     from nachweis import generator, matrix
     from nachweis.stand import Stand

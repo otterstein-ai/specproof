@@ -89,11 +89,11 @@ Needs: impl, utest
 - **THEN** trägt die Matrix gut sichtbar den Vermerk „Entwurf – nicht abnahmefähig“
 
 ### Requirement: Ausgabe als PDF und CSV
-`req~MAT-0006~6`
+`req~MAT-0006~7`
 
 Verbindlichkeit: MUST
 
-Der Generator gibt die Nachweismatrix als PDF im Querformat und als CSV aus, mit je einer Zeile pro Anforderung und den Spalten Kennung, Revision, Titel, Methode, Beleg, geprüfte Version, Datum, Ergebnis, Verbindlichkeit, Verlauf, Mutation, Bereich und Kundenkennung; die Zusammenfassung zählt die Anforderungen je Ergebnis: erfüllt, nicht erfüllt, nicht geprüft, begründet nicht umgesetzt und optional.
+Der Generator gibt die Nachweismatrix als PDF im Querformat und als CSV aus, mit je einer Zeile pro Anforderung und den Spalten Kennung, Revision, Titel, Methode, Beleg, geprüfte Version, Datum, Ergebnis, Verbindlichkeit, Verlauf, Mutation, Bereich, Kundenkennung und Teil von; die Zusammenfassung zählt die Anforderungen je Ergebnis: erfüllt, nicht erfüllt, nicht geprüft, begründet nicht umgesetzt und optional.
 
 Needs: impl, utest
 
@@ -103,7 +103,7 @@ Needs: impl, utest
 
 #### Scenario: Bisherige Spalten bleiben vorn
 - **WHEN** ein Programm die CSV einer früheren Version nach Spaltenposition liest
-- **THEN** stehen die Spalten Kennung bis Bereich an derselben Stelle wie zuvor, und Kundenkennung folgt dahinter
+- **THEN** stehen die Spalten Kennung bis Kundenkennung an derselben Stelle wie zuvor, und Teil von folgt dahinter
 
 #### Scenario: Bereich aus der Legende
 - **WHEN** die Legende `SEC = "Security"` enthält und eine Anforderung den Kurznamen `SEC-0001` trägt
@@ -132,6 +132,18 @@ Needs: impl, utest
 #### Scenario: Lange Zeilen
 - **WHEN** eine Anforderung zwölf Belege und fünf nicht erkannte Mutanten hat
 - **THEN** bricht ihre Zeile in der PDF um, ohne Text abzuschneiden, und die Spaltenköpfe stehen auf jeder Seite
+
+#### Scenario: Teil von
+- **WHEN** `FNC-0011` die Zeile `Teil von:` mit der Kennung von `FNC-0010` in Revision 1 trägt
+- **THEN** steht in ihrer Zeile der CSV in der Spalte Teil von diese Kennung mit Revision, und in PDF und CSV folgt sie unmittelbar auf `FNC-0010`
+
+#### Scenario: Gliederung in der PDF
+- **WHEN** die Matrix Teilanforderungen enthält
+- **THEN** steht in der PDF vor jeder Kennung die Gliederungsnummer wie im Freigabedokument, und Teile sind eingerückt
+
+#### Scenario: Ohne Teilanforderungen
+- **WHEN** keine Anforderung eine Zeile `Teil von:` trägt
+- **THEN** ist die Spalte Teil von in der CSV leer, und die PDF zeigt keine Gliederungsnummern
 
 ### Requirement: Testverweis nur auf eindeutige Testergebnisse
 `req~MAT-0007~1`

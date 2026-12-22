@@ -14,14 +14,14 @@ from .dokumente import ENTWURF_ABNAHME, Projekt
 from .gestaltung import Gestaltung
 from .matrix import NICHT_ERFUELLT, Beleg, Matrix, METHODEN, Zeile
 from .satz import (
-    BREITE_QUER, FETT, GRAU, H2, KLEIN, PUNKT, QUER, Kopf, aussagen, erste_seite, kacheln, kennung_text, lesbar, logos, mit_symbol,
-    p, setze, soll_ist, stil, tabelle,
+    BREITE_QUER, FETT, GRAU, H2, KLEIN, PUNKT, QUER, Kopf, aussagen, erste_seite, kacheln, kennung_breite, kennung_text,
+    kennung_zelle, lesbar, logos, mit_symbol, p, setze, soll_ist, stil, tabelle,
 )
 
 # Neue Spalten nur hinten anfügen: Programme lesen die CSV früherer Versionen nach Spaltenposition.
 SPALTEN = [
     "Kennung", "Revision", "Titel", "Methode", "Beleg", "Geprüfte Version", "Datum", "Ergebnis", "Verbindlichkeit", "Verlauf",
-    "Mutation", "Bereich", "Kundenkennung",
+    "Mutation", "Bereich", "Kundenkennung", "Teil von",
 ]
 BEREICH = SPALTEN.index("Bereich")
 KUNDENKENNUNG = SPALTEN.index("Kundenkennung")
@@ -67,12 +67,13 @@ def zeilen_als_text(matrix: Matrix) -> list[list[str]]:
             z.mutation,
             z.bereich,
             ", ".join(z.kundenkennungen),
+            z.teil_von,
         ]
         for z in matrix.zeilen
     ]
 
 
-# [impl->req~MAT-0006~6]
+# [impl->req~MAT-0006~7]
 # [impl->req~MUT-0012~2]
 # [impl->req~KUN-0005~1]
 def schreibe_csv(matrix: Matrix, datei: Path) -> None:
@@ -99,11 +100,35 @@ BREITEN = {
 KOPF_GETRENNT = {"Verbindlichkeit": "Verbind-<br/>lichkeit"}
 
 
+MINDESTENS_BELEG = 20  # so viel bleibt ohne Teilanforderungen, wenn jede Spalte vorkommt
+BREITE_TEILANFORDERUNGEN = 23.5  # so steht das Wort in der Spalte Methode ungetrennt
+
+
+# [impl->req~MAT-0006~7]
+def _breiten(matrix: Matrix, namen: list[str]) -> list[float | None]:
+    """Spaltenbreiten in mm. Mit Teilanforderungen sind Methode und Kennung breiter, dafür leere Spalten schmaler und
+    die Spalte Beleg nicht unter ``MINDESTENS_BELEG``; tiefere Ebenen brechen dann in der Zelle um."""
+    breiten = {n: BREITEN[n] for n in namen}
+    if not any(z.nummer for z in matrix.zeilen):
+        return list(breiten.values())
+    breiten["Methode"] = BREITE_TEILANFORDERUNGEN
+    if not any(z.verlauf for z in matrix.zeilen):
+        breiten["Verlauf"] = 13
+    if not any(z.mutation for z in matrix.zeilen):
+        breiten["Mutation"] = 15
+    angaben = [(kennung_text(z.kennung, z.revision), z.nummer, z.ebene) for z in matrix.zeilen]
+    frei = BREITE_QUER / mm - sum(b for b in breiten.values() if b is not None) - MINDESTENS_BELEG
+    breiten["Kennung"] = min(
+        kennung_breite(angaben, BREITEN["Kennung"], MATRIX_FETT), BREITEN["Kennung"] + max(frei, 0)
+    )
+    return list(breiten.values())
+
+
 def _zeilen(texte: list[str], art=MATRIX_ZELLE) -> Paragraph:
     return Paragraph("<br/>".join(escape(lesbar(t)) for t in texte if t), art)
 
 
-# [impl->req~MAT-0006~6]
+# [impl->req~MAT-0006~7]
 # [impl->req~MUT-0012~2]
 # [impl->req~MAT-0005~3]
 # [impl->req~EIN-0006~2]
@@ -121,7 +146,8 @@ def schreibe_pdf(
 ) -> Path:
     """Die Matrix als PDF auf A4 quer: erste Seite mit Kopf und Zählung je Ergebnis, dann eine Zeile je Anforderung
     in der Reihenfolge der CSV. Kennung und Revision stehen in einer Spalte; die Spalte Bereich nur mit Legende,
-    die Spalte Kundenkennung nur, wenn eine Anforderung eine trägt."""
+    die Spalte Kundenkennung nur, wenn eine Anforderung eine trägt. Teilanforderungen stehen eingerückt mit ihrer
+    Gliederungsnummer unter der Oberanforderung; die Spalte Teil von hat deshalb nur die CSV."""
     s = matrix.stand
     vorbehalte = list(vorbehalte or [])
     kopf = Kopf(
@@ -150,14 +176,14 @@ def schreibe_pdf(
         p("Anforderungen", H2),
     ]
     # Bereich nur mit Legende, Kundenkennung nur mit Kundenkennungen: leer kosteten sie in der breiten Tabelle nur Platz.
-    weglassen = {"Bereich"} - ({"Bereich"} if matrix.mit_bereich else set())
+    weglassen = {"Teil von"} | (set() if matrix.mit_bereich else {"Bereich"})
     weglassen |= set() if matrix.mit_kundenkennung else {"Kundenkennung"}
     namen = [n for n in ("Kennung", *SPALTEN[2:]) if n not in weglassen]
     zeilen: list[list] = [[Paragraph(KOPF_GETRENNT.get(n, escape(n)), MATRIX_KOPF) for n in namen]]
     for z in matrix.zeilen:
         belege = [_beleg_text(b) for b in z.belege] + ([z.hinweis] if z.hinweis else [])
         zellen = [
-            p(kennung_text(z.kennung, z.revision), MATRIX_FETT),
+            kennung_zelle(kennung_text(z.kennung, z.revision), art=MATRIX_FETT, nummer=z.nummer, ebene=z.ebene),
             p(z.titel, MATRIX_ZELLE),
             p(", ".join(z.methoden), MATRIX_ZELLE),
             _zeilen(belege),
@@ -173,7 +199,7 @@ def schreibe_pdf(
         if matrix.mit_kundenkennung:
             zellen.append(p(", ".join(z.kundenkennungen), MATRIX_ZELLE))
         zeilen.append(zellen)
-    breiten = [BREITEN[n] for n in namen]
+    breiten = _breiten(matrix, namen)
     eng = [("VALIGN", (0, 1), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 2), ("RIGHTPADDING", (0, 0), (-1, -1), 2)]
     inhalt.append(tabelle(zeilen, breiten, eng, breite=BREITE_QUER))
     if matrix.hinweise:

@@ -19,16 +19,16 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 from reportlab.lib.units import mm
-from reportlab.platypus import CondPageBreak, KeepTogether, PageBreak, Paragraph, Spacer, Table
+from reportlab.platypus import CondPageBreak, Indenter, KeepTogether, PageBreak, Paragraph, Spacer, Table
 
-from . import __version__, kennungen, kuerzel
-from .aenderungen import Aenderungen
+from . import __version__, gliederung, kennungen, kuerzel
+from .aenderungen import Aenderungen, Eintrag
 from .klaerungen import ARTEN, AUFTRAG, Freigabeteil, Punkt, satz_der_ersten_seite
 from .gestaltung import Gestaltung
 from .kundendokument import NICHT_AUFGEGRIFFEN, Abdeckung, Zuordnung
-from .matrix import BEGRUENDET, ERFUELLT, METHODEN, NICHT_ERFUELLT, OPTIONAL, Matrix
+from .matrix import BEGRUENDET, ERFUELLT, METHODEN, NICHT_ERFUELLT, OPTIONAL, Matrix, teile_text
 from .satz import (
-    BREITE, H2, H3, KLEIN, OHNE_BEREICH, ZELLE, ZELLE_FETT, Kopf, abweichung, angekreuzt, aussagen, erste_seite,
+    BREITE, H2, H3, KLEIN, OHNE_BEREICH, ZELLE, ZELLE_FETT, Kopf, abweichung, angekreuzt, aussagen, einzug, erste_seite,
     gruppenkopf, kacheln, kennung_text, kennung_zelle, kunden_text, lesbar, logos, mit_symbol, ohne_rand, p, setze,
     soll_ist, spalten, symbol, tabelle, untereinander, unterschriften, urteil, verbindlichkeit_merkmal, wortlaut,
     zeitpunkt,
@@ -108,8 +108,22 @@ def _revision(feld: str, alt: str, neu: str) -> str:
     return f"Rev. {neu or alt}"
 
 
+# [impl->req~TEI-0008~1]
+def zerlegung_text(x: Eintrag) -> str:
+    """„Teile hinzugekommen: FNC-0014; weggefallen: FNC-0012“; ohne geänderte Zerlegung leer."""
+    angaben = [("hinzugekommen", x.teile_neu), ("weggefallen", x.teile_weg)]
+    texte = [f"{wort}: {', '.join(kennungen.kurzname(t) for t in teile)}" for wort, teile in angaben if teile]
+    return f"Teile {'; '.join(texte)}" if texte else ""
+
+
+def _titel_im_vergleich(x: Eintrag) -> Paragraph | list:
+    zerlegung = zerlegung_text(x)
+    return [p(x.titel, ZELLE), p(zerlegung, KLEIN)] if zerlegung else p(x.titel, ZELLE)
+
+
 # [impl->req~ABN-0003~2]
 # [impl->req~ABN-0004~2]
+# [impl->req~TEI-0008~1]
 def _aenderungen(a: Aenderungen) -> list:
     """Neu, geändert (alte und neue Revision), entfallen und „Text geändert, Revision gleich“ je als Tabelle; die
     unveränderten nur als Zahl."""
@@ -120,36 +134,38 @@ def _aenderungen(a: Aenderungen) -> list:
             continue
         teile += [Spacer(1, 4), p(name, H3), Spacer(1, 2)]
         if feld == "text_geaendert":
+            was = "Der Text oder die Zerlegung in Teile" if any(zerlegung_text(x) for x in eintraege) else "Der Text"
             teile.append(p(
-                "Der Text hat sich geändert, die Revision nicht. Das ist bei einer reinen Umformulierung erlaubt – "
+                f"{was} hat sich geändert, die Revision nicht. Das ist bei einer reinen Umformulierung erlaubt – "
                 "bitte prüfen, ob die Bedeutung gleich geblieben ist.",
                 KLEIN,
             ))
         zeilen = [spalten("Kennung", "Revision", "Titel")] + [
             [kennung_zelle(x.kennung.removeprefix("req~"), _kunde_im_vergleich(feld, x)),
              p(_revision(feld, x.revision_alt, x.revision_neu), ZELLE),
-             p(x.titel, ZELLE)]
+             _titel_im_vergleich(x)]
             for x in eintraege
         ]
         teile.append(tabelle(zeilen, [30, 34, None]))
     return teile
 
 
-def _gruppen(
-    gueltig: list[kennungen.Anforderung], bereiche: dict[str, str] | None
-) -> tuple[str, list[tuple[str, str, list[kennungen.Anforderung]]]]:
-    """(Art der Gruppe, [(Name, Kürzel, Anforderungen)]): mit Legende nach Bereich, sonst nach Fähigkeit."""
-    gruppen: dict[str, tuple[str, list[kennungen.Anforderung]]] = {}
-    for a in gueltig:
-        if bereiche is not None:
-            kennung = kennungen.ohne_revision(a.kennungen[0])
-            name = kuerzel.bereich(kennung, bereiche) or OHNE_BEREICH
-            treffer = kuerzel.KURZNAME.fullmatch(kennung.removeprefix("req~"))
-            kurz = treffer.group(1) if treffer and name != OHNE_BEREICH else ""
-        else:
-            name, kurz = a.faehigkeit, ""
-        gruppen.setdefault(name, (kurz, []))[1].append(a)
-    return ("Bereich" if bereiche is not None else "Fähigkeit"), [(n, k, liste) for n, (k, liste) in gruppen.items()]
+# [impl->req~TEI-0007~1]
+def gruppen(
+    anforderungen: list[kennungen.Anforderung], bereiche: dict[str, str] | None
+) -> tuple[str, list[tuple[str, str, list[gliederung.Platz[kennungen.Anforderung]]]]]:
+    """(Art der Gruppe, [(Name, Kürzel, Plätze)]): mit Legende nach Bereich, sonst nach Fähigkeit. Ein Teil steht in
+    der Gruppe seiner Oberanforderung. Die Gliederungsnummern gelten auch in der Nachweismatrix."""
+
+    def name(a: kennungen.Anforderung) -> str:
+        return a.faehigkeit if bereiche is None else kuerzel.bereich(a.kennungen[0], bereiche) or OHNE_BEREICH
+
+    ergebnis = []
+    for n, plaetze in gliederung.anforderungen(anforderungen, name):
+        treffer = kuerzel.KURZNAME.fullmatch(kennungen.kurzname(plaetze[0].eintrag.kennungen[0]))
+        kurz = treffer.group(1) if treffer and bereiche is not None and n != OHNE_BEREICH else ""
+        ergebnis.append((n, kurz, plaetze))
+    return ("Bereich" if bereiche is not None else "Fähigkeit"), ergebnis
 
 
 def _kurz(kennung: str) -> str:
@@ -284,21 +300,29 @@ def _klaerungen(t: Freigabeteil, titel: dict[str, str]) -> list:
     return teile
 
 
-def _anforderung(a: kennungen.Anforderung, bereich: str) -> list:
+# [impl->req~TEI-0007~1]
+def _anforderung(platz: gliederung.Platz[kennungen.Anforderung], bereich: str) -> list:
+    a = platz.eintrag
     t = a.teile
     kennung, revision = a.kennungen[0].rsplit("~", 1)
     # [impl->req~KUN-0005~1]
     kunde = [kunden_text(a.kundenkennungen)] if a.kundenkennungen else []
     merkmale = kunde + ([f"Bereich {bereich}"] if bereich else []) + [verbindlichkeit_merkmal(a.stufe)]
     merkmale += ["intern"] if a.intern else []
+    merkmale += [teile_text(x.kennungen[0] for x in platz.teile)] if platz.teile else []
+    merkmale += [f"Teil von {kennungen.kurzname(a.teil_von)}"] if a.teil_von else []
+    links = einzug(platz.ebene)
     text = wortlaut(
         ohne_markdown(t.aussage),
         t.needs,
         [(ohne_markdown(s.titel), [(w, ohne_markdown(x)) for w, x in s.schritte]) for s in t.szenarien],
+        breite=BREITE - links,
         verbindlichkeit=a.stufe,
     )
-    anfang = [p(f"{kennung_text(kennung, revision)}  {a.titel}", H3), p(" · ".join(merkmale), KLEIN), Spacer(1, 4)]
-    return [CondPageBreak(35 * mm), KeepTogether(anfang + text[:1]), *text[1:], Spacer(1, 10)]
+    nummer = f"{platz.nummer}  " if platz.nummer else ""
+    anfang = [p(f"{nummer}{kennung_text(kennung, revision)}  {a.titel}", H3), p(" · ".join(merkmale), KLEIN), Spacer(1, 4)]
+    teile = [CondPageBreak(35 * mm), KeepTogether(anfang + text[:1]), *text[1:], Spacer(1, 10)]
+    return [Indenter(left=links), *teile, Indenter(left=-links)] if links else teile
 
 
 # [impl->req~ABN-0001~2]
@@ -332,7 +356,7 @@ def schreibe_freigabe(
         "Freigabe des Anforderungsstands", projekt, stand, baseline, stand.entwurf,
         stand_fertig="Anforderungsstand zur Freigabe", stand_entwurf="ENTWURF – nicht freigabefähig",
     )
-    art, gruppen = _gruppen(gueltig, bereiche)
+    art, gruppen_ = gruppen(gueltig, bereiche)
 
     inhalt: list = [*erste_seite(kopf, bool(logos(gestaltung)))]
     if stand.entwurf:
@@ -352,7 +376,7 @@ def schreibe_freigabe(
         p(f"Anforderungen je {art}", H2),
         tabelle(
             [spalten(art, "Anforderungen")]
-            + [[p(f"{k}  {n}" if k else n, ZELLE), p(len(liste), ZELLE)] for n, k, liste in gruppen]
+            + [[p(f"{k}  {n}" if k else n, ZELLE), p(len(liste), ZELLE)] for n, k, liste in gruppen_]
             + [[p("Gesamt", ZELLE_FETT), p(len(gueltig), ZELLE_FETT)]],
             [None, 30],
         ),
@@ -370,7 +394,7 @@ def schreibe_freigabe(
 
     inhalt.append(PageBreak())
     erste = True
-    for name, kurz, liste in gruppen:
+    for name, kurz, liste in gruppen_:
         titel = (f"<font color='#57606a'>{escape(kurz)}</font>&nbsp;&nbsp;" if kurz else "") + escape(lesbar(name))
         zellen, stil_ = gruppenkopf(titel, f"{len(liste)} Anforderung{'' if len(liste) == 1 else 'en'}", 2, 0, 0)
         balken = Table([zellen], colWidths=[BREITE - 45 * mm, 45 * mm])
@@ -379,8 +403,8 @@ def schreibe_freigabe(
                                   ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)))
         inhalt += [CondPageBreak(60 * mm), *([] if erste else [Spacer(1, 4 * mm)]), balken, Spacer(1, 4 * mm)]
         erste = False
-        for a in liste:
-            inhalt += _anforderung(a, name if bereiche is not None and name != OHNE_BEREICH else "")
+        for platz in liste:
+            inhalt += _anforderung(platz, kuerzel.bereich(platz.eintrag.kennungen[0], bereiche) if bereiche is not None else "")
 
     inhalt += [
         PageBreak(),
