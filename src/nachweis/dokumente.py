@@ -9,17 +9,19 @@ Projekt, Parteien, Soll, Ist und Zeitpunkt; Fußzeile mit Stand und Seite, bei e
 - **Abnahmeprotokoll:** Urteil und Zählung aus der Matrix desselben Laufs, offene Punkte, begründete Abweichungen,
   Felder für weitere Mängel, die Abnahmeerklärung zum Ankreuzen und die Unterschriften beider Seiten.
 - **Offene Klärungen:** die offenen Punkte der Klärungsliste je Zuständigem, zum Verschicken.
+- **Änderungsprotokoll:** die Historie jeder Anforderung aus Git, für das Team und nicht für den Auftraggeber.
 """
 
 from __future__ import annotations
 
+import textwrap
 from dataclasses import dataclass
 from pathlib import Path
 
 from reportlab.lib.units import mm
 from reportlab.platypus import CondPageBreak, Indenter, KeepTogether, PageBreak, Paragraph, Spacer, Table
 
-from . import __version__, gliederung, kennungen, kuerzel
+from . import __version__, gliederung, historie, kennungen, kuerzel
 from .aenderungen import Aenderungen, Eintrag, inhalt
 from .fassungen import Fassung, fassung, gegenueber, ohne_markdown
 from .klaerungen import ARTEN, AUFTRAG, Freigabeteil, Punkt, satz_der_ersten_seite
@@ -27,10 +29,10 @@ from .gestaltung import Gestaltung
 from .kundendokument import NICHT_AUFGEGRIFFEN, Abdeckung, Zuordnung
 from .matrix import BEGRUENDET, ERFUELLT, METHODEN, NICHT_ERFUELLT, OPTIONAL, Matrix, teile_text
 from .satz import (
-    BREITE, EINZUG, ENTFERNT, ETIKETT, H2, H3, KLEIN, NEU, OHNE_BEREICH, TEXT, TEXT_FETT, ZELLE, ZELLE_FETT, Kopf,
-    abweichung, angekreuzt, aussagen, einzug, erste_seite, gruppenkopf, gruppentitel, kacheln, kennung_text,
-    kennung_zelle, kunden_text, logos, markup, mit_symbol, ohne_rand, p, setze, soll_ist, spalten, symbol, tabelle,
-    untereinander, unterschriften, urteil, verbindlichkeit_merkmal, wortlaut_in_worten, zeitpunkt,
+    BREITE, EINZUG, ENTFERNT, ETIKETT, GRUEN, H2, H3, HINTERGRUND, KLEIN, NEU, OHNE_BEREICH, TEXT, TEXT_FETT, ZELLE,
+    ZELLE_FETT, Kopf, absaetze, abweichung, angekreuzt, aussagen, datum, einzug, erste_seite, gruppenkopf, gruppentitel,
+    kacheln, kennung_text, kennung_zelle, kunden_text, logos, markup, mit_symbol, ohne_rand, p, setze, soll_ist, spalten,
+    symbol, tabelle, untereinander, unterschriften, urteil, verbindlichkeit_merkmal, wortlaut_in_worten, zeitpunkt,
 )
 from .stand import Stand, entwurfsgrund
 
@@ -385,6 +387,16 @@ def _anforderung(platz: gliederung.Platz[kennungen.Anforderung], bereich: str) -
     return [Indenter(left=links), *teile, Indenter(left=-links)] if links else teile
 
 
+def _gruppenbalken(kurz: str, name: str, anzahl: int) -> Table:
+    """Überschrift einer Gruppe von Anforderungen über die ganze Breite, rechts ihre Zahl."""
+    zellen, stil_ = gruppenkopf(gruppentitel(kurz, name), kennungen.anzahl_text(anzahl), 2, 0, 0)
+    balken = Table([zellen], colWidths=[BREITE - 45 * mm, 45 * mm])
+    balken.setStyle(ohne_rand(*[s for s in stil_ if s[0] != "SPAN" and s[0] != "NOSPLIT"],
+                              ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+                              ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)))
+    return balken
+
+
 # [impl->req~ABN-0001~2]
 # [impl->req~ABN-0007~1]
 # [impl->req~ABN-0009~3]
@@ -455,12 +467,8 @@ def schreibe_freigabe(
     inhalt.append(PageBreak())
     erste = True
     for name, kurz, liste in gruppen_:
-        zellen, stil_ = gruppenkopf(gruppentitel(kurz, name), f"{len(liste)} Anforderung{'' if len(liste) == 1 else 'en'}", 2, 0, 0)
-        balken = Table([zellen], colWidths=[BREITE - 45 * mm, 45 * mm])
-        balken.setStyle(ohne_rand(*[s for s in stil_ if s[0] != "SPAN" and s[0] != "NOSPLIT"],
-                                  ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4),
-                                  ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)))
-        inhalt += [CondPageBreak(60 * mm), *([] if erste else [Spacer(1, 4 * mm)]), balken, Spacer(1, 4 * mm)]
+        inhalt += [CondPageBreak(60 * mm), *([] if erste else [Spacer(1, 4 * mm)]), _gruppenbalken(kurz, name, len(liste)),
+                   Spacer(1, 4 * mm)]
         erste = False
         for platz in liste:
             inhalt += _anforderung(platz, kuerzel.bereich(platz.eintrag.kennungen[0], bereiche) if bereiche is not None else "")
@@ -685,5 +693,144 @@ def schreibe_klaerungen(
                    for x in punkte],
                 [18, None, 52, 34],
             )]
+    setze(datei, kopf, gestaltung, inhalt)
+    return datei
+
+
+# ---------------------------------------------------------------- Änderungsprotokoll
+
+HISTORIE_ART = "Änderungsprotokoll"
+INTERN = "Interne Unterlage – nicht für den Auftraggeber bestimmt"
+HISTORIE_ERKLAERUNG = (
+    "Quelle ist die Git-Historie: je Anforderung ein Eintrag für jeden übernommenen Pull Request oder direkten Commit, der "
+    "sie geändert hat, älteste zuerst. Das Datum sagt, wann die Änderung ankam."
+)
+HISTORIE_ZEICHEN = f"{ENTFERNT[0]}Entferntes ist durchgestrichen{ENTFERNT[1]}, {NEU[0]}Neues unterstrichen{NEU[1]}."
+WARUM_HOECHSTENS = 400  # Zeichen; der ganze Absatz steht im Änderungsvorschlag
+
+
+def _gruppen_der_historie(
+    h: historie.Historie, bereiche: dict[str, str] | None
+) -> list[tuple[str, str, list[historie.Verlauf]]]:
+    """[(Name, Kürzel, Anforderungen nach Kennung)]: mit Legende nach Bereich, sonst nach Fähigkeit."""
+    ergebnis: dict[str, tuple[str, list[historie.Verlauf]]] = {}
+    for v in h.verlaeufe:
+        name = v.letzte.faehigkeit if bereiche is None else kuerzel.bereich(v.kennung, bereiche)
+        treffer = kuerzel.KURZNAME.fullmatch(kennungen.kurzname(v.kennung)) if name and bereiche is not None else None
+        ergebnis.setdefault(name or OHNE_BEREICH, (treffer.group(1) if treffer else "", []))[1].append(v)
+    folge = sorted(ergebnis, key=lambda n: (n == OHNE_BEREICH, "" if bereiche is not None else n))
+    return [(n, *ergebnis[n]) for n in folge]
+
+
+# [impl->req~HIS-0007~1]
+def _uebersicht_der_historie(gruppen_: list[tuple[str, str, list[historie.Verlauf]]]) -> Table:
+    """Je Anforderung aktuelle Revision oder „entfallen“, Zahl der Einträge (ohne Freigaben) und letzte Änderung."""
+    zeilen: list[list] = [spalten("Kennung", "Titel", "Aktuell", "Einträge", "Letzte Änderung")]
+    stil_: list = []
+    for name, kurz, liste in gruppen_:
+        zellen, weiterer = gruppenkopf(gruppentitel(kurz, name), kennungen.anzahl_text(len(liste)), 5, len(zeilen), 2, klein=True)
+        zeilen.append(zellen)
+        stil_ += weiterer
+        for v in liste:
+            zeilen.append([
+                p(kennungen.kurzname(v.kennung), ZELLE_FETT), p(v.letzte.titel, ZELLE), p(v.zustand, ZELLE),
+                p(len(v.eintraege), ZELLE), p(datum(v.eintraege[-1].uebernahme.datum[:10]), ZELLE),
+            ])
+    return tabelle(zeilen, [30, None, 24, 18, 30], stil_)
+
+
+def _wer_und_wo(u: historie.Uebernahme) -> str:
+    angaben = [", ".join(u.autoren), f"übernommen von {u.uebernommen}" if u.uebernommen else "", f"Commit {u.commit[:12]}",
+               (f"#{u.pr}" + (f" ({u.zweig})" if u.zweig else "")) if u.pr else ""]
+    return " · ".join(a for a in angaben if a)
+
+
+# [impl->req~HIS-0004~1]
+def _warum(e: historie.Eintrag) -> list[Paragraph]:
+    if not e.vorschlaege:
+        return [p(historie.OHNE_VORSCHLAG, KLEIN)]
+    teile = []
+    for v in e.vorschlaege:
+        text = textwrap.shorten(v.warum, WARUM_HOECHSTENS, placeholder=" …")
+        teile.append(Paragraph(f"<b>Vorschlag {markup(v.name)}</b> ({datum(v.datum)})" + (f": {markup(text)}" if text else ""), TEXT))
+    return teile
+
+
+# [impl->req~HIS-0007~1]
+def _eintrag_der_historie(e: historie.Eintrag) -> list:
+    """Kopfzeile mit Datum und Art, darunter wer, warum, die geänderten Feldzeilen und der Unterschied. Beim ersten und
+    beim letzten Auftreten steht statt des Unterschieds der Wortlaut."""
+    anfang = [p(f"{datum(e.uebernahme.datum[:10])}  {e.art_text}", TEXT_FETT), p(_wer_und_wo(e.uebernahme), KLEIN), *_warum(e)]
+    rest = [p(f"{name}: {davor} → {danach}") for name, davor, danach in e.felder]
+    for name, text in e.unterschied:
+        # Entferntes und sein Ersatz stünden sonst ohne Abstand nebeneinander.
+        erster, *weitere = absaetze(text.replace(ENTFERNT[1] + NEU[0], f"{ENTFERNT[1]} {NEU[0]}")) or [""]
+        umbruch = "<br/>" if name.startswith("Szenario") else " "
+        rest += [Paragraph(f"<b>{markup(name)}:</b>{umbruch}{erster}", TEXT), *(Paragraph(a, TEXT) for a in weitere)]
+    rest += [p(x, KLEIN) for x in e.hinweise]
+    if not e.beide:
+        f = fassung(e.nachher or e.vorher)
+        rest += wortlaut_in_worten(f.aussage, f.nachweis, f.szenarien, BREITE - EINZUG, f.wort)
+    rest = [x for teil in rest for x in (Spacer(1, 2.5), teil)]
+    return [KeepTogether(anfang + rest[:2]), *rest[2:]]
+
+
+# [impl->req~HIS-0005~1]
+# [impl->req~HIS-0007~1]
+def _freigabe_der_historie(f: historie.Freigabezeile) -> Table:
+    t = Table([[symbol(ERFUELLT, 3 * mm), p(f.text, ZELLE_FETT)]], colWidths=[7 * mm, BREITE - EINZUG - 7 * mm], hAlign="LEFT")
+    t.setStyle(ohne_rand(
+        ("BACKGROUND", (0, 0), (-1, -1), HINTERGRUND["haken"]), ("LINEBEFORE", (0, 0), (0, -1), 2.5, GRUEN),
+        ("LEFTPADDING", (0, 0), (0, -1), 6), ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+    ))
+    return t
+
+
+def _verlauf(v: historie.Verlauf) -> list:
+    anzahl = "1 Eintrag" if len(v.eintraege) == 1 else f"{len(v.eintraege)} Einträge"
+    teile: list = [
+        CondPageBreak(45 * mm), p(f"{kennungen.kurzname(v.kennung)}  {v.letzte.titel}", H3),
+        p(f"{'aktuell ' if v.aktuell else ''}{v.zustand} · {anzahl}", KLEIN), Indenter(left=EINZUG),
+    ]
+    for e in v.ereignisse:
+        teile += [Spacer(1, 7), *(_eintrag_der_historie(e) if isinstance(e, historie.Eintrag) else [_freigabe_der_historie(e)])]
+    return [*teile, Indenter(left=-EINZUG), Spacer(1, 16)]
+
+
+# [impl->req~HIS-0007~1]
+# [impl->req~ABN-0012~1]
+def schreibe_historie(
+    h: historie.Historie, projekt: Projekt, datei: Path, gestaltung: Gestaltung = Gestaltung(),
+    bereiche: dict[str, str] | None = None,
+) -> Path:
+    """Das Änderungsprotokoll als PDF: Übersicht, dann je Anforderung ihre Einträge und Freigaben, älteste zuerst."""
+    kopf = _kopf(
+        HISTORIE_ART, projekt, h.stand, h.stand.baseline, h.stand.entwurf,
+        stand_fertig="intern – nicht für den Auftraggeber", stand_entwurf="ENTWURF · intern – nicht für den Auftraggeber",
+    )
+    inhalt: list = [*erste_seite(kopf, bool(logos(gestaltung)), INTERN)]
+    if h.stand.entwurf:
+        inhalt += [Spacer(1, 7 * mm), aussagen([(
+            NICHT_ERFUELLT, "Entwurf", f"{entwurfsgrund(h.stand)} Nicht committete Änderungen fehlen in diesem Protokoll.",
+        )])]
+    inhalt += [
+        Spacer(1, 7 * mm),
+        soll_ist(
+            kopf, etiketten=("ZWEIG ODER STAND", "BIS COMMIT", "ERSTELLT AM"), soll=h.zweig or "kein Zweig ausgecheckt",
+            erklaerungen=("dessen erste Elternkette dieses Protokoll zeigt", "jüngster berücksichtigter Stand"),
+        ),
+        Spacer(1, 6 * mm),
+        p(f"Auswahl: {', '.join(h.auswahl) or 'alle Anforderungen, auch entfallene'}.", TEXT_FETT),
+        Spacer(1, 2), p(HISTORIE_ERKLAERUNG), *(p(f"Hinweis: {x}") for x in h.hinweise),
+    ]
+    if not h.verlaeufe:
+        setze(datei, kopf, gestaltung, [*inhalt, Spacer(1, 4), p("Bis zu diesem Stand gab es keine Anforderung.")])
+        return datei
+    gruppen_ = _gruppen_der_historie(h, bereiche)
+    inhalt += [p("Übersicht", H2), _uebersicht_der_historie(gruppen_), PageBreak(), p(HISTORIE_ZEICHEN, KLEIN), Spacer(1, 4 * mm)]
+    for name, kurz, liste in gruppen_:
+        inhalt += [CondPageBreak(60 * mm), _gruppenbalken(kurz, name, len(liste)), Spacer(1, 4 * mm)]
+        for v in liste:
+            inhalt += _verlauf(v)
     setze(datei, kopf, gestaltung, inhalt)
     return datei

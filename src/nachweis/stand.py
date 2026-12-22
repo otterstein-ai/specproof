@@ -7,7 +7,7 @@ import datetime as dt
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Iterable
 
 GitLauf = Callable[[list[str]], subprocess.CompletedProcess[str]]
 KEINE_BASELINE = "keine Baseline"
@@ -28,11 +28,35 @@ class Stand:
 def git_lauf(wurzel: Path) -> GitLauf:
     def lauf(args: list[str]) -> subprocess.CompletedProcess[str]:
         try:
-            return subprocess.run(["git", *args], cwd=wurzel, capture_output=True, text=True, encoding="utf-8")
+            return subprocess.run(
+                ["git", *args], cwd=wurzel, capture_output=True, text=True, encoding="utf-8", errors="replace"
+            )
         except FileNotFoundError:
             return subprocess.CompletedProcess(["git", *args], 127, "", "git ist nicht installiert")
 
     return lauf
+
+
+def lies_objekte(wurzel: Path, kennungen: Iterable[str]) -> dict[str, str]:
+    """Inhalt vieler Dateien nach ihrer Objektkennung, in einem einzigen Git-Prozess. Was es nicht gibt, fehlt."""
+    gesucht = list(dict.fromkeys(kennungen))
+    if not gesucht:
+        return {}
+    eingabe = "".join(f"{k}\n" for k in gesucht).encode("ascii")
+    roh = subprocess.run(["git", "cat-file", "--batch"], cwd=wurzel, input=eingabe, capture_output=True).stdout
+    ergebnis: dict[str, str] = {}
+    stelle = 0
+    for kennung in gesucht:
+        ende = roh.find(b"\n", stelle)
+        kopf = roh[stelle:ende].split()  # „<Objekt> blob <Länge>“ oder „<Objekt> missing“
+        stelle = ende + 1
+        if len(kopf) != 3:
+            continue
+        laenge = int(kopf[2])
+        if kopf[1] == b"blob":
+            ergebnis[kennung] = roh[stelle:stelle + laenge].decode("utf-8", "replace")
+        stelle += laenge + 1
+    return ergebnis
 
 
 def _pfad(zeile: str) -> str:
@@ -59,13 +83,13 @@ def ermittle(git: GitLauf, baseline: str | None = None, jetzt: dt.datetime | Non
         baseline = tag.stdout.strip() if tag.returncode == 0 and tag.stdout.strip() else KEINE_BASELINE
     zeitpunkt = (jetzt or dt.datetime.now().astimezone()).isoformat(timespec="seconds")
     return Stand(
-        baseline=baseline, commit=commit, zeitpunkt=zeitpunkt, entwurf=entwurf, aenderungen=aenderungen, tags=_tags(git)
+        baseline=baseline, commit=commit, zeitpunkt=zeitpunkt, entwurf=entwurf, aenderungen=aenderungen, tags=tags_am(git)
     )
 
 
-def _tags(git: GitLauf) -> tuple[str, ...]:
+def tags_am(git: GitLauf, commit: str = "HEAD") -> tuple[str, ...]:
     """Tags am geprüften Commit, etwa `v1.0.0`; Baselines zählen nicht, sie benennen das Soll."""
-    lauf = git(["tag", "--points-at", "HEAD"])
+    lauf = git(["tag", "--points-at", commit])
     if lauf.returncode != 0:
         return ()
     return tuple(sorted(t.strip() for t in lauf.stdout.splitlines() if t.strip() and not t.strip().startswith(BASELINE_PRAEFIX)))

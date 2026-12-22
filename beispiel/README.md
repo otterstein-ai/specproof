@@ -82,6 +82,7 @@ jüngste Inspektion dieselbe Version nennen. Wie das im Einzelnen geht: Konventi
 | `python -m nachweis klaerungen` | offene Punkte je Zuständigem als PDF zum Verschicken | oben unter „Klärungsliste“ |
 | `python -m nachweis sichte ausgabe/pruefzeugnis.json` | ein Prüfzeugnis prüfen: Format, Prüfsumme und Angaben | Schritt 4, oben unter „Bestandteil“ |
 | `python -m nachweis mutation` | das Ergebnis eines Mutationslaufs als Vermerk ablegen | Schritt 6 |
+| `python -m nachweis historie SAF-0001` | zeigen, wer eine Anforderung wann und warum geändert hat; ohne Kennung alle | Schritt 7 |
 | `python -m nachweis kennung SEC` | die nächste freie Kennung eines Bereichs nennen, hier `req~SEC-0002~1` | vor jeder neuen Anforderung |
 | `python -m nachweis init` | die Grundausstattung in einem neuen Projekt anlegen | kein Schritt: Das Beispiel ist schon eingerichtet |
 | `python -m nachweis oft help` | OpenFastTrace in der festgelegten Version direkt aufrufen | kein Schritt: `pruefen` übernimmt das |
@@ -201,6 +202,18 @@ Ergebnis: Die Spalte Mutation der Nachweismatrix nennt bei `req~SAF-0001` „1 v
 Lauf vom …)“ und bei den anderen Anforderungen mit Code entsprechend. mutmut sagt nicht, welcher Test einen Mutanten erkannt hat – daher „gesamte Testsuite“. Ein
 überlebender Mutant stünde dort als Hinweis; das Ergebnis der Anforderung ändert er nicht.
 
+**7. Historie.** Wer hat eine Anforderung wann geändert, was und warum? Das liest das Werkzeug aus Git:
+
+```bash
+python -m nachweis historie SAF-0001
+```
+
+Ergebnis: `SAF-0001` hat einen Eintrag, „neu, Revision 1“ aus Schritt 1 mit Datum, Commit und Autor, und darunter
+„freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1“. „Ohne Änderungsvorschlag“ steht dabei,
+weil das Beispiel seine Anforderungen fertig mitbringt; im echten Projekt steht dort der Vorschlag mit seiner Begründung.
+Dasselbe liegt als `ausgabe/aenderungsprotokoll.pdf` und `ausgabe/aenderungsprotokoll.csv` bereit – für das Team, nicht
+für den Auftraggeber. Ohne Kennung kommen alle Anforderungen.
+
 ## Ausprobieren
 
 Jeder Versuch beginnt mit dem Stand aus Schritt 4 und endet mit `python -m pytest
@@ -215,6 +228,8 @@ Jeder Versuch beginnt mit dem Stand aus Schritt 4 und endet mit `python -m pytes
 | Eine Funktion mit `# [impl->req~USE-0001~1]` ergänzen, ohne Test | `req~USE-0001` ist „nicht geprüft“: Umgesetzt braucht auch eine `MAY`-Anforderung einen bestandenen Test |
 | In der Spezifikation die Grenze auf 30 °C ändern und die Kennung auf `req~SAF-0001~2` erhöhen | Die Verweise auf `~1` sind veraltet, bis Code und Tests nachgezogen sind; `python -m nachweis freigabe --baseline baseline/1.1` nennt die Änderung Rev. 1 → Rev. 2 mit „kein Grund angegeben“ und zeigt die bisherige Fassung über der neuen |
 | Dazu unter `Verbindlichkeit: MUST` eine Leerzeile, die Zeile `Änderungsgrund: Das Gerät hängt jetzt in der Sonne, 28 °C sind dort normal.` und wieder eine Leerzeile einfügen | Das Freigabedokument nennt den Grund bei `req~SAF-0001`, und der Hinweis der Prüfung ist weg |
+| Diese Änderung einchecken und `python -m nachweis historie SAF-0001` aufrufen | Die Historie hat einen zweiten Eintrag „Revision 1 → 2“; „28 °C“ steht darin als entfernt, „30 °C“ als neu |
+| In der Spezifikation `req~USE-0001~1` in `req~USE-0009~1` umbenennen (nur zum Ausprobieren: Eine Kennung ändert sich sonst nie) und einchecken; dann eine Datei `umstellung.csv` mit den Zeilen `alt;neu` und `req~USE-0001;req~USE-0009` anlegen und in `nachweis.toml` `umstellungen = ["umstellung.csv"]` setzen | `python -m nachweis historie USE-0009` führt die Historie fort: „Kennung umgestellt: req~USE-0001 → req~USE-0009“. Ohne die Datei stünde `USE-0001` als entfallen und `USE-0009` als neu da |
 | In `statusleuchte` die Farbe `rot` durch `gelb` ersetzen | `req~USE-0004` ist „nicht erfüllt“ und mit ihr die Oberanforderung `req~USE-0002`; der andere Teil bleibt „erfüllt“ |
 | Bei der Statusleuchte die Kennung auf `req~USE-0002~2` erhöhen, die Teile nicht anpassen | Die Prüfung meldet beide Teile, bis jemand sie angesehen und ihre Zeile `Teil von:` angepasst hat |
 | In `sende` die Abfrage der Kopplung entfernen, also immer `list(messwerte)` zurückgeben | Der Negativtest schlägt an, `req~SEC-0001` ist „nicht erfüllt“ |

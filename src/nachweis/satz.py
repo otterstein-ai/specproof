@@ -578,9 +578,10 @@ def soll_ist(
     breite: float = BREITE,
     etiketten: tuple[str, str, str] = ("SOLL", "IST", "GEPRÜFT AM"),
     erklaerungen: tuple[str, str] = (ERKLAERUNG_BASELINE, ERKLAERUNG_COMMIT),
+    soll: str = "",
 ) -> Table:
-    """Eine Zeile mit Soll (Baseline), Ist (Tags und Commit) und Zeitpunkt samt Version des Werkzeugs."""
-    soll = "keine Baseline" if kopf.baseline == KEINE_BASELINE else f"Baseline {kopf.baseline}"
+    """Eine Zeile mit Soll (Baseline, sonst ``soll``), Ist (Tags und Commit) und Zeitpunkt samt Version des Werkzeugs."""
+    soll = soll or ("keine Baseline" if kopf.baseline == KEINE_BASELINE else f"Baseline {kopf.baseline}")
     zusatz = "" if kopf.tags else f"; {kopf.ohne_tag}"
     am, zone = zeitpunkt(kopf.zeitpunkt)
     unter_am = " · ".join(x for x in (f"Zeitzone {zone}" if zone else "", f"erzeugt mit {kopf.erzeugt_mit}") if x)

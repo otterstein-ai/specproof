@@ -51,6 +51,13 @@ nicht_uebernommen = "kunde/nicht-uebernommen.csv"
 datei = "docs/klaerungen.md"
 beteiligte = ["Muster GmbH", "Beispiel Entwicklung"]
 
+# Historie: python -m nachweis historie SAF-0001 zeigt, wer die Anforderung wann und warum geändert hat
+# (docs/konventionen.md Abschnitt 16).
+[historie]
+# CSV-Dateien mit den Spalten alt und neu, wenn ein Projekt seine Kennungen einmal umgestellt hat. Hier leer: Das
+# Beispiel hat seine Kennungen von Anfang an; beispiel/README.md zeigt es unter „Ausprobieren“.
+umstellungen = []
+
 # Bereichskürzel: Jede Anforderung heißt <KÜRZEL>-<NNNN>, etwa req~SEC-0001~1 (docs/konventionen.md Abschnitt 2).
 # Die nächste freie Kennung nennt: python -m nachweis kennung SEC
 # Bereiche frei wählbar; ohne diesen Abschnitt gelten Kurznamen ohne Kürzel wie req~alarm~1.

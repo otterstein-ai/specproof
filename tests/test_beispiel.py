@@ -181,6 +181,41 @@ def test_beispiel_bis_zur_abnahme(tmp_path):
     assert teil.index("K-001") < teil.index("Mit dieser Freigabe bestätigte Annahmen") < teil.index("K-002")
     assert "K-003 Frage Welche Knopfzelle ist vorgesehen? geklärt CR2032, laut Mail vom 01.12.2026" in teil
 
+    # 7. Historie (die Nummern folgen der Anleitung; Schritt 6 spielt test_beispiel_mutationslauf durch)
+    historie = _befehl(projekt, "python -m nachweis historie SAF-0001")
+    assert historie.returncode == 0, historie.stdout + historie.stderr
+    freigabezeile = "freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1"
+    assert freigabezeile in historie.stdout and freigabezeile in " ".join(ANLEITUNG.split())
+    assert "neu, Revision 1" in historie.stdout and freigegeben in historie.stdout and "SAF-0002" not in historie.stdout
+    assert all((ausgabe / f"aenderungsprotokoll.{endung}").is_file() for endung in ("pdf", "csv"))
+    _probiere_historie(repo, projekt)
+
+
+def _probiere_historie(repo: GitRepo, projekt: Path) -> None:
+    """Die beiden Versuche zur Historie aus „Ausprobieren“."""
+    spezifikation = projekt / "openspec/specs/temperaturlogger/spec.md"
+    text = spezifikation.read_text(encoding="utf-8")
+    assert "28 °C" in text
+    text = text.replace("28 °C", "30 °C").replace("req~SAF-0001~1", "req~SAF-0001~2")
+    spezifikation.write_text(text, encoding="utf-8", newline="\n")
+    repo.commit("Grenze")
+    historie = _befehl(projekt, "python -m nachweis historie SAF-0001").stdout
+    assert "Revision 1 → 2" in historie and "[-28 °C-]{+30 °C+}" in historie
+
+    spezifikation.write_text(text.replace("req~USE-0001~1", "req~USE-0009~1"), encoding="utf-8", newline="\n")
+    repo.commit("Umstellung")
+    assert "(entfallen)" in _befehl(projekt, "python -m nachweis historie").stdout
+    assert "`alt;neu` und `req~USE-0001;req~USE-0009`" in ANLEITUNG
+    (projekt / "umstellung.csv").write_text("alt;neu\nreq~USE-0001;req~USE-0009\n", encoding="utf-8")
+    einstellungen = projekt / "nachweis.toml"
+    neu = 'umstellungen = ["umstellung.csv"]'
+    assert f"`{neu}`" in ANLEITUNG
+    einstellungen.write_text(
+        einstellungen.read_text(encoding="utf-8").replace("umstellungen = []", neu), encoding="utf-8", newline="\n"
+    )
+    fortgefuehrt = _befehl(projekt, "python -m nachweis historie USE-0009").stdout
+    assert "Kennung umgestellt: req~USE-0001 → req~USE-0009" in fortgefuehrt
+
 
 # [itest~test_beispiel_mutationslauf~1->req~EIN-0007~7]
 def test_beispiel_mutationslauf(tmp_path):

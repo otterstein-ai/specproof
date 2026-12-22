@@ -16,15 +16,18 @@ class StandFehler(ValueError):
     """Ein Git-Stand ist nicht vorhanden oder nicht lesbar."""
 
 
+def ordner_aus(konfig: str) -> str:
+    """Ordner der Spezifikationen nach dem Text einer ``nachweis.toml``; ohne lesbare Angabe die Vorgabe."""
+    try:
+        return str(tomllib.loads(konfig).get("trace", {}).get("spezifikationen", SPEZIFIKATIONEN))
+    except (tomllib.TOMLDecodeError, AttributeError):
+        return SPEZIFIKATIONEN
+
+
 def _spezifikationen(git: GitLauf, stand: str) -> str:
     # Der Ordner kommt aus der nachweis.toml DIESES Stands, damit ein Umzug nicht alles als „entfallen“ zeigt.
     konfig = git(["show", f"{stand}:{KONFIGDATEI}"])
-    if konfig.returncode != 0:
-        return SPEZIFIKATIONEN
-    try:
-        return str(tomllib.loads(konfig.stdout).get("trace", {}).get("spezifikationen", SPEZIFIKATIONEN))
-    except tomllib.TOMLDecodeError:
-        return SPEZIFIKATIONEN
+    return ordner_aus(konfig.stdout) if konfig.returncode == 0 else SPEZIFIKATIONEN
 
 
 # [impl->req~ABN-0003~2]

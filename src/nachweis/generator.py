@@ -1,5 +1,6 @@
 """Erzeugt die Dokumente eines Projekts: Nachweismatrix, Abnahmeprotokoll und Prüfzeugnis aus einem Lauf und das
-Freigabedokument – alle als PDF (ADR 0004), dazu ``nachweismatrix.csv`` und ``pruefzeugnis.json`` für Werkzeuge."""
+Freigabedokument – alle als PDF (ADR 0004), dazu ``nachweismatrix.csv`` und ``pruefzeugnis.json`` für Werkzeuge.
+Das Änderungsprotokoll entsteht aus Git."""
 
 from __future__ import annotations
 
@@ -9,8 +10,8 @@ from pathlib import Path
 from typing import Callable
 
 from . import (
-    __version__, aenderungen, ausgabe, dokumente, freigaben, gestaltung, junit, kennungen, klaerungen, kuerzel, kundendokument,
-    manuell, matrix, mutation, oft, pdf, pruefung, pruefzeugnis, staende, stand,
+    __version__, aenderungen, ausgabe, dokumente, freigaben, gestaltung, historie, junit, kennungen, klaerungen, kuerzel,
+    kundendokument, manuell, matrix, mutation, oft, pdf, pruefung, pruefzeugnis, staende, stand,
 )
 
 
@@ -419,3 +420,30 @@ def offene_klaerungen(
         anzahl = "1 offene Klärung" if len(offen) == 1 else f"{len(offen)} offene Klärungen"
         melde(f"{anzahl} im Abnahmeprotokoll, ohne Einfluss auf das Urteil: " + ", ".join(x.nr for x in offen))
     return offen
+
+
+# ---------------------------------------------------------------- Historie
+
+HISTORIE_PDF, HISTORIE_CSV = "aenderungsprotokoll.pdf", "aenderungsprotokoll.csv"
+
+
+# [impl->req~HIS-0006~1]
+def schreibe_historie(
+    wurzel: Path,
+    git: stand.GitLauf,
+    ordner: Path,
+    auswahl: list[str],
+    bis: str = historie.VORGABE,
+    melde: Callable[[str], None] = lambda _: None,
+) -> tuple[historie.Historie, list[str], tuple[Path, ...]]:
+    """(Historie, unbekannte Kennungen, Dateien): Kam eine genannte Kennung in keinem Stand vor, entsteht keine Datei."""
+    konfig = pruefung.lies_konfiguration(wurzel)
+    alle = historie.erstelle(wurzel, git, konfig.historie, wurzel / konfig.freigaben, bis)
+    h, unbekannt = historie.waehle(alle, auswahl)
+    if unbekannt:
+        return h, unbekannt, ()
+    bereiche = konfig.legende.bereiche if konfig.legende is not None else None
+    dateien = ordner / HISTORIE_PDF, ordner / HISTORIE_CSV
+    dokumente.schreibe_historie(h, konfig.projekt, dateien[0], gestaltung_der_dokumente(wurzel, konfig, melde), bereiche)
+    ausgabe.schreibe_historie_csv(h, dateien[1])
+    return h, [], dateien

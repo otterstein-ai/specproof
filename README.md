@@ -62,6 +62,9 @@ fest.*
   Änderungen seit der letzten. Zu jeder geänderten Anforderung stehen dort der Grund (`Änderungsgrund:`) und die
   bisherige über der neuen Fassung, Entferntes durchgestrichen und Neues unterstrichen; Textänderungen ohne erhöhte
   Revision stehen gesondert.
+- **Historie je Anforderung:** `python -m nachweis historie SAF-0001` zeigt, wer eine Anforderung wann geändert hat, was
+  genau und aus welchem Vorschlag, und in welcher Baseline sie freigegeben ist – aus der Git-Historie, ohne dass jemand
+  etwas pflegt. PDF und CSV sind interne Unterlagen; umgestellte Kennungen führt die Historie unter der neuen fort.
 - **Abnahmeprotokoll** mit offenen Punkten, begründeten Abweichungen, Mängelliste, Abnahmeerklärung und
   Unterschriftsfeldern.
 - **Prüfzeugnis** eines Stands als PDF für Menschen und als Bericht mit Prüfsumme für Werkzeuge und
@@ -113,7 +116,7 @@ ein vorhandenes OpenFastTrace-Programm. Alle PDF setzt [ReportLab](https://www.r
 (BSD), das `pip` mit installiert – ohne Browser und ohne Systembibliotheken ([ADR 0003](docs/adr/0003-pdf-technik.md)).
 
 ```bash
-pip install "git+https://github.com/otterstein-ai/specproof@v1.10.0"
+pip install "git+https://github.com/otterstein-ai/specproof@v1.11.0"
 ```
 
 **Erprobte Größe:** Ein künstliches Projekt mit 500 Anforderungen, jede mit Umsetzung und Test, durchläuft
@@ -169,7 +172,7 @@ Einzelheiten: [Konventionen, Abschnitt 11](docs/konventionen.md#11-ki-assistente
   with:
     fetch-depth: 0                       # Historie und Tags, sonst bricht die Prüfung ab
 # … Tests des Projekts …
-- uses: otterstein-ai/specproof/aktion@<commit>   # v1.10.0 – Commit siehe unten
+- uses: otterstein-ai/specproof/aktion@<commit>   # v1.11.0 – Commit siehe unten
   if: ${{ !cancelled() }}
 ```
 
@@ -177,7 +180,7 @@ Der Baustein installiert `nachweis` in genau der eingebundenen Version und legt 
 Nachweismatrix und Prüfzeugnis als Artefakt `nachweis-berichte` ab – auch wenn etwas fehlschlägt.
 
 Eingebunden wird über den Commit, nicht über den Tag: Ein Tag lässt sich verschieben, ein Commit nicht. Den
-Commit einer Version nennt `git ls-remote https://github.com/otterstein-ai/specproof "refs/tags/v1.10.0^{}"`.
+Commit einer Version nennt `git ls-remote https://github.com/otterstein-ai/specproof "refs/tags/v1.11.0^{}"`.
 Neue Versionen schlägt Dependabot vor und erneuert dabei Commit und Kommentar:
 
 ```yaml
@@ -209,7 +212,7 @@ jobs:
 **Andere CI** (GitLab, Jenkins, …) – mit voller Git-Historie, Python und Node.js:
 
 ```bash
-pip install "git+https://github.com/otterstein-ai/specproof@v1.10.0"
+pip install "git+https://github.com/otterstein-ai/specproof@v1.11.0"
 python -m nachweis ci                    # Rückgabewert ≠ 0, wenn ein Schritt fehlschlägt; Dokumente in ausgabe/
 python -m nachweis ci --release-anhang anhang.txt   # bei einem Release: die anzuhängenden Dateien, leer heißt keine
 ```
@@ -253,6 +256,7 @@ Die verbindlichen Regeln für Anforderungen, Kennungen, Nachweise und Freigaben 
 | `python -m nachweis sichte DATEI` | Prüfzeugnis `pruefzeugnis.json` prüfen – Format und Prüfsumme – und seine Angaben ausgeben |
 | `python -m nachweis kennung KÜRZEL` | nächste freie Kennung eines Bereichskürzels, etwa `req~SEC-0004~1` (Legende in `nachweis.toml`) |
 | `python -m nachweis freigabe --baseline NAME` | Freigabedokument des aktuellen Anforderungsstands mit den Änderungen seit der letzten Baseline |
+| `python -m nachweis historie [KENNUNG …] [--bis STAND]` | wer hat eine Anforderung wann und warum geändert, aus der Git-Historie; Konsole, PDF und CSV, intern |
 | `python -m nachweis klaerungen [--zustaendig NAME]` | offene Punkte der Klärungsliste je Zuständigem, als PDF zum Verschicken (`[klaerungen]` in `nachweis.toml`) |
 | `python -m nachweis mutation [--bericht DATEI] [--mutmut ORDNER]` | Ergebnis eines Mutationslaufs lesen und als Vermerk ablegen; die Matrix zeigt ihn als Hinweis |
 | `python -m nachweis validiere` | OpenSpec in fester Version streng validieren; Stufen `SHOULD` und `MAY` erlaubt |
@@ -261,7 +265,7 @@ Die verbindlichen Regeln für Anforderungen, Kennungen, Nachweise und Freigaben 
 | `python -m nachweis oft …` | OpenFastTrace in der festgelegten Version direkt aufrufen |
 
 Rückgabewerte: 0 in Ordnung, 1 Befunde (bei `matrix` und `abnahme` nur mit `--streng`: eine Anforderung ist
-offen; bei `sichte`: Prüfsumme passt nicht), 2 Werkzeug- oder Eingabefehler. `--help` nennt alle Optionen.
+offen; bei `sichte`: Prüfsumme passt nicht; bei `historie`: Kennung unbekannt), 2 Werkzeug- oder Eingabefehler. `--help` nennt alle Optionen.
 
 ## Eigene Nachweise
 
