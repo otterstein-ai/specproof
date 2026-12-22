@@ -68,7 +68,7 @@ Keine.
   `agents-abschnitt.md.vorlage` und `skill.md.vorlage` mit Platzhaltern für die Pfade, `openspec-config.yaml.vorlage`,
   Skill um den Befehl `umziehen` und die Einstellung `konventionen`.
 - **Dokumente:** Konventionen (Pfade als Einstellung mit Vorgabe, Abschnitt Umzug), README (Ordneraufbau,
-  Befehl), CHANGELOG 1.11.0.
+  Befehl), CHANGELOG 1.12.0.
 - **Beispielprojekt:** zieht nach `nachweis/` um, damit es zeigt, was `init` heute anlegt.
 - **Verträglichkeit:** Bestehende Projekte ändern nichts, bis sie `umziehen` aufrufen. Freigabedatensätze
   früherer Baselines ziehen mit; die Prüfung liest sie wie bisher aus dem Ordner, den `nachweis.toml` nennt.

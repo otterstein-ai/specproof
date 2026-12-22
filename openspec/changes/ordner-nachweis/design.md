@@ -140,7 +140,7 @@ Freigabedatensatz“ und scheitert. Der Fehler ist also laut, nicht still.
 `staende.lies_stand` liest die Anforderungen früherer Baselines mit der `nachweis.toml` jenes Stands; der Umzug
 berührt `openspec/` nicht.
 
-### 8. Version 1.11.0, keine neue Hauptversion
+### 8. Version 1.12.0, keine neue Hauptversion
 
 Die Änderung ist groß, aber verträglich: Ein bestehendes Projekt läuft ohne eigenes Zutun unverändert weiter,
 weil die Vorgaben im Code bleiben (Entscheidung 3) und der Umzug nur auf ausdrücklichen Befehl geschieht. Neu
@@ -151,7 +151,9 @@ Eine neue Hauptversion wäre fällig, wenn die Vorgaben im Code auf `nachweis/` 
 Aufbau nicht mehr unterstützt würde: Ein Projekt ohne die Schlüssel fände dann seine Freigaben nicht mehr, und
 seine Prüfung würde rot.
 
-Reihenfolge der Versionen: 1.7.0 Freigabedokument (#10), 1.8.0 Klärungsliste (#12), 1.9.0 Teilanforderungen (#15), 1.10.0 Historie je Anforderung (#18), 1.11.0 dieser Umbau. Die
+Reihenfolge der Versionen: 1.7.0 Freigabedokument (#10), 1.8.0 Klärungsliste (#12), 1.9.0 Teilanforderungen
+(#15), 1.10.0 alte Fassung und Änderungsgrund im Freigabedokument (#19), 1.11.0 Historie je Anforderung (#18), 1.12.0
+dieser Umbau (entschieden am 22.12.2026). Er kommt zuletzt, weil er viele Pfade verschiebt. Die
 Klärungsliste bekommt in 1.8.0 einen eigenen Pfad und zieht mit `umziehen` mit (Entscheidung 6).
 
 ## Risks / Trade-offs
