@@ -5,6 +5,7 @@
     python -m nachweis abnahme [--wurzel PFAD] [--junit DATEI ...] [--baseline NAME] [--ausgabe ORDNER] [--streng]
     python -m nachweis freigabe --baseline NAME [--wurzel PFAD] [--ausgabe ORDNER]
     python -m nachweis klaerungen [--wurzel PFAD] [--ausgabe ORDNER] [--zustaendig NAME]   # offene Klärungen
+    python -m nachweis historie [KENNUNG ...] [--bis STAND] [--wurzel PFAD] [--ausgabe ORDNER]   # wer hat wann was geändert
     python -m nachweis ci      [--wurzel PFAD] [--junit DATEI ...] [--baseline NAME] [--ausgabe ORDNER] [--release-anhang DATEI]
     python -m nachweis sichte DATEI            # Prüfzeugnis pruefzeugnis.json prüfen und ausgeben
     python -m nachweis kennung KÜRZEL [--wurzel PFAD]   # nächste freie Kennung, etwa req~SEC-0004~1
@@ -14,7 +15,8 @@
     python -m nachweis oft [ARGUMENTE ...]     # OpenFastTrace in der festgelegten Version
 
 Rückgabewerte: 0 = in Ordnung, 1 = Befunde (bei matrix und abnahme nur mit --streng; bei sichte: Prüfsumme passt
-nicht; bei klaerungen: Befunde in der Klärungsliste), 2 = Werkzeug- oder Eingabefehler.
+nicht; bei klaerungen: Befunde in der Klärungsliste; bei historie: unbekannte Kennung), 2 = Werkzeug- oder
+Eingabefehler.
 """
 
 from __future__ import annotations
@@ -32,6 +34,7 @@ from . import (
     freigaben,
     generator,
     grundausstattung,
+    historie,
     junit,
     kennungen,
     klaerungen,
@@ -43,6 +46,7 @@ from . import (
     oft,
     pruefung,
     pruefzeugnis,
+    satz,
     staende,
     stand,
 )
@@ -50,6 +54,7 @@ from . import (
 FEHLER = (
     oft.OftFehler, junit.JunitFehler, manuell.ManuellFehler, freigaben.FreigabeFehler, staende.StandFehler,
     mutation.MutationFehler, pruefzeugnis.PruefzeugnisFehler, kuerzel.KuerzelFehler, klaerungen.KlaerungenFehler,
+    historie.HistorieFehler,
 )
 
 
@@ -238,6 +243,58 @@ def _klaerungen(argumente: argparse.Namespace) -> int:
     return 0
 
 
+# Unterschiede wie `git diff --word-diff`
+WORTDIFF = str.maketrans(dict(zip((*satz.ENTFERNT, *satz.NEU), ("[-", "-]", "{+", "+}"))))
+
+
+# [impl->req~HIS-0006~1]
+def _eintrag_ausgeben(e: historie.Eintrag) -> None:
+    """Eine Zeile mit Datum, Commit, PR, Art, Autoren und Vorschlag; darunter Grund, Feldzeilen und Unterschied."""
+    u = e.uebernahme
+    pr = f"#{u.pr}" + (f" ({u.zweig})" if u.zweig else "") if u.pr else ""
+    wer = ", ".join(u.autoren) + (f" (übernommen: {u.uebernommen})" if u.uebernommen else "")
+    vorschlag = ", ".join(f"{v.name} ({satz.datum(v.datum)})" for v in e.vorschlaege) or historie.OHNE_VORSCHLAG
+    print("  " + "  ".join(x for x in (satz.datum(u.datum[:10]), u.commit[:12], pr, e.art_text, wer, vorschlag) if x))
+    darunter = [f"Warum: {v.warum}" for v in e.vorschlaege if v.warum]
+    darunter += [f"{name}: {davor} → {danach}" for name, davor, danach in e.felder]
+    darunter += [f"{name}: {text}".translate(WORTDIFF) for name, text in e.unterschied]
+    for text in darunter + e.hinweise:
+        print("      " + "\n        ".join(z for z in text.splitlines() if z.strip()))
+
+
+# [impl->req~HIS-0006~1]
+def _historie(argumente: argparse.Namespace) -> int:
+    wurzel = Path(argumente.wurzel).resolve()
+    gestaltung: list[str] = []
+    h, unbekannt, dateien = generator.schreibe_historie(
+        wurzel, stand.git_lauf(wurzel), _ordner(argumente, wurzel), argumente.kennung, argumente.bis, gestaltung.append
+    )
+    if unbekannt:
+        print(f"In keinem Stand kam vor: {', '.join(unbekannt)} – keine Dateien geschrieben", file=sys.stderr)
+        return 1
+    print(" · ".join(x for x in (
+        "Änderungsprotokoll", f"Commit {h.stand.commit}", h.zweig, kennungen.anzahl_text(len(h.verlaeufe)),
+        "ENTWURF" if h.stand.entwurf else "",
+    ) if x))
+    if h.stand.entwurf:
+        print(f"  {stand.entwurfsgrund(h.stand)}")
+    for v in h.verlaeufe:
+        print(f"\n{kennungen.kurzname(v.kennung)}  {v.letzte.titel}  ({v.zustand})")
+        for e in v.ereignisse:
+            if isinstance(e, historie.Eintrag):
+                _eintrag_ausgeben(e)
+            else:
+                print(f"  {e.text}")
+    print()
+    for x in h.hinweise:
+        print(f"Hinweis: {x}")
+    for g in gestaltung:
+        print(f"Gestaltung der Dokumente: {g}")
+    for d in dateien:
+        print(d)
+    return 0
+
+
 def _oft(rest: list[str]) -> int:
     programm = oft.hole(_zwischenspeicher(Path.cwd()))
     return subprocess.run([str(programm), *rest]).returncode
@@ -407,6 +464,7 @@ def main(argv: list[str] | None = None) -> int:
         "kennung": _kennung,
         "mutation": _mutation,
         "klaerungen": _klaerungen,
+        "historie": _historie,
         "init": _init,
     }
     try:
@@ -479,6 +537,13 @@ def parser() -> argparse.ArgumentParser:
     kl.add_argument("--wurzel", default=".", help="Projektordner (Vorgabe: aktueller Ordner)")
     kl.add_argument("--ausgabe", help="Ausgabeordner (Vorgabe aus nachweis.toml)")
     kl.add_argument("--zustaendig", metavar="NAME", help="nur die Punkte dieses Zuständigen, in eine eigene PDF")
+    h = unter.add_parser(
+        "historie", help="Änderungsprotokoll je Anforderung aus Git: wer hat wann was geändert, als PDF und CSV (intern)"
+    )
+    h.add_argument("kennung", nargs="*", metavar="KENNUNG", help="etwa SAF-0001 oder req~SAF-0001 (Vorgabe: alle, auch entfallene)")
+    h.add_argument("--bis", default=historie.VORGABE, metavar="STAND", help="Tag, Zweig oder Commit, mit dem die Historie endet (Vorgabe: HEAD)")
+    h.add_argument("--wurzel", default=".", help="Projektordner (Vorgabe: aktueller Ordner)")
+    h.add_argument("--ausgabe", help="Ausgabeordner (Vorgabe aus nachweis.toml)")
     unter.add_parser("oft", help="OpenFastTrace in der festgelegten Version direkt aufrufen")
     return parser
 

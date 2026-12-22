@@ -39,7 +39,7 @@ Je Stand und Kennung ohne Revision entsteht höchstens ein Eintrag mit der Art n
 Needs: impl, utest
 
 #### Scenario: Revision gestiegen
-- **WHEN** ein Stand `req~SAF-0001~1` in `req~SAF-0001~2` ändert und dabei „28 °C“ durch „30 °C“ ersetzt
+- **WHEN** ein Stand `SAF-0001` von Revision 1 auf Revision 2 hebt und dabei „28 °C“ durch „30 °C“ ersetzt
 - **THEN** hat `SAF-0001` einen Eintrag „Revision 1 → 2“, dessen Unterschied „28 °C“ als entfernt und „30 °C“ als hinzugefügt zeigt
 
 #### Scenario: Andere Datei
@@ -97,7 +97,7 @@ Legt ein Stand einen archivierten Änderungsvorschlag an, dessen Deltas eine Anf
 Needs: impl, utest
 
 #### Scenario: Vorschlag nennt die Anforderung
-- **WHEN** ein Stand `openspec/changes/archive/2027-01-10-alarm-schaerfer/` anlegt und dessen Delta `req~SAF-0001~2` unter `MODIFIED` führt
+- **WHEN** ein Stand `openspec/changes/archive/2027-01-10-alarm-schaerfer/` anlegt und dessen Delta `SAF-0001` in Revision 2 unter `MODIFIED` führt
 - **THEN** nennt der Eintrag von `SAF-0001` „alarm-schaerfer“, den 10.01.2027 und den ersten Absatz von `## Why`
 
 #### Scenario: Zwei Vorschläge in einem Stand
@@ -143,7 +143,7 @@ Verbindlichkeit: MUST
 Needs: impl, utest
 
 #### Scenario: Eine Anforderung
-- **WHEN** der Befehl mit `SAF-0001` oder mit `req~SAF-0001~2` läuft
+- **WHEN** der Befehl mit `SAF-0001` oder mit der vollen Kennung samt `req~` und Revision läuft
 - **THEN** gibt er nur die Historie von `SAF-0001` aus, und PDF und CSV enthalten nur sie
 
 #### Scenario: Alle Anforderungen
@@ -214,7 +214,7 @@ Nennt der Abschnitt `[historie]` mit `umstellungen` CSV-Dateien mit den Spalten 
 Needs: impl, utest
 
 #### Scenario: Umgestellt
-- **WHEN** eine Umstellungsdatei die Zeile `req~alarm;req~SAF-0001` hat und ein Stand `req~alarm~1` durch `req~SAF-0001~1` ersetzt
+- **WHEN** eine Umstellungsdatei die Zeile `req~alarm;req~SAF-0001` hat und ein Stand `req~alarm` durch `req~SAF-0001` ersetzt, beide in Revision 1
 - **THEN** beginnt die Historie von `SAF-0001` mit den Einträgen von `req~alarm` und enthält „Kennung umgestellt: req~alarm → req~SAF-0001“
 
 #### Scenario: Ohne Angabe

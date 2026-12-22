@@ -87,6 +87,42 @@ def _szenarien(alt: Fassung, neu: Fassung) -> tuple[tuple, tuple, bool]:
     return seiten[0], seiten[1], anders
 
 
+def _mit_marken(alt: str, neu: str) -> str:
+    """Ein Text aus beiden Fassungen. Eine Marke reicht nie über einen Umbruch, damit jede Zeile für sich steht."""
+    marken = {unterschiede.ENTFERNT: ENTFERNT, unterschiede.NEU: NEU}
+    teile = []
+    for text, art in unterschiede.in_einem(alt, neu):
+        if art in marken:
+            davor, danach = marken[art]
+            text = "\n".join(f"{davor}{z}{danach}" if z.strip() else z for z in text.split("\n"))
+        teile.append(text)
+    return "".join(teile)
+
+
+def _szenario_als_text(szenarien: tuple[tuple[str, Schritte], ...]) -> dict[tuple[str, int], str]:
+    return {k: "\n".join(" ".join(x for x in s if x) for s in schritte) for k, schritte in _benannt(szenarien)}
+
+
+# [impl->req~HIS-0002~1]
+def unterschied(alt: Fassung, neu: Fassung) -> list[tuple[str, str]]:
+    """Was sich im Wortlaut geändert hat: [(„Titel“, „Aussage“ oder „Szenario …“, Text mit Marken)], nur die geänderten
+    Teile. Die Feldzeilen gehören nicht dazu. Leer, wenn der lesbare Text gleich geblieben ist."""
+    vorher, nachher = _szenario_als_text(alt.szenarien), _szenario_als_text(neu.szenarien)
+    paare = [("Titel", alt.titel, neu.titel), ("Aussage", alt.aussage, neu.aussage)]
+    paare += [(f"Szenario „{k[0]}“", vorher[k], text) for k, text in nachher.items() if k in vorher]
+    ergebnis = [(name, _mit_marken(davor, danach)) for name, davor, danach in paare]
+    ergebnis = [(name, text) for name, text in ergebnis if ENTFERNT[0] in text or NEU[0] in text]
+    ergebnis += [(f"Szenario „{k[0]}“ (neu)", _mit_marken("", text)) for k, text in nachher.items() if k not in vorher]
+    ergebnis += [(f"Szenario „{k[0]}“ (entfallen)", _mit_marken(text, "")) for k, text in vorher.items() if k not in nachher]
+    return ergebnis
+
+
+# [impl->req~HIS-0008~1]
+def als_text(a: kennungen.Anforderung) -> str:
+    """Der ganze Block mit Titel, Kennung, Feldzeilen und Szenarien, ohne Markdown."""
+    return ohne_markdown("\n".join([a.titel, *a.kennungen, "", a.text])).strip()
+
+
 # [impl->req~ABN-0017~1]
 def gegenueber(alt: Fassung, neu: Fassung) -> tuple[Fassung, Fassung, bool]:
     """Beide Fassungen mit Markierung – Entferntes in der alten, Neues in der neuen – und ob es einen Unterschied gibt."""

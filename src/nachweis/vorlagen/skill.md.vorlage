@@ -1,6 +1,6 @@
 ---
 name: nachweis
-description: Anforderungen mit Kennung anlegen und ändern, Code und Tests mit ihnen verknüpfen, die Nachweiskette prüfen und Freigabe- und Abnahmeunterlagen erzeugen, mit python -m nachweis. Nutzen, wenn eine Anforderung angelegt, geändert oder umgesetzt wird, wenn python -m nachweis pruefen oder validiere Befunde meldet, wenn eine Inspektion, Messung, Demonstration oder Analyse belegt werden soll, vor einer Freigabe oder Abnahme, wenn das Prüfzeugnis eines Bestandteils gesichtet werden soll, wenn eine Einstellung in nachweis.toml geändert werden soll – etwa Logo, Kopf- oder Fußzeile des Prüfzeugnisses –, wenn eine bestehende Planung in Anforderungen übernommen wird, wenn eine Vorgabe in Teilanforderungen zerlegt werden soll, wenn ein Kundendokument wie ein Lastenheft mit seinen Kennungen übernommen oder zugeordnet werden soll und wenn offene Fragen, Annahmen oder Zulieferungen mit Zuständigem in der Klärungsliste geführt werden sollen.
+description: Anforderungen mit Kennung anlegen und ändern, Code und Tests mit ihnen verknüpfen, die Nachweiskette prüfen und Freigabe- und Abnahmeunterlagen erzeugen, mit python -m nachweis. Nutzen, wenn eine Anforderung angelegt, geändert oder umgesetzt wird, wenn python -m nachweis pruefen oder validiere Befunde meldet, wenn eine Inspektion, Messung, Demonstration oder Analyse belegt werden soll, vor einer Freigabe oder Abnahme, wenn das Prüfzeugnis eines Bestandteils gesichtet werden soll, wenn eine Einstellung in nachweis.toml geändert werden soll – etwa Logo, Kopf- oder Fußzeile des Prüfzeugnisses –, wenn eine bestehende Planung in Anforderungen übernommen wird, wenn eine Vorgabe in Teilanforderungen zerlegt werden soll, wenn ein Kundendokument wie ein Lastenheft mit seinen Kennungen übernommen oder zugeordnet werden soll, wenn offene Fragen, Annahmen oder Zulieferungen mit Zuständigem in der Klärungsliste geführt werden sollen und wenn gefragt ist, wer eine Anforderung wann geändert hat.
 license: CC0-1.0
 metadata:
   author: nachweis
@@ -426,6 +426,16 @@ Kennung, einen eigenen Beleg und ein eigenes Ergebnis (Konventionen, Abschnitt 1
    `Teil von:` geändert, braucht es keinen.
 6. Nach der Freigabe des Vorschlags umsetzen (Ablauf 2); hat die Anforderung Teile, gilt Ablauf 11, Schritt 5.
 
+### 13. Sagen, wer was wann geändert hat
+
+1. `python -m nachweis historie <KENNUNG>` aufrufen, nicht selbst in `git log` suchen: Die Ausgabe nennt je Änderung
+   Datum, Commit, Pull Request, wer sie geschrieben und übernommen hat, den Änderungsvorschlag mit seiner Begründung, den
+   Unterschied im Wortlaut und die Freigaben (Konventionen, Abschnitt 16).
+2. Die Antwort nennt, was dort steht. „Ohne Änderungsvorschlag“ heißt, dass kein Grund festgehalten ist; der Assistent
+   vermutet keinen.
+3. `ausgabe/aenderungsprotokoll.pdf` und `.csv` sind **intern** und gehen nicht an den Auftraggeber: Sie nennen Namen und
+   interne Begründungen. Für ihn ist das Freigabedokument da (Ablauf 5).
+
 ## Befehle
 
 Jeder Befehl außer `sichte` und `oft` nimmt `--wurzel PFAD` (Vorgabe: aktueller Ordner); `--help` nennt alle
@@ -442,13 +452,14 @@ Optionen.
 | `python -m nachweis klaerungen [--zustaendig NAME]` | offene Punkte der Klärungsliste je Zuständigem, überfällige zuerst, als PDF zum Verschicken; mit `--zustaendig` nur die eines Zuständigen |
 | `python -m nachweis mutation [--bericht DATEI] [--mutmut ORDNER]` | Ergebnis eines Mutationslaufs als Vermerk ablegen |
 | `python -m nachweis sichte DATEI` | Prüfzeugnis `pruefzeugnis.json` prüfen – Format und Prüfsumme – und seine Angaben in fester Reihenfolge ausgeben |
+| `python -m nachweis historie [KENNUNG …] [--bis STAND]` | wer hat eine Anforderung wann und warum geändert, aus der Git-Historie, mit den Freigaben; ohne Kennung alle. PDF und CSV sind intern, nicht für den Auftraggeber |
 | `python -m nachweis kennung KÜRZEL` | nächste freie Kennung eines Bereichskürzels ausgeben, etwa `req~SEC-0004~1` |
 | `python -m nachweis init [--ohne-code]` | Grundausstattung anlegen; aktualisiert diesen Skill und den Abschnitt in `AGENTS.md` |
 | `python -m nachweis oft …` | OpenFastTrace in der festgelegten Version direkt aufrufen |
 
 Rückgabewerte: 0 in Ordnung, 1 Befunde (bei `matrix` und `abnahme` nur mit `--streng`, bei `sichte`: Prüfsumme
-passt nicht), 2 Werkzeug- oder Eingabefehler. Die Prüfung braucht die volle Git-Historie mit Tags, `validiere` braucht Node.js. Die Ergebnisse
-landen in `ausgabe/` (nicht eingecheckt).
+passt nicht, bei `historie`: Kennung unbekannt), 2 Werkzeug- oder Eingabefehler. Die Prüfung und `historie` brauchen die
+volle Git-Historie mit Tags, `validiere` braucht Node.js. Die Ergebnisse landen in `ausgabe/` (nicht eingecheckt).
 
 ## Einstellungen
 
@@ -480,6 +491,7 @@ aus der Vorlage von `python -m nachweis init`.
 | `[kundendokument]` | `nicht_uebernommen` | Wahlweise: bewusst nicht übernommene Vorgaben, CSV wie die Liste mit Kopfzeile `Kennung;Vorgabe;Grund`; das Freigabedokument führt sie unter „Bewusst nicht übernommen“ | `"kunde/nicht-uebernommen.csv"` |
 | `[klaerungen]` | `datei` | Klärungsliste: Markdown-Tabelle mit `Nr`, `Art`, `Punkt`, `Zuständig`, `Status`, wahlweise `Bezug`, `Frist`, `Antwort` | `"docs/klaerungen.md"` |
 | `[klaerungen]` | `beteiligte` | Wahlweise: die erlaubten Zuständigen; jeder andere ist ein Befund | `["Muster GmbH", "Auftragnehmer"]` |
+| `[historie]` | `umstellungen` | Wahlweise: CSV-Dateien mit den Spalten `alt` und `neu`; die Historie führt eine umgestellte Kennung unter der neuen fort | `["docs/umstellung.csv"]` |
 | `[kuerzel]` | je Kürzel ein Eintrag | Legende der Bereichskürzel: drei Großbuchstaben und der Bereich | `SEC = "Security"` |
 | `[mutation]` | `berichte` | Mutationsberichte im offenen Format (StrykerJS, Mull) | `["reports/mutation/mutation.json"]` |
 | `[mutation]` | `mutmut` | Arbeitsordner von mutmut nach `mutmut run` | `["mutants"]` |

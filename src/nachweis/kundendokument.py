@@ -121,7 +121,7 @@ def aus_toml(inhalt: dict) -> Einstellung | None:
 Zeilen = list[tuple[int, list[str]]]
 
 
-def _lies_csv(datei: Path, was: str, verlangt: tuple[str, ...], kopf_text: str) -> tuple[dict[str, int], Zeilen] | kennungen.Befund:
+def lies_csv(datei: Path, was: str, verlangt: tuple[str, ...], kopf_text: str) -> tuple[dict[str, int], Zeilen] | kennungen.Befund:
     """Kopf und Zeilen einer CSV-Datei in UTF-8 mit Semikolon; Spalten nach Namen. Leere Zeilen und „;;“, wie Excel
     sie am Ende schreibt, fallen weg. Ein Fehler der Datei oder eine fehlende verlangte Spalte ist ein Befund."""
     try:
@@ -149,7 +149,7 @@ def _lies_csv(datei: Path, was: str, verlangt: tuple[str, ...], kopf_text: str) 
     return spalte, zeilen
 
 
-def _wert(spalte: dict[str, int], werte: list[str], name: str) -> str:
+def spaltenwert(spalte: dict[str, int], werte: list[str], name: str) -> str:
     i = spalte.get(name)
     return " ".join(werte[i].split()) if i is not None and i < len(werte) else ""
 
@@ -171,7 +171,7 @@ def lies(einstellung: Einstellung, wurzel: Path, konfigdatei: Path) -> tuple[Kun
         befunde.append(kennungen.Befund(konfigdatei, 0, grund))
         return None, befunde
     datei = wurzel / einstellung.liste
-    gelesen = _lies_csv(
+    gelesen = lies_csv(
         datei, "Liste des Kundendokuments", (SPALTE_KENNUNG,), f"{SPALTE_KENNUNG};{SPALTE_TITEL};{SPALTE_ENTFAELLT}"
     )
     if isinstance(gelesen, kennungen.Befund):
@@ -180,7 +180,7 @@ def lies(einstellung: Einstellung, wurzel: Path, konfigdatei: Path) -> tuple[Kun
     eintraege: list[Eintrag] = []
     erste_zeile: dict[str, int] = {}
     for zeile, werte in zeilen:
-        kennung = _wert(spalte, werte, SPALTE_KENNUNG)
+        kennung = spaltenwert(spalte, werte, SPALTE_KENNUNG)
         if not kennung:
             befunde.append(kennungen.Befund(datei, zeile, "leere Kennung"))
             continue
@@ -188,7 +188,7 @@ def lies(einstellung: Einstellung, wurzel: Path, konfigdatei: Path) -> tuple[Kun
             befunde.append(kennungen.Befund(datei, zeile, f"Kennung {kennung} doppelt (zuerst in Zeile {erste_zeile[kennung]})"))
             continue
         erste_zeile[kennung] = zeile
-        eintraege.append(Eintrag(kennung, _wert(spalte, werte, SPALTE_TITEL), _wert(spalte, werte, SPALTE_ENTFAELLT), zeile))
+        eintraege.append(Eintrag(kennung, spaltenwert(spalte, werte, SPALTE_TITEL), spaltenwert(spalte, werte, SPALTE_ENTFAELLT), zeile))
     vorgaben: tuple[Vorgabe, ...] | None = None
     if einstellung.nicht_uebernommen:
         vorgaben, weitere = lies_nicht_uebernommen(wurzel / einstellung.nicht_uebernommen, set(erste_zeile))
@@ -202,7 +202,7 @@ def lies(einstellung: Einstellung, wurzel: Path, konfigdatei: Path) -> tuple[Kun
 def lies_nicht_uebernommen(datei: Path, kennungen_der_liste: set[str]) -> tuple[tuple[Vorgabe, ...], list[kennungen.Befund]]:
     """Die bewusst nicht übernommenen Vorgaben. Vorgabe und Grund sind Pflicht; eine Kennung darf fehlen, steht sie
     da, muss sie in der Liste des Kundendokuments stehen."""
-    gelesen = _lies_csv(
+    gelesen = lies_csv(
         datei, "Datei der nicht übernommenen Vorgaben", (SPALTE_VORGABE, SPALTE_GRUND),
         f"{SPALTE_KENNUNG};{SPALTE_VORGABE};{SPALTE_GRUND}",
     )
@@ -212,7 +212,7 @@ def lies_nicht_uebernommen(datei: Path, kennungen_der_liste: set[str]) -> tuple[
     befunde: list[kennungen.Befund] = []
     vorgaben: list[Vorgabe] = []
     for zeile, werte in zeilen:
-        v = Vorgabe(*(_wert(spalte, werte, s) for s in (SPALTE_KENNUNG, SPALTE_VORGABE, SPALTE_GRUND)), zeile)
+        v = Vorgabe(*(spaltenwert(spalte, werte, s) for s in (SPALTE_KENNUNG, SPALTE_VORGABE, SPALTE_GRUND)), zeile)
         if not v.vorgabe:
             befunde.append(kennungen.Befund(datei, zeile, "leere Vorgabe"))
         if not v.grund:

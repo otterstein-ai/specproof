@@ -3,6 +3,22 @@
 Alle wesentlichen Änderungen an `nachweis`. Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX.Y.Z` auf dem Merge-Commit.
 
+## 1.11.0 – 2026-12-22
+
+- **Historie je Anforderung (#18):** `python -m nachweis historie SAF-0001` zeigt aus der Git-Historie, wer eine
+  Anforderung wann geändert hat, was genau, aus welchem Änderungsvorschlag und in welcher Baseline sie freigegeben ist;
+  ohne Kennung alle, auch entfallene. `--bis baseline/1.0` endet mit diesem Stand. Es ist nichts zu pflegen.
+- **Ein Eintrag je übernommenem Pull Request** oder direktem Commit: neu, Revision alt → neu, Text geändert, Feldzeile
+  geändert, entfallen, wieder aufgenommen. Umbrüche, Reihenfolge und ein Umzug in eine andere Datei zählen nicht.
+- **Namen ohne Mailadresse:** Autoren, Mitautoren und wer übernommen hat, dazu die Nummer des Pull Requests.
+- **Ausgabe** auf der Konsole, als `aenderungsprotokoll.pdf` mit Entferntem durchgestrichen und Neuem unterstrichen, und
+  als `aenderungsprotokoll.csv`. Beide sind als intern gekennzeichnet und nicht für den Auftraggeber gedacht; für ihn ist
+  das Freigabedokument da.
+- **Umgestellte Kennungen:** `[historie] umstellungen` nennt CSV-Dateien mit den Spalten `alt` und `neu`; die Historie
+  führt die alte Kennung unter der neuen fort.
+- Konventionen mit dem neuen Abschnitt 16, Skill mit dem Ablauf „Sagen, wer was wann geändert hat“, Beispielprojekt mit
+  Schritt 7. Bestehende Projekte ändern nichts.
+
 ## 1.10.0 – 2026-12-22
 
 - **Alte Fassung und Änderungsgrund im Freigabedokument (#19):** Zu jeder geänderten Anforderung steht die Fassung der

@@ -42,7 +42,8 @@ Unter der Überschrift, jeweils auf eigener Zeile:
   Legende hat nur Kurznamen mit Kürzel; `python -m nachweis pruefen` meldet jeden anderen.
 - **Eine Kennung ändert sich nie** – nicht beim Umbenennen der Überschrift, nicht beim Wechsel des Bereichs;
   sonst reißen die Verweise in Code, Tests und Nachweisen. Sie ist im ganzen Repository eindeutig und wird nie
-  wiederverwendet, auch nicht nach dem Streichen.
+  wiederverwendet, auch nicht nach dem Streichen. Hat ein Projekt seine Kennungen doch einmal als Ganzes
+  umgestellt, etwa auf eine Legende, hält `[historie] umstellungen` alte und neue fest (Abschnitt 16).
 - **Verbindlichkeit**: genau eine Zeile mit einer der fünf Stufen unten. Ein Schlüsselwort (`MUST`, `SHALL`,
   `SHOULD`, `MAY`, `REQUIRED`, `RECOMMENDED`, `OPTIONAL`) in der Aussage meldet die Prüfung; als Wort im
   Text gehört es in Backticks.
@@ -965,3 +966,62 @@ angesehen und angepasst ist – auch wenn sich an ihm nichts ändert. Der geänd
 des Teils. Kommt ein Teil hinzu oder fällt einer weg, steigt in der Regel die Revision der Oberanforderung. Bleibt sie
 gleich, führt das nächste Freigabedokument die Oberanforderung unter „Text geändert, Revision gleich“ und nennt die
 hinzugekommenen und weggefallenen Teile; wer freigibt, sieht es.
+
+## 16. Historie
+
+Wer hat eine Anforderung wann geändert, was genau und warum? Die Antwort steht in der Git-Historie, und
+
+    python -m nachweis historie SAF-0001
+
+liest sie aus (ab 1.11.0) – auf der Konsole, als `ausgabe/aenderungsprotokoll.pdf` und als
+`ausgabe/aenderungsprotokoll.csv`. Mehrere Kennungen stehen hintereinander, ohne Kennung kommen alle, die es je gab,
+auch entfallene. `--bis baseline/1.0` endet mit diesem Stand. Es ist nichts zu pflegen: Kein Datensatz, keine Liste,
+nur ordentliche Commits und Vorschläge.
+
+**Das Protokoll ist intern.** Es nennt Namen, Commits und die Begründung aus dem Vorschlag, die für das Team
+geschrieben ist. Was der Auftraggeber über Änderungen erfährt, steht im Freigabedokument (Abschnitt 7).
+
+**Stände.** Gezählt wird, was im Hauptzweig ankam: jeder übernommene Pull Request und jeder direkte Commit, der eine
+Spezifikation ändert (die erste Elternkette). Ändert ein Zweig eine Anforderung dreimal, ist das ein Eintrag mit dem
+Datum der Übernahme. Es zählt die Kennung ohne Revision; eine andere Datei, eine andere Reihenfolge, Zeilenumbrüche und
+Leerzeichen sind keine Änderung.
+
+| Art | Bedeutung |
+|---|---|
+| neu, wieder aufgenommen, entfallen | Die Anforderung kommt hinzu, kommt nach dem Streichen zurück oder fällt weg |
+| Revision 1 → 2 | Die Revision ist gestiegen |
+| Text geändert, Revision gleich | Titel, Aussage oder Szenarien sind anders, die Revision nicht |
+| Feldzeile geändert | Nur Feldzeilen wie `Kundenkennung:` oder `Needs:` sind anders; alter und neuer Wert stehen dabei |
+| Kennung umgestellt | Die Anforderung heißt ab hier anders (siehe unten) |
+
+**Wer.** Autoren und Mitautoren (`Co-Authored-By:`) der Commits, die Spezifikationen ändern, und bei einem Merge, wer
+übernommen hat; dazu die Nummer des Pull Requests, wenn die Betreffzeile sie nennt („Merge pull request #7 from …“ oder
+„… (#12)“). Mailadressen erscheinen nie.
+
+**Warum.** Der Änderungsvorschlag, den derselbe Stand archiviert und dessen Deltas die Anforderung nennen, mit Name,
+Datum und dem ersten Absatz seines Abschnitts `## Why`. Dieser Absatz sollte deshalb für sich verständlich sein. Ohne
+passenden Vorschlag steht „ohne Änderungsvorschlag“. Der Vorschlag gehört in denselben Pull Request archiviert, der die
+Anforderung umsetzt; wird er später archiviert, findet die Historie ihn nicht.
+
+**Freigaben.** Jede Baseline mit gültigem Freigabedatensatz (Abschnitt 7) steht an ihrer Stelle: „freigegeben in
+baseline/1.0 am 10.12.2026 von M. Muster, Revision 1“.
+
+**Umgestellte Kennungen.** Eine Kennung ändert sich nie (Abschnitt 2). Die eine Ausnahme ist ein Projekt, das seine
+Kennungen als Ganzes umstellt, etwa auf Bereichskürzel. Eine CSV in UTF-8 mit Semikolon und den Spalten `alt` und `neu`
+hält das fest:
+
+    [historie]
+    umstellungen = ["docs/umstellung.csv"]
+
+    alt;neu
+    req~alarm;req~SAF-0001
+
+Damit beginnt die Historie von SAF-0001 mit den Einträgen von `req~alarm`; ohne die Angabe erscheint die alte Kennung
+als entfallen und die neue als neu. Beide Kennungen stehen ohne Revision da. Eine fehlende Datei, eine leere Zelle oder
+eine Kennung, die zweimal umgestellt wird, bricht den Befehl mit einer Meldung ab.
+
+**Grenzen.** Die Historie ist so gut wie die Git-Historie. Sie braucht den ganzen Klon mit Tags
+(`git fetch --unshallow --tags`), und wer die Historie umschreibt, schreibt auch das Protokoll um. Nicht committete
+Änderungen fehlen; das Protokoll ist dann als Entwurf gekennzeichnet. Sie liest `nachweis.toml` und die Spezifikationen
+ab der Wurzel des Repositorys, wie der Vergleich mit einer Baseline; liegt das Projekt in einem Unterordner, sagt das ein
+Hinweis.

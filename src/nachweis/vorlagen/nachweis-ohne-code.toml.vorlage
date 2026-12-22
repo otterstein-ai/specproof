@@ -59,6 +59,12 @@ interne = true
 # datei = "docs/klaerungen.md"
 # beteiligte = ["Muster GmbH", "Auftragnehmer"]   # wahlweise: nur diese Zuständigen sind erlaubt
 
+# Historie (docs/konventionen.md Abschnitt 16): python -m nachweis historie SAF-0001 zeigt aus Git, wer die Anforderung
+# wann und warum geändert hat. Hat das Projekt seine Kennungen einmal umgestellt, etwa von req~alarm auf req~SAF-0001,
+# führt eine CSV mit den Spalten alt und neu die Historie unter der neuen fort. Zum Einschalten beide Rauten entfernen.
+# [historie]
+# umstellungen = ["docs/umstellung.csv"]   # CSV UTF-8 mit Semikolon, Kopfzeile alt;neu
+
 # Bereichskürzel: Jede Anforderung heißt <KÜRZEL>-<NNNN>, etwa req~SEC-0001~1 (docs/konventionen.md Abschnitt 2).
 # Die nächste freie Kennung nennt: python -m nachweis kennung SEC
 # Bereiche frei wählbar; ohne diesen Abschnitt gelten Kurznamen ohne Kürzel wie req~alarm~1.

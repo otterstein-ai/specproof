@@ -14,8 +14,8 @@ from pathlib import Path
 from typing import Callable, Iterable, Iterator
 
 from . import (
-    aenderungen, freigaben, gestaltung, grundausstattung, kennungen, klaerungen, kuerzel, kundendokument, manuell,
-    matrix, oft, staende, stand,
+    aenderungen, freigaben, gestaltung, grundausstattung, historie, kennungen, klaerungen, kuerzel, kundendokument,
+    manuell, matrix, oft, staende, stand,
 )
 from .dokumente import Projekt
 
@@ -65,6 +65,7 @@ class Konfiguration:
     gestaltung: gestaltung.Einstellungen = gestaltung.Einstellungen()  # Logos und [pruefzeugnis]
     kundendokument: kundendokument.Einstellung | None = None  # Abschnitt [kundendokument]; None ohne Abschnitt
     klaerungen: klaerungen.Einstellung | None = None  # Abschnitt [klaerungen]; None ohne Abschnitt
+    historie: historie.Einstellung = historie.Einstellung()  # Abschnitt [historie]
 
 
 def lies_konfiguration(wurzel: Path) -> Konfiguration:
@@ -76,6 +77,7 @@ def lies_konfiguration(wurzel: Path) -> Konfiguration:
     einstellungen = gestaltung.Einstellungen()
     kunde = None
     klaerung = None
+    verlauf = historie.Einstellung()
     datei = wurzel / KONFIGDATEI
     if datei.is_file():
         with datei.open("rb") as f:
@@ -88,6 +90,7 @@ def lies_konfiguration(wurzel: Path) -> Konfiguration:
         einstellungen = gestaltung.aus_toml(inhalt)
         kunde = kundendokument.aus_toml(inhalt)
         klaerung = klaerungen.aus_toml(inhalt)
+        verlauf = historie.aus_toml(inhalt)
     return Konfiguration(
         spezifikationen=werte["spezifikationen"],
         quellen=tuple(werte["quellen"]),
@@ -107,6 +110,7 @@ def lies_konfiguration(wurzel: Path) -> Konfiguration:
         gestaltung=einstellungen,
         kundendokument=kunde,
         klaerungen=klaerung,
+        historie=verlauf,
     )
 
 

@@ -27,6 +27,7 @@ freigaben = "freigaben"
 [kuerzel]
 ABN = "Abnahmeunterlagen"
 EIN = "Einbindung"
+HIS = "Historie"
 KET = "Nachweiskette"
 KLA = "Klärungsliste"
 TEI = "Teilanforderungen"
@@ -41,3 +42,8 @@ PRZ = "Prüfzeugnis"
 mutmut = ["mutants"]
 # Der Vermerk wird eingecheckt; die Matrix zeigt ihn in der Spalte Mutation
 vermerk = "nachweise/mutation.json"
+
+# Einstellungen für `python -m nachweis historie` (siehe docs/konventionen.md Abschnitt 16).
+[historie]
+# Umstellung auf Kennungen mit Kürzel in 1.5.0: Die Historie läuft unter der neuen Kennung weiter.
+umstellungen = ["openspec/changes/archive/2026-12-15-kennung-kuerzel/umstellung.csv"]

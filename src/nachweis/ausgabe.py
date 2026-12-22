@@ -1,4 +1,4 @@
-"""Schreibt die Nachweismatrix als PDF im Querformat und als CSV (Excel-tauglich)."""
+"""Schreibt die Nachweismatrix als PDF im Querformat und als CSV (Excel-tauglich), dazu das Änderungsprotokoll als CSV."""
 
 from __future__ import annotations
 
@@ -9,8 +9,9 @@ from reportlab.lib.units import mm
 from reportlab.platypus import CondPageBreak, Paragraph, Spacer
 from xml.sax.saxutils import escape
 
-from . import __version__, kennungen
+from . import __version__, historie, kennungen
 from .dokumente import ENTWURF_ABNAHME, Projekt
+from .fassungen import als_text
 from .gestaltung import Gestaltung
 from .matrix import ABGESCHLOSSEN, NICHT_ERFUELLT, Beleg, Matrix, METHODEN, Zeile
 from .satz import (
@@ -76,13 +77,49 @@ def zeilen_als_text(matrix: Matrix) -> list[list[str]]:
 # [impl->req~MAT-0006~8]
 # [impl->req~MUT-0012~2]
 # [impl->req~KUN-0005~1]
-def schreibe_csv(matrix: Matrix, datei: Path) -> None:
+def _schreibe_csv(datei: Path, spalten: list[str], zeilen: list[list[str]]) -> None:
     datei.parent.mkdir(parents=True, exist_ok=True)
     # utf-8-sig und Semikolon: So öffnet Excel mit deutscher Einstellung die Datei direkt richtig.
     with datei.open("w", encoding="utf-8-sig", newline="") as f:
         schreiber = csv.writer(f, delimiter=";")
-        schreiber.writerow(SPALTEN)
-        schreiber.writerows(zeilen_als_text(matrix))
+        schreiber.writerow(spalten)
+        schreiber.writerows(zeilen)
+
+
+def schreibe_csv(matrix: Matrix, datei: Path) -> None:
+    _schreibe_csv(datei, SPALTEN, zeilen_als_text(matrix))
+
+
+SPALTEN_HISTORIE = [
+    "Kennung", "Datum", "Art", "Revision vorher", "Revision nachher", "Titel", "Wer", "Übernommen von", "Commit", "PR",
+    "Baseline", "Änderungsvorschlag", "Wortlaut vorher", "Wortlaut nachher",
+]
+
+
+# [impl->req~HIS-0008~1]
+def _zeile_der_historie(kennung: str, e: historie.Eintrag | historie.Freigabezeile) -> list[str]:
+    if isinstance(e, historie.Freigabezeile):
+        angaben = {
+            "Datum": e.datum, "Art": historie.FREIGEGEBEN, "Revision nachher": e.revision, "Wer": e.von,
+            "Commit": e.commit[:12], "Baseline": e.baseline,
+        }
+    else:
+        u = e.uebernahme
+        angaben = {
+            "Datum": u.datum, "Art": e.art, "Revision vorher": e.revision_vorher, "Revision nachher": e.revision_nachher,
+            "Wer": ", ".join(u.autoren), "Übernommen von": u.uebernommen, "Commit": u.commit[:12], "PR": u.pr,
+            "Änderungsvorschlag": ", ".join(f"{v.datum}-{v.name}" for v in e.vorschlaege) or historie.OHNE_VORSCHLAG,
+            "Wortlaut vorher": als_text(e.vorher) if e.vorher else "",
+            "Wortlaut nachher": als_text(e.nachher) if e.nachher else "",
+        }
+    angaben |= {"Kennung": kennungen.kurzname(kennung), "Titel": e.titel}
+    return [angaben.get(spalte, "") for spalte in SPALTEN_HISTORIE]
+
+
+# [impl->req~HIS-0008~1]
+def schreibe_historie_csv(h: historie.Historie, datei: Path) -> None:
+    """Je Eintrag und je Freigabe eine Zeile, nach Kennung und Zeit geordnet."""
+    _schreibe_csv(datei, SPALTEN_HISTORIE, [_zeile_der_historie(v.kennung, e) for v in h.verlaeufe for e in v.ereignisse])
 
 
 ENTWURF = ENTWURF_ABNAHME
