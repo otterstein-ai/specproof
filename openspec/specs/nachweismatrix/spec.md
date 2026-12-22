@@ -89,7 +89,7 @@ Needs: impl, utest
 - **THEN** trägt die Matrix gut sichtbar den Vermerk „Entwurf – nicht abnahmefähig“
 
 ### Requirement: Ausgabe als PDF und CSV
-`req~MAT-0006~7`
+`req~MAT-0006~8`
 
 Verbindlichkeit: MUST
 
@@ -99,7 +99,7 @@ Needs: impl, utest
 
 #### Scenario: Beide Formate
 - **WHEN** der Generator mit einem Ausgabeordner aufgerufen wird
-- **THEN** liegen dort `nachweismatrix.pdf` und `nachweismatrix.csv` mit denselben Anforderungen in derselben Reihenfolge
+- **THEN** liegen dort `nachweismatrix.pdf` und `nachweismatrix.csv` mit denselben Anforderungen, in der CSV in der Reihenfolge der Spezifikation und in der PDF nach Gruppen
 
 #### Scenario: Bisherige Spalten bleiben vorn
 - **WHEN** ein Programm die CSV einer früheren Version nach Spaltenposition liest
@@ -107,11 +107,11 @@ Needs: impl, utest
 
 #### Scenario: Bereich aus der Legende
 - **WHEN** die Legende `SEC = "Security"` enthält und eine Anforderung den Kurznamen `SEC-0001` trägt
-- **THEN** nennen PDF und CSV bei dieser Anforderung den Bereich „Security“
+- **THEN** nennt die CSV bei dieser Anforderung in der Spalte Bereich „Security“, und die PDF hat statt der Spalte die Überschrift ihrer Gruppe
 
 #### Scenario: Ohne Legende
 - **WHEN** `nachweis.toml` keinen Abschnitt `[kuerzel]` hat
-- **THEN** ist die Spalte Bereich in der CSV leer, und die PDF hat keine Spalte Bereich
+- **THEN** ist die Spalte Bereich in der CSV leer
 
 #### Scenario: Kundenkennung
 - **WHEN** eine Anforderung die Zeile `Kundenkennung: LH-017, LH-018` trägt
@@ -308,3 +308,32 @@ Needs: impl, utest
 #### Scenario: Mitgesammelte Kopie von mutmut
 - **WHEN** das Testergebnis einen Test unter der Gruppe `tests.test_logger` und denselben Test unter `mutants.tests.test_logger` enthält
 - **THEN** ist ein Verweis auf den Testnamen nicht mehrdeutig und zählt das Ergebnis aus `tests.test_logger`
+
+### Requirement: Gliederung der Matrix in der PDF
+`req~MAT-0015~1`
+
+Verbindlichkeit: MUST
+
+In der PDF der Nachweismatrix stehen die Anforderungen in denselben Gruppen und derselben Reihenfolge wie im Freigabedokument, jede Gruppe unter einer Überschrift mit ihrem Namen und der Zahl ihrer abgeschlossenen Anforderungen; ein Teil in der Gruppe eines anderen Bereichs nennt seinen eigenen.
+
+Needs: impl, utest
+
+#### Scenario: Überschrift je Bereich
+- **WHEN** die Legende `FNC = "Funktion"` enthält und zwei der drei Anforderungen mit dem Kürzel `FNC` abgeschlossen sind
+- **THEN** steht über ihren Zeilen die Überschrift „FNC Funktion“ mit „2 von 3 abgeschlossen“
+
+#### Scenario: Gemischte Reihenfolge
+- **WHEN** die Spezifikation `FNC-0001`, `SAF-0001` und `FNC-0002` in dieser Reihenfolge enthält
+- **THEN** stehen in der PDF `FNC-0001` und `FNC-0002` unter einer Überschrift und danach `SAF-0001` unter der nächsten, und die CSV behält die Reihenfolge der Spezifikation
+
+#### Scenario: Nach Fähigkeit
+- **WHEN** `nachweis.toml` keinen Abschnitt `[kuerzel]` hat
+- **THEN** nennen die Überschriften die Fähigkeiten wie im Freigabedokument
+
+#### Scenario: Teil aus einem anderen Bereich
+- **WHEN** `SAF-0005` Teil von `FNC-0010` ist und die Legende beide Kürzel enthält
+- **THEN** steht `SAF-0005` in der Gruppe von `FNC-0010` unmittelbar nach ihr und nennt den Bereich „Safety“
+
+#### Scenario: Zeile höher als eine Seite
+- **WHEN** die erste Anforderung einer Gruppe so viele Belege hat, dass ihre Zeile auf keine Seite passt
+- **THEN** entsteht die PDF ohne Fehler und mit allen Belegen, und die Überschrift steht auf derselben Seite wie der Anfang der Zeile

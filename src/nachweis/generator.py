@@ -44,28 +44,32 @@ def erzeuge(
     return _mit_mutation(m, wurzel, konfig, elemente)
 
 
-# [impl->req~MAT-0006~7]
+# [impl->req~MAT-0006~8]
 # [impl->req~PRZ-0001~5]
 def _mit_bereich(m: matrix.Matrix, konfig: pruefung.Konfiguration) -> matrix.Matrix:
     """Bereich je Anforderung aus der Legende der Bereichskürzel; ohne Legende bleibt er leer."""
     if konfig.legende is None:
         return m
     bereiche = konfig.legende.bereiche
-    m.mit_bereich = True
     m.zeilen = [replace(z, bereich=kuerzel.bereich(z.kennung, bereiche)) for z in m.zeilen]
     return m
 
 
-# [impl->req~MAT-0006~7]
+# [impl->req~MAT-0006~8]
+# [impl->req~MAT-0015~1]
 def _mit_gliederung(
     m: matrix.Matrix, anforderungen: list[kennungen.Anforderung], konfig: pruefung.Konfiguration
 ) -> matrix.Matrix:
-    """Gliederungsnummer und Einrückung je Zeile wie im Freigabedokument; ohne Teilanforderungen bleiben sie leer."""
+    """Gruppe, Platz, Gliederungsnummer und Einrückung je Zeile wie im Freigabedokument. Die Zeilen behalten ihre
+    Reihenfolge; ohne Teilanforderungen bleiben Nummer und Einrückung leer."""
     _, gruppen = dokumente.gruppen(anforderungen, konfig.legende.bereiche if konfig.legende is not None else None)
-    plaetze = {kennungen.ohne_revision(x.eintrag.kennungen[0]): x for _, _, liste in gruppen for x in liste}
-    m.zeilen = [
-        replace(z, nummer=x.nummer, ebene=x.ebene) if x is not None else z for z in m.zeilen for x in [plaetze.get(z.kennung)]
-    ]
+    angaben: dict[str, dict] = {}
+    for name, kurz, liste in gruppen:
+        for x in liste:
+            angaben[kennungen.ohne_revision(x.eintrag.kennungen[0])] = {
+                "nummer": x.nummer, "ebene": x.ebene, "gruppe": name, "gruppe_kuerzel": kurz, "platz": len(angaben),
+            }
+    m.zeilen = [replace(z, **angaben.get(z.kennung, {})) for z in m.zeilen]
     return m
 
 
@@ -161,7 +165,7 @@ def mutationsvermerk(
 MATRIX_PDF, MATRIX_CSV, ABNAHMEPROTOKOLL = "nachweismatrix.pdf", "nachweismatrix.csv", "abnahmeprotokoll.pdf"
 
 
-# [impl->req~MAT-0006~7]
+# [impl->req~MAT-0006~8]
 def schreibe(
     m: matrix.Matrix,
     ordner: Path,

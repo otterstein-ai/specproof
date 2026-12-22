@@ -3,7 +3,7 @@
 Alle wesentlichen Änderungen an `nachweis`. Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX.Y.Z` auf dem Merge-Commit.
 
-## 1.10.0 – in Arbeit
+## 1.10.0 – 2026-12-22
 
 - **Alte Fassung und Änderungsgrund im Freigabedokument (#19):** Zu jeder geänderten Anforderung steht die Fassung der
   vorigen Baseline vollständig über der neuen, Entferntes durchgestrichen und Neues unterstrichen, lesbar auch in
@@ -17,6 +17,11 @@ Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX
   Grund folgt.
 - Skill mit dem Ablauf „Anforderung ändern“, Konventionen in den Abschnitten 2, 3 und 7. Bestehende Projekte ändern
   nichts; ohne frühere Baseline bleibt das Freigabedokument, wie es war.
+- **Nachweismatrix nach Bereichen gegliedert:** Die PDF ordnet die Anforderungen in denselben Gruppen und derselben
+  Reihenfolge wie das Freigabedokument, mit Legende nach Bereich, sonst nach Fähigkeit. Über jeder Gruppe stehen Kürzel,
+  Name und wie viele Anforderungen abgeschlossen sind. Vorher begannen die Gliederungsnummern in jedem Bereich neu, ohne
+  dass man sah, warum. Die Spalte Bereich entfällt in der PDF, der Platz geht an die Spalte Beleg. Die CSV bleibt, wie
+  sie ist.
 - **Beispielprojekt zeigt jede Möglichkeit:** Das Beispiel hat jetzt eine Oberanforderung mit zwei Teilen, Verbote
   (`MUST NOT`, `SHOULD NOT`), Integrations- und Negativtest, Demonstration, Analyse als Beleg, eine interne Anforderung,
   eine Nachbesserung nach einer nicht bestandenen Messung, alle Arten und Status der Klärungsliste, jede Einstellung und

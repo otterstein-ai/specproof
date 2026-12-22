@@ -100,6 +100,9 @@ class Zeile:
     teil_von: str = ""  # Oberanforderung mit Revision, aus der Zeile ``Teil von:``
     nummer: str = ""  # Gliederungsnummer wie im Freigabedokument; leer ohne Teilanforderungen
     ebene: int = 0  # Einrückung in der PDF
+    gruppe: str = ""  # Überschrift in der PDF wie im Freigabedokument: Bereich oder ohne Legende Fähigkeit
+    gruppe_kuerzel: str = ""  # Bereichskürzel der Gruppe; leer ohne Legende
+    platz: int = 0  # Reihenfolge in der PDF; die CSV folgt der Spezifikation
 
     @property
     def offen(self) -> bool:
@@ -115,7 +118,6 @@ class Matrix:
     stand: Stand
     zeilen: list[Zeile] = field(default_factory=list)
     hinweise: list[str] = field(default_factory=list)
-    mit_bereich: bool = False  # das Projekt hat eine Legende der Bereichskürzel
     kundendokument: Abdeckung | None = None  # ohne Abschnitt [kundendokument] oder mit fehlerhafter Liste: None
 
     def anzahl(self) -> dict[str, int]:
@@ -273,7 +275,7 @@ class _Vorstufe:
 
 
 # [impl->req~TEI-0006~1]
-# [impl->req~MAT-0006~7]
+# [impl->req~MAT-0006~8]
 def _mit_teilen(vorstufen: list[_Vorstufe]) -> list[Zeile]:
     """Die Zeilen mit Ergebnis, jeder Teil unmittelbar nach seiner Oberanforderung."""
     plaetze = [

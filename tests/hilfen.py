@@ -132,7 +132,6 @@ def vier_dokumente(ordner: Path, s, vorbehalte: list[str], form=None, projekt=No
             matrix.Zeile("req~SAF-0001", "1", "Alarm bei Übertemperatur", ("Test",), (test,), matrix.ERFUELLT, bereich="Safety"),
         ],
     )
-    m.mit_bereich = True
     daten = pruefzeugnis.bericht(m, projekt, vorbehalte, __version__, anforderungen)
     return {
         "Freigabe": dokumente.schreibe_freigabe(

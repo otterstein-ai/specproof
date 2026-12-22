@@ -209,7 +209,7 @@ def test_keine_freie_nummer_mehr(tmp_path, capsys):
 # --- Bereich in der Matrix -----------------------------------------------------------------------------------------
 
 
-# [utest~test_bereich_aus_nachweis_toml_in_der_matrix~1->req~MAT-0006~7]
+# [utest~test_bereich_aus_nachweis_toml_in_der_matrix~1->req~MAT-0006~8]
 def test_bereich_aus_nachweis_toml_in_der_matrix(tmp_path):
     from nachweis import generator, matrix
     from nachweis.stand import Stand
@@ -225,8 +225,8 @@ def test_bereich_aus_nachweis_toml_in_der_matrix(tmp_path):
 
     (tmp_path / "nachweis.toml").write_text(LEGENDE, encoding="utf-8")
     mit = generator._mit_bereich(m(), pruefung.lies_konfiguration(tmp_path))
-    assert mit.mit_bereich and [z.bereich for z in mit.zeilen] == ["Security", ""]
+    assert [z.bereich for z in mit.zeilen] == ["Security", ""]
 
     (tmp_path / "nachweis.toml").write_text('[projekt]\nname = "x"\n', encoding="utf-8")
     ohne = generator._mit_bereich(m(), pruefung.lies_konfiguration(tmp_path))
-    assert not ohne.mit_bereich and [z.bereich for z in ohne.zeilen] == ["", ""]
+    assert [z.bereich for z in ohne.zeilen] == ["", ""]

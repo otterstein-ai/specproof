@@ -42,7 +42,7 @@ def schreibe(m: matrix.Matrix, tmp_path, name: str = "m.pdf"):
     return ausgabe.schreibe_pdf(m, tmp_path / name, vorbehalte=generator.vorbehalte(m.stand, GUELTIG))
 
 
-# [utest~test_pdf_und_csv_mit_denselben_zeilen~1->req~MAT-0006~7]
+# [utest~test_pdf_und_csv_mit_denselben_zeilen~1->req~MAT-0006~8]
 def test_pdf_und_csv_mit_denselben_zeilen(tmp_path):
     m = beispiel()
     datei = schreibe(m, tmp_path)
@@ -62,7 +62,7 @@ def test_pdf_und_csv_mit_denselben_zeilen(tmp_path):
     assert PdfReader(str(datei)).pages[0].mediabox.width > PdfReader(str(datei)).pages[0].mediabox.height  # quer
 
 
-# [utest~test_kennung_in_einer_spalte~1->req~MAT-0006~7]
+# [utest~test_kennung_in_einer_spalte~1->req~MAT-0006~8]
 def test_kennung_in_einer_spalte(tmp_path):
     m = mit_bereich()
     t = pdf_text(schreibe(m, tmp_path))
@@ -72,7 +72,7 @@ def test_kennung_in_einer_spalte(tmp_path):
     assert kopf[:2] == ["Kennung", "Revision"] and zeilen[1][:2] == ["req~SAF-0001", "2"]
 
 
-# [utest~test_csv_oeffnet_in_excel~1->req~MAT-0006~7]
+# [utest~test_csv_oeffnet_in_excel~1->req~MAT-0006~8]
 def test_csv_oeffnet_in_excel(tmp_path):
     ausgabe.schreibe_csv(beispiel(), tmp_path / "m.csv")
     roh = (tmp_path / "m.csv").read_bytes()
@@ -80,7 +80,7 @@ def test_csv_oeffnet_in_excel(tmp_path):
     assert b";" in roh.splitlines()[0]
 
 
-# [utest~test_zusammenfassung_oben~1->req~MAT-0006~7]
+# [utest~test_zusammenfassung_oben~1->req~MAT-0006~8]
 def test_zusammenfassung_oben(tmp_path):
     t = pdf_text(schreibe(beispiel(), tmp_path))
     summe = t[t.index("3 Anforderungen je Ergebnis"):t.index("Anforderungen Kennung")].replace(" ", "")
@@ -146,7 +146,7 @@ def mit_stufen() -> matrix.Matrix:
     return m
 
 
-# [utest~test_bisherige_spalten_bleiben_vorn~1->req~MAT-0006~7]
+# [utest~test_bisherige_spalten_bleiben_vorn~1->req~MAT-0006~8]
 def test_bisherige_spalten_bleiben_vorn(tmp_path):
     ausgabe.schreibe_csv(mit_stufen(), tmp_path / "m.csv")
     kopf, *zeilen = lies_csv(tmp_path / "m.csv")
@@ -158,7 +158,7 @@ def test_bisherige_spalten_bleiben_vorn(tmp_path):
     assert nach_kennung["req~genau"][9] == "Messung: mp-01.toml vom 2026-03-01 – nicht bestanden"
 
 
-# [utest~test_zeile_hoeher_als_eine_seite~1->req~MAT-0006~7]
+# [utest~test_zeile_hoeher_als_eine_seite~1->req~MAT-0006~8]
 def test_zeile_hoeher_als_eine_seite(tmp_path):
     # Fünf nicht erkannte Mutanten mit langer Beschreibung in der schmalen Spalte Mutation und viele Belege: Die
     # Zeile ist höher als eine Querformatseite. Sie wird über die Seiten geteilt, statt den Satz abzubrechen.
@@ -187,7 +187,7 @@ def test_zeile_hoeher_als_eine_seite(tmp_path):
     assert all("Kennung Titel Methode Beleg" in s for s in mit_zeile)
 
 
-# [utest~test_zeile_knapp_hoeher_als_eine_seite~1->req~MAT-0006~7]
+# [utest~test_zeile_knapp_hoeher_als_eine_seite~1->req~MAT-0006~8]
 def test_zeile_knapp_hoeher_als_eine_seite(tmp_path):
     # Eine Zeile, die mit dem Tabellenkopf nur wenig höher ist als eine leere Seite: Ein Rest unter
     # ZEILE_TEILEN_AB darf den Satz nicht abbrechen. Gefunden an der Matrix von nachweis selbst (1.6.0).
@@ -212,7 +212,7 @@ def test_zeile_knapp_hoeher_als_eine_seite(tmp_path):
         assert f"Zeile {n - 1}" in text and text.count("Kennung") == 2, n  # auf zwei Seiten, jede mit Kopf
 
 
-# [utest~test_zusammenfassung_mit_allen_fuenf_ergebnissen~1->req~MAT-0006~7]
+# [utest~test_zusammenfassung_mit_allen_fuenf_ergebnissen~1->req~MAT-0006~8]
 def test_zusammenfassung_mit_allen_fuenf_ergebnissen(tmp_path):
     t = pdf_text(schreibe(mit_stufen(), tmp_path))
     summe = t[t.index("6 Anforderungen je Ergebnis"):t.index("Anforderungen Kennung")].replace(" ", "")
@@ -221,7 +221,7 @@ def test_zusammenfassung_mit_allen_fuenf_ergebnissen(tmp_path):
     assert "Messung: mp-01.toml vom 2026-03-01 – nicht bestanden" in t
 
 
-# [utest~test_lange_zeilen_brechen_um~1->req~MAT-0006~7]
+# [utest~test_lange_zeilen_brechen_um~1->req~MAT-0006~8]
 def test_lange_zeilen_brechen_um(tmp_path):
     belege = tuple(
         matrix.Beleg("utest", f"test_sehr_langer_name_fuer_einen_einzelnen_testfall_{i:02}", matrix.B_BESTANDEN,
@@ -255,28 +255,32 @@ def test_lange_zeilen_brechen_um(tmp_path):
 
 def mit_bereich() -> matrix.Matrix:
     m = beispiel()
-    m.mit_bereich = True
     m.zeilen = [
-        matrix.Zeile("req~SEC-0001", "1", "Anmeldung", ("Test",), (), matrix.NICHT_GEPRUEFT, bereich="Security"),
-        matrix.Zeile("req~SAF-0001", "2", "Alarm", ("Test",), (), matrix.NICHT_GEPRUEFT, bereich="Safety"),
+        matrix.Zeile(
+            f"req~{kurz}-0001", revision, titel, ("Test",), (), matrix.NICHT_GEPRUEFT, bereich=bereich, gruppe=bereich,
+            gruppe_kuerzel=kurz, platz=platz,
+        )
+        for platz, (kurz, revision, titel, bereich) in enumerate([
+            ("SEC", "1", "Anmeldung", "Security"), ("SAF", "2", "Alarm", "Safety"),
+        ])
     ]
     return m
 
 
-# [utest~test_bereich_aus_der_legende_in_pdf_und_csv~1->req~MAT-0006~7]
-def test_bereich_aus_der_legende_in_pdf_und_csv(tmp_path):
+# [utest~test_bereich_in_der_csv_und_als_ueberschrift~1->req~MAT-0006~8]
+def test_bereich_in_der_csv_und_als_ueberschrift(tmp_path):
     datei = schreibe(mit_bereich(), tmp_path)
     ausgabe.schreibe_csv(mit_bereich(), tmp_path / "m.csv")
     kopf, *zeilen = lies_csv(tmp_path / "m.csv")
     b = ausgabe.BEREICH
     assert kopf[b] == "Bereich" and [(z[0], z[b]) for z in zeilen] == [("req~SEC-0001", "Security"), ("req~SAF-0001", "Safety")]
     t = pdf_text(datei)
-    assert "Mutation Bereich" in t
-    assert t[t.index("SEC-0001 Rev. 1"):].split("SAF-0001")[0].rstrip().endswith("Security")
-    assert t.rstrip().split("Dieselben Zeilen")[0].rstrip().endswith("Safety")
+    assert "Bereich" not in t  # keine Spalte, und bei eigener Gruppe auch keine Angabe unter dem Titel
+    stellen = [t.index(x) for x in ("SEC Security", "SEC-0001 Rev. 1", "SAF Safety", "SAF-0001 Rev. 2")]
+    assert stellen == sorted(stellen) and t.count("Security") == t.count("Safety") == 1
 
 
-# [utest~test_ohne_legende_keine_spalte_bereich_in_der_pdf~1->req~MAT-0006~7]
+# [utest~test_ohne_legende_keine_spalte_bereich_in_der_pdf~1->req~MAT-0006~8]
 def test_ohne_legende_keine_spalte_bereich_in_der_pdf(tmp_path):
     datei = schreibe(beispiel(), tmp_path)
     ausgabe.schreibe_csv(beispiel(), tmp_path / "m.csv")
@@ -286,7 +290,7 @@ def test_ohne_legende_keine_spalte_bereich_in_der_pdf(tmp_path):
     assert "Bereich" not in pdf_text(datei)
 
 
-# [utest~test_kundenkennung_in_csv_und_pdf~1->req~MAT-0006~7]
+# [utest~test_kundenkennung_in_csv_und_pdf~1->req~MAT-0006~8]
 def test_kundenkennung_in_csv_und_pdf(tmp_path):
     m = mit_bereich()
     m.zeilen[1] = replace(m.zeilen[1], kundenkennungen=("LH-017", "LH-018"))
@@ -296,11 +300,11 @@ def test_kundenkennung_in_csv_und_pdf(tmp_path):
     assert kopf[k] == "Kundenkennung" and k == ausgabe.BEREICH + 1
     assert [(z[0], z[k]) for z in zeilen] == [("req~SEC-0001", ""), ("req~SAF-0001", "LH-017, LH-018")]
     t = pdf_text(schreibe(m, tmp_path))
-    assert "Bereich Kunden" in t  # Spaltenkopf hinter Bereich
-    assert t.rstrip().split("Dieselben Zeilen")[0].rstrip().endswith("Safety LH-017, LH-018")
+    assert "Mutation Kunden" in t  # letzte Spalte
+    assert t.rstrip().split("Dieselben Zeilen")[0].rstrip().endswith("LH-017, LH-018")
 
 
-# [utest~test_ohne_kundenkennungen_keine_spalte_in_der_pdf~1->req~MAT-0006~7]
+# [utest~test_ohne_kundenkennungen_keine_spalte_in_der_pdf~1->req~MAT-0006~8]
 def test_ohne_kundenkennungen_keine_spalte_in_der_pdf(tmp_path):
     m = mit_bereich()
     ausgabe.schreibe_csv(m, tmp_path / "m.csv")

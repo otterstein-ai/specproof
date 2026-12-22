@@ -405,7 +405,6 @@ def test_bereich_im_bericht():
             matrix.Zeile("req~SEC-0001", "1", "Anmeldung", ("Test",), (), matrix.NICHT_GEPRUEFT, bereich="Security"),
             matrix.Zeile("req~SAF-0001", "1", "Alarm", ("Test",), (), matrix.NICHT_GEPRUEFT, bereich="Safety"),
         ],
-        mit_bereich=True,
     )
     daten = pruefzeugnis.bericht(m, PROJEKT, [], __version__)
     assert daten["format"] == 4
@@ -418,7 +417,7 @@ def test_bereich_im_bericht():
 def test_bericht_im_projekt_mit_legende(tmp_path):
     (tmp_path / "nachweis.toml").write_text('[kuerzel]\nFNC = "Funktion"\n', encoding="utf-8")
     m, _, dateien = abnahme_im_projekt(tmp_path, {})
-    assert m.mit_bereich and {z.bereich for z in m.zeilen} == {""}  # req~alarm trägt kein Kürzel
+    assert {z.bereich for z in m.zeilen} == {""}  # req~alarm trägt kein Kürzel
     daten = json.loads(next(d for d in dateien if d.name == "pruefzeugnis.json").read_text(encoding="utf-8"))
     assert all("bereich" in a for a in daten["anforderungen"])
 

@@ -230,7 +230,7 @@ DOKUMENT = kundendokument.Kundendokument("Lastenheft Muster GmbH", Path("kunde/l
 
 
 def mit_kunde(zeilen: list[matrix.Zeile], dokument=DOKUMENT, s: Stand = SAUBER) -> matrix.Matrix:
-    m = matrix.Matrix(s, zeilen, mit_bereich=True)
+    m = matrix.Matrix(s, zeilen)
     m.kundendokument = kundendokument.abdeckung(dokument, m.zeilen) if dokument is not None else None
     return m
 

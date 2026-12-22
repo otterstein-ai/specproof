@@ -53,7 +53,6 @@ def mit_bereichen(s: Stand = SAUBER) -> matrix.Matrix:
         ],
         hinweise=["mp-09.toml: Nachweis zu unbekannter Anforderung req~alt~1"],
     )
-    m.mit_bereich = True
     return m
 
 
