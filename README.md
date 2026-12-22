@@ -59,7 +59,9 @@ fest.*
   Werkzeuge.
 - **Freigabedokument** für den Auftraggeber: alle Anforderungen im Wortlaut, ohne Markdown, mit der
   Verbindlichkeit in Worten vor jeder Aussage („Muss:“, „Darf nicht:“ …), ab der zweiten Freigabe vorn mit den
-  Änderungen seit der letzten; Textänderungen ohne erhöhte Revision stehen gesondert.
+  Änderungen seit der letzten. Zu jeder geänderten Anforderung stehen dort der Grund (`Änderungsgrund:`) und die
+  bisherige über der neuen Fassung, Entferntes durchgestrichen und Neues unterstrichen; Textänderungen ohne erhöhte
+  Revision stehen gesondert.
 - **Abnahmeprotokoll** mit offenen Punkten, begründeten Abweichungen, Mängelliste, Abnahmeerklärung und
   Unterschriftsfeldern.
 - **Prüfzeugnis** eines Stands als PDF für Menschen und als Bericht mit Prüfsumme für Werkzeuge und
@@ -111,7 +113,7 @@ ein vorhandenes OpenFastTrace-Programm. Alle PDF setzt [ReportLab](https://www.r
 (BSD), das `pip` mit installiert – ohne Browser und ohne Systembibliotheken ([ADR 0003](docs/adr/0003-pdf-technik.md)).
 
 ```bash
-pip install "git+https://github.com/otterstein-ai/specproof@v1.9.0"
+pip install "git+https://github.com/otterstein-ai/specproof@v1.10.0"
 ```
 
 **Erprobte Größe:** Ein künstliches Projekt mit 500 Anforderungen, jede mit Umsetzung und Test, durchläuft
@@ -167,7 +169,7 @@ Einzelheiten: [Konventionen, Abschnitt 11](docs/konventionen.md#11-ki-assistente
   with:
     fetch-depth: 0                       # Historie und Tags, sonst bricht die Prüfung ab
 # … Tests des Projekts …
-- uses: otterstein-ai/specproof/aktion@<commit>   # v1.9.0 – Commit siehe unten
+- uses: otterstein-ai/specproof/aktion@<commit>   # v1.10.0 – Commit siehe unten
   if: ${{ !cancelled() }}
 ```
 
@@ -175,7 +177,7 @@ Der Baustein installiert `nachweis` in genau der eingebundenen Version und legt 
 Nachweismatrix und Prüfzeugnis als Artefakt `nachweis-berichte` ab – auch wenn etwas fehlschlägt.
 
 Eingebunden wird über den Commit, nicht über den Tag: Ein Tag lässt sich verschieben, ein Commit nicht. Den
-Commit einer Version nennt `git ls-remote https://github.com/otterstein-ai/specproof "refs/tags/v1.9.0^{}"`.
+Commit einer Version nennt `git ls-remote https://github.com/otterstein-ai/specproof "refs/tags/v1.10.0^{}"`.
 Neue Versionen schlägt Dependabot vor und erneuert dabei Commit und Kommentar:
 
 ```yaml
@@ -207,7 +209,7 @@ jobs:
 **Andere CI** (GitLab, Jenkins, …) – mit voller Git-Historie, Python und Node.js:
 
 ```bash
-pip install "git+https://github.com/otterstein-ai/specproof@v1.9.0"
+pip install "git+https://github.com/otterstein-ai/specproof@v1.10.0"
 python -m nachweis ci                    # Rückgabewert ≠ 0, wenn ein Schritt fehlschlägt; Dokumente in ausgabe/
 python -m nachweis ci --release-anhang anhang.txt   # bei einem Release: die anzuhängenden Dateien, leer heißt keine
 ```
@@ -234,7 +236,7 @@ je Werkzeug: [Konventionen, Abschnitt 9](docs/konventionen.md#9-mutationstests).
    der Unterschrift des Auftraggebers kommen Freigabedatensatz und Tag `baseline/1.0` ins Repository.
 3. **Umsetzen und ändern:** Code, Tests und Messprotokolle verweisen auf die Kennungen. Jede Änderung läuft
    über einen Vorschlag; ändert sich eine Anforderung, steigt ihre Revision, und alte Belege gelten als
-   veraltet. Das Freigabedokument der nächsten Baseline nennt, was sich geändert hat.
+   veraltet. Das Freigabedokument der nächsten Baseline zeigt, was sich geändert hat und warum.
 4. **Abnehmen:** `python -m nachweis abnahme` erzeugt Abnahmeprotokoll, Nachweismatrix und Prüfzeugnis aus
    einem Lauf. Nicht committete Änderungen oder eine fehlende Freigabe machen sie zum Entwurf.
 

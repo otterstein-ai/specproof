@@ -73,6 +73,7 @@ def agents_abschnitt() -> str:
 # [impl->req~EIN-0013~1]
 # [impl->req~KLA-0009~1]
 # [impl->req~TEI-0009~1]
+# [impl->req~ABN-0019~1]
 def skill() -> str:
     return vorlage("skill.md").replace("{{VERSION}}", __version__).replace("{{OPENSPEC}}", OPENSPEC_VERSION)
 

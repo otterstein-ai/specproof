@@ -149,6 +149,7 @@ AUSZUG = stil("auszug", fontName=FETT, fontSize=10, leading=13)
 H2 = stil("h2", fontName=FETT, fontSize=12.5, leading=16, spaceBefore=12, spaceAfter=5)
 H3 = stil("h3", fontName=FETT, fontSize=10, leading=13)
 TEXT = stil("text")
+TEXT_FETT = stil("text_fett", fontName=FETT)
 KLEIN = stil("klein", fontSize=7.5, leading=9.5, textColor=GRAU)
 WERT = stil("wert", fontName=FETT, fontSize=10.5, leading=13.5)
 ZELLE = stil("zelle", fontSize=8, leading=10)
@@ -165,13 +166,30 @@ PUNKT = stil("punkt", leftIndent=10, bulletIndent=0, spaceAfter=2)
 SCHRITT_WORT = stil("schritt_wort", fontName=FETT, fontSize=7.5, leading=10, textColor=GRAU)
 
 
+# Markierung im Text selbst, damit sie jeden Baustein unverändert durchläuft: Zeichen aus dem privaten Bereich von
+# Unicode um den Abschnitt. Erst ``markup`` macht daraus durchgestrichen und unterstrichen; die Farbe kommt nur dazu.
+ENTFERNT = ("\ue000", "\ue001")
+NEU = ("\ue002", "\ue003")
+_MARKIERT = re.compile("\ue000([^\ue000-\ue003]*)\ue001|\ue002([^\ue000-\ue003]*)\ue003")
+
+
+# [impl->req~ABN-0017~1]
+def markup(text: str) -> str:
+    """Text als Markup für ``Paragraph``: lesbar, maskiert, Entferntes durchgestrichen und Neues unterstrichen."""
+    return _MARKIERT.sub(
+        lambda t: f"<font color='{ROT.hexval().replace('0x', '#')}'><strike>{t.group(1)}</strike></font>"
+        if t.group(1) is not None else f"<font color='{GRUEN.hexval().replace('0x', '#')}'><u>{t.group(2)}</u></font>",
+        escape(lesbar(text)),
+    )
+
+
 def p(text: object, art: ParagraphStyle = TEXT) -> Paragraph:
-    return Paragraph(escape(lesbar(str(text))), art)
+    return Paragraph(markup(str(text)), art)
 
 
 def absaetze(text: str) -> list[str]:
     """Die Absätze eines Texts als Markup für ``Paragraph``: Leerzeilen trennen Absätze, einfache Umbrüche bleiben."""
-    return ["<br/>".join(escape(lesbar(z)) for z in a.splitlines()) for a in re.split(r"\n\s*\n", text.strip()) if a.strip()]
+    return ["<br/>".join(markup(z) for z in a.splitlines()) for a in re.split(r"\n\s*\n", text.strip()) if a.strip()]
 
 
 def mehrzeilig(text: str, art: ParagraphStyle = TEXT) -> list[Paragraph]:
@@ -638,29 +656,41 @@ def verbindlichkeit_kopf(art: ParagraphStyle = KOPF) -> Paragraph:
 
 
 # [impl->req~ABN-0009~3]
-def aussage_mit_verbindlichkeit(fliesstext: str, verbindlichkeit: str | None) -> list[Paragraph]:
+def aussage_mit_verbindlichkeit(text: str, wort: str | None) -> list[Paragraph]:
     """Die Absätze der Aussage; vor dem ersten steht fett die Verbindlichkeit in Worten, vor einer Aufzählung als
     eigene Zeile. Ohne Aussage gibt es kein Wort."""
-    teile = absaetze(fliesstext) if fliesstext else []
-    wort = IN_WORTEN.get(verbindlichkeit or "")
-    if teile and wort is not None:
-        marke = f"<b>{escape(wort)}:</b>"
-        teile = [marke, *teile] if AUFZAEHLUNG.match(fliesstext) else [f"{marke} {teile[0]}", *teile[1:]]
+    teile = absaetze(text) if text else []
+    if teile and wort:
+        marke = f"<b>{markup(wort)}:</b>"
+        teile = [marke, *teile] if AUFZAEHLUNG.match(text) else [f"{marke} {teile[0]}", *teile[1:]]
     return [Paragraph(a, TEXT) for a in teile]
+
+
+def fliesstext(aussage: str) -> str:
+    """Ein einfacher Umbruch im Markdown ist nur Zeilenlänge der Quelle; Absätze und Aufzählungen bleiben."""
+    return re.sub(r"[ \t]*\n(?![ \t]*\n|[ \t]*(?:[-*+]|\d+\.)[ \t])[ \t]*", " ", aussage.strip())
 
 
 # [impl->req~ABN-0009~3]
 # [impl->req~ABN-0013~1]
 # [impl->req~PRZ-0010~1]
 def wortlaut(aussage: str, nachweisarten, szenarien, breite: float = BREITE, verbindlichkeit: str | None = None) -> list:
+    """Was eine Anforderung verlangt, aus ihren Feldern; ``verbindlichkeit`` ist die Stufe, etwa ``MUST NOT``."""
+    return wortlaut_in_worten(
+        fliesstext(aussage), nachweisarten_in_worten(nachweisarten), szenarien, breite, IN_WORTEN.get(verbindlichkeit or "")
+    )
+
+
+# [impl->req~ABN-0009~3]
+# [impl->req~ABN-0013~1]
+# [impl->req~PRZ-0010~1]
+def wortlaut_in_worten(aussage: str, nachweis: str, szenarien, breite: float = BREITE, wort: str | None = None) -> list:
     """Was eine Anforderung verlangt: Verbindlichkeit in Worten, Aussage, verlangte Nachweisarten in Worten,
     Szenarien mit Schlüsselwort und Text. ``szenarien`` ist eine Liste aus (Name, [(Schlüsselwort, Text), …]).
     Ein Szenario, das auf eine Seite passt, trennt kein Seitenumbruch."""
-    # Ein einfacher Umbruch im Markdown ist nur Zeilenlänge der Quelle; Absätze und Aufzählungen bleiben.
-    fliesstext = re.sub(r"[ \t]*\n(?![ \t]*\n|[ \t]*(?:[-*+]|\d+\.)[ \t])[ \t]*", " ", aussage.strip())
-    teile: list = aussage_mit_verbindlichkeit(fliesstext, verbindlichkeit)
-    if nachweisarten:
-        teile.append(p(f"Nachweis: {nachweisarten_in_worten(nachweisarten)}", KLEIN))
+    teile: list = aussage_mit_verbindlichkeit(aussage, wort)
+    if nachweis:
+        teile.append(p(f"Nachweis: {nachweis}", KLEIN))
     for name, schritte in szenarien:
         zeilen: list[list] = [[p(f"Szenario: {name}", ZELLE_FETT), ""]]
         zeilen += [[p(wort, SCHRITT_WORT), p(text, ZELLE)] for wort, text in schritte]

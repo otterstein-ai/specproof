@@ -5,6 +5,18 @@ Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX
 
 ## 1.10.0 – in Arbeit
 
+- **Alte Fassung und Änderungsgrund im Freigabedokument (#19):** Zu jeder geänderten Anforderung steht die Fassung der
+  vorigen Baseline vollständig über der neuen, Entferntes durchgestrichen und Neues unterstrichen, lesbar auch in
+  Graustufen. Eine entfallene Anforderung steht mit ihrer letzten Fassung da. Haben sich nur `Kundenkennung:` oder
+  `Teil von:` geändert, stehen dort alter und neuer Wert statt zweier gleicher Fassungen.
+- **Feldzeile `Änderungsgrund:`** sagt dem Auftraggeber, warum eine Anforderung geändert wurde: freier Text bis zur
+  nächsten Leerzeile, auch über mehrere Zeilen. Er erhöht die Revision nicht und zählt nicht als Textänderung. Ein
+  Grund, der schon in der vorigen Baseline stand, erscheint nicht noch einmal.
+- **Fehlt der Grund,** steht im Freigabedokument „kein Grund angegeben“, und `pruefen` nennt die Anforderungen in einem
+  Hinweis; die Prüfung besteht trotzdem. Ein Befund ist nur ein leeres Feld und eine Aussage, die ohne Leerzeile auf den
+  Grund folgt.
+- Skill mit dem Ablauf „Anforderung ändern“, Konventionen in den Abschnitten 2, 3 und 7. Bestehende Projekte ändern
+  nichts; ohne frühere Baseline bleibt das Freigabedokument, wie es war.
 - **Beispielprojekt zeigt jede Möglichkeit:** Das Beispiel hat jetzt eine Oberanforderung mit zwei Teilen, Verbote
   (`MUST NOT`, `SHOULD NOT`), Integrations- und Negativtest, Demonstration, Analyse als Beleg, eine interne Anforderung,
   eine Nachbesserung nach einer nicht bestandenen Messung, alle Arten und Status der Klärungsliste, jede Einstellung und

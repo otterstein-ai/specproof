@@ -13,7 +13,6 @@ Projekt, Parteien, Soll, Ist und Zeitpunkt; Fußzeile mit Stand und Seite, bei e
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -22,16 +21,17 @@ from reportlab.lib.units import mm
 from reportlab.platypus import CondPageBreak, Indenter, KeepTogether, PageBreak, Paragraph, Spacer, Table
 
 from . import __version__, gliederung, kennungen, kuerzel
-from .aenderungen import Aenderungen, Eintrag
+from .aenderungen import Aenderungen, Eintrag, inhalt
+from .fassungen import Fassung, fassung, gegenueber, ohne_markdown
 from .klaerungen import ARTEN, AUFTRAG, Freigabeteil, Punkt, satz_der_ersten_seite
 from .gestaltung import Gestaltung
 from .kundendokument import NICHT_AUFGEGRIFFEN, Abdeckung, Zuordnung
 from .matrix import BEGRUENDET, ERFUELLT, METHODEN, NICHT_ERFUELLT, OPTIONAL, Matrix, teile_text
 from .satz import (
-    BREITE, H2, H3, KLEIN, OHNE_BEREICH, ZELLE, ZELLE_FETT, Kopf, abweichung, angekreuzt, aussagen, einzug, erste_seite,
-    gruppenkopf, kacheln, kennung_text, kennung_zelle, kunden_text, lesbar, logos, mit_symbol, ohne_rand, p, setze,
-    soll_ist, spalten, symbol, tabelle, untereinander, unterschriften, urteil, verbindlichkeit_merkmal, wortlaut,
-    zeitpunkt,
+    BREITE, EINZUG, ENTFERNT, ETIKETT, H2, H3, KLEIN, NEU, OHNE_BEREICH, TEXT, TEXT_FETT, ZELLE, ZELLE_FETT, Kopf,
+    abweichung, angekreuzt, aussagen, einzug, erste_seite, gruppenkopf, kacheln, kennung_text, kennung_zelle,
+    kunden_text, lesbar, logos, markup, mit_symbol, ohne_rand, p, setze, soll_ist, spalten, symbol, tabelle,
+    untereinander, unterschriften, urteil, verbindlichkeit_merkmal, wortlaut_in_worten, zeitpunkt,
 )
 from .stand import Stand, entwurfsgrund
 
@@ -44,11 +44,6 @@ class Projekt:
     name: str = ""
     auftraggeber: str = ""
     auftragnehmer: str = ""
-
-
-def ohne_markdown(text: str) -> str:
-    text = re.sub(r"^#{1,6}\s+", "", text, flags=re.MULTILINE)
-    return text.replace("**", "").replace("`", "")
 
 
 def _kopf(art: str, projekt: Projekt, s: Stand, baseline: str, entwurf: bool, **weiteres) -> Kopf:
@@ -121,18 +116,84 @@ def _titel_im_vergleich(x: Eintrag) -> Paragraph | list:
     return [p(x.titel, ZELLE), p(zerlegung, KLEIN)] if zerlegung else p(x.titel, ZELLE)
 
 
+KEIN_GRUND = "kein Grund angegeben"
+ZEICHENERKLAERUNG = (
+    f"In der bisherigen Fassung ist {ENTFERNT[0]}Entferntes durchgestrichen{ENTFERNT[1]}, in der neuen "
+    f"{NEU[0]}Neues unterstrichen{NEU[1]}."
+)
+NUR_REIHENFOLGE = "Wortlaut gleich; geändert haben sich nur Reihenfolge oder Auszeichnung."
+NUR_REVISION = "Wortlaut gleich; geändert hat sich nur die Revision."
+
+
+# [impl->req~ABN-0016~1]
+def _teil_von_im_vergleich(alt: str | None, neu: str | None) -> str:
+    """„Teil von FNC-0010 Rev. 1 → Rev. 2“, bei einer anderen Oberanforderung beide mit Kennung."""
+    if alt and neu and kennungen.ohne_revision(alt) == kennungen.ohne_revision(neu):
+        return f"Teil von {_kurz(alt)} → Rev. {neu.rsplit('~', 1)[1]}"
+    return f"Teil von {_kurz(alt) if alt else 'keiner'} → {_kurz(neu) if neu else 'keiner'}"
+
+
+# [impl->req~ABN-0016~1]
+def _angaben_im_vergleich(x: Eintrag) -> list[str]:
+    """Was sich außerhalb des Wortlauts geändert hat: Bezug zum Kundendokument, Oberanforderung, Teile, Sichtbarkeit."""
+    alt, neu = x.fassung_alt, x.fassung_neu
+    angaben = []
+    if x.kunde_alt != x.kunde:
+        angaben.append(f"Kundenkennung {_kunde_im_vergleich('geaendert', x)[0]}")
+    if alt.teil_von != neu.teil_von:
+        angaben.append(_teil_von_im_vergleich(alt.teil_von, neu.teil_von))
+    if zerlegung_text(x):
+        angaben.append(zerlegung_text(x))
+    if alt.intern != neu.intern:
+        angaben.append(f"Sichtbarkeit {' → '.join('intern' if a.intern else 'für den Auftraggeber' for a in (alt, neu))}")
+    return angaben
+
+
+# [impl->req~ABN-0016~1]
+def _fassung(f: Fassung, bezeichnung: str) -> list:
+    """Eine Fassung vollständig: Bezeichnung, Titel, Verbindlichkeit, Aussage, Nachweisarten und Szenarien."""
+    text = wortlaut_in_worten(f.aussage, f.nachweis, f.szenarien, BREITE - EINZUG, f.wort)
+    anfang = [p(bezeichnung, ETIKETT), Spacer(1, 2), p(f.titel, TEXT_FETT), *text[:1]]
+    return [Spacer(1, 8), Indenter(left=EINZUG), KeepTogether(anfang), *text[1:], Indenter(left=-EINZUG)]
+
+
+# [impl->req~ABN-0015~1]
+# [impl->req~ABN-0016~1]
+# [impl->req~ABN-0017~1]
+def _im_wortlaut(feld: str, x: Eintrag, von: str) -> list:
+    """Eine geänderte oder entfallene Anforderung unter der Tabelle ihrer Gruppe: warum, was galt, was gilt."""
+    bisher = f"Bisher ({von}, Rev. {x.revision_alt})"
+    revision = _revision(feld, x.revision_alt, x.revision_neu)
+    kopf = [p(f"{x.kennung.removeprefix('req~')} {revision}  {ohne_markdown(x.titel)}", H3)]
+    if x.fassung_neu is None:
+        return [CondPageBreak(35 * mm), Spacer(1, 10), *kopf, *_fassung(fassung(x.fassung_alt), bisher)]
+    gruende = [ohne_markdown(g) for g in x.gruende] or ([KEIN_GRUND] if x.ohne_grund else [])
+    kopf += [Paragraph(f"<b>Änderungsgrund:</b> {markup(g)}", TEXT) for g in gruende]
+    angaben = _angaben_im_vergleich(x)
+    kopf += [p(a, TEXT) for a in angaben]
+    teile = [CondPageBreak(35 * mm), Spacer(1, 10), *kopf]
+    if x.nur_zuordnung:
+        return teile + ([] if angaben else [p(NUR_REIHENFOLGE, KLEIN)])
+    alt, neu, anders = gegenueber(fassung(x.fassung_alt), fassung(x.fassung_neu))
+    if not anders:
+        gleich = inhalt(x.fassung_alt) == inhalt(x.fassung_neu)
+        teile.append(p("Wortlaut gleich." if angaben else NUR_REVISION if gleich else NUR_REIHENFOLGE, KLEIN))
+    return teile + _fassung(alt, bisher) + _fassung(neu, f"Neu (Rev. {x.revision_neu})")
+
+
 # [impl->req~ABN-0003~2]
-# [impl->req~ABN-0004~2]
+# [impl->req~ABN-0004~3]
 # [impl->req~TEI-0008~1]
 def _aenderungen(a: Aenderungen) -> list:
-    """Neu, geändert (alte und neue Revision), entfallen und „Text geändert, Revision gleich“ je als Tabelle; die
-    unveränderten nur als Zahl."""
+    """Neu, geändert (alte und neue Revision), entfallen und „Text geändert, Revision gleich“ je als Tabelle, darunter
+    die geänderten mit Grund und beiden Fassungen und die entfallenen mit der letzten; die unveränderten nur als Zahl."""
     teile: list = [CondPageBreak(50 * mm), p(f"Änderungen gegenüber {a.von}", H2), p(aenderungen_text(a) + ".", KLEIN)]
+    erklaert = False
     for feld, name in ABSCHNITTE:
         eintraege = getattr(a, feld)
         if not eintraege:
             continue
-        teile += [Spacer(1, 4), p(name, H3), Spacer(1, 2)]
+        teile += [Spacer(1, 10 if teile[3:] else 4), p(name, H3), Spacer(1, 2)]
         if feld == "text_geaendert":
             was = "Der Text oder die Zerlegung in Teile" if any(zerlegung_text(x) for x in eintraege) else "Der Text"
             teile.append(p(
@@ -147,6 +208,12 @@ def _aenderungen(a: Aenderungen) -> list:
             for x in eintraege
         ]
         teile.append(tabelle(zeilen, [30, 34, None]))
+        mit_wortlaut = [x for x in eintraege if x.fassung_alt is not None]
+        if not erklaert and any(x.fassung_neu is not None and not x.nur_zuordnung for x in mit_wortlaut):
+            teile += [Spacer(1, 4), p(ZEICHENERKLAERUNG, KLEIN)]
+            erklaert = True
+        for x in mit_wortlaut:
+            teile += _im_wortlaut(feld, x, a.von)
     return teile
 
 
@@ -303,7 +370,7 @@ def _klaerungen(t: Freigabeteil, titel: dict[str, str]) -> list:
 # [impl->req~TEI-0007~1]
 def _anforderung(platz: gliederung.Platz[kennungen.Anforderung], bereich: str) -> list:
     a = platz.eintrag
-    t = a.teile
+    f = fassung(a)
     kennung, revision = a.kennungen[0].rsplit("~", 1)
     # [impl->req~KUN-0005~1]
     kunde = [kunden_text(a.kundenkennungen)] if a.kundenkennungen else []
@@ -312,13 +379,7 @@ def _anforderung(platz: gliederung.Platz[kennungen.Anforderung], bereich: str) -
     merkmale += [teile_text(x.kennungen[0] for x in platz.teile)] if platz.teile else []
     merkmale += [f"Teil von {kennungen.kurzname(a.teil_von)}"] if a.teil_von else []
     links = einzug(platz.ebene)
-    text = wortlaut(
-        ohne_markdown(t.aussage),
-        t.needs,
-        [(ohne_markdown(s.titel), [(w, ohne_markdown(x)) for w, x in s.schritte]) for s in t.szenarien],
-        breite=BREITE - links,
-        verbindlichkeit=a.stufe,
-    )
+    text = wortlaut_in_worten(f.aussage, f.nachweis, f.szenarien, BREITE - links, f.wort)
     nummer = f"{platz.nummer}  " if platz.nummer else ""
     anfang = [p(f"{nummer}{kennung_text(kennung, revision)}  {a.titel}", H3), p(" · ".join(merkmale), KLEIN), Spacer(1, 4)]
     teile = [CondPageBreak(35 * mm), KeepTogether(anfang + text[:1]), *text[1:], Spacer(1, 10)]

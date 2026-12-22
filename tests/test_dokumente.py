@@ -78,7 +78,7 @@ def test_erste_baseline_ohne_aenderungen(tmp_path):
     assert "Änderungen gegenüber" not in pdf_text(freigabe(tmp_path))
 
 
-# [utest~test_umformulierung_steht_gesondert~1->req~ABN-0004~2]
+# [utest~test_umformulierung_steht_gesondert~1->req~ABN-0004~3]
 def test_umformulierung_steht_gesondert(tmp_path):
     a = aenderungen.Aenderungen("baseline/1.0", "abc", text_geaendert=[aenderungen.Eintrag("req~alarm", "Alarm", "2", "2")])
     abschnitt = teil(pdf_text(freigabe(tmp_path, a=a)), "Änderungen gegenüber baseline/1.0", "alarm Rev. 2 Alarm Verbindlichkeit")

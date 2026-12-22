@@ -41,6 +41,8 @@ Die Kette: Anforderung → Umsetzung → Beleg.
 - **Klärungsliste:** Punkte anlegen und ihren Text ändern darf der Assistent. Eine **Antwort** trägt er nur ein,
   wenn ein Mensch sie gegeben hat, und immer mit Quelle („laut Mail vom …“, „im Gespräch am …“). Eine erfundene
   Antwort sähe aus wie eine Zusage des Auftraggebers.
+- **Änderungsgrund:** Er steht in einem Dokument, das der Auftraggeber unterschreibt. Der Assistent schreibt ihn nur,
+  wenn ein Mensch oder eine Unterlage ihn nennt, und fragt sonst nach. Er erfindet keinen (Ablauf 12).
 
 ## Abläufe
 
@@ -61,6 +63,8 @@ Die Kette: Anforderung → Umsetzung → Beleg.
    Kundenkennung: LH-017          (nur mit Kundendokument, Ablauf 9)
 
    Teil von: `req~<kurzname>~N`   (nur bei einer Teilanforderung, Ablauf 11)
+
+   Änderungsgrund: <warum>        (nur beim Ändern einer freigegebenen Anforderung, Ablauf 12)
 
    <Aussage im Indikativ, ohne Schlüsselwort: „Wenn …, löst das Gerät … aus.“>
 
@@ -122,6 +126,9 @@ Die Kette: Anforderung → Umsetzung → Beleg.
 | `hat Teilanforderungen …, aber ihre Needs-Zeile nennt „req“ nicht`, `verlangt mit „req“ … Teilanforderungen` | Needs-Zeile und Zerlegung passen nicht zusammen. | `req` in der Needs-Zeile der Oberanforderung ergänzen oder streichen. |
 | `die Oberanforderung … gibt es nicht`, `steht in einer anderen Spezifikation`, `andere Sichtbarkeit`, `Kreis in der Zerlegung` | Die Zeile `Teil von:` passt nicht. | Kennung berichtigen; Teil und Oberanforderung gehören in dieselbe `spec.md`, mit gleicher Sichtbarkeit. |
 | `Oberanforderung … ist nicht vollständig belegt; offen: Teil …` | Einem Teil fehlt ein Beleg. | Den genannten Teil belegen; die Oberanforderung folgt. |
+| `hinter „Änderungsgrund:“ steht kein Text` | Ein leeres Feld. | Den Grund erfragen und eintragen oder das Feld entfernen (Ablauf 12). |
+| `die Aussage fehlt; nach dem Änderungsgrund soll eine Leerzeile stehen` | Die Aussage zählt zum Änderungsgrund. | Eine Leerzeile zwischen Grund und Aussage setzen. |
+| Hinweis `… geändert, ohne neuen Änderungsgrund: …` | Das nächste Freigabedokument zeigt dort „kein Grund angegeben“. Kein Befund. | Den Grund erfragen und als Vorschlag nachtragen (Ablauf 12); die Revision bleibt. |
 | `Baseline-Tag … hat keinen Freigabedatensatz` | Ein Tag ohne Freigabe. | Einem Menschen melden; nicht selbst beheben. |
 
 Belegt ein Test zwar, scheitert aber, steht die Anforderung in der Matrix als „nicht erfüllt“. Das ist ein
@@ -151,7 +158,9 @@ Für `insp`, `meas`, `demo` und `anal` braucht es einen Datensatz unter `nachwei
 
 1. Auf einem committeten Stand `python -m nachweis freigabe --baseline baseline/<x.y>` aufrufen. Das
    Freigabedokument `ausgabe/freigabe-baseline-<x.y>.pdf` führt alle Anforderungen im Wortlaut auf, ab der
-   zweiten Baseline vorn mit den Änderungen gegenüber der letzten freigegebenen; die Ausgabe nennt sie auch.
+   zweiten Baseline vorn mit den Änderungen gegenüber der letzten freigegebenen; die Ausgabe nennt sie auch. Zu jeder
+   geänderten Anforderung zeigt es den Änderungsgrund und die bisherige über der neuen Fassung. Vorher
+   `python -m nachweis pruefen` aufrufen: Ein Hinweis nennt, wo der Grund noch fehlt.
 2. Der Auftraggeber unterschreibt. Ein Mensch legt das unterschriebene Dokument und den Freigabedatensatz unter
    `freigaben/` ab und setzt den Tag (Konventionen, Abschnitt 7).
 3. Mit einer Klärungsliste zeigt das Freigabedokument die offenen Punkte, die Annahmen, die der Auftraggeber mit
@@ -382,6 +391,40 @@ Kennung, einen eigenen Beleg und ein eigenes Ergebnis (Konventionen, Abschnitt 1
    ungelesen hochsetzen, nur damit die Prüfung grün wird.
 6. Kommt ein Teil hinzu oder fällt einer weg, steigt in der Regel die Revision der Oberanforderung; dann gilt Schritt 5
    für die übrigen Teile. Bleibt die Revision gleich, zeigt das nächste Freigabedokument die geänderte Zerlegung.
+
+### 12. Anforderung ändern
+
+1. Vorschlag wie in Ablauf 1, die Anforderung vollständig unter `## MODIFIED Requirements`. Ändert sich die Bedeutung,
+   steigt die Revision.
+2. Steht die Anforderung schon in einer freigegebenen Baseline, bekommt sie eine Zeile `Änderungsgrund:`: ein bis zwei
+   Sätze in der Sprache des Auftraggebers, ohne Interna, mit einer **Leerzeile** danach:
+
+   ```
+   ### Requirement: Alarm bei Übertemperatur
+   `req~SAF-0001~2`
+
+   Verbindlichkeit: MUST
+
+   Änderungsgrund: Der Sensorhersteller gibt eine Messabweichung von 2 °C an; der Alarm
+   kommt deshalb früher (K-002).
+
+   Wenn die gemessene Temperatur 26 °C überschreitet, löst das Gerät einen Alarm aus.
+
+   Needs: impl, utest
+
+   #### Scenario: Über der Grenze
+   - **WHEN** die gemessene Temperatur 26,5 °C beträgt
+   - **THEN** ist der Alarm aktiv
+   ```
+
+3. **Den Grund nennt ein Mensch oder eine Unterlage** – eine Mail, ein Protokoll, eine Antwort in der Klärungsliste. Hat
+   ihn niemand genannt, fragt der Assistent danach. Kommt keine Antwort, bleibt die Zeile weg: „kein Grund angegeben“ im
+   Freigabedokument ist besser als ein erfundener Grund.
+4. Ein Grund aus einer früheren Baseline zählt nicht noch einmal. Steht noch einer da, wird er ersetzt. Bei zwei
+   Änderungen seit der letzten Baseline bleiben beide Gründe stehen, je in einer eigenen Zeile.
+5. Den Grund allein zu ergänzen oder zu berichtigen, erhöht die Revision nicht. Hat sich nur `Kundenkennung:` oder
+   `Teil von:` geändert, braucht es keinen.
+6. Nach der Freigabe des Vorschlags umsetzen (Ablauf 2); hat die Anforderung Teile, gilt Ablauf 11, Schritt 5.
 
 ## Befehle
 

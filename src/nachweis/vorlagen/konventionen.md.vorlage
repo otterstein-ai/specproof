@@ -58,6 +58,20 @@ Unter der Überschrift, jeweils auf eigener Zeile:
 - **Teil von** (optional, ab 1.9.0): `` Teil von: `req~FNC-0010~1` `` macht die Anforderung zur Teilanforderung
   dieser Oberanforderung – höchstens eine Zeile, genau eine Kennung mit Revision in Backticks. Mehr in
   Abschnitt 15.
+- **Änderungsgrund** (optional, ab 1.10.0) sagt dem Auftraggeber, warum eine schon freigegebene Anforderung geändert
+  wurde. Der Text ist frei und reicht bis zur nächsten Leerzeile oder Feldzeile, darf also über mehrere Zeilen gehen:
+
+      Verbindlichkeit: MUST
+
+      Änderungsgrund: Der Sensorhersteller gibt eine Messabweichung von 2 °C an; der Alarm
+      kommt deshalb früher (K-002).
+
+      Wenn die gemessene Temperatur 26 °C überschreitet, löst das Gerät einen Alarm aus.
+
+  Danach steht eine **Leerzeile**. Fehlt sie, zählt die Aussage zum Grund, und die Prüfung meldet, dass die Aussage
+  fehlt; auch ein Feld ohne Text ist ein Befund. Mehrere solche Felder sind erlaubt. Schlüsselwörter und Kennungen
+  darin zählen nicht. Ein bis zwei Sätze genügen: OpenSpec rechnet den Grund zur Länge der Anforderung, und über 500
+  Zeichen besteht `python -m nachweis validiere` nicht. Wann ein Grund nötig ist, steht in Abschnitt 3.
 - **Needs** nennt, welche Belege verlangt sind:
 
 | Art | Bedeutung | Beleg |
@@ -153,6 +167,17 @@ ISO/IEC 25010:2023, ergänzt um Schnittstellen und Recht):
 - Dasselbe gilt für eine geänderte Zeile `Teil von:`. Steigt die Revision einer Oberanforderung, wird jede ihrer
   Teilanforderungen angesehen und ihr Verweis angepasst; vorher besteht die Prüfung nicht. Kommt ein Teil hinzu
   oder fällt einer weg, ändert sich meist die Bedeutung der Oberanforderung: Revision erhöhen (Abschnitt 15).
+- **Änderungsgrund** (ab 1.10.0): Wird eine Anforderung geändert, die schon in einer freigegebenen Baseline steht,
+  bekommt sie im selben Vorschlag eine Zeile `Änderungsgrund:` – in der Sprache des Auftraggebers, ohne Interna, gern
+  mit Verweis auf die Klärungsliste („K-002“). Der Grund ändert die Bedeutung nicht und erhöht die Revision nicht; wer
+  nur ihn ergänzt oder entfernt, hat die Anforderung nicht geändert.
+- Ein Grund, der schon in der vorigen Baseline bei der Anforderung stand, gehört zu einer früheren Änderung und
+  **zählt nicht** noch einmal. Beim nächsten Ändern wird er deshalb ersetzt. Bei zwei Änderungen seit der vorigen
+  Baseline stehen zwei Zeilen da.
+- Fehlt der Grund, steht im Freigabedokument „kein Grund angegeben“, und `python -m nachweis pruefen` nennt die
+  Anforderung in einem Hinweis; die Prüfung besteht trotzdem. Hat sich nur die Zeile `Kundenkennung:` oder `Teil von:`
+  geändert, ist kein Grund nötig.
+- Ein KI-Assistent **erfindet keinen Grund**. Nennt ihn weder ein Mensch noch eine Unterlage, fragt er nach.
 
 ## 4. Verweise im Code und in Tests (OpenFastTrace-Tags)
 
@@ -308,7 +333,11 @@ auf dem Commit, den der Auftraggeber freigegeben hat. **Ein Tag ohne Freigabe is
    Markdown-Zeichen –, mit Commit und Unterschriftsfeld. Ab der zweiten Baseline nennt es vorn die Änderungen
    gegenüber der letzten freigegebenen: neu, geändert (Revision alt → neu), entfallen und gesondert **„Text
    geändert, Revision gleich“** – erlaubt bei reiner Umformulierung, aber vor der Freigabe bewusst ansehen.
-   Zeilenumbrüche und Leerzeichen allein zählen nicht als Änderung. Bei nicht committeten Änderungen trägt es
+   Zeilenumbrüche und Leerzeichen allein zählen nicht als Änderung. Zu jeder geänderten Anforderung stehen dort der
+   Änderungsgrund und beide Fassungen vollständig, die bisherige über der neuen (ab 1.10.0): Entferntes ist
+   durchgestrichen, Neues unterstrichen, lesbar auch in Graustufen; ein weitgehend neu geschriebener Text ist ganz
+   markiert. Hat sich nur `Kundenkennung:` oder `Teil von:` geändert, steht statt der Fassungen der alte und der neue
+   Wert. Eine entfallene Anforderung steht mit ihrer letzten Fassung da. Bei nicht committeten Änderungen trägt es
    auf jeder Seite den Vermerk „Entwurf – nicht freigabefähig“.
 2. Der Auftraggeber unterschreibt. Das unterschriebene Dokument (PDF oder Freigabe-Mail) und ein
    **Freigabedatensatz** kommen per PR nach `freigaben/`.
