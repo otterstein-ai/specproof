@@ -3,6 +3,20 @@
 Alle wesentlichen Änderungen an `nachweis`. Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX.Y.Z` auf dem Merge-Commit.
 
+## 1.13.0 – 2026-12-22
+
+- **Inkompatibel: `MUST NOT` und `SHOULD NOT` entfallen (#23).** Es bleiben `MUST`, `SHOULD` und `MAY`. Bei den beiden
+  Verbotsstufen beschrieb die Aussage das verbotene Verhalten („Das Gerät überträgt Messdaten an Dritte“) und sagte allein
+  gelesen das Gegenteil. `pruefen` meldet sie jetzt als Befund und nennt die neue Schreibweise.
+- **Verbote sagen, was gilt:** als Bedingung („… nur mit Zustimmung des Nutzers“) oder als Verneinung („… speichert keine
+  Standortdaten“). Die Konventionen beschreiben beide Formen und ihren Beleg.
+- **Umstellen:** Erst den Satz umkehren, dann das Wort ändern; nur das Wort auszutauschen, macht aus dem Verbot eine
+  Pflicht. Verlangt der neue Satz dasselbe, bleiben Revision und Belege. Am einfachsten vor dem Wechsel auf 1.13.0, denn die
+  neue Schreibweise ist auch mit 1.12.0 gültig. Der Skill beschreibt den Weg (Ablauf 14). In einer vorhandenen
+  `openspec/config.yaml` stehen die alten Stufen weiter; `init` nennt die Regeln, die dort fehlen.
+- **Frühere Baselines bleiben lesbar:** Freigabedokument und Historie zeigen ein Verbot daraus weiter als „Darf nicht:“ mit
+  `MUST NOT`.
+
 ## 1.12.0 – 2026-12-22
 
 - **Ein Ordner `nachweis/` (#11):** In einem neuen Projekt liegt alles, was `nachweis` liest und ein Mensch anlegt, unter

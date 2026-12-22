@@ -601,3 +601,15 @@ def test_beispielanforderung_passt_zur_standardlegende(tmp_path):
     anforderungen = kennungen.sammle(tmp_path / "openspec/specs")
     assert kuerzel.pruefe_kurznamen(anforderungen, konfig.legende) == []
     assert kuerzel.naechste("FNC", konfig.legende, kuerzel.suchorte(tmp_path / "openspec/specs")) == "req~FNC-0002~1"
+
+
+def test_vorlagen_nennen_genau_die_erlaubten_stufen():
+    """Was der Assistent liest, erlaubt auch die Prüfung; frühere Stufen stehen nur dort, wo sie erklärt werden."""
+    stufen = ", ".join(kennungen.STUFEN)
+    for text in (
+        grundausstattung.vorlage("openspec-config.yaml"), lies_text(WURZEL / "openspec/config.yaml"),
+        lies_text(WURZEL / "beispiel/openspec/config.yaml"),
+    ):
+        assert f"Binding keywords ({stufen}) appear only" in text and f"mit genau einer Stufe ({stufen}), dann" in text
+    tabelle = grundausstattung.vorlage("konventionen.md").split("### Die drei Stufen und ihr Abschluss", 1)[1].split("\n- ", 1)[0]
+    assert re.findall(r"^\| `([A-Z ]+)` \|", tabelle, re.MULTILINE) == list(kennungen.STUFEN)

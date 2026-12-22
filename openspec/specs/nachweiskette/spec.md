@@ -86,11 +86,11 @@ Needs: impl, utest
 - **THEN** meldet die Prüfung diese Kennung
 
 ### Requirement: Eine Lücke lässt die Prüfung scheitern
-`req~KET-0006~2`
+`req~KET-0006~3`
 
 Verbindlichkeit: MUST
 
-Die Prüfung endet mit einem Fehler, wenn OpenFastTrace eine Lücke in der Nachweiskette meldet, und bricht ab, wenn OpenFastTrace kein Ergebnis liefert. Ausgenommen ist nur die fehlende Abdeckung einer Anforderung der Stufe `SHOULD` oder `SHOULD NOT`, die begründet nicht umgesetzt ist, und einer Anforderung der Stufe `MAY` ohne Umsetzung; diese Anforderungen nennt die Prüfung in ihrer Ausgabe.
+Die Prüfung endet mit einem Fehler, wenn OpenFastTrace eine Lücke in der Nachweiskette meldet, und bricht ab, wenn OpenFastTrace kein Ergebnis liefert. Ausgenommen ist nur die fehlende Abdeckung einer Anforderung der Stufe `SHOULD`, die begründet nicht umgesetzt ist, und einer Anforderung der Stufe `MAY` ohne Umsetzung; diese Anforderungen nennt die Prüfung in ihrer Ausgabe.
 
 Needs: impl, utest
 
@@ -119,17 +119,25 @@ Needs: impl, utest
 - **THEN** endet die Prüfung mit einem Befund
 
 ### Requirement: Verbindlichkeit steht in einer eigenen Zeile
-`req~KET-0007~1`
+`req~KET-0007~2`
 
 Verbindlichkeit: MUST
 
-Die Prüfung meldet jede Anforderung, die mehr als eine Zeile `Verbindlichkeit:` hat, dort einen anderen Wert als `MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT` oder `MAY` nennt oder in ihrer Aussage außerhalb von Backticks eines der Wörter `MUST`, `SHALL`, `SHOULD`, `MAY`, `REQUIRED`, `RECOMMENDED` oder `OPTIONAL` in Großbuchstaben enthält. Eine Anforderung ohne diese Zeile gilt als alte Schreibweise mit der Stufe `MUST`.
+Die Prüfung meldet jede Anforderung, die mehr als eine Zeile `Verbindlichkeit:` hat, dort einen anderen Wert als `MUST`, `SHOULD` oder `MAY` nennt oder in ihrer Aussage außerhalb von Backticks eines der Wörter `MUST`, `SHALL`, `SHOULD`, `MAY`, `REQUIRED`, `RECOMMENDED` oder `OPTIONAL` in Großbuchstaben enthält. Eine Anforderung ohne diese Zeile gilt als alte Schreibweise mit der Stufe `MUST`.
 
 Needs: impl, utest
 
 #### Scenario: Unbekannter Wert
 - **WHEN** eine Anforderung die Zeile `Verbindlichkeit: COULD` enthält
-- **THEN** meldet die Prüfung einen Befund mit Datei, Zeile, Titel und den erlaubten Werten
+- **THEN** meldet die Prüfung einen Befund mit Datei, Zeile, Titel und den erlaubten Werten `MUST`, `SHOULD` und `MAY`
+
+#### Scenario: Verbot in früherer Schreibweise
+- **WHEN** eine Anforderung die Zeile `Verbindlichkeit: MUST NOT` oder `Verbindlichkeit: SHOULD NOT` enthält
+- **THEN** endet die Prüfung mit einem Befund, der Datei, Zeile und Titel nennt, `MUST` oder `SHOULD` mit umgekehrter Aussage verlangt und davor warnt, nur das Wort auszutauschen
+
+#### Scenario: Verbot in neuer Schreibweise
+- **WHEN** eine Anforderung `Verbindlichkeit: MUST` und die Aussage „Das Gerät überträgt Messdaten an Dritte nur mit Zustimmung des Nutzers.“ hat
+- **THEN** meldet die Prüfung zu ihr keinen Befund
 
 #### Scenario: Zwei Zeilen
 - **WHEN** eine Anforderung die Zeilen `Verbindlichkeit: MUST` und `Verbindlichkeit: SHOULD` enthält
@@ -263,3 +271,28 @@ Needs: impl, utest
 #### Scenario: Ohne Legende
 - **WHEN** `nachweis.toml` keinen Abschnitt `[kuerzel]` hat
 - **THEN** endet der Befehl mit 2, und die Meldung nennt den Abschnitt `[kuerzel]`
+
+### Requirement: Frühere Verbotsstufen bleiben lesbar
+`req~KET-0013~1`
+
+Verbindlichkeit: MUST
+
+Eine Anforderung mit der früheren Stufe `MUST NOT` oder `SHOULD NOT` erscheint in jedem Dokument und jeder Ausgabe mit dieser Stufe, und vor ihrer Aussage steht „Darf nicht:“ oder „Soll nicht:“; Prüfung, Generator und OpenSpec-Validierung werten sie wie eine Anforderung der Stufe `MUST` oder `SHOULD`.
+
+Needs: impl, utest
+
+#### Scenario: Verbot in der vorigen Baseline
+- **WHEN** eine Anforderung in der vorigen Baseline die Stufe `MUST NOT` hatte und jetzt bei gleicher Revision die Stufe `MUST` mit umgekehrter Aussage hat
+- **THEN** führt das Freigabedokument sie unter „Text geändert, Revision gleich“, die alte Fassung mit „Darf nicht“ und die neue mit „Muss“ vor der Aussage
+
+#### Scenario: Historie über die Umstellung hinweg
+- **WHEN** die Historie einer Anforderung den Wechsel von `MUST NOT` zu `MUST` enthält
+- **THEN** nennt der Eintrag „Verbindlichkeit: MUST NOT → MUST“
+
+#### Scenario: Noch nicht umgestellt
+- **WHEN** eine Anforderung im geprüften Stand `Verbindlichkeit: MUST NOT` und die Aussage „Das Gerät überträgt Messdaten an Dritte.“ hat
+- **THEN** steht im Freigabedokument und im Prüfzeugnis „Darf nicht:“ vor dieser Aussage und „Verbindlichkeit MUST NOT“ in der Merkmalszeile
+
+#### Scenario: Begründung bei früherer Stufe
+- **WHEN** eine Anforderung der Stufe `SHOULD NOT` ohne Umsetzungsverweis einen Datensatz mit dem Urteil „nicht umsetzbar“ hat
+- **THEN** steht sie als „begründet nicht umgesetzt“ in der Matrix

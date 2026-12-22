@@ -173,7 +173,7 @@ Needs: impl, utest
 - **THEN** nennt das Protokoll „2 optionale Anforderungen nicht umgesetzt“ und führt sie nicht einzeln auf
 
 ### Requirement: Anforderungen erscheinen ohne Markdown
-`req~ABN-0009~3`
+`req~ABN-0009~4`
 
 Verbindlichkeit: MUST
 
@@ -186,12 +186,12 @@ Needs: impl, utest
 - **THEN** zeigt es „Verbindlichkeit MUST“, „Muss:“ unmittelbar vor der Aussage, „Umsetzung, automatischer Test“ und das Szenario als Tabelle mit den Schlüsselwörtern `WHEN` und `THEN`, ohne `**`, Backticks oder die Zeile `Needs:`
 
 #### Scenario: Verbot
-- **WHEN** eine Anforderung `Verbindlichkeit: MUST NOT` und die Aussage „Das System versendet Erklärungen automatisch.“ hat
-- **THEN** steht im Freigabedokument und im Prüfzeugnis unmittelbar vor dieser Aussage „Darf nicht:“
+- **WHEN** eine Anforderung `Verbindlichkeit: MUST` und die Aussage „Das System versendet Erklärungen nur nach Freigabe durch einen Menschen.“ hat
+- **THEN** steht im Freigabedokument und im Prüfzeugnis unmittelbar vor dieser Aussage „Muss:“
 
 #### Scenario: Jede Verbindlichkeit
-- **WHEN** je eine Anforderung mit `MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT` und `MAY` erscheint
-- **THEN** steht vor ihren Aussagen in dieser Reihenfolge „Muss:“, „Darf nicht:“, „Soll:“, „Soll nicht:“ und „Darf:“
+- **WHEN** je eine Anforderung mit `MUST`, `SHOULD` und `MAY` erscheint
+- **THEN** steht vor ihren Aussagen in dieser Reihenfolge „Muss:“, „Soll:“ und „Darf:“
 
 #### Scenario: Bezeichnung
 - **WHEN** Freigabedokument und Prüfzeugnis erzeugt werden

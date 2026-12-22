@@ -3,16 +3,17 @@ schema: spec-driven
 context: |
   Language: German
   All artifacts must be written in German.
-  Keep OpenSpec structural headings in English. Binding keywords (MUST, MUST NOT, SHOULD, SHOULD NOT, MAY) appear only in the line `Verbindlichkeit:`, never in the requirement statement.
+  Keep OpenSpec structural headings in English. Binding keywords (MUST, SHOULD, MAY) appear only in the line `Verbindlichkeit:`, never in the requirement statement.
   This repository uses OpenFastTrace requirement IDs; the binding rules are in {{KONVENTIONEN}}.
 
 rules:
   specs:
-    - Jede Anforderung hat unter ihrer Überschrift eine eigene Zeile mit genau einer OpenFastTrace-Kennung in Backticks, z. B. `req~kurzname~1`, darunter die Zeile `Verbindlichkeit:` mit genau einer Stufe (MUST, MUST NOT, SHOULD, SHOULD NOT, MAY), dann die Aussage im Indikativ ohne diese Schlüsselwörter, dann eine Zeile `Needs:` mit den verlangten Nachweisarten (impl, utest, itest, negtest, insp, meas, demo, anal).
-    - SHOULD und SHOULD NOT sind offen, bis sie umgesetzt und belegt oder mit einem Nachweisdatensatz „nicht umsetzbar“ begründet sind; MAY ohne Umsetzung ist optional, umgesetzt braucht sie bestandene Nachweise.
+    - Jede Anforderung hat unter ihrer Überschrift eine eigene Zeile mit genau einer OpenFastTrace-Kennung in Backticks, z. B. `req~kurzname~1`, darunter die Zeile `Verbindlichkeit:` mit genau einer Stufe (MUST, SHOULD, MAY), dann die Aussage im Indikativ ohne diese Schlüsselwörter, dann eine Zeile `Needs:` mit den verlangten Nachweisarten (impl, utest, itest, negtest, insp, meas, demo, anal).
+    - Ein Verbot sagt, was gilt, als Bedingung („nur …“, „erst wenn …“) oder als Verneinung („kein …“), mit der Stufe MUST oder SHOULD; mindestens ein Szenario beschreibt den Fall, der abgewiesen wird oder nicht eintritt. MUST NOT und SHOULD NOT gibt es nicht.
+    - SHOULD ist offen, bis sie umgesetzt und belegt oder mit einem Nachweisdatensatz „nicht umsetzbar“ begründet ist; MAY ohne Umsetzung ist optional, umgesetzt braucht sie bestandene Nachweise.
     - 'Eine Anforderung, die nicht in den Auszug für den Kunden gehört, trägt die Zeile `Sichtbarkeit: intern`.'
     - 'Mit Legende in `nachweis.toml` (Abschnitt `[kuerzel]`) haben Kurznamen die Form `<KÜRZEL>-<NNNN>`, etwa `req~SEC-0001~1`; die nächste freie Kennung nennt `python -m nachweis kennung <KÜRZEL>`. Ohne Legende sind Kurznamen klein, ohne Umlaute, mit Bindestrichen. Kurznamen sind im ganzen Repository eindeutig, und eine Kennung ändert sich nie, auch nicht, wenn die Anforderung den Bereich wechselt.'
-    - Ändert sich der Inhalt einer bestehenden Anforderung (MODIFIED), auch ihre Verbindlichkeit, steigt die Revision der Kennung um eins. Eine reine Umformulierung ohne Bedeutungsänderung behält die Revision; im Zweifel erhöhen.
+    - Ändert sich der Inhalt einer bestehenden Anforderung (MODIFIED), auch ihre Verbindlichkeit, steigt die Revision der Kennung um eins. Eine reine Umformulierung ohne Bedeutungsänderung behält die Revision, auch ein Verbot, das von MUST NOT zu MUST umgeschrieben wird und dasselbe verlangt; im Zweifel erhöhen.
     - Eine Kennung wird nie wiederverwendet, auch nicht nach REMOVED.
   tasks:
     - Jede Aufgabe, die Code oder Tests schreibt, nennt die Kennungen, die sie belegt.

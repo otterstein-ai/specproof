@@ -678,24 +678,26 @@ def kacheln(anzahl: dict[str, int], breite: float = BREITE) -> Table:
 # ------------------------------------------------------------------------------------------------ Bausteine
 
 
-# Die Verbindlichkeit in Worten vor der Aussage – die Spalte „heißt“ der Konventionen, Abschnitt 2.
+# Die Verbindlichkeit in Worten vor der Aussage – die Spalte „heißt“ der Konventionen, Abschnitt 2. Die beiden
+# Verbotsstufen kommen nur noch in Ständen aus der Zeit vor 1.13.0 vor.
+# [impl->req~KET-0013~1]
 IN_WORTEN = {"MUST": "Muss", "MUST NOT": "Darf nicht", "SHOULD": "Soll", "SHOULD NOT": "Soll nicht", "MAY": "Darf"}
 AUFZAEHLUNG = re.compile(r"^[ \t]*(?:[-*+]|\d+\.)[ \t]")
 
 
-# [impl->req~ABN-0009~3]
+# [impl->req~ABN-0009~4]
 def verbindlichkeit_merkmal(stufe: str) -> str:
     """Die Verbindlichkeit in der Merkmalszeile, mit dem Schlüsselwort aus der Anforderung."""
     return f"Verbindlichkeit {stufe}"
 
 
-# [impl->req~ABN-0009~3]
+# [impl->req~ABN-0009~4]
 def verbindlichkeit_kopf(art: ParagraphStyle = KOPF) -> Paragraph:
     """Spaltenkopf „Verbindlichkeit“ für eine schmale Spalte, getrennt wie in der Nachweismatrix."""
     return Paragraph("Verbind-<br/>lichkeit", art)
 
 
-# [impl->req~ABN-0009~3]
+# [impl->req~ABN-0009~4]
 def aussage_mit_verbindlichkeit(text: str, wort: str | None) -> list[Paragraph]:
     """Die Absätze der Aussage; vor dem ersten steht fett die Verbindlichkeit in Worten, vor einer Aufzählung als
     eigene Zeile. Ohne Aussage gibt es kein Wort."""
@@ -711,17 +713,17 @@ def fliesstext(aussage: str) -> str:
     return re.sub(r"[ \t]*\n(?![ \t]*\n|[ \t]*(?:[-*+]|\d+\.)[ \t])[ \t]*", " ", aussage.strip())
 
 
-# [impl->req~ABN-0009~3]
+# [impl->req~ABN-0009~4]
 # [impl->req~ABN-0013~1]
 # [impl->req~PRZ-0010~1]
 def wortlaut(aussage: str, nachweisarten, szenarien, breite: float = BREITE, verbindlichkeit: str | None = None) -> list:
-    """Was eine Anforderung verlangt, aus ihren Feldern; ``verbindlichkeit`` ist die Stufe, etwa ``MUST NOT``."""
+    """Was eine Anforderung verlangt, aus ihren Feldern; ``verbindlichkeit`` ist die Stufe, etwa ``SHOULD``."""
     return wortlaut_in_worten(
         fliesstext(aussage), nachweisarten_in_worten(nachweisarten), szenarien, breite, IN_WORTEN.get(verbindlichkeit or "")
     )
 
 
-# [impl->req~ABN-0009~3]
+# [impl->req~ABN-0009~4]
 # [impl->req~ABN-0013~1]
 # [impl->req~PRZ-0010~1]
 def wortlaut_in_worten(aussage: str, nachweis: str, szenarien, breite: float = BREITE, wort: str | None = None) -> list:

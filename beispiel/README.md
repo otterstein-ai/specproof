@@ -15,8 +15,8 @@ unter „Ausprobieren“. Ein Test im Repository des Werkzeugs prüft, dass nich
 | `req~USE-0002` – Statusleuchte | `MUST` | ihre Teilanforderungen (`req`) | bei den Teilen | Oberanforderung |
 | `req~USE-0003` – grün im Normalbetrieb | `MUST` | Umsetzung und automatischer Test (`impl, utest`) | wie `req~SAF-0001` | Teil von `req~USE-0002` |
 | `req~USE-0004` – rot bei Alarm | `MUST` | Umsetzung und Integrationstest (`impl, itest`) | wie `req~SAF-0001` | Teil von `req~USE-0002`; Test vom Sensor bis zur Leuchte |
-| `req~SEC-0001` – keine Messwerte an fremde Geräte | `MUST NOT` | Umsetzung und Negativtest (`impl, negtest`) | wie `req~SAF-0001` | Verbot: Der Test schlägt an, wenn der Schutz fehlt |
-| `req~USE-0005` – kein Blenden im Dunkeln | `SHOULD NOT` | Demonstration (`demo`) | `nachweis/nachweise/de-01-blenden.toml` | Vorführung im Gebrauch |
+| `req~SEC-0001` – keine Messwerte an fremde Geräte | `MUST` | Umsetzung und Negativtest (`impl, negtest`) | wie `req~SAF-0001` | Verbot als Bedingung; der Test schlägt an, wenn der Schutz fehlt |
+| `req~USE-0005` – kein Blenden im Dunkeln | `SHOULD` | Demonstration (`demo`) | `nachweis/nachweise/de-01-blenden.toml` | Verbot als Verneinung; Vorführung im Gebrauch |
 | `req~REL-0001` – Messwerte von 30 Tagen | `MUST` | Analyse (`anal`) | `nachweis/nachweise/an-02-speicher.toml` | Rechnung als Beleg |
 | `req~MNT-0001` – Grenzwert an einer Stelle | `MUST` | Inspektion (`insp`) | `nachweis/nachweise/in-03-grenzwert.toml` | interne Anforderung (`Sichtbarkeit: intern`) |
 
@@ -44,8 +44,11 @@ ausgabe/               erzeugte Dokumente, nicht eingecheckt
 In einem Projekt, das `python -m nachweis init` angelegt hat, liegt dort auch `konventionen.md`. Das Beispiel nutzt die
 des Werkzeugs und nennt ihren Ort in `nachweis.toml` unter `konventionen`.
 
-**Verbote.** Bei `MUST NOT` und `SHOULD NOT` beschreibt die Aussage das unerwünschte Verhalten: „Das Gerät sendet
-Messwerte an ein nicht gekoppeltes Gerät.“ Die Dokumente setzen deshalb „Darf nicht:“ oder „Soll nicht:“ davor.
+**Verbote.** Der Satz sagt, was gilt, nicht was verboten ist. `req~SEC-0001` tut das mit einer Bedingung: „Das Gerät
+sendet Messwerte **nur** an ein gekoppeltes Gerät.“ `req~USE-0005` nimmt die Verneinung: „Die Statusleuchte blendet im
+abgedunkelten Raum **nicht**.“ Zu beiden gehört ein Szenario für den Fall, der nicht eintreten darf. Bis 1.12.0 standen hier
+`MUST NOT` und `SHOULD NOT` mit dem verbotenen Verhalten als Satz. Beim Umschreiben blieb die Bedeutung gleich, deshalb auch
+die Revision, und Negativtest und Vorführung gelten weiter.
 
 **Teilanforderungen.** Die Statusleuchte hat zwei Farben, und jede kann für sich stimmen oder nicht. Deshalb ist
 `req~USE-0002` in zwei Teile zerlegt; jeder nennt sie in der Zeile `Teil von:`. Sie selbst verlangt nur `req` und ist
@@ -251,6 +254,7 @@ Jeder Versuch beginnt mit dem Stand aus Schritt 4 und endet mit `python -m pytes
 | In der Spezifikation `req~USE-0001~1` in `req~USE-0009~1` umbenennen (nur zum Ausprobieren: Eine Kennung ändert sich sonst nie) und einchecken; dann eine Datei `umstellung.csv` mit den Zeilen `alt;neu` und `req~USE-0001;req~USE-0009` anlegen und in `nachweis.toml` `umstellungen = ["umstellung.csv"]` setzen | `python -m nachweis historie USE-0009` führt die Historie fort: „Kennung umgestellt: req~USE-0001 → req~USE-0009“. Ohne die Datei stünde `USE-0001` als entfallen und `USE-0009` als neu da |
 | In `statusleuchte` die Farbe `rot` durch `gelb` ersetzen | `req~USE-0004` ist „nicht erfüllt“ und mit ihr die Oberanforderung `req~USE-0002`; der andere Teil bleibt „erfüllt“ |
 | Bei der Statusleuchte die Kennung auf `req~USE-0002~2` erhöhen, die Teile nicht anpassen | Die Prüfung meldet beide Teile, bis jemand sie angesehen und ihre Zeile `Teil von:` angepasst hat |
+| Bei `req~SEC-0001` die Verbindlichkeit auf `MUST NOT` setzen | Die Prüfung meldet die frühere Schreibweise und nennt die neue: Seit 1.13.0 sagt ein Verbot, was gilt |
 | In `sende` die Abfrage der Kopplung entfernen, also immer `list(messwerte)` zurückgeben | Der Negativtest schlägt an, `req~SEC-0001` ist „nicht erfüllt“ |
 | In `nachweis.toml` `interne = false` setzen | Das Prüfzeugnis ist ein „Auszug ohne interne Anforderungen“, `req~MNT-0001` fehlt darin; Freigabedokument, Abnahmeprotokoll und Matrix bleiben vollständig |
 | `python -m nachweis umziehen --ordner anforderungen` aufrufen | Alles aus `nachweis/` liegt unter `anforderungen/`, und `nachweis.toml` nennt die neuen Pfade. Die Ausgabe zählt auf, wo die alten noch stehen, etwa hier im README, in `pyproject.toml` und in `tests/test_bestandteile.py`. Committet ist nichts: `git reset --hard` nimmt alles zurück |

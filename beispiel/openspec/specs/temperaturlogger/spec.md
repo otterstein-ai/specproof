@@ -142,9 +142,9 @@ Needs: impl, itest
 ### Requirement: Keine Messwerte an fremde Geräte
 `req~SEC-0001~1`
 
-Verbindlichkeit: MUST NOT
+Verbindlichkeit: MUST
 
-Das Gerät sendet Messwerte an ein nicht gekoppeltes Gerät.
+Das Gerät sendet Messwerte nur an ein gekoppeltes Gerät.
 
 Needs: impl, negtest
 
@@ -155,9 +155,9 @@ Needs: impl, negtest
 ### Requirement: Kein Blenden im Dunkeln
 `req~USE-0005~1`
 
-Verbindlichkeit: SHOULD NOT
+Verbindlichkeit: SHOULD
 
-Die Statusleuchte blendet im abgedunkelten Raum.
+Die Statusleuchte blendet im abgedunkelten Raum nicht.
 
 Needs: demo
 

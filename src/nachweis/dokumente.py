@@ -399,7 +399,7 @@ def _gruppenbalken(kurz: str, name: str, anzahl: int) -> Table:
 
 # [impl->req~ABN-0001~2]
 # [impl->req~ABN-0007~1]
-# [impl->req~ABN-0009~3]
+# [impl->req~ABN-0009~4]
 # [impl->req~KUN-0005~1]
 # [impl->req~KUN-0007~1]
 # [impl->req~ABN-0012~1]

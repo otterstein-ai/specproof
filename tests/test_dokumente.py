@@ -3,6 +3,7 @@
 import subprocess
 from pathlib import Path
 
+import pytest
 from pypdf import PdfReader
 
 from hilfen import anforderung_md, anforderung_neu, pdf_seiten, pdf_text, spec_md, vier_dokumente
@@ -112,7 +113,7 @@ def lies(*bloecke: str, name: str = "x") -> list[kennungen.Anforderung]:
     return kennungen.lies_anforderungen(spec_md(*bloecke, name=name), Path(f"openspec/specs/{name}/spec.md"))
 
 
-# [utest~test_feldformat_lesbar_im_freigabedokument~1->req~ABN-0009~3]
+# [utest~test_feldformat_lesbar_im_freigabedokument~1->req~ABN-0009~4]
 def test_feldformat_lesbar_im_freigabedokument(tmp_path):
     (a,) = lies(anforderung_neu("req~a~1", "A", "MUST", "Das Gerät **speichert** den Wert `x`."))
     t = pdf_text(freigabe(tmp_path, [a]))
@@ -125,39 +126,47 @@ def test_feldformat_lesbar_im_freigabedokument(tmp_path):
         assert zeichen not in t
 
 
-# [utest~test_verbot_steht_vor_der_aussage~1->req~ABN-0009~3]
+# [utest~test_verbot_steht_vor_der_aussage~1->req~ABN-0009~4]
 def test_verbot_steht_vor_der_aussage(tmp_path):
-    (a,) = lies(anforderung_neu("req~a~1", "A", "MUST NOT", "Das System versendet Erklärungen automatisch."))
-    t = pdf_text(freigabe(tmp_path, [a]))
-    assert "Darf nicht: Das System versendet Erklärungen automatisch." in t
-    assert "Verbindlichkeit MUST NOT" in t
+    aussage = "Das System versendet Erklärungen nur nach Freigabe durch einen Menschen."
+    t = pdf_text(freigabe(tmp_path, lies(anforderung_neu("req~a~1", "A", "MUST", aussage))))
+    assert f"Muss: {aussage}" in t and "Darf nicht" not in t
 
 
-# [utest~test_jede_verbindlichkeit_in_worten~1->req~ABN-0009~3]
+# [utest~test_noch_nicht_umgestelltes_verbot~1->req~KET-0013~1]
+@pytest.mark.parametrize("stufe, wort", [("MUST NOT", "Darf nicht"), ("SHOULD NOT", "Soll nicht")])
+def test_noch_nicht_umgestelltes_verbot(tmp_path, stufe, wort):
+    aussage = "Das Gerät überträgt Messdaten an Dritte."
+    t = pdf_text(freigabe(tmp_path, lies(anforderung_neu("req~a~1", "A", stufe, aussage))))
+    assert f"{wort}: {aussage}" in t and f"Verbindlichkeit {stufe}" in t and "Muss:" not in t
+
+
+# [utest~test_jede_verbindlichkeit_in_worten~1->req~ABN-0009~4]
 def test_jede_verbindlichkeit_in_worten(tmp_path):
-    stufen = ("MUST", "MUST NOT", "SHOULD", "SHOULD NOT", "MAY")
+    stufen = ("MUST", "SHOULD", "MAY")
+    assert stufen == kennungen.STUFEN
     anforderungen = lies(*(anforderung_neu(f"req~a{i}~1", f"A{i}", s, f"Aussage {i}.") for i, s in enumerate(stufen)))
     t = pdf_text(freigabe(tmp_path, anforderungen))
-    for i, wort in enumerate(("Muss", "Darf nicht", "Soll", "Soll nicht", "Darf")):
+    for i, wort in enumerate(("Muss", "Soll", "Darf")):
         assert f"{wort}: Aussage {i}." in t, wort
-    assert [t.index(f"Aussage {i}.") for i in range(5)] == sorted(t.index(f"Aussage {i}.") for i in range(5))
+    assert [t.index(f"Aussage {i}.") for i in range(3)] == sorted(t.index(f"Aussage {i}.") for i in range(3))
 
 
-# [utest~test_bezeichnung_verbindlichkeit_im_freigabedokument~1->req~ABN-0009~3]
+# [utest~test_bezeichnung_verbindlichkeit_im_freigabedokument~1->req~ABN-0009~4]
 def test_bezeichnung_verbindlichkeit_im_freigabedokument(tmp_path):
     t = pdf_text(freigabe(tmp_path))
     assert t.count("Verbindlichkeit MUST") == 3
     assert "Stufe" not in t
 
 
-# [utest~test_alte_schreibweise_mit_muss~1->req~ABN-0009~3]
+# [utest~test_alte_schreibweise_mit_muss~1->req~ABN-0009~4]
 def test_alte_schreibweise_mit_muss(tmp_path):
     t = pdf_text(freigabe(tmp_path, DREI[1:2]))
     assert "Verbindlichkeit MUST" in t
     assert "Muss: Das Gerät SHALL jede Minute messen." in t
 
 
-# [utest~test_aussage_mit_aufzaehlung_wort_als_eigene_zeile~1->req~ABN-0009~3]
+# [utest~test_aussage_mit_aufzaehlung_wort_als_eigene_zeile~1->req~ABN-0009~4]
 def test_aussage_mit_aufzaehlung_wort_als_eigene_zeile(tmp_path):
     (a,) = lies(anforderung_neu("req~a~1", "A", "SHOULD", "- erstens\n- zweitens"))
     datei = freigabe(tmp_path, [a])

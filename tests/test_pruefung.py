@@ -71,7 +71,7 @@ def test_kennung_ausserhalb_eines_blocks_wird_gemeldet(projekt):
     assert ergebnis.befunde == ["OpenFastTrace hat die Kennung req~fremd~1 eingelesen, die in keinem Requirement-Block steht"]
 
 
-# [utest~test_luecke_laesst_pruefung_scheitern~1->req~KET-0006~2]
+# [utest~test_luecke_laesst_pruefung_scheitern~1->req~KET-0006~3]
 def test_luecke_laesst_pruefung_scheitern(projekt):
     klartext = "not ok [ in: 0 / 0 | out: 0 / 0 ] req~a~1 (-impl)\n\nnot ok - 1 total, 1 direct, 0 transitive defects"
     ergebnis = pruefung.pruefe_projekt(projekt, falsches_oft(aspec(("a", "1")), klartext, 2))
@@ -79,13 +79,13 @@ def test_luecke_laesst_pruefung_scheitern(projekt):
     assert "req~a~1 (-impl)" in ergebnis.oft_bericht
 
 
-# [utest~test_ohne_ergebnis_von_oft_bricht_ab~1->req~KET-0006~2]
+# [utest~test_ohne_ergebnis_von_oft_bricht_ab~1->req~KET-0006~3]
 def test_ohne_ergebnis_von_oft_bricht_ab(projekt):
     with pytest.raises(oft.OftFehler, match="kein Ergebnis"):
         pruefung.pruefe_projekt(projekt, falsches_oft(aspec(("a", "1")), "", 1))
 
 
-# [utest~test_ok_mit_fehlercode_gilt_nicht_als_ok~1->req~KET-0006~2]
+# [utest~test_ok_mit_fehlercode_gilt_nicht_als_ok~1->req~KET-0006~3]
 def test_ok_mit_fehlercode_gilt_nicht_als_ok():
     ok, _ = pruefung.bewerte_trace(lauf("ok - 2 total", 1))
     assert not ok
@@ -154,7 +154,7 @@ def test_weiterer_mangel_neben_ausnahme_ist_nicht_ok():
     assert not ok
 
 
-# [utest~test_begruendete_abweichung_ohne_befund~1->req~KET-0006~2]
+# [utest~test_begruendete_abweichung_ohne_befund~1->req~KET-0006~3]
 def test_begruendete_abweichung_ohne_befund(tmp_path):
     projekt = projekt_mit(tmp_path, stufen_spec(block("iphone", "SHOULD")), {"nachweise/an-01.toml": BEGRUENDUNG_TOML})
     ergebnis = pruefung.pruefe_projekt(projekt, echtes_oft(projekt))
@@ -162,14 +162,24 @@ def test_begruendete_abweichung_ohne_befund(tmp_path):
     assert ergebnis.ausnahmen == [("req~iphone~1", "begründet nicht umgesetzt")]
 
 
-# [utest~test_offene_sollte_anforderung_ist_befund~1->req~KET-0006~2]
+# [utest~test_fruehere_stufe_wird_wie_should_gewertet~1->req~KET-0013~1]
+def test_fruehere_stufe_wird_wie_should_gewertet(tmp_path):
+    """Die Begründung zählt weiter; der einzige Befund ist die Schreibweise."""
+    projekt = projekt_mit(tmp_path, stufen_spec(block("iphone", "SHOULD NOT")), {"nachweise/an-01.toml": BEGRUENDUNG_TOML})
+    ergebnis = pruefung.pruefe_projekt(projekt, echtes_oft(projekt))
+    assert ergebnis.ausnahmen == [("req~iphone~1", "begründet nicht umgesetzt")] and not ergebnis.ok
+    (befund,) = ergebnis.befunde
+    assert "„SHOULD NOT“ gibt es seit 1.13.0 nicht mehr" in str(befund)
+
+
+# [utest~test_offene_sollte_anforderung_ist_befund~1->req~KET-0006~3]
 def test_offene_sollte_anforderung_ist_befund(tmp_path):
     projekt = projekt_mit(tmp_path, stufen_spec(block("iphone", "SHOULD")))
     ergebnis = pruefung.pruefe_projekt(projekt, echtes_oft(projekt))
     assert not ergebnis.ok and ergebnis.ausnahmen == []
 
 
-# [utest~test_optionale_anforderung_ohne_befund~1->req~KET-0006~2]
+# [utest~test_optionale_anforderung_ohne_befund~1->req~KET-0006~3]
 def test_optionale_anforderung_ohne_befund(tmp_path):
     spec = stufen_spec(block("fahrenheit", "MAY"), block("alarm", "MUST", "impl"))
     projekt = projekt_mit(tmp_path, spec, {"src/a.py": f"# {verweis('impl->req~alarm~1')}\n"})
@@ -178,7 +188,7 @@ def test_optionale_anforderung_ohne_befund(tmp_path):
     assert ergebnis.ausnahmen == [("req~fahrenheit~1", "optional")]
 
 
-# [utest~test_optionale_anforderung_mit_veraltetem_verweis_ist_befund~1->req~KET-0006~2]
+# [utest~test_optionale_anforderung_mit_veraltetem_verweis_ist_befund~1->req~KET-0006~3]
 def test_optionale_anforderung_mit_veraltetem_verweis_ist_befund(tmp_path):
     spec = stufen_spec(block("fahrenheit", "MAY", revision=2))
     projekt = projekt_mit(tmp_path, spec, {"src/a.py": f"# {verweis('impl->req~fahrenheit~1')}\n"})
@@ -186,7 +196,7 @@ def test_optionale_anforderung_mit_veraltetem_verweis_ist_befund(tmp_path):
     assert not ergebnis.ok and ergebnis.ausnahmen == []
 
 
-# [utest~test_ausnahme_neben_echter_luecke_ist_befund~1->req~KET-0006~2]
+# [utest~test_ausnahme_neben_echter_luecke_ist_befund~1->req~KET-0006~3]
 def test_ausnahme_neben_echter_luecke_ist_befund(tmp_path):
     projekt = projekt_mit(tmp_path, stufen_spec(block("fahrenheit", "MAY"), block("alarm", "MUST", "impl")))
     ergebnis = pruefung.pruefe_projekt(projekt, echtes_oft(projekt))

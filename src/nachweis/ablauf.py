@@ -31,9 +31,10 @@ OHNE_NPX = (
 )
 
 Lauf = Callable[..., subprocess.CompletedProcess]
-# OpenSpec 2.3.0 verlangt SHALL oder MUST im Anforderungstext. Bei SHOULD, SHOULD NOT und MAY steht das
+# OpenSpec 2.3.0 verlangt SHALL oder MUST im Anforderungstext. Bei SHOULD und MAY steht das
 # Schlüsselwort aber nur in der Zeile „Verbindlichkeit:“; genau diese Warnung übergeht nachweis.
 OHNE_SHALL = re.compile(r'"(.+?)" should contain SHALL or MUST')
+# [impl->req~KET-0013~1]
 STUFEN_OHNE_SHALL = (*kennungen.SOLL_STUFEN, kennungen.DARF_STUFE)
 
 
@@ -80,13 +81,13 @@ def _uebergehbar(openspec: Path, eintrag: dict, befund: dict) -> bool:
     return bool(gleichnamig) and all(a.stufe in STUFEN_OHNE_SHALL for a in gleichnamig)
 
 
-# [impl->req~EIN-0008~1]
+# [impl->req~EIN-0008~2]
 def bewerte_openspec(wurzel: Path, ausgabe: str, rueckgabe: int) -> int:
     """Wertet die JSON-Ausgabe von ``openspec validate --json`` aus und gibt den Rückgabewert zurück.
 
     Übergangen wird nur die Warnung „should contain SHALL or MUST“, und nur, wenn jede Anforderung dieses Titels im
-    gemeldeten Eintrag die Stufe SHOULD, SHOULD NOT oder MAY hat. Ist die Ausgabe kein JSON, gilt der Rückgabewert
-    von OpenSpec unverändert.
+    gemeldeten Eintrag die Stufe SHOULD oder MAY hat (oder die frühere SHOULD NOT). Ist die Ausgabe kein JSON, gilt der
+    Rückgabewert von OpenSpec unverändert.
     """
     try:
         daten = json.loads(ausgabe)
@@ -114,7 +115,7 @@ def bewerte_openspec(wurzel: Path, ausgabe: str, rueckgabe: int) -> int:
             befunde.append(f"  [{eintrag.get('type')} {eintrag.get('id')}] ungültig ohne Befund")
     print(f"OpenSpec {OPENSPEC_VERSION}: {len(eintraege)} Einträge geprüft.")
     if uebergangen:
-        print(f"Übergangen: {uebergangen} Warnung(en) „SHALL or MUST“ zu Anforderungen der Stufen SHOULD, SHOULD NOT, MAY.")
+        print(f"Übergangen: {uebergangen} Warnung(en) „SHALL or MUST“ zu Anforderungen der Stufen SHOULD und MAY.")
     if befunde:
         print("Befunde:")
         for befund in befunde:
@@ -127,7 +128,7 @@ def bewerte_openspec(wurzel: Path, ausgabe: str, rueckgabe: int) -> int:
 
 
 # [impl->req~EIN-0002~2]
-# [impl->req~EIN-0008~1]
+# [impl->req~EIN-0008~2]
 def validiere_openspec(wurzel: Path, lauf: Lauf = subprocess.run, finde: Callable[[str], str | None] = shutil.which) -> int:
     npx = finde("npx")
     if npx is None:

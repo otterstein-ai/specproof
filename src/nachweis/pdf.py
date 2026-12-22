@@ -243,7 +243,7 @@ def _testlauf(daten: dict, kopf: Kopf) -> str:
 # [impl->req~PRZ-0005~4]
 # [impl->req~PRZ-0008~2]
 # [impl->req~KUN-0005~1]
-# [impl->req~ABN-0009~3]
+# [impl->req~ABN-0009~4]
 def _uebersicht(daten: dict, kopf: Kopf, gestaltung: Gestaltung, seiten: dict[str, int]) -> list:
     """Je Anforderung eine Zeile: wie sie belegt ist und auf welcher Seite ihre Einzelheiten stehen."""
     mit_seite = gestaltung.einzelheiten
@@ -339,7 +339,7 @@ def _szenarien(a: dict) -> list[tuple[str, list[tuple[str, str]]]]:
 # [impl->req~PRZ-0007~1]
 # [impl->req~PRZ-0010~1]
 # [impl->req~KUN-0005~1]
-# [impl->req~ABN-0009~3]
+# [impl->req~ABN-0009~4]
 # [impl->req~ABN-0013~1]
 # [impl->req~TEI-0007~1]
 def _einzelheiten(daten: dict, nach_bereich: bool, seiten: dict[str, int]) -> list:

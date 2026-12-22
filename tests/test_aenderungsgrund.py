@@ -304,8 +304,23 @@ def test_ein_wert_geaendert():
 # [utest~test_verbindlichkeit_geaendert~1->req~ABN-0017~1]
 def test_verbindlichkeit_geaendert():
     assert markiert(vergleiche(anforderung("req~a~1", stufe="SHOULD"), anforderung("req~a~2"))) == (["Soll"], ["Muss"])
-    strenger = vergleiche(anforderung("req~a~1", stufe="SHOULD"), anforderung("req~a~2", stufe="SHOULD NOT"))
-    assert markiert(strenger) == ([], ["nicht"])
+    schwaecher = vergleiche(anforderung("req~a~1"), anforderung("req~a~2", stufe="MAY"))
+    assert markiert(schwaecher) == (["Muss"], ["Darf"])
+
+
+# [utest~test_verbot_in_der_vorigen_baseline~1->req~KET-0013~1]
+def test_verbot_in_der_vorigen_baseline():
+    """Umgestellt mit gleicher Revision: Der Auftraggeber sieht das alte Verbot als Verbot und die neue Fassung daneben."""
+    alt = anforderung("req~a~1", stufe="MUST NOT", aussage="Das Gerät überträgt Messdaten an Dritte.")
+    neu = anforderung("req~a~1", stufe="MUST", aussage="Das Gerät überträgt Messdaten an Dritte nur mit Zustimmung des Nutzers.")
+    a = vergleiche(alt, neu)
+    assert (len(a.text_geaendert), a.geaendert, a.neu, a.entfallen) == (1, [], [], [])
+    t = texte(a)
+    ab = next(i for i, x in enumerate(t) if x.startswith("Text geändert, Revision gleich"))
+    (bisher,) = [i for i, x in enumerate(t) if x == "Darf nicht: Das Gerät überträgt Messdaten an Dritte."]
+    (jetzt,) = [i for i, x in enumerate(t) if x == "Muss: Das Gerät überträgt Messdaten an Dritte nur mit Zustimmung des Nutzers."]
+    assert ab < bisher < jetzt
+    assert markiert(a) == (["Darf nicht"], ["Muss", "nur mit Zustimmung des Nutzers"])
 
 
 # [utest~test_neues_und_entferntes_szenario~1->req~ABN-0017~1]

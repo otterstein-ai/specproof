@@ -267,6 +267,17 @@ def test_alte_schreibweise_bekommt_verbindlichkeit(projekt):
     assert (e.art_text, e.felder) == ("Feldzeile geändert", [("Verbindlichkeit", "–", "MUST")])
 
 
+# [utest~test_umstellung_eines_verbots~1->req~KET-0013~1]
+def test_umstellung_eines_verbots(projekt, capsys):
+    projekt.stand(saf(aussage="Das Gerät überträgt Messdaten an Dritte.", stufe="MUST NOT"))
+    projekt.stand(saf(aussage="Das Gerät überträgt keine Messdaten an Dritte.", stufe="MUST"))
+    e = eintraege(projekt)[-1]
+    assert (e.art, e.felder) == (historie.TEXT, [("Verbindlichkeit", "MUST NOT", "MUST")])
+    assert main(["historie", "SAF-0001", "--wurzel", str(projekt.wurzel)]) == 0
+    assert "Verbindlichkeit: MUST NOT → MUST" in capsys.readouterr().out
+    assert "Verbindlichkeit: MUST NOT -> MUST" in pdf_text(projekt.wurzel / "ausgabe/aenderungsprotokoll.pdf")
+
+
 # [utest~test_staerkste_art_gewinnt~1->req~HIS-0002~1]
 @pytest.mark.parametrize("neu, art, hinweis", [
     (saf(2, WARMER, stufe="SHOULD"), historie.REVISION, ""),

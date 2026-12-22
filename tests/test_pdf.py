@@ -521,17 +521,26 @@ def test_wortlaut_in_den_einzelheiten(tmp_path):
     assert pdf.WORTLAUT_FEHLT not in einzeln
 
 
-# [utest~test_verbot_steht_im_pruefzeugnis_vor_der_aussage~1->req~ABN-0009~3]
+# [utest~test_verbot_steht_im_pruefzeugnis_vor_der_aussage~1->req~ABN-0009~4]
 def test_verbot_steht_im_pruefzeugnis_vor_der_aussage(tmp_path):
     daten, _ = mit_wortlaut(tmp_path / "p.pdf")
-    daten["anforderungen"][0]["stufe"] = "MUST NOT"
-    daten["anforderungen"][0]["aussage"] = "Das System versendet Erklärungen automatisch."
+    aussage = "Das System versendet Erklärungen nur nach Freigabe durch einen Menschen."
+    daten["anforderungen"][0] |= {"stufe": "MUST", "aussage": aussage}
     text = flach(" ".join(seiten(pdf.schreibe(daten, tmp_path / "verbot.pdf"))))
-    assert "Darf nicht: Das System versendet Erklärungen automatisch." in text
+    assert f"Muss: {aussage}" in text and "Darf nicht" not in text
+
+
+# [utest~test_noch_nicht_umgestelltes_verbot_im_pruefzeugnis~1->req~KET-0013~1]
+def test_noch_nicht_umgestelltes_verbot_im_pruefzeugnis(tmp_path):
+    daten, _ = mit_wortlaut(tmp_path / "p.pdf")
+    daten["anforderungen"][0]["stufe"] = "MUST NOT"
+    daten["anforderungen"][0]["aussage"] = "Das Gerät überträgt Messdaten an Dritte."
+    text = flach(" ".join(seiten(pdf.schreibe(daten, tmp_path / "verbot.pdf"))))
+    assert "Darf nicht: Das Gerät überträgt Messdaten an Dritte." in text
     assert "Verbindlichkeit MUST NOT" in text
 
 
-# [utest~test_bezeichnung_verbindlichkeit_im_pruefzeugnis~1->req~ABN-0009~3]
+# [utest~test_bezeichnung_verbindlichkeit_im_pruefzeugnis~1->req~ABN-0009~4]
 def test_bezeichnung_verbindlichkeit_im_pruefzeugnis(tmp_path):
     _, texte = mit_wortlaut(tmp_path / "p.pdf")
     text = " ".join(texte)
