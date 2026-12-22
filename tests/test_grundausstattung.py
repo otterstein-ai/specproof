@@ -3,9 +3,11 @@ import tomllib
 from importlib import resources
 from pathlib import Path
 
+import pytest
 from hilfen import befehle_der_kommandozeile, echtes_oft, messprotokoll, schluessel_der_vorlage
 from nachweis import (
-    __version__, ablauf, generator, grundausstattung, kennungen, kuerzel, matrix, pruefung, pruefzeugnis, stand,
+    __version__, ablauf, generator, grundausstattung, kennungen, klaerungen, kuerzel, matrix, pfade, pruefung,
+    pruefzeugnis, stand,
 )
 from test_pruefzeugnis import beispiel_bericht
 
@@ -13,9 +15,9 @@ WURZEL = Path(__file__).resolve().parents[1]
 SKILLS = list(grundausstattung.SKILL_ORTE)
 ALLE = [
     "nachweis.toml",
-    "docs/konventionen.md",
-    "nachweise/README.md",
-    "freigaben/README.md",
+    "nachweis/konventionen.md",
+    "nachweis/nachweise/README.md",
+    "nachweis/freigaben/README.md",
     "openspec/config.yaml",
     ".gitignore",
     "AGENTS.md",
@@ -28,18 +30,18 @@ def lies_text(datei: Path) -> str:
     return datei.read_text(encoding="utf-8").replace("\r\n", "\n")
 
 
-# [utest~test_leeres_projekt_bekommt_die_grundausstattung~1->req~EIN-0005~4]
+# [utest~test_leeres_projekt_bekommt_die_grundausstattung~1->req~EIN-0005~5]
 def test_leeres_projekt_bekommt_die_grundausstattung(tmp_path):
     ergebnis = grundausstattung.lege_an(tmp_path)
     assert ergebnis.angelegt == ALLE and ergebnis.vorhanden == []
     assert all((tmp_path / pfad).is_file() for pfad in ALLE)
     konfig = tomllib.loads(lies_text(tmp_path / "nachweis.toml"))
     assert konfig["trace"]["quellen"] == ["openspec/specs", "src", "tests"] and "projekt" in konfig
-    assert f"nachweis {__version__}" in lies_text(tmp_path / "docs/konventionen.md")
+    assert f"nachweis {__version__}" in lies_text(tmp_path / "nachweis/konventionen.md")
     assert "ausgabe/" in lies_text(tmp_path / ".gitignore")
 
 
-# [utest~test_vorhandene_dateien_bleiben_unveraendert~1->req~EIN-0005~4]
+# [utest~test_vorhandene_dateien_bleiben_unveraendert~1->req~EIN-0005~5]
 def test_vorhandene_dateien_bleiben_unveraendert(tmp_path):
     (tmp_path / "openspec").mkdir()
     (tmp_path / "nachweis.toml").write_text("# eigene Einstellungen\n", encoding="utf-8")
@@ -58,7 +60,7 @@ def _hinweise(ergebnis: grundausstattung.Ergebnis, datei: str) -> list[str]:
     return [h for h in ergebnis.hinweise if h.startswith(f"{datei} gibt es schon")]
 
 
-# [utest~test_openspec_regeln_vorhanden_ohne_hinweis~1->req~EIN-0005~4]
+# [utest~test_openspec_regeln_vorhanden_ohne_hinweis~1->req~EIN-0005~5]
 def test_openspec_regeln_vorhanden_ohne_hinweis(tmp_path):
     vorlage = grundausstattung.vorlage("openspec-config.yaml")
     regeln = vorlage[vorlage.index("rules:"):]
@@ -75,7 +77,7 @@ def test_openspec_regeln_vorhanden_ohne_hinweis(tmp_path):
     assert len(hinweis) == 1 and erste_regel.strip() in hinweis[0]
 
 
-# [utest~test_vorhandene_gitignore_nennt_nur_fehlende_zeilen~1->req~EIN-0005~4]
+# [utest~test_vorhandene_gitignore_nennt_nur_fehlende_zeilen~1->req~EIN-0005~5]
 def test_vorhandene_gitignore_nennt_nur_fehlende_zeilen(tmp_path):
     gitignore = tmp_path / ".gitignore"
     gitignore.write_bytes(b"node_modules/\nausgabe/\n")
@@ -93,7 +95,7 @@ def test_vorhandene_gitignore_nennt_nur_fehlende_zeilen(tmp_path):
     assert _hinweise(grundausstattung.lege_an(tmp_path), ".gitignore") == []
 
 
-# [utest~test_zweiter_aufruf_ohne_hinweise~1->req~EIN-0005~4]
+# [utest~test_zweiter_aufruf_ohne_hinweise~1->req~EIN-0005~5]
 def test_zweiter_aufruf_ohne_hinweise(tmp_path):
     grundausstattung.lege_an(tmp_path)
     zweite = grundausstattung.lege_an(tmp_path)
@@ -106,11 +108,71 @@ def test_zweiter_aufruf_ohne_hinweise(tmp_path):
     assert len(dritte.hinweise) == 2 and _hinweise(dritte, ".gitignore") == [dritte.hinweise[0]]
 
 
+# [utest~test_vorlage_nennt_pfade_unter_nachweis~1->req~EIN-0005~5]
+def test_vorlage_nennt_pfade_unter_nachweis(tmp_path):
+    for ohne_code in (False, True):
+        ziel = tmp_path / ("ohne-code" if ohne_code else "mit-code")
+        ziel.mkdir()
+        grundausstattung.lege_an(ziel, ohne_code=ohne_code)
+        text = lies_text(ziel / "nachweis.toml")
+        konfig = tomllib.loads(text)
+        assert pfade.aus_toml(konfig) == pfade.NEU
+        assert (konfig["matrix"]["nachweise"], konfig["projekt"]["freigaben"]) == ("nachweis/nachweise", "nachweis/freigaben")
+        assert konfig["projekt"]["konventionen"] == "nachweis/konventionen.md"
+        # Auskommentierte Abschnitte einschalten: So nutzt ein Projekt sie, also müssen ihre Beispiele stimmen.
+        an = tomllib.loads(re.sub(r"^# (?=\[(?:kundendokument|klaerungen|historie)\]|[a-z_]+ = )", "", text, flags=re.MULTILINE))
+        beispiele = [
+            an["kundendokument"]["liste"], an["kundendokument"]["nicht_uebernommen"], an["klaerungen"]["datei"],
+            *an["historie"]["umstellungen"], *re.findall(r'"([^"]*logos/[^"]*)"', text),
+        ]
+        assert len(beispiele) == 5 and all(b.startswith("nachweis/") for b in beispiele), beispiele
+        assert "docs/" not in text and '"kunde/' not in text
+        assert ohne_code or konfig["mutation"]["vermerk"] == "nachweis/nachweise/mutation.json"
+
+
+# [utest~test_bestehendes_projekt_behaelt_seine_pfade~1->req~EIN-0005~5]
+def test_bestehendes_projekt_behaelt_seine_pfade(tmp_path):
+    (tmp_path / "nachweis.toml").write_text('[projekt]\nname = "Altbestand"\n', encoding="utf-8")
+    ergebnis = grundausstattung.lege_an(tmp_path)
+    assert {"docs/konventionen.md", "nachweise/README.md", "freigaben/README.md"} <= set(ergebnis.angelegt)
+    assert not (tmp_path / "nachweis").exists()
+    assert "binding rules are in docs/konventionen.md" in lies_text(tmp_path / "openspec/config.yaml")
+    for datei in ("nachweise/README.md", "freigaben/README.md"):
+        assert "`docs/konventionen.md`" in lies_text(tmp_path / datei)
+    schritte = ergebnis.hinweise[-1]
+    assert "Regeln: docs/konventionen.md" in schritte and "nachweis/" not in schritte.replace("nachweis/vorlagen", "")
+
+
+# [utest~test_hinweise_nennen_die_pfade_des_projekts~1->req~EIN-0005~5]
+def test_hinweise_nennen_die_pfade_des_projekts(tmp_path):
+    neu = grundausstattung.lege_an(tmp_path, ohne_code=True).hinweise[-1]
+    assert "Regeln: nachweis/konventionen.md" in neu and "nachweis/nachweise/" in neu
+    assert 'datei = "nachweis/klaerungen.md"' in klaerungen.einrichten(pfade.NEU)
+    assert "nachweis/konventionen.md Abschnitt 14" in klaerungen.einrichten(pfade.NEU)
+    alt = klaerungen.einrichten(pfade.VORGABE)
+    assert 'datei = "docs/klaerungen.md"' in alt and "(docs/konventionen.md Abschnitt 14)" in alt
+    assert 'datei = "klaerungen.md"' in klaerungen.einrichten(pfade.Pfade(konventionen="regeln.md"))
+    # Konventionen außerhalb des Projekts, wie im Beispiel: Vorgeschlagen wird trotzdem ein Ort im Projekt.
+    geteilt = pfade.Pfade("nachweis/nachweise", "nachweis/freigaben", "../docs/konventionen.md")
+    assert 'datei = "nachweis/klaerungen.md"' in klaerungen.einrichten(geteilt)
+    assert "../docs/konventionen.md Abschnitt 14" in klaerungen.einrichten(geteilt)
+
+
+def test_pfade_in_jeder_schreibweise(tmp_path):
+    assert pfade.lies(tmp_path) == pfade.VORGABE  # keine nachweis.toml
+    toml = tmp_path / "nachweis.toml"
+    toml.write_bytes("\ufeff[matrix]\nnachweise = './belege/'\n[projekt]\nfreigaben = ''\nkonventionen = 'a\\b.md'\n".encode())
+    assert pfade.lies(tmp_path) == pfade.Pfade("belege", "freigaben", "a/b.md")
+    toml.write_bytes(b"[matrix\n")
+    with pytest.raises(pfade.PfadFehler, match="nachweis.toml ist nicht lesbar"):
+        pfade.lies(tmp_path)
+
+
 def test_vorlage_gitignore_enthaelt_die_pflichtzeilen():
     assert grundausstattung.fehlende_zeilen(grundausstattung.vorlage("gitignore"), grundausstattung.GITIGNORE_PFLICHT) == []
 
 
-# [utest~test_projekt_ohne_software~1->req~EIN-0005~4]
+# [utest~test_projekt_ohne_software~1->req~EIN-0005~5]
 def test_projekt_ohne_software(tmp_path):
     ergebnis = grundausstattung.lege_an(tmp_path, ohne_code=True)
     assert "openspec/specs/beispiel/spec.md" in ergebnis.angelegt
@@ -130,14 +192,18 @@ def test_konventionen_verweisen_auf_die_passende_version(tmp_path):
 
 def test_vorlagen_entsprechen_den_quellen_im_repository():
     # Die Vorlagen sind Kopien; die Quelle ist docs/konventionen.md bzw. openspec/config.yaml dieses Repositorys.
-    # Schlägt der Test fehl: Datei nach src/nachweis/vorlagen/<name>.vorlage kopieren.
+    # Schlägt der Test fehl: Datei nach src/nachweis/vorlagen/<name>.vorlage kopieren, in openspec-config.yaml mit dem
+    # Platzhalter {{KONVENTIONEN}} statt des Pfads.
+    orte = pfade.lies(WURZEL)
+    assert orte.konventionen == "docs/konventionen.md"
     for vorlage, quelle in (("konventionen.md", "docs/konventionen.md"), ("openspec-config.yaml", "openspec/config.yaml")):
-        assert grundausstattung.vorlage(vorlage).replace("\r\n", "\n") == lies_text(WURZEL / quelle), quelle
+        text = orte.setze_ein(grundausstattung.vorlage(vorlage)).replace("\r\n", "\n")
+        assert text == lies_text(WURZEL / quelle), quelle
 
 
 def test_probe_ohne_software_mit_echtem_openfasttrace(git_repo, tmp_path):
     grundausstattung.lege_an(git_repo.wurzel, ohne_code=True)
-    git_repo.schreibe("nachweise/mp-01-genauigkeit.toml", messprotokoll("req~FNC-0001~1"))
+    git_repo.schreibe("nachweis/nachweise/mp-01-genauigkeit.toml", messprotokoll("req~FNC-0001~1"))
     git_repo.commit("Grundausstattung und erstes Messprotokoll")
     oft_lauf = echtes_oft(git_repo.wurzel)
     git = stand.git_lauf(git_repo.wurzel)
@@ -166,7 +232,7 @@ def _regeln_ohne_schluesselpaar(text: str) -> list[str]:
     return falsch
 
 
-# [utest~test_openspec_regeln_sind_zeichenketten~1->req~EIN-0005~4]
+# [utest~test_openspec_regeln_sind_zeichenketten~1->req~EIN-0005~5]
 def test_openspec_regeln_sind_zeichenketten():
     for datei in (
         WURZEL / "src/nachweis/vorlagen/openspec-config.yaml.vorlage",
@@ -181,7 +247,7 @@ def test_pruefung_der_regeln_erkennt_schluesselpaar():
     assert _regeln_ohne_schluesselpaar("rules:\n  specs:\n    - 'Zeile `Feld: wert` steht'\n") == []
 
 
-# [utest~test_init_nennt_openspec_als_naechsten_schritt~1->req~EIN-0005~4]
+# [utest~test_init_nennt_openspec_als_naechsten_schritt~1->req~EIN-0005~5]
 def test_init_nennt_openspec_als_naechsten_schritt(tmp_path):
     schritte = grundausstattung.lege_an(tmp_path).hinweise[-1]
     befehl = next(z.strip() for z in schritte.splitlines() if "@fission-ai/openspec@" in z)
@@ -202,7 +268,7 @@ def lege_alten_skill_an(wurzel: Path, text: str = ALTER_SKILL) -> None:
         (wurzel / ort).write_bytes(text.encode("utf-8"))
 
 
-# [utest~test_leeres_projekt_bekommt_ki_anweisungen~1->req~EIN-0009~1]
+# [utest~test_leeres_projekt_bekommt_ki_anweisungen~1->req~EIN-0009~2]
 def test_leeres_projekt_bekommt_ki_anweisungen(tmp_path):
     grundausstattung.lege_an(tmp_path)
     assert "@AGENTS.md" in lies_text(tmp_path / "CLAUDE.md").splitlines()
@@ -213,16 +279,30 @@ def test_leeres_projekt_bekommt_ki_anweisungen(tmp_path):
         assert lies_text(tmp_path / ort) == grundausstattung.skill()
 
 
-# [utest~test_abschnitt_nennt_pruefbefehle_und_grenzen~1->req~EIN-0009~1]
+# [utest~test_abschnitt_nennt_pruefbefehle_und_grenzen~1->req~EIN-0009~2]
 def test_abschnitt_nennt_pruefbefehle_und_grenzen():
     text = grundausstattung.agents_abschnitt()
     assert "`python -m nachweis pruefen`" in text and "`python -m nachweis validiere`" in text
     grenze = next(punkt for punkt in text.split("\n- ") if punkt.startswith("Nie anlegen oder ändern"))
-    assert "`nachweise/`" in grenze and "`freigaben/`" in grenze
+    assert "`nachweis/nachweise/`" in grenze and "`nachweis/freigaben/`" in grenze
+    assert "`nachweis/konventionen.md`" in text
     assert "\n- Keine Tags setzen" in text
 
 
-# [utest~test_vorhandene_agents_md_ohne_abschnitt_bleibt_unveraendert~1->req~EIN-0009~1]
+# [utest~test_anweisungen_mit_eigenen_pfaden~1->req~EIN-0009~2]
+def test_anweisungen_mit_eigenen_pfaden(tmp_path):
+    (tmp_path / "nachweis.toml").write_text(
+        '[matrix]\nnachweise = "belege"\n[projekt]\nfreigaben = "freigaben"\nkonventionen = "regeln.md"\n', encoding="utf-8"
+    )
+    grundausstattung.lege_an(tmp_path)
+    for pfad in ("AGENTS.md", *SKILLS):
+        text = lies_text(tmp_path / pfad)
+        assert "`belege/`" in text and "`freigaben/`" in text and "`regeln.md`" in text, pfad
+        assert "nachweis/nachweise/" not in text and "nachweis/konventionen.md" not in text, pfad
+        assert "nachweis/freigaben/" not in text and "{{" not in text, pfad
+
+
+# [utest~test_vorhandene_agents_md_ohne_abschnitt_bleibt_unveraendert~1->req~EIN-0009~2]
 def test_vorhandene_agents_md_ohne_abschnitt_bleibt_unveraendert(tmp_path):
     (tmp_path / "AGENTS.md").write_bytes(b"# Eigene Regeln\n")
     ergebnis = grundausstattung.lege_an(tmp_path)
@@ -232,7 +312,7 @@ def test_vorhandene_agents_md_ohne_abschnitt_bleibt_unveraendert(tmp_path):
     assert grundausstattung.agents_abschnitt().rstrip("\n") in hinweis
 
 
-# [utest~test_vorhandene_claude_md_bleibt_unveraendert~1->req~EIN-0009~1]
+# [utest~test_vorhandene_claude_md_bleibt_unveraendert~1->req~EIN-0009~2]
 def test_vorhandene_claude_md_bleibt_unveraendert(tmp_path):
     (tmp_path / "CLAUDE.md").write_bytes(b"Eigene Anweisungen\n")
     ergebnis = grundausstattung.lege_an(tmp_path)
@@ -304,7 +384,7 @@ def test_skill_sichten_schlaegt_den_datensatz_nur_vor():
     assert 'methode  = "inspektion"' in vorschlag and "anhaenge = [" in vorschlag
     assert "Anlegen tut ihn der Mensch" in ablauf
     # Die Grenze des Skills gilt weiter für jeden Ablauf.
-    assert "Datensätze unter `nachweise/` und `freigaben/` legt nur ein Mensch an." in grundausstattung.skill()
+    assert "Datensätze unter `nachweis/nachweise/` und `nachweis/freigaben/` legt nur ein Mensch an." in grundausstattung.skill()
 
 
 # [utest~test_skill_gleicht_version_und_tag_ab~1->req~EIN-0015~2]
@@ -356,7 +436,7 @@ def test_skill_kopf_traegt_name_und_version():
     assert f"@fission-ai/openspec@{ablauf.OPENSPEC_VERSION} " in text
 
 
-# [utest~test_aeltere_anweisungen_werden_ersetzt~1->req~EIN-0011~1]
+# [utest~test_aeltere_anweisungen_werden_ersetzt~1->req~EIN-0011~2]
 def test_aeltere_anweisungen_werden_ersetzt(tmp_path):
     vorher, nachher = "# Projekt\n\nEigene Regel.\n\n", "\n\n## Weiteres\n"
     (tmp_path / "AGENTS.md").write_bytes((vorher + ALTER_ABSCHNITT + nachher).encode("utf-8"))
@@ -380,11 +460,14 @@ def test_zeilenenden_um_den_abschnitt_bleiben(tmp_path):
     assert f"nachweis:anfang {__version__}" in neu
 
 
-# [utest~test_anweisungen_gleicher_version_bleiben~1->req~EIN-0011~1]
+# [utest~test_anweisungen_gleicher_version_bleiben~1->req~EIN-0011~2]
 def test_anweisungen_gleicher_version_bleiben(tmp_path):
     grundausstattung.lege_an(tmp_path)
     agents = tmp_path / "AGENTS.md"
-    agents.write_bytes(agents.read_bytes().replace(b"Keine Tags setzen", b"Vom Projekt ergaenzt. Keine Tags setzen"))
+    # Eigener Text um den Abschnitt und Windows-Zeilenenden, etwa aus einem Checkout, sind keine Abweichung.
+    agents.write_bytes(b"# Projekt\r\n\r\n" + agents.read_bytes().replace(b"\n", b"\r\n") + b"\r\n## Weiteres\r\n")
+    skill = tmp_path / SKILLS[0]
+    skill.write_bytes(skill.read_bytes().replace(b"\n", b"\r\n"))
     davor = {pfad: (tmp_path / pfad).read_bytes() for pfad in ALLE}
 
     ergebnis = grundausstattung.lege_an(tmp_path)
@@ -392,6 +475,41 @@ def test_anweisungen_gleicher_version_bleiben(tmp_path):
     assert ergebnis.angelegt == [] and ergebnis.aktualisiert == [] and ergebnis.vorhanden == ALLE
     assert {pfad: (tmp_path / pfad).read_bytes() for pfad in ALLE} == davor
     assert grundausstattung.veraltete_anweisungen(tmp_path) == []
+
+
+# [utest~test_andere_pfade_erneuern_die_anweisungen~1->req~EIN-0011~2]
+def test_andere_pfade_erneuern_die_anweisungen(tmp_path):
+    vorher, nachher = "# Projekt\n\nEigene Regel.\n\n", "\n## Weiteres\n"
+    toml = tmp_path / "nachweis.toml"
+    toml.write_text("[projekt]\n", encoding="utf-8")  # Vorgaben: nachweise/, freigaben/, docs/konventionen.md
+    grundausstattung.lege_an(tmp_path)
+    agents = tmp_path / "AGENTS.md"
+    agents.write_bytes((vorher + lies_text(agents) + nachher).encode("utf-8"))
+    assert "`nachweise/`" in lies_text(agents) and grundausstattung.veraltete_anweisungen(tmp_path) == []
+
+    toml.write_text('[matrix]\nnachweise = "nachweis/nachweise"\n', encoding="utf-8")
+    (hinweis,) = grundausstattung.veraltete_anweisungen(tmp_path)
+    assert "andere Pfade als nachweis.toml" in hinweis and "`python -m nachweis init`" in hinweis
+    assert "Abschnitt in AGENTS.md" in hinweis and all(ort in hinweis for ort in SKILLS)
+
+    ergebnis = grundausstattung.lege_an(tmp_path)
+    assert ergebnis.aktualisiert == ["AGENTS.md", *SKILLS]
+    neu = lies_text(agents)
+    assert neu.startswith(vorher + "<!-- nachweis:anfang") and neu.endswith("<!-- nachweis:ende -->\n" + nachher)
+    for pfad in ("AGENTS.md", *SKILLS):
+        text = lies_text(tmp_path / pfad)
+        assert "`nachweis/nachweise/`" in text and "`nachweise/`" not in text, pfad
+    assert grundausstattung.veraltete_anweisungen(tmp_path) == []
+
+
+def test_von_hand_geaenderter_abschnitt_wird_erneuert(tmp_path):
+    # Die Anfangsmarke sagt es: „Änderungen hier gehen verloren“.
+    grundausstattung.lege_an(tmp_path)
+    agents = tmp_path / "AGENTS.md"
+    davor = agents.read_bytes()
+    agents.write_bytes(davor.replace(b"Keine Tags setzen", b"Tags setzen"))
+    assert "von Hand geändert: Abschnitt in AGENTS.md" in grundausstattung.veraltete_anweisungen(tmp_path)[0]
+    assert grundausstattung.lege_an(tmp_path).aktualisiert == ["AGENTS.md"] and agents.read_bytes() == davor
 
 
 def test_neuere_anweisungen_bleiben(tmp_path):
@@ -421,7 +539,7 @@ def test_skill_ohne_lesbare_version_bleibt_unveraendert(tmp_path):
 # [utest~test_angelegte_anweisungen_nennen_cc0~1->req~EIN-0013~1]
 def test_angelegte_anweisungen_nennen_cc0(tmp_path):
     grundausstattung.lege_an(tmp_path)
-    for pfad in ("docs/konventionen.md", "AGENTS.md", *SKILLS):
+    for pfad in ("nachweis/konventionen.md", "AGENTS.md", *SKILLS):
         assert "CC0-1.0" in lies_text(tmp_path / pfad), pfad
 
 
@@ -458,7 +576,7 @@ def legende_der_konventionen(text: str) -> dict[str, str]:
     return dict(re.findall(r"^\| `([A-Z]{3})` \| ([^|]+?) \|", abschnitt, re.MULTILINE))
 
 
-# [utest~test_init_legt_die_standardlegende_an~1->req~EIN-0005~4]
+# [utest~test_init_legt_die_standardlegende_an~1->req~EIN-0005~5]
 def test_init_legt_die_standardlegende_an(tmp_path):
     for ohne_code in (False, True):
         ziel = tmp_path / ("ohne-code" if ohne_code else "mit-code")

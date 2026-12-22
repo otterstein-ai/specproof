@@ -116,7 +116,7 @@ ein vorhandenes OpenFastTrace-Programm. Alle PDF setzt [ReportLab](https://www.r
 (BSD), das `pip` mit installiert – ohne Browser und ohne Systembibliotheken ([ADR 0003](docs/adr/0003-pdf-technik.md)).
 
 ```bash
-pip install "git+https://github.com/otterstein-ai/specproof@v1.11.0"
+pip install "git+https://github.com/otterstein-ai/specproof@v1.12.0"
 ```
 
 **Erprobte Größe:** Ein künstliches Projekt mit 500 Anforderungen, jede mit Umsetzung und Test, durchläuft
@@ -144,12 +144,37 @@ python -m nachweis init --ohne-code     # Projekt ohne Software: Inspektion, Mes
 DO_NOT_TRACK=1 npx --yes @fission-ai/openspec@2.3.0 init --tools claude --scope project
 ```
 
-`init` legt `nachweis.toml`, `nachweise/`, `freigaben/`, die Konventionen, die OpenSpec-Regeln, eine
+`init` legt `nachweis.toml`, die Ordner für Nachweise und Freigaben, die Konventionen, die OpenSpec-Regeln, eine
 `.gitignore` und die Anweisungen für KI-Assistenten an, mit `--ohne-code` dazu eine Beispielanforderung.
 Vorhandene Dateien bleiben unverändert; die Ausgabe nennt, was angelegt wurde und was von Hand zu ergänzen
 ist. OpenSpec danach ohne `--language` aufrufen: Die Sprache steht schon in `openspec/config.yaml`, und mit
 `--language` bricht OpenSpec ab, wenn die Datei existiert. `--scope project` legt seine Skills ins Projekt;
 ohne die Angabe landen sie global auf dem Rechner.
+
+Danach sieht das Projekt oben so aus:
+
+```text
+nachweis.toml          Einstellungen
+nachweis/
+  konventionen.md      Regeln zu Anforderungen und Nachweisen
+  nachweise/           manuelle Nachweise: Inspektion, Messung, Demonstration, Analyse
+  freigaben/           Freigaben des Auftraggebers
+openspec/              Anforderungen und Änderungsvorschläge
+```
+
+Nach Bedarf kommen unter `nachweis/` das Kundendokument, die Klärungsliste und Logos dazu. Jeder Pfad ist eine
+Einstellung in `nachweis.toml`: [Konventionen, Abschnitt 17](docs/konventionen.md#17-ordner-und-pfade).
+
+**Bestehende Projekte** aus der Zeit vor 1.12.0 laufen mit ihren Ordnern unverändert weiter. Wer den neuen Aufbau will,
+ruft einmal auf einem sauberen Stand auf:
+
+```bash
+python -m nachweis umziehen             # verschiebt mit git mv, stellt nachweis.toml um, committet nicht
+```
+
+**Meldung „'nachweis' is a package and cannot be directly executed“** – das Werkzeug ist in dieser Python-Umgebung nicht
+installiert, und Python findet stattdessen den Ordner `nachweis/` des Projekts. Abhilfe: die richtige Umgebung aktivieren
+oder [installieren](#installation). In den Ordner gehört keine Datei `__init__.py`.
 
 **KI-Assistenten** – `init` legt an, was Claude Code und andere Assistenten brauchen:
 
@@ -161,8 +186,8 @@ ohne die Angabe landen sie global auf dem Rechner.
 
 Die Grenzen: Nachweis- und Freigabedatensätze legt nur ein Mensch an, Tags setzt nur ein Mensch. Der Assistent
 schlägt vor, was einzutragen ist. Gibt es `AGENTS.md` oder `CLAUDE.md` schon, bleiben sie unverändert, und
-`init` gibt aus, was zu übernehmen ist. Nach einem Versionswechsel bringt `init` Skill und Abschnitt auf den
-neuen Stand – in `AGENTS.md` nur den Text zwischen den Marken des Abschnitts; `pruefen` erinnert daran.
+`init` gibt aus, was zu übernehmen ist. Nach einem Versionswechsel oder einer Änderung der Pfade
+bringt `init` Skill und Abschnitt auf den neuen Stand – in `AGENTS.md` nur den Text zwischen den Marken des Abschnitts; `pruefen` erinnert daran.
 Einzelheiten: [Konventionen, Abschnitt 11](docs/konventionen.md#11-ki-assistenten).
 
 **GitHub Actions** – nach den Tests des Projekts, die JUnit-XML nach `ausgabe/junit.xml` schreiben:
@@ -172,7 +197,7 @@ Einzelheiten: [Konventionen, Abschnitt 11](docs/konventionen.md#11-ki-assistente
   with:
     fetch-depth: 0                       # Historie und Tags, sonst bricht die Prüfung ab
 # … Tests des Projekts …
-- uses: otterstein-ai/specproof/aktion@<commit>   # v1.11.0 – Commit siehe unten
+- uses: otterstein-ai/specproof/aktion@<commit>   # v1.12.0 – Commit siehe unten
   if: ${{ !cancelled() }}
 ```
 
@@ -180,7 +205,7 @@ Der Baustein installiert `nachweis` in genau der eingebundenen Version und legt 
 Nachweismatrix und Prüfzeugnis als Artefakt `nachweis-berichte` ab – auch wenn etwas fehlschlägt.
 
 Eingebunden wird über den Commit, nicht über den Tag: Ein Tag lässt sich verschieben, ein Commit nicht. Den
-Commit einer Version nennt `git ls-remote https://github.com/otterstein-ai/specproof "refs/tags/v1.11.0^{}"`.
+Commit einer Version nennt `git ls-remote https://github.com/otterstein-ai/specproof "refs/tags/v1.12.0^{}"`.
 Neue Versionen schlägt Dependabot vor und erneuert dabei Commit und Kommentar:
 
 ```yaml
@@ -212,7 +237,7 @@ jobs:
 **Andere CI** (GitLab, Jenkins, …) – mit voller Git-Historie, Python und Node.js:
 
 ```bash
-pip install "git+https://github.com/otterstein-ai/specproof@v1.11.0"
+pip install "git+https://github.com/otterstein-ai/specproof@v1.12.0"
 python -m nachweis ci                    # Rückgabewert ≠ 0, wenn ein Schritt fehlschlägt; Dokumente in ausgabe/
 python -m nachweis ci --release-anhang anhang.txt   # bei einem Release: die anzuhängenden Dateien, leer heißt keine
 ```
@@ -222,7 +247,7 @@ Werkzeug selbst, `nachweis` liest das Ergebnis:
 
 ```bash
 mutmut run                               # Python; StrykerJS und Mull schreiben einen Bericht im offenen Format
-python -m nachweis mutation              # schreibt den Vermerk nachweise/mutation.json
+python -m nachweis mutation              # schreibt den Vermerk nachweis/nachweise/mutation.json
 ```
 
 Den Vermerk über einen PR einchecken. Die Matrix jedes folgenden Laufs zeigt ihn in der Spalte Mutation und
@@ -262,10 +287,12 @@ Die verbindlichen Regeln für Anforderungen, Kennungen, Nachweise und Freigaben 
 | `python -m nachweis validiere` | OpenSpec in fester Version streng validieren; Stufen `SHOULD` und `MAY` erlaubt |
 | `python -m nachweis ci [--release-anhang DATEI]` | fester Ablauf für jede CI: OpenSpec validieren, prüfen, Abnahmeprotokoll, Matrix und Prüfzeugnis |
 | `python -m nachweis init` | Grundausstattung und Anweisungen für KI-Assistenten anlegen; veraltete Anweisungen aktualisieren |
+| `python -m nachweis umziehen [--ordner NAME]` | ein bestehendes Projekt unter `nachweis/` umziehen: verschieben, `nachweis.toml` umstellen, verbliebene alte Pfade nennen |
 | `python -m nachweis oft …` | OpenFastTrace in der festgelegten Version direkt aufrufen |
 
 Rückgabewerte: 0 in Ordnung, 1 Befunde (bei `matrix` und `abnahme` nur mit `--streng`: eine Anforderung ist
-offen; bei `sichte`: Prüfsumme passt nicht; bei `historie`: Kennung unbekannt), 2 Werkzeug- oder Eingabefehler. `--help` nennt alle Optionen.
+offen; bei `sichte`: Prüfsumme passt nicht; bei `historie`: Kennung unbekannt; bei `umziehen`:
+nicht möglich, nichts geändert), 2 Werkzeug- oder Eingabefehler. `--help` nennt alle Optionen.
 
 ## Eigene Nachweise
 

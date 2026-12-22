@@ -23,11 +23,11 @@ def test_eingebundene_version_steht_in_der_stueckliste():
 
 def test_stueckliste_wie_juengste_inspektion():
     inspektionen = []
-    for datei in sorted((PROJEKT / "nachweise").glob("*.toml")):
+    for datei in sorted((PROJEKT / "nachweis/nachweise").glob("*.toml")):
         with datei.open("rb") as f:
             datensatz = tomllib.load(f)
         if datensatz.get("kennung", "").startswith("req~INF-0001~") and datensatz.get("methode") == "inspektion":
             inspektionen.append(datensatz)
-    assert inspektionen, "keine Inspektion zu req~INF-0001 unter nachweise/"
+    assert inspektionen, "keine Inspektion zu req~INF-0001 unter nachweis/nachweise/"
     juengste = max(inspektionen, key=lambda d: d["datum"])
     assert juengste["version"] == f"sensormodul {stueckliste()['sensormodul']['version']}"

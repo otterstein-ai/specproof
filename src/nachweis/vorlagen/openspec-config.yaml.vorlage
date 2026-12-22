@@ -4,7 +4,7 @@ context: |
   Language: German
   All artifacts must be written in German.
   Keep OpenSpec structural headings in English. Binding keywords (MUST, MUST NOT, SHOULD, SHOULD NOT, MAY) appear only in the line `Verbindlichkeit:`, never in the requirement statement.
-  This repository uses OpenFastTrace requirement IDs; the binding rules are in docs/konventionen.md.
+  This repository uses OpenFastTrace requirement IDs; the binding rules are in {{KONVENTIONEN}}.
 
 rules:
   specs:

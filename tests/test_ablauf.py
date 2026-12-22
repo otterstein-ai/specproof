@@ -128,7 +128,7 @@ def projekt_ohne_software(git_repo, urteil: str | None = "bestanden"):
 
     grundausstattung.lege_an(git_repo.wurzel, ohne_code=True)
     if urteil is not None:
-        git_repo.schreibe("nachweise/mp-01.toml", messprotokoll("req~FNC-0001~1", urteil))
+        git_repo.schreibe("nachweis/nachweise/mp-01.toml", messprotokoll("req~FNC-0001~1", urteil))
     git_repo.commit("Projekt ohne Software")
     return git_repo.wurzel
 
@@ -161,7 +161,7 @@ def test_ci_schreibt_die_dokumente_auch_bei_luecke(git_repo, monkeypatch, capsys
     assert "Abnahmeprotokoll, Nachweismatrix und Prüfzeugnis: fehlgeschlagen" in ausgabe
 
 
-# [utest~test_init_nennt_angelegt_und_vorhanden~1->req~EIN-0005~4]
+# [utest~test_init_nennt_angelegt_und_vorhanden~1->req~EIN-0005~5]
 def test_init_nennt_angelegt_und_vorhanden(tmp_path, capsys):
     assert main(["init", "--wurzel", str(tmp_path)]) == 0
     erste = capsys.readouterr().out
@@ -180,7 +180,7 @@ def test_init_nennt_angelegt_und_vorhanden(tmp_path, capsys):
     assert "rules:" not in dritte
 
 
-# [utest~test_pruefen_nennt_veraltete_anweisungen~1->req~EIN-0011~1]
+# [utest~test_pruefen_nennt_veraltete_anweisungen~1->req~EIN-0011~2]
 def test_pruefen_nennt_veraltete_anweisungen(git_repo, monkeypatch, capsys):
     monkeypatch.setenv("NACHWEIS_CACHE", str(CACHE))
     wurzel = projekt_ohne_software(git_repo)
@@ -194,6 +194,21 @@ def test_pruefen_nennt_veraltete_anweisungen(git_repo, monkeypatch, capsys):
     ausgabe = capsys.readouterr().out
     assert "Hinweis: Die Anweisungen für KI-Assistenten stammen von einer älteren Version" in ausgabe
     assert "`python -m nachweis init` aktualisiert sie" in ausgabe
+
+
+# [utest~test_pruefen_nennt_anweisungen_mit_anderen_pfaden~1->req~EIN-0011~2]
+def test_pruefen_nennt_anweisungen_mit_anderen_pfaden(git_repo, monkeypatch, capsys):
+    monkeypatch.setenv("NACHWEIS_CACHE", str(CACHE))
+    wurzel = projekt_ohne_software(git_repo)
+    toml = wurzel / "nachweis.toml"
+    toml.write_text(
+        toml.read_text(encoding="utf-8").replace('freigaben = "nachweis/freigaben"', 'freigaben = "unterschriften"'),
+        encoding="utf-8",
+    )
+    assert main(["pruefen", "--wurzel", str(wurzel)]) == 0  # derselbe Rückgabewert wie ohne die Abweichung
+    ausgabe = capsys.readouterr().out
+    assert "Hinweis: Die Anweisungen für KI-Assistenten nennen andere Pfade als nachweis.toml" in ausgabe
+    assert "`python -m nachweis init` erneuert sie" in ausgabe
 
 
 # ---------------------------------------------------------------- OpenSpec und Stufen (1.1.0)

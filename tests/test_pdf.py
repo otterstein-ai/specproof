@@ -249,7 +249,7 @@ def test_jedes_zeichen_der_spezifikationen_ist_darstellbar():
         *WURZEL.glob("openspec/specs/*/spec.md"),
         *WURZEL.glob("beispiel/openspec/specs/*/spec.md"),
         *WURZEL.glob("nachweise/*.toml"),
-        *WURZEL.glob("beispiel/nachweise/*.toml"),
+        *WURZEL.glob("beispiel/nachweis/nachweise/*.toml"),
     ]
     assert len(dateien) >= 8
     for datei in dateien:
@@ -261,7 +261,7 @@ def test_jedes_zeichen_der_spezifikationen_ist_darstellbar():
 # [utest~test_pdf_aus_bericht_der_formatversion_1~1->req~PRZ-0005~4]
 def test_pdf_aus_bericht_der_formatversion_1(tmp_path):
     """Die Beispiel-PDF wird aus ihrem Bericht der Formatversion 1 neu gesetzt; ohne Feld kein Bereich, kein Tag."""
-    daten = json.loads((WURZEL / "beispiel/nachweise/in-02-sensormodul-pruefzeugnis.json").read_text(encoding="utf-8"))
+    daten = json.loads((WURZEL / "beispiel/nachweis/nachweise/in-02-sensormodul-pruefzeugnis.json").read_text(encoding="utf-8"))
     texte = seiten(pdf.schreibe(daten, tmp_path / "alt.pdf"))
     text = flach(" ".join(texte))
     assert daten["format"] == 1 and "Bereich" not in text
@@ -558,7 +558,7 @@ def test_wortlaut_im_bericht(tmp_path):
 
 # [utest~test_wortlaut_fehlt_im_bericht_der_formatversion_1~1->req~PRZ-0010~1]
 def test_wortlaut_fehlt_im_bericht_der_formatversion_1(tmp_path):
-    daten = json.loads((WURZEL / "beispiel/nachweise/in-02-sensormodul-pruefzeugnis.json").read_text(encoding="utf-8"))
+    daten = json.loads((WURZEL / "beispiel/nachweis/nachweise/in-02-sensormodul-pruefzeugnis.json").read_text(encoding="utf-8"))
     text = flach(" ".join(seiten(pdf.schreibe(daten, tmp_path / "alt.pdf"))))
     assert text.count(pdf.WORTLAUT_FEHLT) == len(daten["anforderungen"])
 

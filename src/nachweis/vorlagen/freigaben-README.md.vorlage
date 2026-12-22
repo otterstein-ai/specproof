@@ -1,6 +1,6 @@
 # Freigaben
 
 Je Baseline ein Freigabedatensatz (TOML) und daneben das vom Auftraggeber unterschriebene Dokument
-(PDF oder Freigabe-Mail). Ablauf und Format: `docs/konventionen.md`, Abschnitt 7.
+(PDF oder Freigabe-Mail). Ablauf und Format: `{{KONVENTIONEN}}`, Abschnitt 7.
 
 Wer dieses Repository lesen darf, sieht die unterschriebenen Dokumente.

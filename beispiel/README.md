@@ -7,24 +7,42 @@ unter „Ausprobieren“. Ein Test im Repository des Werkzeugs prüft, dass nich
 | Anforderung | Verbindlichkeit | Verlangter Beleg | Wo der Beleg liegt | Zeigt |
 |---|---|---|---|---|
 | `req~SAF-0001` – Alarm über 28 °C | `MUST` | Umsetzung und automatischer Test (`impl, utest`) | `src/temperaturlogger.py`, `tests/test_temperaturlogger.py` | der Normalfall mit Code |
-| `req~FNC-0001` – ±0,5 K | `MUST` | Messung (`meas`) | `nachweise/mp-01-messgenauigkeit.toml` | Messwert mit Grenzen; Nachbesserung nach einer nicht bestandenen Messung |
-| `req~REG-0001` – Typenschild | `MUST` | Inspektion (`insp`) | `nachweise/in-01-typenschild.toml` | Nachweis ohne Code |
-| `req~PFM-0001` – ein Jahr mit CR2032 | `SHOULD` | Messung (`meas`) – stattdessen begründet: technisch nicht umsetzbar | `nachweise/an-01-knopfzelle.toml` | begründete Abweichung |
+| `req~FNC-0001` – ±0,5 K | `MUST` | Messung (`meas`) | `nachweis/nachweise/mp-01-messgenauigkeit.toml` | Messwert mit Grenzen; Nachbesserung nach einer nicht bestandenen Messung |
+| `req~REG-0001` – Typenschild | `MUST` | Inspektion (`insp`) | `nachweis/nachweise/in-01-typenschild.toml` | Nachweis ohne Code |
+| `req~PFM-0001` – ein Jahr mit CR2032 | `SHOULD` | Messung (`meas`) – stattdessen begründet: technisch nicht umsetzbar | `nachweis/nachweise/an-01-knopfzelle.toml` | begründete Abweichung |
 | `req~USE-0001` – Anzeige in °F | `MAY` | keiner, solange nicht umgesetzt | – | optionale Anforderung |
-| `req~INF-0001` – Sensormodul 2.1.0 | `MUST` | Inspektion (`insp`) seines Prüfzeugnisses | `bestandteile.toml`, `nachweise/in-02-sensormodul.toml`, Bericht und PDF daneben | Bestandteil aus einem anderen Repository |
+| `req~INF-0001` – Sensormodul 2.1.0 | `MUST` | Inspektion (`insp`) seines Prüfzeugnisses | `bestandteile.toml`, `nachweis/nachweise/in-02-sensormodul.toml`, Bericht und PDF daneben | Bestandteil aus einem anderen Repository |
 | `req~USE-0002` – Statusleuchte | `MUST` | ihre Teilanforderungen (`req`) | bei den Teilen | Oberanforderung |
 | `req~USE-0003` – grün im Normalbetrieb | `MUST` | Umsetzung und automatischer Test (`impl, utest`) | wie `req~SAF-0001` | Teil von `req~USE-0002` |
 | `req~USE-0004` – rot bei Alarm | `MUST` | Umsetzung und Integrationstest (`impl, itest`) | wie `req~SAF-0001` | Teil von `req~USE-0002`; Test vom Sensor bis zur Leuchte |
 | `req~SEC-0001` – keine Messwerte an fremde Geräte | `MUST NOT` | Umsetzung und Negativtest (`impl, negtest`) | wie `req~SAF-0001` | Verbot: Der Test schlägt an, wenn der Schutz fehlt |
-| `req~USE-0005` – kein Blenden im Dunkeln | `SHOULD NOT` | Demonstration (`demo`) | `nachweise/de-01-blenden.toml` | Vorführung im Gebrauch |
-| `req~REL-0001` – Messwerte von 30 Tagen | `MUST` | Analyse (`anal`) | `nachweise/an-02-speicher.toml` | Rechnung als Beleg |
-| `req~MNT-0001` – Grenzwert an einer Stelle | `MUST` | Inspektion (`insp`) | `nachweise/in-03-grenzwert.toml` | interne Anforderung (`Sichtbarkeit: intern`) |
+| `req~USE-0005` – kein Blenden im Dunkeln | `SHOULD NOT` | Demonstration (`demo`) | `nachweis/nachweise/de-01-blenden.toml` | Vorführung im Gebrauch |
+| `req~REL-0001` – Messwerte von 30 Tagen | `MUST` | Analyse (`anal`) | `nachweis/nachweise/an-02-speicher.toml` | Rechnung als Beleg |
+| `req~MNT-0001` – Grenzwert an einer Stelle | `MUST` | Inspektion (`insp`) | `nachweis/nachweise/in-03-grenzwert.toml` | interne Anforderung (`Sichtbarkeit: intern`) |
 
 Die Anforderungen stehen in `openspec/specs/temperaturlogger/spec.md`, die Verbindlichkeit jeweils in der
 Zeile `Verbindlichkeit:`. Code und Tests verweisen per Kommentar auf ihre Kennung, etwa
 `# [impl->req~SAF-0001~1]`; die Protokolle nennen sie im Feld `kennung`.
 Die Einstellungen stehen in `nachweis.toml`, die Regeln in den
 [Konventionen](../docs/konventionen.md).
+
+**Ordner.** Alles, was `nachweis` liest und ein Mensch anlegt, liegt unter `nachweis/`; so sieht man oben im Projekt,
+was zusammengehört:
+
+```text
+nachweis.toml          Einstellungen
+nachweis/
+  nachweise/           Protokolle und Prüfzeugnisse, dazu der Mutationsvermerk (Schritt 6)
+  freigaben/           Freigabedatensätze und unterschriebene Dokumente (ab Schritt 3)
+  kundendokument/      Listen zum Lastenheft des Auftraggebers
+  klaerungen.md        Klärungsliste
+  logos/               Logos der Dokumente
+openspec/              Anforderungen
+ausgabe/               erzeugte Dokumente, nicht eingecheckt
+```
+
+In einem Projekt, das `python -m nachweis init` angelegt hat, liegt dort auch `konventionen.md`. Das Beispiel nutzt die
+des Werkzeugs und nennt ihren Ort in `nachweis.toml` unter `konventionen`.
 
 **Verbote.** Bei `MUST NOT` und `SHOULD NOT` beschreibt die Aussage das unerwünschte Verhalten: „Das Gerät sendet
 Messwerte an ein nicht gekoppeltes Gerät.“ Die Dokumente setzen deshalb „Darf nicht:“ oder „Soll nicht:“ davor.
@@ -34,18 +52,18 @@ Messwerte an ein nicht gekoppeltes Gerät.“ Die Dokumente setzen deshalb „Da
 erfüllt, wenn ihre Teile es sind. Die Dokumente zeigen die Teile eingerückt darunter.
 
 **Nachbesserung.** Die erste Messung zu `req~FNC-0001` lag mit 0,8 K außerhalb der Grenzen. Ihr Protokoll
-`nachweise/mp-01-messgenauigkeit-vor-abgleich.toml` bleibt liegen. Nach dem Abgleich kam ein neues mit jüngerem Datum
+`nachweis/nachweise/mp-01-messgenauigkeit-vor-abgleich.toml` bleibt liegen. Nach dem Abgleich kam ein neues mit jüngerem Datum
 dazu. Dieses zählt, und die Nachweismatrix nennt das alte in der Spalte Verlauf.
 
 **Kundendokument.** Der Auftraggeber hat ein Lastenheft mit eigenen Nummern geliefert. Seine Liste steht in
-`kunde/lastenheft.csv` (in `nachweis.toml` unter `[kundendokument]`): `LH-1.1` greift `req~SAF-0001` auf,
+`nachweis/kundendokument/lastenheft.csv` (in `nachweis.toml` unter `[kundendokument]`): `LH-1.1` greift `req~SAF-0001` auf,
 `LH-1.2` greift `req~FNC-0001` auf, beide über die Zeile `Kundenkennung:`. `LH-1` ist eine Kapitelüberschrift
 und entfällt mit diesem Grund. Ohne eine dieser Zeilen meldete `python -m nachweis pruefen` die
 Kennung als nicht aufgegriffen, und die Abnahme bliebe offen. Freigabedokument und Prüfzeugnis zeigen die
 Zuordnung in einem eigenen Abschnitt. Der akustische Alarm zu `LH-1.1` ist bewusst nicht übernommen; das steht
-mit Grund in `kunde/nicht-uebernommen.csv`, und das Freigabedokument führt es unter „Bewusst nicht übernommen“.
+mit Grund in `nachweis/kundendokument/nicht-uebernommen.csv`, und das Freigabedokument führt es unter „Bewusst nicht übernommen“.
 
-**Klärungsliste.** Was der Auftraggeber noch klären muss, steht in `docs/klaerungen.md` (in `nachweis.toml` unter
+**Klärungsliste.** Was der Auftraggeber noch klären muss, steht in `nachweis/klaerungen.md` (in `nachweis.toml` unter
 `[klaerungen]`): eine offene Frage zum Alarm mit der Frist `baseline/1.0`, eine offene Annahme zur
 Messgenauigkeit, eine geklärte Frage zur Knopfzelle, ein geklärter Widerspruch zwischen Lastenheft und Angebot und
 eine Zulieferung, die entfallen ist. Die offenen Punkte je Zuständigem gibt
@@ -62,7 +80,7 @@ Fundort und Prüfsumme – die Adressen sind Muster. Ein Prüfer hat den Bericht
 Inspektionsdatensatz gelegt und gesichtet:
 
 ```bash
-python -m nachweis sichte nachweise/in-02-sensormodul-pruefzeugnis.json
+python -m nachweis sichte nachweis/nachweise/in-02-sensormodul-pruefzeugnis.json
 ```
 
 Ergebnis: „Prüfsumme: passt“ mit demselben Wert wie in der Stückliste und „Abnahmefähig: ja“. Zwei Tests in
@@ -85,6 +103,7 @@ jüngste Inspektion dieselbe Version nennen. Wie das im Einzelnen geht: Konventi
 | `python -m nachweis historie SAF-0001` | zeigen, wer eine Anforderung wann und warum geändert hat; ohne Kennung alle | Schritt 7 |
 | `python -m nachweis kennung SEC` | die nächste freie Kennung eines Bereichs nennen, hier `req~SEC-0002~1` | vor jeder neuen Anforderung |
 | `python -m nachweis init` | die Grundausstattung in einem neuen Projekt anlegen | kein Schritt: Das Beispiel ist schon eingerichtet |
+| `python -m nachweis umziehen` | ein bestehendes Projekt unter den Ordner `nachweis/` umziehen, wie es 1.12.0 bei diesem Beispiel getan hat | kein Schritt; siehe „Ausprobieren“ |
 | `python -m nachweis oft help` | OpenFastTrace in der festgelegten Version direkt aufrufen | kein Schritt: `pruefen` übernimmt das |
 
 ## Durchspielen
@@ -131,11 +150,11 @@ offenen Punkte auf, die Annahme `K-002` als „mit dieser Freigabe bestätigt“
 erzeugte Datei für das unterschriebene Dokument:
 
 ```bash
-mkdir freigaben
-cp ausgabe/freigabe-baseline-1.0.pdf freigaben/baseline-1.0-unterschrieben.pdf
+mkdir nachweis/freigaben
+cp ausgabe/freigabe-baseline-1.0.pdf nachweis/freigaben/baseline-1.0-unterschrieben.pdf
 ```
 
-Daneben kommt der Freigabedatensatz `freigaben/baseline-1.0.toml`. Er nennt den freigegebenen Commit aus
+Daneben kommt der Freigabedatensatz `nachweis/freigaben/baseline-1.0.toml`. Er nennt den freigegebenen Commit aus
 Schritt 1 (`git rev-parse --short=12 HEAD`):
 
 ```toml
@@ -170,7 +189,7 @@ erinnert daran, die mit der Freigabe bestätigte Annahme `K-002` als geklärt na
 Im selben Lauf entsteht das Prüfzeugnis: `ausgabe/pruefzeugnis.pdf` für Menschen, `ausgabe/pruefzeugnis.json`
 für Werkzeuge. Es nennt je Anforderung den Wortlaut und die Belege; die Übersicht sagt, wie jede belegt ist
 und auf welcher Seite sie steht. Auf der ersten Seite jedes Dokuments stehen die Logos von Auftraggeber und
-Auftragnehmer aus `docs/logos/`, eingetragen in `nachweis.toml` unter `[projekt]`. Hinge es an einem Release, wäre es für das nächste System, was das Prüfzeugnis des
+Auftragnehmer aus `nachweis/logos/`, eingetragen in `nachweis.toml` unter `[projekt]`. Hinge es an einem Release, wäre es für das nächste System, was das Prüfzeugnis des
 Sensormoduls für den Temperaturlogger ist:
 
 ```bash
@@ -191,7 +210,7 @@ hält es in einem Vermerk fest, der eingecheckt wird:
 ```bash
 mutmut run
 python -m nachweis mutation
-git add nachweise/mutation.json
+git add nachweis/nachweise/mutation.json
 git commit -m "Mutationsvermerk"
 ```
 
@@ -234,7 +253,8 @@ Jeder Versuch beginnt mit dem Stand aus Schritt 4 und endet mit `python -m pytes
 | Bei der Statusleuchte die Kennung auf `req~USE-0002~2` erhöhen, die Teile nicht anpassen | Die Prüfung meldet beide Teile, bis jemand sie angesehen und ihre Zeile `Teil von:` angepasst hat |
 | In `sende` die Abfrage der Kopplung entfernen, also immer `list(messwerte)` zurückgeben | Der Negativtest schlägt an, `req~SEC-0001` ist „nicht erfüllt“ |
 | In `nachweis.toml` `interne = false` setzen | Das Prüfzeugnis ist ein „Auszug ohne interne Anforderungen“, `req~MNT-0001` fehlt darin; Freigabedokument, Abnahmeprotokoll und Matrix bleiben vollständig |
+| `python -m nachweis umziehen --ordner anforderungen` aufrufen | Alles aus `nachweis/` liegt unter `anforderungen/`, und `nachweis.toml` nennt die neuen Pfade. Die Ausgabe zählt auf, wo die alten noch stehen, etwa hier im README, in `pyproject.toml` und in `tests/test_bestandteile.py`. Committet ist nichts: `git reset --hard` nimmt alles zurück |
 | Eine neue Datei anlegen, ohne sie einzuchecken | Alle Dokumente sind Entwurf und nennen die Datei |
 | Nach Schritt 6 in `alarm` den Docstring ändern | Die Spalte Mutation meldet „veraltet: Code oder Tests geändert seit dem Lauf“ bis zum nächsten Mutationslauf; das Ergebnis bleibt „erfüllt“ |
-| In `nachweise/in-02-sensormodul-pruefzeugnis.json` ein Ergebnis von Hand ändern, etwa „nicht erfüllt“ statt „erfüllt“ | `python -m nachweis sichte` meldet „Prüfsumme: passt NICHT“ und endet mit 1: Der Bericht ist nicht mehr der, den das Sensormodul erzeugt hat |
+| In `nachweis/nachweise/in-02-sensormodul-pruefzeugnis.json` ein Ergebnis von Hand ändern, etwa „nicht erfüllt“ statt „erfüllt“ | `python -m nachweis sichte` meldet „Prüfsumme: passt NICHT“ und endet mit 1: Der Bericht ist nicht mehr der, den das Sensormodul erzeugt hat |
 | In `bestandteile.toml` die Version auf `2.2.0` setzen | Beide Tests in `tests/test_bestandteile.py` schlagen fehl: Code und Inspektion nennen 2.1.0. Erst eine neue Inspektion des neuen Prüfzeugnisses schließt den Wechsel ab |

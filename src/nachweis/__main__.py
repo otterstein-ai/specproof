@@ -12,10 +12,12 @@
     python -m nachweis validiere [--wurzel PFAD]   # OpenSpec in fester Version, streng, Stufen-Warnung übergangen
     python -m nachweis mutation [--wurzel PFAD] [--bericht DATEI ...] [--mutmut ORDNER ...] [--vermerk DATEI]
     python -m nachweis init    [--wurzel PFAD] [--ohne-code]
+    python -m nachweis umziehen [--wurzel PFAD] [--ordner NAME]   # bestehendes Projekt nach nachweis/ umziehen
     python -m nachweis oft [ARGUMENTE ...]     # OpenFastTrace in der festgelegten Version
 
 Rückgabewerte: 0 = in Ordnung, 1 = Befunde (bei matrix und abnahme nur mit --streng; bei sichte: Prüfsumme passt
-nicht; bei klaerungen: Befunde in der Klärungsliste; bei historie: unbekannte Kennung), 2 = Werkzeug- oder
+nicht; bei klaerungen: Befunde in der Klärungsliste; bei historie: unbekannte Kennung; bei umziehen: Umzug nicht
+möglich, nichts geändert), 2 = Werkzeug- oder
 Eingabefehler.
 """
 
@@ -44,17 +46,19 @@ from . import (
     matrix,
     mutation,
     oft,
+    pfade,
     pruefung,
     pruefzeugnis,
     satz,
     staende,
     stand,
+    umzug,
 )
 
 FEHLER = (
     oft.OftFehler, junit.JunitFehler, manuell.ManuellFehler, freigaben.FreigabeFehler, staende.StandFehler,
     mutation.MutationFehler, pruefzeugnis.PruefzeugnisFehler, kuerzel.KuerzelFehler, klaerungen.KlaerungenFehler,
-    historie.HistorieFehler,
+    historie.HistorieFehler, pfade.PfadFehler,
 )
 
 
@@ -220,7 +224,7 @@ def _klaerungen(argumente: argparse.Namespace) -> int:
         wurzel, stand.git_lauf(wurzel), _ordner(argumente, wurzel), argumente.zustaendig or "", melde=gestaltung.append
     )
     if u is None:
-        print(f"Fehler: {klaerungen.EINRICHTEN}", file=sys.stderr)
+        print(f"Fehler: {klaerungen.einrichten(pfade.lies(wurzel))}", file=sys.stderr)
         return 2
     if u.befunde:
         print(f"Klärungsliste mit {len(u.befunde)} Befund(en) – keine PDF erzeugt:")
@@ -440,6 +444,50 @@ def _init(argumente: argparse.Namespace) -> int:
     return 0
 
 
+# [impl->req~EIN-0018~1]
+def _umziehen(argumente: argparse.Namespace) -> int:
+    wurzel = Path(argumente.wurzel).resolve()
+    try:
+        ergebnis = umzug.ziehe_um(wurzel, stand.git_lauf(wurzel), argumente.ordner)
+    except umzug.UmzugFehler as fehler:
+        print(f"Kein Umzug: {fehler}.", file=sys.stderr)
+        return 1
+    if not ergebnis.geaendert:
+        print("Nichts zu verschieben: Alles, was umziehen kann, liegt schon am Ziel. Es hat sich nichts geändert.")
+    else:
+        print(f"Umzug in {wurzel}")
+    for titel, zeilen in (
+        ("verschoben", ergebnis.verschoben), ("geändert", ergebnis.geaendert), ("bleibt", ergebnis.bleibt),
+    ):
+        for zeile in zeilen:
+            print(f"  {titel + ':':<12}{zeile}")
+    if ergebnis.daneben:
+        print("\nNeben der Liste des Kundendokuments liegen weitere Dateien. Sie bleiben; bitte selbst entscheiden:")
+        for pfad in ergebnis.daneben:
+            print(f"  {pfad}")
+    if ergebnis.erwaehnungen:
+        print("\nDiese Stellen nennen noch einen alten Pfad; bitte ansehen und anpassen:")
+        for zeile in ergebnis.erwaehnungen:
+            print(f"  {zeile}")
+        orte = pfade.lies(wurzel)
+        kopien = [p for p in (orte.konventionen, f"{orte.nachweise}/README.md", f"{orte.freigaben}/README.md")
+                  if any(z.startswith(f"{p}:") for z in ergebnis.erwaehnungen)]
+        if kopien:
+            print(
+                f"Aus der Vorlage von nachweis stammen {', '.join(kopien)}. Hat das Projekt sie nicht geändert: löschen und\n"
+                "`python -m nachweis init` aufrufen, dann entstehen sie neu mit den heutigen Pfaden."
+            )
+    if ergebnis.geaendert:
+        print(
+            "\nNächste Schritte:\n"
+            "  1. Änderung ansehen: git diff --cached\n"
+            "  2. Prüfen: python -m nachweis pruefen\n"
+            "  3. Committen und als Pull Request einreichen. Offene Branches am besten vorher zusammenführen: Legt einer "
+            "noch\n     etwas am alten Ort ab, findet die Prüfung es nicht."
+        )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     for strom in (sys.stdout, sys.stderr):
         if hasattr(strom, "reconfigure"):
@@ -466,6 +514,7 @@ def main(argv: list[str] | None = None) -> int:
         "klaerungen": _klaerungen,
         "historie": _historie,
         "init": _init,
+        "umziehen": _umziehen,
     }
     try:
         return befehle[argumente.befehl](argumente)
@@ -505,12 +554,19 @@ def parser() -> argparse.ArgumentParser:
     mu.add_argument("--wurzel", default=".", help="Projektordner (Vorgabe: aktueller Ordner)")
     mu.add_argument("--bericht", action="append", help="Bericht im offenen Format, z. B. von StrykerJS oder Mull (mehrfach möglich)")
     mu.add_argument("--mutmut", action="append", help="Arbeitsordner von mutmut 3.10, z. B. mutants (mehrfach möglich)")
-    mu.add_argument("--vermerk", help="Vermerkdatei (Vorgabe aus nachweis.toml: nachweise/mutation.json)")
+    mu.add_argument("--vermerk", help="Vermerkdatei (Vorgabe: vermerk unter [mutation] in nachweis.toml)")
     i = unter.add_parser(
         "init", help="Grundausstattung anlegen (überschreibt nichts außer veralteten Anweisungen für KI-Assistenten)"
     )
     i.add_argument("--wurzel", default=".", help="Projektordner (Vorgabe: aktueller Ordner)")
     i.add_argument("--ohne-code", action="store_true", help="für Projekte ohne Software (nur manuelle Nachweise)")
+    um = unter.add_parser(
+        "umziehen",
+        help="bestehendes Projekt: Nachweise, Freigaben, Konventionen und weitere Dateien aus nachweis.toml unter einen Ordner "
+        "verschieben (git mv, ohne Commit)",
+    )
+    um.add_argument("--ordner", default=umzug.ORDNER, metavar="NAME", help=f"Ordner im Projekt (Vorgabe: {umzug.ORDNER})")
+    um.add_argument("--wurzel", default=".", help="Projektordner (Vorgabe: aktueller Ordner)")
     p = unter.add_parser("pruefen", help="Kennungen prüfen und OpenFastTrace laufen lassen")
     p.add_argument("--wurzel", default=".", help="Projektordner (Vorgabe: aktueller Ordner)")
     m = unter.add_parser("matrix", help="Nachweismatrix als PDF und CSV erzeugen")

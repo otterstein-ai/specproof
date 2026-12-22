@@ -1,4 +1,4 @@
-# Einstellungen für python -m nachweis (siehe docs/konventionen.md im Repository des Werkzeugs).
+# Einstellungen für python -m nachweis (siehe ../docs/konventionen.md).
 
 [trace]
 # Ordner mit den gültigen OpenSpec-Spezifikationen (ohne Änderungsvorschläge)
@@ -13,7 +13,7 @@ weitere_dateitypen = []
 # Testergebnisse als JUnit-XML; die Tests schreiben sie vor `python -m nachweis ci`
 junit = ["ausgabe/junit.xml"]
 # Manuelle Nachweise (Inspektion, Messung, Demonstration, Analyse) als TOML
-nachweise = "nachweise"
+nachweise = "nachweis/nachweise"
 ausgabe = "ausgabe"
 titel = "Nachweismatrix Temperaturlogger"
 
@@ -22,10 +22,13 @@ titel = "Nachweismatrix Temperaturlogger"
 name = "Temperaturlogger (Beispiel)"
 auftraggeber = "Muster GmbH"
 auftragnehmer = "Beispiel Entwicklung"
-freigaben = "freigaben"
+freigaben = "nachweis/freigaben"
+# Regeln zu Anforderungen und Nachweisen. Hier die des Werkzeugs im Repository darüber; ein eigenes Projekt hat sie nach
+# `python -m nachweis init` unter nachweis/konventionen.md
+konventionen = "../docs/konventionen.md"
 # Logos auf dem Deckblatt des Prüfzeugnisses: PNG oder JPG, Pfad ab hier
-logo_auftraggeber = "docs/logos/muster-gmbh.png"
-logo_auftragnehmer = "docs/logos/beispiel-entwicklung.png"
+logo_auftraggeber = "nachweis/logos/muster-gmbh.png"
+logo_auftragnehmer = "nachweis/logos/beispiel-entwicklung.png"
 # Eigene Zeile oben und unten auf jeder Seite jedes Dokuments
 kopfzeile = "Beispielprojekt"
 fusszeile = "Bestellung 4500012345"
@@ -39,26 +42,26 @@ einzelheiten = true
 # Interne Anforderungen aufnehmen (hier req~MNT-0001); false = Auszug für den Kunden
 interne = true
 
-# Kundendokument: Lastenheft des Auftraggebers mit seinen Kennungen (docs/konventionen.md Abschnitt 13).
+# Kundendokument: Lastenheft des Auftraggebers mit seinen Kennungen (../docs/konventionen.md Abschnitt 13).
 # Die Anforderungen nennen sie in der Zeile „Kundenkennung:“.
 [kundendokument]
 name = "Lastenheft Muster GmbH, Fassung 1"
-liste = "kunde/lastenheft.csv"
-nicht_uebernommen = "kunde/nicht-uebernommen.csv"
+liste = "nachweis/kundendokument/lastenheft.csv"
+nicht_uebernommen = "nachweis/kundendokument/nicht-uebernommen.csv"
 
-# Klärungsliste: offene Fragen, Annahmen und Zulieferungen mit Zuständigem (docs/konventionen.md Abschnitt 14).
+# Klärungsliste: offene Fragen, Annahmen und Zulieferungen mit Zuständigem (../docs/konventionen.md Abschnitt 14).
 [klaerungen]
-datei = "docs/klaerungen.md"
+datei = "nachweis/klaerungen.md"
 beteiligte = ["Muster GmbH", "Beispiel Entwicklung"]
 
 # Historie: python -m nachweis historie SAF-0001 zeigt, wer die Anforderung wann und warum geändert hat
-# (docs/konventionen.md Abschnitt 16).
+# (../docs/konventionen.md Abschnitt 16).
 [historie]
 # CSV-Dateien mit den Spalten alt und neu, wenn ein Projekt seine Kennungen einmal umgestellt hat. Hier leer: Das
 # Beispiel hat seine Kennungen von Anfang an; beispiel/README.md zeigt es unter „Ausprobieren“.
 umstellungen = []
 
-# Bereichskürzel: Jede Anforderung heißt <KÜRZEL>-<NNNN>, etwa req~SEC-0001~1 (docs/konventionen.md Abschnitt 2).
+# Bereichskürzel: Jede Anforderung heißt <KÜRZEL>-<NNNN>, etwa req~SEC-0001~1 (../docs/konventionen.md Abschnitt 2).
 # Die nächste freie Kennung nennt: python -m nachweis kennung SEC
 # Bereiche frei wählbar; ohne diesen Abschnitt gelten Kurznamen ohne Kürzel wie req~alarm~1.
 [kuerzel]
@@ -77,4 +80,4 @@ REG = "Normen und Recht"
 mutmut = ["mutants"]
 # Berichte im offenen Format, etwa von StrykerJS oder Mull. Hier leer: Das Beispiel nutzt mutmut.
 berichte = []
-vermerk = "nachweise/mutation.json"
+vermerk = "nachweis/nachweise/mutation.json"

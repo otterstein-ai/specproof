@@ -1,7 +1,7 @@
 ## Anforderungen und Nachweise (nachweis)
 
 Dieses Projekt weist seine Anforderungen mit `nachweis` nach. Abläufe und alle Befehle: Skill `nachweis`.
-Verbindliche Regeln: `docs/konventionen.md`.
+Verbindliche Regeln: `{{KONVENTIONEN}}`.
 
 - Anforderungen nur über einen OpenSpec-Änderungsvorschlag anlegen oder ändern. Der Vorschlag wird
   freigegeben, bevor Code entsteht. Ändert sich die Bedeutung einer Anforderung, steigt die Revision ihrer
@@ -10,7 +10,7 @@ Verbindliche Regeln: `docs/konventionen.md`.
   (N ist die Revision). Wer Code oder Tests verschiebt oder umbenennt, zieht die Verweise mit.
 - Vor jedem Pull Request: die Tests des Projekts, `python -m nachweis pruefen` und
   `python -m nachweis validiere`.
-- Nie anlegen oder ändern: die Datensätze (`*.toml`) unter `nachweise/` und `freigaben/`. Sie bezeugen, dass
+- Nie anlegen oder ändern: die Datensätze (`*.toml`) unter `{{NACHWEISE}}` und `{{FREIGABEN}}`. Sie bezeugen, dass
   ein Mensch geprüft oder unterschrieben hat; Prüfer, Urteil und Unterschrift gibt nur ein Mensch ab. Was er
   prüfen und eintragen muss, als Text vorschlagen.
 - Keine Tags setzen, auch keine Baseline-Tags; das tut ein Mensch.

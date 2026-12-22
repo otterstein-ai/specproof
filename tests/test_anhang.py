@@ -85,9 +85,9 @@ def freigegebenes_projekt(git_repo) -> Path:
     """Projekt ohne Software mit Baseline baseline/1.0, Freigabedatensatz und Dokument – abnahmefähig."""
     wurzel = projekt_ohne_software(git_repo)
     freigegeben = git_repo.git("rev-parse", "--short=12", "HEAD").strip()
-    git_repo.schreibe("freigaben/baseline-1.0-unterschrieben.pdf", "Platzhalter für das unterschriebene Dokument\n")
+    git_repo.schreibe("nachweis/freigaben/baseline-1.0-unterschrieben.pdf", "Platzhalter für das unterschriebene Dokument\n")
     git_repo.schreibe(
-        "freigaben/baseline-1.0.toml",
+        "nachweis/freigaben/baseline-1.0.toml",
         f'baseline = "baseline/1.0"\ncommit = "{freigegeben}"\ndatum = 2026-12-14\n'
         'freigegeben_von = "M. Muster"\ndokument = "baseline-1.0-unterschrieben.pdf"\n',
     )

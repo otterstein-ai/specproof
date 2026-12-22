@@ -21,6 +21,7 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from . import kennungen
+from .pfade import Pfade
 from .stand import BASELINE_PRAEFIX, GitLauf
 
 ABSCHNITT = "klaerungen"
@@ -40,11 +41,6 @@ AUFTRAG = {
     WIDERSPRUCH: "Widersprüche – bitte auflösen",
     ZULIEFERUNG: "Zulieferungen – bitte liefern",
 }
-EINRICHTEN = (
-    "Keine Klärungsliste eingerichtet. In nachweis.toml einen Abschnitt [klaerungen] mit "
-    'datei = "docs/klaerungen.md" eintragen und dort eine Tabelle mit den Spalten Nr, Art, Punkt, Zuständig und '
-    "Status anlegen (docs/konventionen.md Abschnitt 14)."
-)
 
 KOPFZEILE = re.compile(r"^\s*\|")
 TRENNZEILE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
@@ -56,6 +52,16 @@ VOLLE_KENNUNG = re.compile(r"^req~(.+)~\d+$")
 
 class KlaerungenFehler(ValueError):
     """Eine Angabe zur Klärungsliste auf der Kommandozeile passt nicht."""
+
+
+# [impl->req~EIN-0005~5]
+def einrichten(orte: Pfade) -> str:
+    """Was zu tun ist, wenn es keine Klärungsliste gibt, mit den Pfaden dieses Projekts."""
+    return (
+        "Keine Klärungsliste eingerichtet. In nachweis.toml einen Abschnitt [klaerungen] mit "
+        f'datei = "{orte.ordner}klaerungen.md" eintragen und dort eine Tabelle mit den Spalten Nr, Art, Punkt, '
+        f"Zuständig und Status anlegen ({orte.konventionen} Abschnitt 14)."
+    )
 
 
 @dataclass(frozen=True)

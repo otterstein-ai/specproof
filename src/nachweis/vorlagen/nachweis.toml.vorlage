@@ -1,4 +1,4 @@
-# Einstellungen für python -m nachweis (siehe docs/konventionen.md).
+# Einstellungen für python -m nachweis (siehe nachweis/konventionen.md).
 
 [trace]
 # Ordner mit den gültigen OpenSpec-Spezifikationen (ohne Änderungsvorschläge)
@@ -14,7 +14,7 @@ weitere_dateitypen = []
 # Testergebnisse als JUnit-XML; die Tests des Projekts schreiben sie vor `python -m nachweis ci`
 junit = ["ausgabe/junit.xml"]
 # Manuelle Nachweise (Inspektion, Messung, Demonstration, Analyse) als TOML
-nachweise = "nachweise"
+nachweise = "nachweis/nachweise"
 ausgabe = "ausgabe"
 titel = "Nachweismatrix"
 
@@ -23,8 +23,12 @@ titel = "Nachweismatrix"
 name = ""
 auftraggeber = ""
 auftragnehmer = ""
-freigaben = "freigaben"
-# Logos auf der ersten Seite jedes Dokuments: PNG oder JPG im Repository, Pfad ab hier; leer = kein Logo.
+# Freigaben: Datensätze und die vom Auftraggeber unterschriebenen Dokumente
+freigaben = "nachweis/freigaben"
+# Regeln des Projekts zu Anforderungen und Nachweisen; AGENTS.md und der Skill nachweis verweisen darauf
+konventionen = "nachweis/konventionen.md"
+# Logos auf der ersten Seite jedes Dokuments: PNG oder JPG im Repository, Pfad ab hier, etwa
+# "nachweis/logos/kunde.png"; leer = kein Logo.
 # Zeigen beide auf dasselbe Bild – etwa in einem internen Projekt –, erscheint es einmal.
 logo_auftraggeber = ""
 logo_auftragnehmer = ""
@@ -43,28 +47,28 @@ einzelheiten = true
 # Freigabedokument, Abnahmeprotokoll und Nachweismatrix bleiben vollständig.
 interne = true
 
-# Kundendokument (docs/konventionen.md Abschnitt 13): Liste der Kennungen aus dem Dokument des Auftraggebers,
+# Kundendokument (nachweis/konventionen.md Abschnitt 13): Liste der Kennungen aus dem Dokument des Auftraggebers,
 # etwa einem Lastenheft. Anforderungen nennen sie in der Zeile „Kundenkennung: LH-017“; python -m nachweis pruefen
 # meldet, welche Kennung keine Anforderung aufgreift. Zum Einschalten die Raute vor den ersten drei Zeilen entfernen, vor der vierten nur bei Bedarf.
 # [kundendokument]
 # name = "Lastenheft Muster GmbH, Fassung 3"
-# liste = "kunde/lastenheft.csv"   # CSV UTF-8 mit Semikolon, Kopfzeile Kennung;Titel;Entfällt
-# nicht_uebernommen = "kunde/nicht-uebernommen.csv"   # wahlweise: Kennung;Vorgabe;Grund
+# liste = "nachweis/kundendokument/lastenheft.csv"   # CSV UTF-8 mit Semikolon, Kopfzeile Kennung;Titel;Entfällt
+# nicht_uebernommen = "nachweis/kundendokument/nicht-uebernommen.csv"   # wahlweise: Kennung;Vorgabe;Grund
 
-# Klärungsliste (docs/konventionen.md Abschnitt 14): offene Fragen, Annahmen, Widersprüche und Zulieferungen, die
+# Klärungsliste (nachweis/konventionen.md Abschnitt 14): offene Fragen, Annahmen, Widersprüche und Zulieferungen, die
 # ein anderer klären oder liefern muss, als Markdown-Tabelle mit Zuständigem und Frist. python -m nachweis klaerungen
 # zeigt je Zuständigem, was offen ist. Zum Einschalten die Raute vor den ersten zwei Zeilen entfernen.
 # [klaerungen]
-# datei = "docs/klaerungen.md"
+# datei = "nachweis/klaerungen.md"
 # beteiligte = ["Muster GmbH", "Auftragnehmer"]   # wahlweise: nur diese Zuständigen sind erlaubt
 
-# Historie (docs/konventionen.md Abschnitt 16): python -m nachweis historie SAF-0001 zeigt aus Git, wer die Anforderung
+# Historie (nachweis/konventionen.md Abschnitt 16): python -m nachweis historie SAF-0001 zeigt aus Git, wer die Anforderung
 # wann und warum geändert hat. Hat das Projekt seine Kennungen einmal umgestellt, etwa von req~alarm auf req~SAF-0001,
 # führt eine CSV mit den Spalten alt und neu die Historie unter der neuen fort. Zum Einschalten beide Rauten entfernen.
 # [historie]
-# umstellungen = ["docs/umstellung.csv"]   # CSV UTF-8 mit Semikolon, Kopfzeile alt;neu
+# umstellungen = ["nachweis/umstellung.csv"]   # CSV UTF-8 mit Semikolon, Kopfzeile alt;neu
 
-# Bereichskürzel: Jede Anforderung heißt <KÜRZEL>-<NNNN>, etwa req~SEC-0001~1 (docs/konventionen.md Abschnitt 2).
+# Bereichskürzel: Jede Anforderung heißt <KÜRZEL>-<NNNN>, etwa req~SEC-0001~1 (nachweis/konventionen.md Abschnitt 2).
 # Die nächste freie Kennung nennt: python -m nachweis kennung SEC
 # Bereiche frei wählbar; ohne diesen Abschnitt gelten Kurznamen ohne Kürzel wie req~alarm~1.
 [kuerzel]
@@ -79,9 +83,9 @@ MNT = "Wartbarkeit"
 REG = "Normen und Recht"
 
 [mutation]
-# Für `python -m nachweis mutation` (docs/konventionen.md Abschnitt 9): Berichte im offenen Format
+# Für `python -m nachweis mutation` (nachweis/konventionen.md Abschnitt 9): Berichte im offenen Format
 # (StrykerJS, Mull) und Arbeitsordner von mutmut 3.10, etwa ["mutants"]
 berichte = []
 mutmut = []
 # Der Vermerk wird eingecheckt; die Matrix zeigt ihn in der Spalte Mutation
-vermerk = "nachweise/mutation.json"
+vermerk = "nachweis/nachweise/mutation.json"
