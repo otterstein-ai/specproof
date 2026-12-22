@@ -42,7 +42,7 @@ abhaken.
 
 - [x] 4.1 `skill.md.vorlage`: wann zerlegen, Beispiel mit Oberanforderung (`Needs: req`) und drei Teilen, Ablauf nach einer neuen Revision der Oberanforderung als Vorschlag für einen Menschen – Tests für `req~TEI-0009~1`
 - [x] 4.2 Konventionen (`docs/` und Vorlage): Abschnitt 2 Feldzeile `Teil von:`, Abschnitt 3 Revision und Zerlegung, neuer Abschnitt Teilanforderungen mit Empfehlung höchstens drei Ebenen, Feld `teil_von` in der Tabelle des Berichts, Spalte der Matrix
-- [ ] 4.3 Beispielprojekt: eine Oberanforderung mit zwei Teilen, belegt; `tests/test_beispiel.py` angepasst
+- [x] 4.3 Beispielprojekt: eine Oberanforderung mit zwei Teilen, belegt; `tests/test_beispiel.py` angepasst
 - [x] 4.4 README: Teilanforderungen in der Übersicht
 
 ## 5. Abschluss

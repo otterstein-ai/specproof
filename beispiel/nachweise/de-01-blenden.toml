@@ -1,0 +1,8 @@
+# Demonstrationsprotokoll: belegt req~USE-0005~1 (Needs: demo), eine Anforderung der Stufe SHOULD NOT
+kennung = "req~USE-0005~1"
+methode = "demonstration"
+version = "Muster 1, SN 0001"
+datum   = 2026-12-04
+pruefer = "M. Muster"
+urteil  = "bestanden"
+beschreibung = "Gerät im abgedunkelten Raum einen Meter neben drei Betrachtern, grün und rot je fünf Minuten; keiner empfand die Leuchte als störend."

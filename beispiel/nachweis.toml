@@ -5,6 +5,9 @@
 spezifikationen = "openspec/specs"
 # Alles, was OpenFastTrace nach Verweisen durchsucht: Anforderungen, Umsetzung, Tests
 quellen = ["openspec/specs", "src", "tests"]
+# Weitere Dateitypen mit Verweisen, etwa [".vhi"]. Hier leer: Verweise stehen nur in Python-Dateien, die liest das
+# Werkzeug ohnehin.
+weitere_dateitypen = []
 
 [matrix]
 # Testergebnisse als JUnit-XML; die Tests schreiben sie vor `python -m nachweis ci`
@@ -23,6 +26,18 @@ freigaben = "freigaben"
 # Logos auf dem Deckblatt des Prüfzeugnisses: PNG oder JPG, Pfad ab hier
 logo_auftraggeber = "docs/logos/muster-gmbh.png"
 logo_auftragnehmer = "docs/logos/beispiel-entwicklung.png"
+# Eigene Zeile oben und unten auf jeder Seite jedes Dokuments
+kopfzeile = "Beispielprojekt"
+fusszeile = "Bestellung 4500012345"
+
+# Gestaltung des Prüfzeugnisses
+[pruefzeugnis]
+# Übersicht nach den Bereichen aus [kuerzel] gruppieren
+nach_bereich = true
+# Teil „Anforderungen im Einzelnen“ mit Wortlaut und Belegen
+einzelheiten = true
+# Interne Anforderungen aufnehmen (hier req~MNT-0001); false = Auszug für den Kunden
+interne = true
 
 # Kundendokument: Lastenheft des Auftraggebers mit seinen Kennungen (docs/konventionen.md Abschnitt 13).
 # Die Anforderungen nennen sie in der Zeile „Kundenkennung:“.
@@ -53,4 +68,6 @@ REG = "Normen und Recht"
 [mutation]
 # Arbeitsordner von mutmut 3.10 nach `mutmut run`; der Vermerk wird eingecheckt
 mutmut = ["mutants"]
+# Berichte im offenen Format, etwa von StrykerJS oder Mull. Hier leer: Das Beispiel nutzt mutmut.
+berichte = []
 vermerk = "nachweise/mutation.json"

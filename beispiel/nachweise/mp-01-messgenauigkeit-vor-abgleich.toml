@@ -1,0 +1,15 @@
+# Messprotokoll: erste Messung zu req~FNC-0001~1, nicht bestanden. Nach dem Abgleich wurde neu gemessen
+# (mp-01-messgenauigkeit.toml). Der jüngere Datensatz zählt; dieser bleibt liegen und steht in der Matrix als Verlauf.
+kennung = "req~FNC-0001~1"
+methode = "messung"
+version = "Muster 1, SN 0001"
+datum   = 2026-12-02
+pruefer = "M. Muster"
+urteil  = "nicht bestanden"
+beschreibung = "Klimaschrank bei 0, 20 und 40 °C, Referenzthermometer Klasse A; Abweichung bei 40 °C zu groß, Sensor vor dem Abgleich."
+
+[messwert]
+wert = 0.8
+einheit = "K"
+min = -0.5
+max = 0.5
