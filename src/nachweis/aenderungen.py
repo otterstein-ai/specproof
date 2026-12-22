@@ -17,6 +17,17 @@ class Eintrag:
     kunde_alt: tuple[str, ...] = ()  # Kundenkennungen im alten Stand, wenn es einen gibt
     teile_neu: tuple[str, ...] = ()  # bei gleicher Revision hinzugekommene Teilanforderungen, ohne Revision
     teile_weg: tuple[str, ...] = ()  # weggefallene, ebenso
+    gruende: tuple[str, ...] = ()  # Änderungsgründe, die im alten Stand noch nicht dabeistanden
+    nur_zuordnung: bool = False  # nur die Zeilen ``Kundenkennung:`` oder ``Teil von:`` sind anders
+    fassung_alt: kennungen.Anforderung | None = field(default=None, compare=False)
+    fassung_neu: kennungen.Anforderung | None = field(default=None, compare=False)
+
+    # [impl->req~ABN-0015~1]
+    @property
+    def ohne_grund(self) -> bool:
+        """Geändert, aber niemand hat gesagt, warum. Eine andere Zuordnung allein erklärt sich selbst."""
+        beide = self.fassung_alt is not None and self.fassung_neu is not None
+        return beide and not self.gruende and not self.nur_zuordnung
 
 
 @dataclass
@@ -44,13 +55,32 @@ def _verzeichnis(anforderungen: list[kennungen.Anforderung]) -> dict[str, tuple[
     return ergebnis
 
 
-def _inhalt(a: kennungen.Anforderung) -> str:
-    # Leerraum vereinheitlichen: Zeilenumbrüche und Einrückung allein sind keine Änderung.
-    return " ".join(f"{a.titel}\n{a.text}".split())
+ZUORDNUNG = (kennungen.FELD_KUNDENKENNUNG, kennungen.FELD_TEIL_VON)
+
+
+# [impl->req~ABN-0004~3]
+def inhalt(a: kennungen.Anforderung, mit_zuordnung: bool = True) -> str:
+    """Was der Auftraggeber freigibt, ohne den Änderungsgrund. Leerraum ist vereinheitlicht: Zeilenumbrüche und
+    Einrückung allein sind keine Änderung."""
+    return " ".join(f"{a.titel}\n{kennungen.ohne_felder(a.text, () if mit_zuordnung else ZUORDNUNG)}".split())
+
+
+# [impl->req~ABN-0015~1]
+# [impl->req~ABN-0016~1]
+def _verglichen(alt: kennungen.Anforderung, neu: kennungen.Anforderung) -> dict:
+    """Die Angaben zu einer Anforderung, die es in beiden Ständen gibt."""
+    return {
+        "kunde": neu.kundenkennungen,
+        "kunde_alt": alt.kundenkennungen,
+        "gruende": tuple(g for g in neu.aenderungsgruende if g not in alt.aenderungsgruende),
+        "nur_zuordnung": inhalt(alt) != inhalt(neu) and inhalt(alt, False) == inhalt(neu, False),
+        "fassung_alt": alt,
+        "fassung_neu": neu,
+    }
 
 
 # [impl->req~ABN-0003~2]
-# [impl->req~ABN-0004~2]
+# [impl->req~ABN-0004~3]
 # [impl->req~KUN-0005~1]
 # [impl->req~TEI-0008~1]
 def vergleiche(
@@ -64,22 +94,26 @@ def vergleiche(
             ergebnis.neu.append(Eintrag(kennung, a.titel, revision_neu=revision, kunde=a.kundenkennungen))
             continue
         revision_alt, a_alt = vorher[kennung]
-        kunde = {"kunde": a.kundenkennungen, "kunde_alt": a_alt.kundenkennungen}
+        angaben = _verglichen(a_alt, a)
         if revision_alt != revision:
-            ergebnis.geaendert.append(Eintrag(kennung, a.titel, revision_alt, revision, **kunde))
+            ergebnis.geaendert.append(Eintrag(kennung, a.titel, revision_alt, revision, **angaben))
             continue
         # Eine andere Zerlegung kann die Bedeutung ändern; ob sie es tut, sieht nur, wer freigibt.
         davor, danach = teile_vorher.get(kennung, []), teile_nachher.get(kennung, [])
         dazu, weg = tuple(t for t in danach if t not in davor), tuple(t for t in davor if t not in danach)
-        if dazu or weg or _inhalt(a_alt) != _inhalt(a):
+        if dazu or weg or inhalt(a_alt) != inhalt(a):
+            if dazu or weg:
+                angaben["nur_zuordnung"] = False
             ergebnis.text_geaendert.append(
-                Eintrag(kennung, a.titel, revision_alt, revision, **kunde, teile_neu=dazu, teile_weg=weg)
+                Eintrag(kennung, a.titel, revision_alt, revision, **angaben, teile_neu=dazu, teile_weg=weg)
             )
         else:
             ergebnis.unveraendert += 1
     for kennung, (revision, a) in vorher.items():
         if kennung not in nachher:
-            ergebnis.entfallen.append(Eintrag(kennung, a.titel, revision_alt=revision, kunde=a.kundenkennungen))
+            ergebnis.entfallen.append(
+                Eintrag(kennung, a.titel, revision_alt=revision, kunde=a.kundenkennungen, fassung_alt=a)
+            )
     for liste in (ergebnis.neu, ergebnis.geaendert, ergebnis.entfallen, ergebnis.text_geaendert):
         liste.sort(key=lambda e: e.kennung)
     return ergebnis

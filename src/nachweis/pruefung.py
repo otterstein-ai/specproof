@@ -14,7 +14,8 @@ from pathlib import Path
 from typing import Callable, Iterable, Iterator
 
 from . import (
-    freigaben, gestaltung, grundausstattung, kennungen, klaerungen, kuerzel, kundendokument, manuell, matrix, oft, stand,
+    aenderungen, freigaben, gestaltung, grundausstattung, kennungen, klaerungen, kuerzel, kundendokument, manuell,
+    matrix, oft, staende, stand,
 )
 from .dokumente import Projekt
 
@@ -195,8 +196,8 @@ def weitere_verweise(wurzel: Path, quellen: list[str], zusaetzlich: tuple[str, .
 
 
 class Quellen(list[str]):
-    """Quellen für OpenFastTrace. Mit Teilanforderungen steht statt der Spezifikationen eine Kopie darin (``kopie``);
-    ``im_projekt`` führt einen Pfad darin auf die Spezifikation im Projekt zurück."""
+    """Quellen für OpenFastTrace. Mit Teilanforderungen oder Änderungsgründen steht statt der Spezifikationen eine
+    Kopie darin (``kopie``); ``im_projekt`` führt einen Pfad darin auf die Spezifikation im Projekt zurück."""
 
     def __init__(self, pfade: Iterable[str], kopie: Path | None = None, spezifikationen: str = ""):
         super().__init__(pfade)
@@ -211,14 +212,18 @@ class Quellen(list[str]):
 
 
 # [impl->req~TEI-0005~1]
+# [impl->req~ABN-0014~1]
 def _kopiere_spezifikationen(ordner: Path, kopie: Path, anforderungen: list[kennungen.Anforderung]) -> None:
     """Die Spezifikationen mit ``Covers:`` statt ``Teil von:`` – so versteht OpenFastTrace die Teilanforderung als
-    Abdeckung ihrer Oberanforderung. Die Zeile bleibt an ihrer Stelle, jede Zeilennummer stimmt also weiter."""
+    Abdeckung ihrer Oberanforderung – und mit leeren Zeilen statt eines Änderungsgrunds: Eine Kennung darin hielte es
+    am Zeilenanfang für eine eigene Anforderung. Jede Zeile bleibt an ihrer Stelle, die Zeilennummern stimmen weiter."""
     shutil.copytree(ordner, kopie)
     ersetzen: dict[Path, dict[int, str]] = {}
     for a in anforderungen:
         if a.teil_von and a.zeilen_teil_von:
             ersetzen.setdefault(a.datei, {})[a.zeilen_teil_von[0]] = f"Covers: `{a.teil_von}`"
+        for nummer in (n for feld in a.zeilen_grund for n in feld):
+            ersetzen.setdefault(a.datei, {})[nummer] = ""
     for datei, neu in ersetzen.items():
         ziel = kopie / datei.resolve().relative_to(ordner)
         zeilen = ziel.read_bytes().decode("utf-8").splitlines(keepends=True)
@@ -255,15 +260,15 @@ def trace_quellen(
     wurzel: Path, konfig: Konfiguration, anforderungen: list[kennungen.Anforderung], nachweise: list[manuell.ManuellerNachweis]
 ) -> Iterator[Quellen]:
     """Quellen für OpenFastTrace: die konfigurierten plus eine erzeugte Datei mit den Verweisen aus manuellen
-    Nachweisen und aus Dateitypen, die OpenFastTrace selbst nicht liest. Mit Teilanforderungen steht statt der
-    Spezifikationen eine temporäre Kopie darin; das Arbeitsverzeichnis bleibt unberührt."""
+    Nachweisen und aus Dateitypen, die OpenFastTrace selbst nicht liest. Mit Teilanforderungen oder Änderungsgründen
+    steht statt der Spezifikationen eine temporäre Kopie darin; das Arbeitsverzeichnis bleibt unberührt."""
     quellen = vorhandene_quellen(wurzel, konfig)
     zeilen = manuell.verweise(nachweise, kennungen.erwartete_kennungen(anforderungen), wurzel / konfig.nachweise)
     zeilen += weitere_verweise(wurzel, quellen, konfig.weitere_dateitypen)
     with tempfile.TemporaryDirectory(prefix="nachweis-trace-") as temporaer:
         verweisordner = Path(temporaer) / "verweise"
         kopie = None
-        if any(a.teil_von for a in anforderungen):
+        if any(a.teil_von or a.zeilen_grund for a in anforderungen):
             kopie = Path(temporaer) / "spezifikationen"
             ordner = (wurzel / konfig.spezifikationen).resolve()
             _kopiere_spezifikationen(ordner, kopie, anforderungen)
@@ -390,6 +395,33 @@ def pruefe_klaerungen(
     return [str(b) for b in befunde], hinweise
 
 
+HOECHSTENS_GENANNT = 10
+
+
+# [impl->req~ABN-0018~1]
+def hinweis_ohne_grund(
+    git: stand.GitLauf, freigaben_: list[freigaben.Freigabe], anforderungen: list[kennungen.Anforderung]
+) -> str | None:
+    """Welche Anforderungen das nächste Freigabedokument mit „kein Grund angegeben“ zeigte. Verglichen wird wie dort
+    mit der jüngsten Baseline mit gültigem Freigabedatensatz; ohne eine solche gibt es nichts zu sagen."""
+    baseline = next(iter(freigaben.gueltige(freigaben.baselines(git), freigaben_)), None)
+    if baseline is None:
+        return None
+    try:
+        a = aenderungen.vergleiche(staende.lies_stand(git, baseline.name), anforderungen, baseline.name, "")
+    except staende.StandFehler as fehler:
+        return f"Änderungsgründe nicht geprüft: {fehler}"
+    ohne = sorted(kennungen.kurzname(x.kennung) for x in (*a.geaendert, *a.text_geaendert) if x.ohne_grund)
+    if not ohne:
+        return None
+    genannt = ", ".join(ohne[:HOECHSTENS_GENANNT])
+    weitere = f" und {len(ohne) - HOECHSTENS_GENANNT} weitere" if len(ohne) > HOECHSTENS_GENANNT else ""
+    return (
+        f"{kennungen.anzahl_text(len(ohne))} seit {baseline.name} geändert, ohne neuen Änderungsgrund: {genannt}{weitere} – "
+        "das Freigabedokument zeigt dort „kein Grund angegeben“"
+    )
+
+
 def pruefe_projekt(
     wurzel: Path, oft_lauf: OftLauf, git: stand.GitLauf | None = None, heute: dt.date | None = None
 ) -> Ergebnis:
@@ -408,6 +440,9 @@ def pruefe_projekt(
     if konfig.legende is not None:  # Kürzel sind freiwillig: ohne Legende keine Prüfung des Formats
         ergebnis.befunde += [str(b) for b in kuerzel.pruefe_legende(konfig.legende, wurzel / KONFIGDATEI)]
         ergebnis.befunde += [str(b) for b in kuerzel.pruefe_kurznamen(anforderungen, konfig.legende)]
+    ohne_grund = hinweis_ohne_grund(git, freigaben_, anforderungen)
+    if ohne_grund:
+        ergebnis.hinweise.append(ohne_grund)
     # [impl->req~KUN-0002~1]
     # [impl->req~KUN-0003~1]
     dokument = None

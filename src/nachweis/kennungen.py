@@ -11,6 +11,8 @@ Feldzeilen vor dem ersten Szenario (ab 1.1.0):
 - ``Sichtbarkeit: intern`` – optional; ohne die Zeile ist die Anforderung für den Kunden bestimmt.
 - ``Kundenkennung: LH-017, Kap. 4.2.1`` – optional, auch mehrfach: Kennungen aus dem Kundendokument (ab 1.6.0).
 - ``Teil von: `req~kurzname~1` `` – optional: die Oberanforderung einer Teilanforderung (ab 1.9.0).
+- ``Änderungsgrund: …`` – optional, auch mehrfach: warum sie geändert wurde, freier Text bis zur nächsten Leerzeile oder
+  Feldzeile (ab 1.10.0). Er ändert die Bedeutung nicht, eine Kennung darin ist nicht die eigene.
 Alle übrigen Zeilen vor dem ersten Szenario sind die Aussage.
 """
 
@@ -37,8 +39,12 @@ FELD_VERBINDLICHKEIT = re.compile(r"^Verbindlichkeit:(.*)$")
 FELD_SICHTBARKEIT = re.compile(r"^Sichtbarkeit:(.*)$")
 FELD_KUNDENKENNUNG = re.compile(r"^Kundenkennung:(.*)$")
 FELD_TEIL_VON = re.compile(r"^Teil von:(.*)$")
+FELD_AENDERUNGSGRUND = re.compile(r"^Änderungsgrund:(.*)$")
 FELD_COVERS = re.compile(r"^Covers:")
 FELD_NEEDS = re.compile(r"^Needs:(.*)$")
+FELDER = (
+    FELD_VERBINDLICHKEIT, FELD_SICHTBARKEIT, FELD_KUNDENKENNUNG, FELD_TEIL_VON, FELD_AENDERUNGSGRUND, FELD_COVERS, FELD_NEEDS,
+)
 NEEDS_TEILE = "req"  # Nachweisart einer Oberanforderung: belegt durch ihre Teilanforderungen
 SCHLUESSELWORT = re.compile(r"\b(MUST|SHALL|SHOULD|MAY|REQUIRED|RECOMMENDED|OPTIONAL)\b")
 CODE_SPANNE = re.compile(r"`[^`]*`")
@@ -49,6 +55,28 @@ SCHRITT = re.compile(r"^[-*]\s+(?:\*\*|__)?(GIVEN|WHEN|THEN|AND)(?:\*\*|__)?:?(?
 def _wert(roh: str) -> str:
     """Wert einer Feldzeile ohne überzähligen Leerraum: ``MUST  NOT`` → ``MUST NOT``."""
     return " ".join(roh.split())
+
+
+# [impl->req~ABN-0014~1]
+class _Grundfeld:
+    """Erkennt Zeile für Zeile, was zu einem Feld ``Änderungsgrund:`` gehört: von der Feldzeile bis zur nächsten
+    Leerzeile oder Feldzeile. Gefragt wird nur vor dem ersten Szenario und außerhalb von Codeblöcken."""
+
+    def __init__(self) -> None:
+        self._offen = False
+
+    def schliesse(self) -> None:
+        self._offen = False
+
+    def lies(self, zeile: str) -> tuple[bool, str] | None:
+        """(neues Feld, Text dieser Zeile), wenn sie dazugehört, sonst None."""
+        zeile = zeile.strip()
+        beginn = FELD_AENDERUNGSGRUND.match(zeile)
+        if beginn:
+            self._offen = True
+            return True, beginn.group(1)
+        self._offen = self._offen and bool(zeile) and not any(f.match(zeile) for f in FELDER)
+        return (False, zeile) if self._offen else None
 
 
 @dataclass(frozen=True)
@@ -65,6 +93,7 @@ class Teile:
     sichtbarkeit: tuple[str, ...]  # Werte aller Zeilen ``Sichtbarkeit:``
     kundenkennung: tuple[str, ...]  # jede Kennung aller Zeilen ``Kundenkennung:``, leere eingeschlossen
     teil_von: tuple[str, ...]  # Werte aller Zeilen ``Teil von:``
+    aenderungsgrund: tuple[str, ...]  # Text je Feld ``Änderungsgrund:``, ein leerer eingeschlossen
     needs: tuple[str, ...]
     aussage: str
     pruefbar: str  # Aussage ohne Codeblöcke und ohne Text in Backticks: hier darf kein Schlüsselwort stehen
@@ -75,19 +104,23 @@ class Teile:
 # [impl->req~KET-0008~1]
 # [impl->req~KUN-0001~1]
 # [impl->req~TEI-0001~1]
+# [impl->req~ABN-0014~1]
 def zerlege(text: str) -> Teile:
     verbindlichkeit: list[str] = []
     sichtbarkeit: list[str] = []
     kundenkennung: list[str] = []
     teil_von: list[str] = []
+    gruende: list[str] = []
     needs: list[str] = []
     aussage: list[str] = []
     pruefbar: list[str] = []
     szenarien: list[tuple[str, list[tuple[str, str]]]] = []
     im_codeblock = False
+    grundfeld = _Grundfeld()
     for zeile in text.splitlines():
         zaun = bool(ZAUN.match(zeile))
         if zaun or im_codeblock:
+            grundfeld.schliesse()
             if zaun:
                 im_codeblock = not im_codeblock
             if szenarien:
@@ -106,6 +139,14 @@ def zerlege(text: str) -> Teile:
                     szenarien[-1][1].append((schritt.group(1).upper(), schritt.group(2).strip()))
                 else:
                     szenarien[-1][1].append(("", zeile.strip()))
+            continue
+        grund = grundfeld.lies(zeile)
+        if grund is not None:
+            beginnt, stueck = grund
+            if beginnt:
+                gruende.append(_wert(stueck))
+            else:
+                gruende[-1] = _wert(f"{gruende[-1]} {stueck}")
             continue
         bereinigt = zeile.strip()
         for muster, ziel in (
@@ -132,11 +173,30 @@ def zerlege(text: str) -> Teile:
         sichtbarkeit=tuple(sichtbarkeit),
         kundenkennung=tuple(kundenkennung),
         teil_von=tuple(teil_von),
+        aenderungsgrund=tuple(gruende),
         needs=tuple(needs),
         aussage=re.sub(r"\n{3,}", "\n\n", "\n".join(aussage).strip("\n")),
         pruefbar="\n".join(pruefbar),
         szenarien=tuple(Szenario(titel, tuple(schritte)) for titel, schritte in szenarien),
     )
+
+
+# [impl->req~ABN-0004~3]
+def ohne_felder(text: str, weg: tuple[re.Pattern[str], ...] = ()) -> str:
+    """Der Block ohne die Felder ``Änderungsgrund:`` und ohne die Feldzeilen, auf die ein Muster aus ``weg`` passt."""
+    bleibt: list[str] = []
+    grundfeld = _Grundfeld()
+    im_codeblock = im_szenario = False
+    for zeile in text.splitlines():
+        zaun = bool(ZAUN.match(zeile))
+        im_szenario = im_szenario or bool(not im_codeblock and SZENARIO.match(zeile))
+        if zaun or im_codeblock or im_szenario:
+            im_codeblock = im_codeblock != zaun
+            grundfeld.schliesse()
+        elif grundfeld.lies(zeile) is not None or any(m.match(zeile.strip()) for m in weg):
+            continue
+        bleibt.append(zeile)
+    return "\n".join(bleibt)
 
 
 @dataclass(frozen=True)
@@ -149,6 +209,7 @@ class Anforderung:
     text: str = ""  # Block ohne Überschrift und ohne Kennungszeile: Text, Needs, Szenarien
     zeilen_teil_von: tuple[int, ...] = ()  # Zeilennummern der Zeilen ``Teil von:``
     zeilen_covers: tuple[int, ...] = ()  # Zeilennummern von Zeilen ``Covers:``, die hier nicht hingehören
+    zeilen_grund: tuple[tuple[int, ...], ...] = ()  # je Feld ``Änderungsgrund:`` die Nummern seiner Zeilen
 
     @property
     def faehigkeit(self) -> str:
@@ -181,6 +242,12 @@ class Anforderung:
         """Die Oberanforderung mit Revision, ``req~FNC-0010~1``; None ohne (gültige) Zeile ``Teil von:``."""
         werte = self.teile.teil_von
         return werte[0].strip("`") if len(werte) == 1 and KENNUNG.fullmatch(werte[0]) else None
+
+    # [impl->req~ABN-0014~1]
+    @property
+    def aenderungsgruende(self) -> tuple[str, ...]:
+        """Jeder Änderungsgrund in Lesereihenfolge, ohne leere und ohne Wiederholung."""
+        return tuple(dict.fromkeys(g for g in self.teile.aenderungsgrund if g))
 
     @property
     def bezeichnung(self) -> str:
@@ -215,6 +282,7 @@ def kurzname(kennung: str) -> str:
 
 
 # [impl->req~TEI-0001~1]
+# [impl->req~ABN-0014~1]
 def lies_anforderungen(text: str, datei: Path) -> list[Anforderung]:
     ergebnis: list[Anforderung] = []
     aktuell: dict | None = None
@@ -232,6 +300,7 @@ def lies_anforderungen(text: str, datei: Path) -> list[Anforderung]:
                     text=re.sub(r"\n{3,}", "\n\n", "\n".join(aktuell["zeilen"]).strip("\n")),
                     zeilen_teil_von=tuple(aktuell["teil_von"]),
                     zeilen_covers=tuple(aktuell["covers"]),
+                    zeilen_grund=tuple(tuple(z) for z in aktuell["grund"]),
                 )
             )
 
@@ -241,13 +310,14 @@ def lies_anforderungen(text: str, datei: Path) -> list[Anforderung]:
                 im_codeblock = not im_codeblock
             if aktuell is not None:
                 aktuell["zeilen"].append(zeile)
+                aktuell["grundfeld"].schliesse()
             continue
         treffer = ANFORDERUNG.match(zeile)
         if treffer:
             abschliessen()
             aktuell = {
                 "zeile": nummer, "titel": treffer.group(1), "kennungen": [], "needs": False, "zeilen": [],
-                "teil_von": [], "covers": [], "szenario": False,
+                "teil_von": [], "covers": [], "grund": [], "grundfeld": _Grundfeld(), "szenario": False,
             }
             continue
         if NAECHSTE_UEBERSCHRIFT.match(zeile):
@@ -258,6 +328,13 @@ def lies_anforderungen(text: str, datei: Path) -> list[Anforderung]:
             continue
         aktuell["szenario"] = aktuell["szenario"] or bool(SZENARIO.match(zeile))
         # Eine Kennung in diesen Zeilen ist die einer anderen Anforderung, nicht die eigene.
+        grund = None if aktuell["szenario"] else aktuell["grundfeld"].lies(zeile)
+        if grund is not None:
+            if grund[0]:
+                aktuell["grund"].append([])
+            aktuell["grund"][-1].append(nummer)
+            aktuell["zeilen"].append(zeile.rstrip())
+            continue
         verweis = "covers" if FELD_COVERS.match(zeile.strip()) else ""
         if FELD_TEIL_VON.match(zeile.strip()) and not aktuell["szenario"]:
             verweis = "teil_von"
@@ -309,8 +386,7 @@ def pruefe_felder(a: Anforderung) -> list[Befund]:
     for wert in t.sichtbarkeit:
         if wert != INTERN:
             melde(f"Sichtbarkeit „{wert}“ ist unbekannt; erlaubt ist nur „{INTERN}“")
-    befunde += pruefe_kundenkennung(a)
-    return befunde
+    return befunde + pruefe_kundenkennung(a) + pruefe_aenderungsgrund(a)
 
 
 # [impl->req~KUN-0001~1]
@@ -333,6 +409,24 @@ def pruefe_kundenkennung(a: Anforderung) -> list[Befund]:
             a.datei, a.zeile,
             f"{name}: Kundenkennung und „Sichtbarkeit: {INTERN}“ schließen sich aus – eine Anforderung mit Bezug "
             "zum Kundendokument gehört in jeden Auszug für den Kunden",
+        ))
+    return befunde
+
+
+# [impl->req~ABN-0020~1]
+def pruefe_aenderungsgrund(a: Anforderung) -> list[Befund]:
+    """Leere Felder ``Änderungsgrund:`` und eine Aussage, die ohne Leerzeile auf den Grund folgt und so zu ihm zählt."""
+    gruende = a.teile.aenderungsgrund
+    zeilen = [z[0] for z in a.zeilen_grund] or [a.zeile] * len(gruende)
+    befunde = [
+        Befund(a.datei, zeile, f"{a.bezeichnung}: hinter „Änderungsgrund:“ steht kein Text")
+        for grund, zeile in zip(gruende, zeilen) if not grund
+    ]
+    if gruende and not a.teile.aussage.strip():
+        befunde.append(Befund(
+            a.datei, zeilen[-1],
+            f"{a.bezeichnung}: die Aussage fehlt; nach dem Änderungsgrund soll eine Leerzeile stehen, sonst zählt der "
+            "folgende Text zu ihm",
         ))
     return befunde
 
