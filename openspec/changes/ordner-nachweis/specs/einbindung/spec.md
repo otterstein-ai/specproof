@@ -15,7 +15,7 @@ Needs: impl, utest
 
 #### Scenario: Pfade in der Vorlage
 - **WHEN** `init` in einem Ordner ohne `nachweis.toml` läuft, mit oder ohne `--ohne-code`
-- **THEN** nennt `nachweis.toml` `nachweis/nachweise` als Ordner der Nachweise, `nachweis/freigaben` als Ordner der Freigaben, `nachweis/konventionen.md` als Konventionen und `nachweis/nachweise/mutation.json` als Mutationsvermerk
+- **THEN** nennt `nachweis.toml` `nachweis/nachweise` als Ordner der Nachweise, `nachweis/freigaben` als Ordner der Freigaben, `nachweis/konventionen.md` als Konventionen und `nachweis/nachweise/mutation.json` als Mutationsvermerk, und jedes Beispiel für eine weitere Datei (Kundendokument, Klärungsliste, Umstellungsliste der Historie, Logo) nennt einen Pfad unter `nachweis/`
 
 #### Scenario: Bestehendes Projekt mit bisherigen Pfaden
 - **WHEN** `init` in einem Ordner läuft, dessen `nachweis.toml` die Schlüssel `nachweise`, `freigaben` und `konventionen` nicht enthält
@@ -114,13 +114,29 @@ Needs: impl, utest
 
 Verbindlichkeit: MUST
 
-Der Befehl `python -m nachweis umziehen` verschiebt in einem Projekt ohne nicht committete Änderungen Nachweise, Freigaben, Konventionen und die Dateien des Kundendokuments mit `git mv` unter einen Ordner, Vorgabe `nachweis/`, stellt die Pfade in `nachweis.toml` und `openspec/config.yaml` um, erneuert die Anweisungen für KI-Assistenten, nennt Dateien, die einen alten Pfad noch erwähnen, und committet nicht.
+Der Befehl `python -m nachweis umziehen` verschiebt bei sauberem Arbeitsverzeichnis Nachweise, Freigaben, Konventionen, Kundendokument, Klärungsliste, Umstellungslisten und Logos außerhalb von `openspec/` mit `git mv` unter einen Ordner, Vorgabe `nachweis/`, stellt die Pfade in `nachweis.toml` und `openspec/config.yaml` um, erneuert die Anweisungen für KI-Assistenten, nennt verbliebene Erwähnungen alter Pfade und committet nicht.
 
 Needs: impl, utest
 
 #### Scenario: Umzug
 - **WHEN** ein Projekt `nachweise/`, `freigaben/`, `docs/konventionen.md` und die Liste `kunde/lastenheft.csv` hat und `umziehen` läuft
 - **THEN** liegen sie unter `nachweis/nachweise/`, `nachweis/freigaben/`, `nachweis/konventionen.md` und `nachweis/kundendokument/lastenheft.csv`, `nachweis.toml` nennt diese Pfade, Git führt die Dateien als umbenannt, und es ist kein Commit entstanden
+
+#### Scenario: Klärungsliste, Umstellungsliste und Logos
+- **WHEN** `nachweis.toml` die Klärungsliste `docs/klaerungen.md`, die Umstellungsliste `docs/umstellung.csv` und die Logos `docs/logos/kunde.png` und `docs/logos/wir.png` nennt und `umziehen` läuft
+- **THEN** liegen sie unter `nachweis/klaerungen.md`, `nachweis/umstellung.csv`, `nachweis/logos/kunde.png` und `nachweis/logos/wir.png`, `nachweis.toml` nennt diese Pfade, `python -m nachweis pruefen` meldet zu Klärungsliste und Logos keinen Befund, und `python -m nachweis historie` liest die Umstellungsliste
+
+#### Scenario: Ein Bild für beide Logos
+- **WHEN** beide Logos in `nachweis.toml` auf dasselbe Bild zeigen
+- **THEN** zieht das Bild einmal um, und beide Einstellungen nennen den neuen Pfad
+
+#### Scenario: Datei unter openspec oder außerhalb des Projekts
+- **WHEN** `nachweis.toml` eine Umstellungsliste unter `openspec/changes/archive/` und ein Logo außerhalb des Projektordners nennt
+- **THEN** bleiben beide Dateien dort, und beide Einstellungen sind unverändert
+
+#### Scenario: Datei neben der Kundenliste
+- **WHEN** im Ordner der Liste des Kundendokuments eine eingecheckte Datei liegt, die `nachweis.toml` nicht nennt
+- **THEN** bleibt sie dort, und die Ausgabe nennt sie
 
 #### Scenario: Baseline bleibt belegt
 - **WHEN** vor dem Umzug Tag `baseline/1.0`, Freigabedatensatz und unterschriebenes Dokument zusammenpassen und nach dem Umzug `python -m nachweis pruefen` läuft
@@ -146,10 +162,18 @@ Needs: impl, utest
 - **WHEN** `freigaben/` und `nachweis/freigaben/` beide existieren
 - **THEN** bricht der Befehl ab, ohne etwas zu ändern, und nennt beide Pfade
 
+#### Scenario: Zwei Dateien mit gleichem Namen
+- **WHEN** die Logos `kunde/logo.png` und `wir/logo.png` heißen und damit dasselbe Ziel hätten
+- **THEN** bricht der Befehl ab, ohne etwas zu ändern, und nennt beide Dateien
+
+#### Scenario: Datei nicht eingecheckt
+- **WHEN** ein Logo aus `nachweis.toml` vorhanden, aber über `.gitignore` ausgenommen ist
+- **THEN** bricht der Befehl ab, ohne etwas zu ändern, und nennt die Datei
+
 #### Scenario: Zweiter Aufruf
 - **WHEN** `umziehen` nach einem abgeschlossenen und committeten Umzug noch einmal läuft
 - **THEN** ändert er keine Datei, sagt, dass nichts zu verschieben ist, und endet mit 0
 
 #### Scenario: Anderer Ordner
 - **WHEN** `umziehen --ordner anforderungen` läuft
-- **THEN** liegen Nachweise, Freigaben und Konventionen unter `anforderungen/`, und `nachweis.toml` nennt diese Pfade
+- **THEN** liegen Nachweise, Freigaben, Konventionen, Klärungsliste und Logos unter `anforderungen/`, und `nachweis.toml` nennt diese Pfade

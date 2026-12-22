@@ -3,7 +3,9 @@
 ## Context
 
 `nachweis.toml` stellt heute schon zwei Ordner ein: `[matrix] nachweise` (Vorgabe `nachweise`) und
-`[projekt] freigaben` (Vorgabe `freigaben`), dazu `[mutation] vermerk` und `[kundendokument] liste`. Fest sind:
+`[projekt] freigaben` (Vorgabe `freigaben`), dazu `[mutation] vermerk`, `[kundendokument] liste` und
+`nicht_uebernommen`, `[klaerungen] datei` (seit 1.8.0), `[historie] umstellungen` (seit 1.11.0) und die beiden
+Logos unter `[projekt]`. Fest sind:
 
 - `docs/konventionen.md`: `init` legt die Datei dort an; Abschnitt in `AGENTS.md`, Skill, `openspec/config.yaml`
   und die Kommentare der Vorlage nennen den Pfad wörtlich.
@@ -13,8 +15,10 @@
 Abschnitt und Skill erneuert `init` nur, wenn ihre Versionsangabe älter ist (`EIN-0011`).
 
 Frühere Stände liest das Werkzeug an einer Stelle: `staende.lies_stand` holt die Anforderungen einer früheren
-Baseline aus Git, mit dem Ordner der Spezifikationen aus der `nachweis.toml` jenes Stands. Nachweise und
-Freigaben liest es immer aus dem Arbeitsverzeichnis, aus den Ordnern der heutigen `nachweis.toml`.
+Baseline aus Git, mit dem Ordner der Spezifikationen aus der `nachweis.toml` jenes Stands. Ebenso lesen
+Prüfung und Freigabedokument die Klärungsliste einer früheren Baseline (`klaerungen.liste_im_stand`) und die
+Historie die Spezifikationen jedes Stands. Nachweise, Freigaben, Umstellungslisten und Logos liest es immer aus dem
+Arbeitsverzeichnis, mit den Pfaden der heutigen `nachweis.toml`.
 
 ## Goals / Non-Goals
 
@@ -40,6 +44,12 @@ Freigaben liest es immer aus dem Arbeitsverzeichnis, aus den Ordnern der heutige
   ist.
 - *In Kauf genommen:* `nachweis/nachweise/` liest sich doppelt. „Nachweise“ ist der eingeführte Name der
   Datensätze, und ein neuer Name wäre teurer als die Wiederholung.
+- **Gleicher Name wie das Paket** (erprobt am 22.12.2026 mit 1.11.0): `python -m nachweis` sucht zuerst im
+  aktuellen Ordner, nimmt aber das installierte Paket, solange im Ordner `nachweis/` keine `__init__.py` liegt.
+  Das gilt für die Installation aus Git und für eine editierbare. Ist `nachweis` nicht installiert, lautet die
+  Meldung statt „No module named nachweis“ künftig „No module named nachweis.__main__; 'nachweis' is a package
+  and cannot be directly executed“. Die README nennt diese Meldung und die Abhilfe: installieren oder die
+  richtige Umgebung aktivieren.
 - Wer einen anderen Namen will, ruft `umziehen --ordner <name>` auf oder trägt die Pfade selbst ein.
 
 ### 2. Aufbau
@@ -50,13 +60,16 @@ nachweis/
   konventionen.md
   nachweise/          (README.md, Datensätze, mutation.json)
   freigaben/          (README.md, Datensätze, unterschriebene Dokumente)
-  kundendokument/     (Liste und weitere Dateien des Kundendokuments, nur in Kundenprojekten)
+  kundendokument/     (Dateien des Kundendokuments, nur in Kundenprojekten)
+  klaerungen.md       (Klärungsliste, wenn das Projekt eine führt)
+  umstellung.csv      (nur nach einer Umstellung der Kennungen)
+  logos/              (Logos der Dokumente, wenn das Projekt welche hat)
 openspec/
 ausgabe/              (erzeugt, nicht eingecheckt)
 ```
 
-`init` legt `kundendokument/` nicht an; die Vorlage nennt den Ort nur im auskommentierten Abschnitt
-`[kundendokument]`.
+Die letzten vier legt `init` nicht an; die Vorlage nennt ihre Orte nur in den auskommentierten Abschnitten und im
+Kommentar zu den Logos.
 
 ### 3. Pfade: Einstellung, Vorgabe, Vorlage
 
@@ -107,16 +120,30 @@ python -m nachweis umziehen [--ordner nachweis] [--wurzel PFAD]
    | Ordner der Freigaben | `<ordner>/freigaben` |
    | Konventionen | `<ordner>/konventionen.md` |
    | jede Datei aus `[kundendokument]` | `<ordner>/kundendokument/<dateiname>` |
-   | weitere Dateien, die `nachweis.toml` nennt (ab 1.8.0 die Klärungsliste) | `<ordner>/<dateiname>` |
+   | Klärungsliste | `<ordner>/<dateiname>` |
+   | jede Umstellungsliste der Historie | `<ordner>/<dateiname>` |
+   | beide Logos | `<ordner>/logos/<dateiname>` |
 
-   Liegt die Quelle schon am Ziel, bleibt sie. Fehlt die Quelle, gibt es nichts zu verschieben. Gibt es das Ziel
-   schon, bricht der Befehl ab, bevor er etwas ändert: Er überschreibt nichts.
+   - **Bleibt, wo es ist:** was schon am Ziel liegt; was unter `openspec/` liegt, etwa die Umstellungsliste eines
+     archivierten Vorschlags wie in diesem Repository; was außerhalb des Projektordners liegt, etwa ein Logo, das
+     mehrere Projekte teilen. Die Einstellung bleibt dann unverändert. Ebenso bleibt, was Werkzeuge erzeugen:
+     Testergebnisse, Mutationsberichte und der Ordner `ausgabe`.
+   - **Fehlt die Quelle,** gibt es nichts zu verschieben, und die Einstellung bleibt. Einen fehlenden Pfad
+     melden schon heute `pruefen` und, bei einer Umstellungsliste, `historie`.
+   - **Eine Datei in zwei Einstellungen,** etwa ein Bild für beide Logos, zieht einmal um; beide nennen den neuen
+     Pfad.
+   - **Abbruch, bevor sich etwas ändert:** wenn es das Ziel schon gibt, wenn zwei verschiedene Dateien dasselbe
+     Ziel hätten oder wenn eine Datei nicht eingecheckt ist. `git mv` lehnt eine einzelne nicht eingecheckte Datei
+     ab; ohne die Prüfung vorab bliebe ein halber Umzug zurück. In einem Ordner, der als Ganzes umzieht, nimmt
+     `git mv` auch solche Dateien mit (beides erprobt).
+   - **Neben der Kundenliste:** Liegen in ihrem Ordner weitere eingecheckte Dateien, nennt die Ausgabe sie. Sie
+     bleiben, weil `nachweis` nicht weiß, was sie sind.
 3. **Verschieben mit `git mv`**, damit Git die Dateien als verschoben erkennt und `git log --follow` ihre
    Geschichte zeigt.
 4. **`nachweis.toml`:** Die Werte der verschobenen Schlüssel werden zeilenweise im richtigen Abschnitt ersetzt,
-   Kommentare bleiben. Fehlt ein Schlüssel, weil die Vorgabe galt, wird er im Abschnitt ergänzt. Liegt der
-   Mutationsvermerk im Ordner der Nachweise, zieht `vermerk` mit. Erwähnungen des alten Pfads der Konventionen in
-   Kommentaren der Datei werden ersetzt.
+   auch in einer Liste auf einer Zeile (`umstellungen`); Kommentare bleiben. Fehlt ein Schlüssel, weil die Vorgabe
+   galt, wird er im Abschnitt ergänzt. Liegt der Mutationsvermerk im Ordner der Nachweise, zieht `vermerk` mit.
+   Erwähnungen des alten Pfads der Konventionen in Kommentaren der Datei werden ersetzt.
 5. **`openspec/config.yaml`:** Der alte Pfad der Konventionen wird durch den neuen ersetzt, sonst nichts.
 6. **Abschnitt und Skill** werden mit den neuen Pfaden erneuert (Entscheidung 5).
 7. **Ausgabe:** was verschoben und welche Datei geändert wurde, dann jede eingecheckte Textdatei mit Zeile, die
@@ -153,8 +180,8 @@ seine Prüfung würde rot.
 
 Reihenfolge der Versionen: 1.7.0 Freigabedokument (#10), 1.8.0 Klärungsliste (#12), 1.9.0 Teilanforderungen
 (#15), 1.10.0 alte Fassung und Änderungsgrund im Freigabedokument (#19), 1.11.0 Historie je Anforderung (#18), 1.12.0
-dieser Umbau (entschieden am 22.12.2026). Er kommt zuletzt, weil er viele Pfade verschiebt. Die
-Klärungsliste bekommt in 1.8.0 einen eigenen Pfad und zieht mit `umziehen` mit (Entscheidung 6).
+dieser Umbau (entschieden am 22.12.2026). Er kommt zuletzt, weil er viele Pfade verschiebt, und bleibt der einzige
+Inhalt von 1.12.0. Klärungsliste, Umstellungslisten und Logos ziehen mit (Entscheidung 6, ergänzt am 22.12.2026).
 
 ## Risks / Trade-offs
 
@@ -162,10 +189,18 @@ Klärungsliste bekommt in 1.8.0 einen eigenen Pfad und zieht mit `umziehen` mit 
   beim Zusammenführen nicht, legt die Datei aber am falschen Ort ab. Gegenmittel: Die Prüfung scheitert dann laut
   (Entscheidung 7), und die Ausgabe von `umziehen` rät, offene Branches vorher zusammenzuführen.
 - **Zeilenweises Bearbeiten von `nachweis.toml`:** Ein TOML-Schreiber würde Kommentare verlieren. Der Ersatz
-  arbeitet nur auf Zeilen der Form `schlüssel = "wert"` im richtigen Abschnitt; eine ungewöhnlich geschriebene
-  Zeile, etwa ein Wert über mehrere Zeilen, lässt den Befehl abbrechen, bevor er etwas ändert.
+  arbeitet nur auf Zeilen der Form `schlüssel = "wert"` oder `schlüssel = ["wert", …]` im richtigen Abschnitt;
+  eine ungewöhnlich geschriebene Zeile, etwa ein Wert über mehrere Zeilen, lässt den Befehl abbrechen, bevor er
+  etwas ändert.
 - **Erneuern bei Abweichung:** Wer den Skill im Projekt von Hand angepasst hat, verliert das beim nächsten
   `init`, auch ohne Versionswechsel. Der Skill sagt das schon heute in seinem ersten Absatz.
+
+- **Spätere Einstellungen:** Nennt eine künftige Version eine weitere Datei in `nachweis.toml`, könnte `umziehen`
+  sie vergessen. Gegenmittel: Ein Test zieht das Beispielprojekt um, das jede Einstellung zeigt (`EIN-0019`), und
+  scheitert, wenn danach ein Wert auf eine eingecheckte Datei außerhalb von `nachweis/` und `openspec/` zeigt.
+- **Relative Links in der Klärungsliste:** Von `docs/` nach `nachweis/` bleibt die Tiefe gleich, `../`-Links stimmen
+  also weiter. Links auf Nachbardateien in `docs/` brechen. `umziehen` ändert den Inhalt nicht; das fällt bei der
+  Durchsicht des Pull Requests auf.
 
 ## Open Questions
 
