@@ -1,6 +1,6 @@
 ---
 name: nachweis
-description: Anforderungen mit Kennung anlegen und ändern, Code und Tests mit ihnen verknüpfen, die Nachweiskette prüfen und Freigabe- und Abnahmeunterlagen erzeugen, mit python -m nachweis. Nutzen, wenn eine Anforderung angelegt, geändert oder umgesetzt wird, wenn python -m nachweis pruefen oder validiere Befunde meldet, wenn eine Inspektion, Messung, Demonstration oder Analyse belegt werden soll, vor einer Freigabe oder Abnahme, wenn das Prüfzeugnis eines Bestandteils gesichtet werden soll, wenn eine Einstellung in nachweis.toml geändert werden soll – etwa Logo, Kopf- oder Fußzeile des Prüfzeugnisses –, wenn eine bestehende Planung in Anforderungen übernommen wird wenn ein Kundendokument wie ein Lastenheft mit seinen Kennungen übernommen oder zugeordnet werden soll und wenn offene Fragen, Annahmen oder Zulieferungen mit Zuständigem in der Klärungsliste geführt werden sollen.
+description: Anforderungen mit Kennung anlegen und ändern, Code und Tests mit ihnen verknüpfen, die Nachweiskette prüfen und Freigabe- und Abnahmeunterlagen erzeugen, mit python -m nachweis. Nutzen, wenn eine Anforderung angelegt, geändert oder umgesetzt wird, wenn python -m nachweis pruefen oder validiere Befunde meldet, wenn eine Inspektion, Messung, Demonstration oder Analyse belegt werden soll, vor einer Freigabe oder Abnahme, wenn das Prüfzeugnis eines Bestandteils gesichtet werden soll, wenn eine Einstellung in nachweis.toml geändert werden soll – etwa Logo, Kopf- oder Fußzeile des Prüfzeugnisses –, wenn eine bestehende Planung in Anforderungen übernommen wird, wenn eine Vorgabe in Teilanforderungen zerlegt werden soll, wenn ein Kundendokument wie ein Lastenheft mit seinen Kennungen übernommen oder zugeordnet werden soll und wenn offene Fragen, Annahmen oder Zulieferungen mit Zuständigem in der Klärungsliste geführt werden sollen.
 license: CC0-1.0
 metadata:
   author: nachweis
@@ -60,6 +60,8 @@ Die Kette: Anforderung → Umsetzung → Beleg.
 
    Kundenkennung: LH-017          (nur mit Kundendokument, Ablauf 9)
 
+   Teil von: `req~<kurzname>~N`   (nur bei einer Teilanforderung, Ablauf 11)
+
    <Aussage im Indikativ, ohne Schlüsselwort: „Wenn …, löst das Gerät … aus.“>
 
    Needs: impl, utest
@@ -79,7 +81,10 @@ Die Kette: Anforderung → Umsetzung → Beleg.
    - Kundenkennung (optional): die Kennungen aus dem Kundendokument, die die Anforderung aufgreift, durch Kommas
      getrennt; nie zusammen mit `Sichtbarkeit: intern`. Eine geänderte Zuordnung behält die Revision.
    - Needs: `impl` (Umsetzung), `utest`, `itest`, `negtest` (Tests), `insp`, `meas`, `demo`, `anal` (Inspektion,
-     Messung, Demonstration, Analyse; belegt durch einen Datensatz eines Menschen).
+     Messung, Demonstration, Analyse; belegt durch einen Datensatz eines Menschen), `req` (belegt durch
+     Teilanforderungen, Ablauf 11).
+   - Verlangt eine Vorgabe mehrere Dinge, die unabhängig voneinander erfüllt oder verfehlt werden können, wird sie
+     zerlegt (Ablauf 11).
    - Jedes Szenario ist ein Abnahmekriterium.
 3. `python -m nachweis validiere` muss grün sein. `python -m nachweis pruefen` sieht die neue Anforderung erst
    nach dem Archivieren.
@@ -94,7 +99,7 @@ Die Kette: Anforderung → Umsetzung → Beleg.
    liest sie auch dort.
 2. Im selben Pull Request archivieren: `npx --yes @fission-ai/openspec@{{OPENSPEC}} archive <name> --yes`. Damit
    geht der Vorschlag in `openspec/specs/` über. Bei `MODIFIED` mit neuer Revision alle Verweise auf die neue
-   Revision heben.
+   Revision heben; hat die Anforderung Teile, gilt dazu Ablauf 11, Schritt 5.
 3. Tests mit JUnit-Ausgabe laufen lassen (etwa `pytest --junitxml=ausgabe/junit.xml`), dann
    `python -m nachweis pruefen` und `python -m nachweis validiere`. `python -m nachweis matrix` zeigt das
    Ergebnis je Anforderung.
@@ -113,6 +118,10 @@ Die Kette: Anforderung → Umsetzung → Beleg.
 | `Kennung … ist mehrfach vergeben` | Zwei Anforderungen, eine Kennung. | Einer einen neuen Kurznamen geben. |
 | `hat nicht das Format <KÜRZEL>-<NNNN>`, `Kürzel … steht nicht in der Legende` | Der Kurzname passt nicht zur Legende. | In einem Vorschlag, der noch nicht freigegeben ist, die Kennung mit `python -m nachweis kennung <KÜRZEL>` neu holen; sonst einem Menschen melden. |
 | `Kürzel … in [kuerzel] …`, `Abschnitt [kuerzel] hat keinen Eintrag` | Die Legende selbst ist fehlerhaft. | Einem Menschen melden; die Legende legt das Projekt fest. |
+| `die Zeile „Teil von:“ nennt … in Revision …, gültig ist Revision …` | Die Oberanforderung hat eine neue Revision. | Den Teil ansehen und den Verweis als Vorschlag anpassen (Ablauf 11, Schritt 5). |
+| `hat Teilanforderungen …, aber ihre Needs-Zeile nennt „req“ nicht`, `verlangt mit „req“ … Teilanforderungen` | Needs-Zeile und Zerlegung passen nicht zusammen. | `req` in der Needs-Zeile der Oberanforderung ergänzen oder streichen. |
+| `die Oberanforderung … gibt es nicht`, `steht in einer anderen Spezifikation`, `andere Sichtbarkeit`, `Kreis in der Zerlegung` | Die Zeile `Teil von:` passt nicht. | Kennung berichtigen; Teil und Oberanforderung gehören in dieselbe `spec.md`, mit gleicher Sichtbarkeit. |
+| `Oberanforderung … ist nicht vollständig belegt; offen: Teil …` | Einem Teil fehlt ein Beleg. | Den genannten Teil belegen; die Oberanforderung folgt. |
 | `Baseline-Tag … hat keinen Freigabedatensatz` | Ein Tag ohne Freigabe. | Einem Menschen melden; nicht selbst beheben. |
 
 Belegt ein Test zwar, scheitert aber, steht die Anforderung in der Matrix als „nicht erfüllt“. Das ist ein
@@ -290,6 +299,89 @@ Was nicht das Team erledigt, sondern ein anderer klären oder liefern muss, steh
 5. Nach einer Freigabe: Annahmen, die zum Freigabedokument offen waren, hat der Auftraggeber mit seiner
    Unterschrift bestätigt; `pruefen` nennt sie als Hinweis. Sie auf `geklärt` setzen, mit der Antwort
    „bestätigt mit der Freigabe von baseline/1.0“ – die Quelle ist der Freigabedatensatz.
+
+### 11. Anforderung in Teile zerlegen
+
+Teilanforderungen halten zusammen, was der Auftraggeber als eine Vorgabe kennt, und geben jedem Teil eine eigene
+Kennung, einen eigenen Beleg und ein eigenes Ergebnis (Konventionen, Abschnitt 15).
+
+1. **Wann zerlegen:** wenn die Vorgabe mehrere Dinge verlangt, die unabhängig voneinander erfüllt oder verfehlt
+   werden können. Probe: Kann ein Teil fertig sein, während ein anderer fehlt? Mehrere Bedingungen desselben
+   Verhaltens sind keine Teile, sondern Szenarien einer Anforderung.
+2. Oberanforderung und Teile als Vorschlag anlegen (Ablauf 1), alle in derselben `spec.md`. Die Oberanforderung
+   verlangt `req`, jeder Teil nennt sie mit Revision in Backticks:
+
+   ```
+   ### Requirement: Drei Grautöne
+   `req~FNC-0010~1`
+
+   Verbindlichkeit: MUST
+
+   Das Gehäuse ist in drei Grautönen erhältlich.
+
+   Needs: req
+
+   #### Scenario: Auswahl
+   - **WHEN** ein Kunde ein Gehäuse bestellt
+   - **THEN** kann er zwischen Hellgrau, Mittelgrau und Anthrazit wählen
+
+   ### Requirement: Hellgrau
+   `req~FNC-0011~1`
+
+   Verbindlichkeit: MUST
+
+   Teil von: `req~FNC-0010~1`
+
+   Das Gehäuse ist in Hellgrau (RAL 7035) erhältlich.
+
+   Needs: insp
+
+   #### Scenario: Farbmuster
+   - **WHEN** ein Gehäuse in Hellgrau neben dem Farbmuster RAL 7035 liegt
+   - **THEN** ist kein Unterschied zu sehen
+
+   ### Requirement: Mittelgrau
+   `req~FNC-0012~1`
+
+   Verbindlichkeit: MUST
+
+   Teil von: `req~FNC-0010~1`
+
+   Das Gehäuse ist in Mittelgrau (RAL 7042) erhältlich.
+
+   Needs: insp
+
+   #### Scenario: Farbmuster
+   - **WHEN** ein Gehäuse in Mittelgrau neben dem Farbmuster RAL 7042 liegt
+   - **THEN** ist kein Unterschied zu sehen
+
+   ### Requirement: Anthrazit
+   `req~FNC-0013~1`
+
+   Verbindlichkeit: MUST
+
+   Teil von: `req~FNC-0010~1`
+
+   Das Gehäuse ist in Anthrazit (RAL 7016) erhältlich.
+
+   Needs: insp
+
+   #### Scenario: Farbmuster
+   - **WHEN** ein Gehäuse in Anthrazit neben dem Farbmuster RAL 7016 liegt
+   - **THEN** ist kein Unterschied zu sehen
+   ```
+
+3. Code, Tests und Datensätze verweisen auf die Teile. Auf die Oberanforderung verweist nur, was sie zusätzlich zu
+   `req` verlangt. Ihr Ergebnis ist das ungünstigste ihrer Teile und eigenen Belege; ein optionaler oder begründet
+   nicht umgesetzter Teil hält sie nicht offen.
+4. Höchstens drei Ebenen. Im Gespräch, in Tickets und im Code steht die Kennung, nie die Gliederungsnummer aus den
+   Dokumenten: Die Nummer verschiebt sich.
+5. **Nach einer neuen Revision der Oberanforderung** jeden Teil ansehen: Passt seine Aussage noch zur neuen Bedeutung?
+   Das Ergebnis je Teil dem Menschen vorschlagen – nur den Verweis anpassen (die Revision des Teils bleibt), den Teil
+   ändern (seine Revision steigt) oder ihn streichen – und in denselben Vorschlag aufnehmen. Nie alle Verweise
+   ungelesen hochsetzen, nur damit die Prüfung grün wird.
+6. Kommt ein Teil hinzu oder fällt einer weg, steigt in der Regel die Revision der Oberanforderung; dann gilt Schritt 5
+   für die übrigen Teile. Bleibt die Revision gleich, zeigt das nächste Freigabedokument die geänderte Zerlegung.
 
 ## Befehle
 

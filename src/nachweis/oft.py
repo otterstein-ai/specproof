@@ -161,6 +161,12 @@ class Abdeckung:
     name: str  # bei Tests in langer Form: der Testname
     revision: str
     passende_revision: bool  # False: verweist auf eine andere Revision der Anforderung (veraltet)
+    abgedeckt: bool = True  # False: das abdeckende Element ist selbst nicht vollständig belegt (Teilanforderung)
+
+    @property
+    def kennung(self) -> str:
+        """``art~name~revision``, wie bei ``Element``."""
+        return f"{self.art}~{self.name}~{self.revision}"
 
 
 def _zahl(text: str) -> int:
@@ -191,6 +197,7 @@ def lies_aspec(xml_text: str) -> list[Element]:
                     name=c.findtext("id", default=""),
                     revision=c.findtext("version", default="0"),
                     passende_revision=c.findtext("coveringStatus", default="") != "COVERING_WRONG_VERSION",
+                    abgedeckt=c.findtext("deepCoverageStatus", default="COVERED") == "COVERED",
                 )
                 for c in objekt.findall("coverage/coveringSpecObjects/coveringSpecObject")
             )

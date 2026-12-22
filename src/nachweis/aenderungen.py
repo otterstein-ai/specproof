@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from . import kennungen
+from . import gliederung, kennungen
 
 
 @dataclass(frozen=True)
@@ -15,6 +15,8 @@ class Eintrag:
     revision_neu: str = ""
     kunde: tuple[str, ...] = ()  # Kundenkennungen; bei entfallenen die des alten Stands
     kunde_alt: tuple[str, ...] = ()  # Kundenkennungen im alten Stand, wenn es einen gibt
+    teile_neu: tuple[str, ...] = ()  # bei gleicher Revision hinzugekommene Teilanforderungen, ohne Revision
+    teile_weg: tuple[str, ...] = ()  # weggefallene, ebenso
 
 
 @dataclass
@@ -50,11 +52,13 @@ def _inhalt(a: kennungen.Anforderung) -> str:
 # [impl->req~ABN-0003~2]
 # [impl->req~ABN-0004~2]
 # [impl->req~KUN-0005~1]
+# [impl->req~TEI-0008~1]
 def vergleiche(
     alt: list[kennungen.Anforderung], neu: list[kennungen.Anforderung], von: str, bis: str
 ) -> Aenderungen:
     ergebnis = Aenderungen(von=von, bis=bis)
     vorher, nachher = _verzeichnis(alt), _verzeichnis(neu)
+    teile_vorher, teile_nachher = (gliederung.teile_je_oberanforderung(x) for x in (alt, neu))
     for kennung, (revision, a) in nachher.items():
         if kennung not in vorher:
             ergebnis.neu.append(Eintrag(kennung, a.titel, revision_neu=revision, kunde=a.kundenkennungen))
@@ -63,8 +67,14 @@ def vergleiche(
         kunde = {"kunde": a.kundenkennungen, "kunde_alt": a_alt.kundenkennungen}
         if revision_alt != revision:
             ergebnis.geaendert.append(Eintrag(kennung, a.titel, revision_alt, revision, **kunde))
-        elif _inhalt(a_alt) != _inhalt(a):
-            ergebnis.text_geaendert.append(Eintrag(kennung, a.titel, revision_alt, revision, **kunde))
+            continue
+        # Eine andere Zerlegung kann die Bedeutung ändern; ob sie es tut, sieht nur, wer freigibt.
+        davor, danach = teile_vorher.get(kennung, []), teile_nachher.get(kennung, [])
+        dazu, weg = tuple(t for t in danach if t not in davor), tuple(t for t in davor if t not in danach)
+        if dazu or weg or _inhalt(a_alt) != _inhalt(a):
+            ergebnis.text_geaendert.append(
+                Eintrag(kennung, a.titel, revision_alt, revision, **kunde, teile_neu=dazu, teile_weg=weg)
+            )
         else:
             ergebnis.unveraendert += 1
     for kennung, (revision, a) in vorher.items():

@@ -19,8 +19,10 @@ from pathlib import Path
 from . import kennungen, kundendokument, matrix
 from .dokumente import Projekt, ohne_markdown
 
-FORMAT = 3  # 1: bis 1.4.0; 2: ab 1.5.0, dazu Tags, Bereich, Wortlaut und Vermerk Auszug; 3: ab 1.6.0, Kundendokument
-BEKANNTE_FORMATE = (1, 2, 3)
+# 1: bis 1.4.0; 2: ab 1.5.0, dazu Tags, Bereich, Wortlaut und Vermerk Auszug; 3: ab 1.6.0, Kundendokument;
+# 4: ab 1.9.0, Oberanforderung
+FORMAT = 4
+BEKANNTE_FORMATE = (1, 2, 3, 4)
 DATEI = "pruefzeugnis.json"
 VERFAHREN = "sha256:"
 
@@ -96,8 +98,11 @@ KUNDENDOKUMENT = (
     "kundendokument.kennungen",
     *(f"kundendokument.kennungen[].{k}" for k in ("kennung", "titel", "entfaellt", "anforderungen", "ergebnis")),
 )
-FELDER = FELDER_3
-FELDER_JE_FORMAT = {1: FELDER_1, 2: FELDER_2, 3: FELDER_3}
+# Format 4 hat dieselben Felder und dazu je Teilanforderung ihre Oberanforderung mit Revision, sonst null.
+TEIL_VON = "anforderungen[].teil_von"
+FELDER_4 = _danach(FELDER_3, "anforderungen[].kundenkennungen", TEIL_VON)
+FELDER = FELDER_4
+FELDER_JE_FORMAT = {1: FELDER_1, 2: FELDER_2, 3: FELDER_3, 4: FELDER_4}
 LISTEN = {
     "stand.tags", "stand.vorbehalte", "anforderungen", "anforderungen[].belege", "anforderungen[].nachweisarten",
     "anforderungen[].szenarien", "anforderungen[].szenarien[].schritte", "anforderungen[].kundenkennungen", "hinweise",
@@ -158,7 +163,7 @@ def _kundendokument(ab: kundendokument.Abdeckung | None) -> dict | None:
     }
 
 
-# [impl->req~PRZ-0001~4]
+# [impl->req~PRZ-0001~5]
 # [impl->req~PRZ-0002~1]
 # [impl->req~PRZ-0010~1]
 # [impl->req~PRZ-0011~1]
@@ -178,6 +183,8 @@ def bericht(
     texte = {kennungen.ohne_revision(a.kennungen[0]): a for a in anforderungen or [] if len(a.kennungen) == 1}
     zeilen = [z for z in m.zeilen if interne or not z.intern]
     anzahl = {e: sum(1 for z in zeilen if z.ergebnis == e) for e in matrix.ERGEBNISSE}
+    # Eine interne Oberanforderung mit nicht internem Teil ist ein Befund der Prüfung; der Auszug nennt sie nicht.
+    verborgen = {z.kennung for z in m.zeilen} - {z.kennung for z in zeilen}
     inhalt = {
         "format": FORMAT,
         "erzeugt_mit": f"nachweis {version}",
@@ -199,6 +206,7 @@ def bericht(
                 "titel": z.titel,
                 "bereich": z.bereich,
                 "kundenkennungen": list(z.kundenkennungen),
+                "teil_von": z.teil_von if z.teil_von and kennungen.ohne_revision(z.teil_von) not in verborgen else None,
                 "stufe": z.stufe,
                 "intern": z.intern,
                 **_wortlaut(texte.get(z.kennung)),
@@ -242,6 +250,8 @@ def _mangel(daten: dict, felder: tuple[str, ...]) -> str | None:
             knoten = naechste
         if pfad in LISTEN and not all(isinstance(k, list) for k in knoten):
             return f"Feld „{pfad}“ ist keine Liste"
+    if TEIL_VON in felder and not all(isinstance(a["teil_von"], str | None) for a in daten["anforderungen"]):
+        return f"Feld „{TEIL_VON}“ ist weder null noch ein Text"
     if "kundendokument" in felder and daten["kundendokument"] is not None:
         if not isinstance(daten["kundendokument"], dict):
             return "Feld „kundendokument“ ist weder null noch ein Objekt"
@@ -249,9 +259,9 @@ def _mangel(daten: dict, felder: tuple[str, ...]) -> str | None:
     return None
 
 
-# [impl->req~PRZ-0004~4]
+# [impl->req~PRZ-0004~5]
 def lies(datei: Path) -> dict:
-    """Liest einen Bericht der Formatversion 1, 2 oder 3 und prüft die Pflichtfelder seiner Version;
+    """Liest einen Bericht der Formatversion 1 bis 4 und prüft die Pflichtfelder seiner Version;
     ``PruefzeugnisFehler`` mit Datei und Grund, wenn es keiner in bekannter Formatversion ist."""
     try:
         text = datei.read_text(encoding="utf-8")
@@ -302,7 +312,7 @@ def _methode(art: str) -> str:
     return matrix.METHODEN.get(art, art)
 
 
-# [impl->req~PRZ-0004~4]
+# [impl->req~PRZ-0004~5]
 # [impl->req~PRZ-0003~1]
 # [impl->req~PRZ-0011~1]
 # [impl->req~KUN-0004~1]
@@ -337,6 +347,7 @@ def sichte(daten: dict) -> Sichtung:
     zeilen.append("Offen: keine" if not offen and not nicht_aufgegriffen else "Offen:")
     zeilen += [
         f"  {a['kennung']}~{a['revision']}  {a['titel']}: {a['ergebnis']}" + (" (intern)" if a["intern"] else "")
+        + (f" (Teil von {kennungen.kurzname(a['teil_von'])})" if a.get("teil_von") else "")
         for a in offen
     ]
     zeilen += [

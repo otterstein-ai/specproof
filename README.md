@@ -34,6 +34,11 @@ fest.*
 - **Fünf Stufen der Verbindlichkeit** (`MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT`, `MAY`), jede mit klarem
   Abschluss: Eine `SHOULD`-Anforderung ist offen, bis sie umgesetzt und belegt oder mit Nachweis begründet
   ist; eine `MAY`-Anforderung zählt erst, wenn sie umgesetzt ist.
+- **Teilanforderungen:** Eine Vorgabe mit mehreren unabhängig prüfbaren Teilen – drei Farbtöne, vier Betriebsarten –
+  wird zerlegt; jeder Teil nennt mit `Teil von:` seine Oberanforderung und hat eigene Kennung, eigene Belege und
+  eigenes Ergebnis. Die Oberanforderung ist erst erfüllt, wenn ihre Teile es sind. Die Dokumente zeigen Teile
+  eingerückt mit Gliederungsnummer, und nach einer neuen Revision der Oberanforderung verlangt die Prüfung, dass
+  jeder Teil angesehen wird.
 - **Kennungen des Kunden:** Jede Anforderung nennt mit `Kundenkennung: LH-017` die Nummern aus dem
   Lastenheft des Auftraggebers. Eine Liste dieser Nummern (CSV, etwa aus Excel) sorgt dafür, dass keine verloren
   geht: Eine Nummer, die keine Anforderung aufgreift und nicht mit Grund entfällt, ist bis zur Abnahme offen.
@@ -106,7 +111,7 @@ ein vorhandenes OpenFastTrace-Programm. Alle PDF setzt [ReportLab](https://www.r
 (BSD), das `pip` mit installiert – ohne Browser und ohne Systembibliotheken ([ADR 0003](docs/adr/0003-pdf-technik.md)).
 
 ```bash
-pip install "git+https://github.com/otterstein-ai/specproof@v1.8.0"
+pip install "git+https://github.com/otterstein-ai/specproof@v1.9.0"
 ```
 
 **Erprobte Größe:** Ein künstliches Projekt mit 500 Anforderungen, jede mit Umsetzung und Test, durchläuft
@@ -162,7 +167,7 @@ Einzelheiten: [Konventionen, Abschnitt 11](docs/konventionen.md#11-ki-assistente
   with:
     fetch-depth: 0                       # Historie und Tags, sonst bricht die Prüfung ab
 # … Tests des Projekts …
-- uses: otterstein-ai/specproof/aktion@<commit>   # v1.8.0 – Commit siehe unten
+- uses: otterstein-ai/specproof/aktion@<commit>   # v1.9.0 – Commit siehe unten
   if: ${{ !cancelled() }}
 ```
 
@@ -170,7 +175,7 @@ Der Baustein installiert `nachweis` in genau der eingebundenen Version und legt 
 Nachweismatrix und Prüfzeugnis als Artefakt `nachweis-berichte` ab – auch wenn etwas fehlschlägt.
 
 Eingebunden wird über den Commit, nicht über den Tag: Ein Tag lässt sich verschieben, ein Commit nicht. Den
-Commit einer Version nennt `git ls-remote https://github.com/otterstein-ai/specproof "refs/tags/v1.8.0^{}"`.
+Commit einer Version nennt `git ls-remote https://github.com/otterstein-ai/specproof "refs/tags/v1.9.0^{}"`.
 Neue Versionen schlägt Dependabot vor und erneuert dabei Commit und Kommentar:
 
 ```yaml
@@ -202,7 +207,7 @@ jobs:
 **Andere CI** (GitLab, Jenkins, …) – mit voller Git-Historie, Python und Node.js:
 
 ```bash
-pip install "git+https://github.com/otterstein-ai/specproof@v1.8.0"
+pip install "git+https://github.com/otterstein-ai/specproof@v1.9.0"
 python -m nachweis ci                    # Rückgabewert ≠ 0, wenn ein Schritt fehlschlägt; Dokumente in ausgabe/
 python -m nachweis ci --release-anhang anhang.txt   # bei einem Release: die anzuhängenden Dateien, leer heißt keine
 ```

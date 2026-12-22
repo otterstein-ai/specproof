@@ -71,7 +71,7 @@ def test_umbenennung_und_sonderzeichen_im_pfad():
     assert stand.ermittle(falsches_git(status=status), jetzt=JETZT).aenderungen == ("neu.py", "änderung.txt")
 
 
-# [utest~test_tags_am_commit_ohne_baselines~1->req~MAT-0005~3, req~PRZ-0001~4]
+# [utest~test_tags_am_commit_ohne_baselines~1->req~MAT-0005~3, req~PRZ-0001~5]
 def test_tags_am_commit_ohne_baselines():
     s = stand.ermittle(falsches_git(tags="v1.0.0\nbaseline/1.0\nrelease-1\n"), jetzt=JETZT)
     assert s.tags == ("release-1", "v1.0.0")
@@ -80,7 +80,7 @@ def test_tags_am_commit_ohne_baselines():
     assert ohne.tags == () and stand.commit_mit_tags(ohne) == "abc123def456"
 
 
-# [utest~test_tags_im_echten_repository~1->req~PRZ-0001~4]
+# [utest~test_tags_im_echten_repository~1->req~PRZ-0001~5]
 def test_tags_im_echten_repository(git_repo):
     git_repo.schreibe("a.txt", "a")
     git_repo.commit()

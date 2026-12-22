@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from .kennungen import Anforderung, Befund
+from .kennungen import Anforderung, Befund, kurzname
 
 ABSCHNITT = "kuerzel"
 FORMAT = "<KÜRZEL>-<NNNN>"
@@ -90,12 +90,6 @@ def pruefe_legende(legende: Legende, datei: Path) -> list[Befund]:
         if not isinstance(v, str) or not v.strip():
             befunde.append(Befund(datei, _zeile(text, k), f"Kürzel „{k}“ in [{ABSCHNITT}] nennt keinen Bereich"))
     return befunde
-
-
-def kurzname(kennung: str) -> str:
-    """``req~SEC-0001~1`` oder ``req~SEC-0001`` → ``SEC-0001``."""
-    teile = kennung.split("~")
-    return teile[1] if len(teile) > 1 else kennung
 
 
 def bereich(kennung: str, bereiche: dict[str, str]) -> str:

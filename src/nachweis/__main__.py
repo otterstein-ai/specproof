@@ -189,7 +189,9 @@ def _freigabe(argumente: argparse.Namespace) -> int:
     if aend is not None:
         print(f"Änderungen gegenüber {aend.von}: {dokumente.aenderungen_text(aend)}")
         for x in aend.text_geaendert:
-            print(f"  ! {x.kennung}~{x.revision_neu}: Text geändert bei gleicher Revision – Bedeutung prüfen")
+            zerlegung = dokumente.zerlegung_text(x)
+            print(f"  ! {x.kennung}~{x.revision_neu}: Text geändert bei gleicher Revision – Bedeutung prüfen"
+                  + (f" ({zerlegung})" if zerlegung else ""))
     else:
         print("Erste Baseline: keine frühere Baseline mit gültigem Freigabedatensatz")
     if fehlerhaft:
@@ -345,7 +347,7 @@ def _mutation(argumente: argparse.Namespace) -> int:
     return 0
 
 
-# [impl->req~PRZ-0004~4]
+# [impl->req~PRZ-0004~5]
 # [impl->req~PRZ-0003~1]
 def _sichte(argumente: argparse.Namespace) -> int:
     sichtung = pruefzeugnis.sichte(pruefzeugnis.lies(Path(argumente.datei)))

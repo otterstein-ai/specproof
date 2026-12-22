@@ -3,6 +3,29 @@
 Alle wesentlichen Änderungen an `nachweis`. Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX.Y.Z` auf dem Merge-Commit.
 
+## 1.9.0 – 2026-12-22
+
+- **Teilanforderungen (#15):** Eine Anforderung nennt mit der Zeile `` Teil von: `req~FNC-0010~1` `` ihre
+  Oberanforderung. Jeder Teil hat eigene Kennung, eigene Belege und eigenes Ergebnis; die Oberanforderung verlangt in
+  ihrer Needs-Zeile die neue Nachweisart `req`, wahlweise mit weiteren Arten für eigene Belege.
+- **Prüfung:** `pruefen` meldet mit Datei und Zeile eine falsch geschriebene oder zweite Zeile `Teil von:`, eine
+  Oberanforderung, die es nicht gibt, in einer anderen Spezifikation steht oder eine andere Sichtbarkeit hat, einen
+  Kreis, eine Zeile `Covers:`, Teile ohne `req` und `req` ohne Teile. Steigt die Revision einer Oberanforderung,
+  besteht die Prüfung erst wieder, wenn der Verweis jedes Teils angepasst ist.
+- **Nachweiskette:** OpenFastTrace führt eine Oberanforderung erst als belegt, wenn ihre Teile belegt sind. Dafür
+  bekommt es eine temporäre Kopie der Spezifikationen; das Arbeitsverzeichnis bleibt unberührt, Fundstellen zeigen
+  auf das Projekt.
+- **Ergebnis der Oberanforderung:** das ungünstigste ihrer Teile und eigenen Belege. Ein optionaler oder begründet
+  nicht umgesetzter Teil hält sie nicht offen.
+- **In den Dokumenten:** Freigabedokument, Prüfzeugnis und Matrix zeigen Teile eingerückt unter ihrer Oberanforderung,
+  mit Gliederungsnummern wie 3 und 3.1. Das Freigabedokument nennt hinzugekommene und weggefallene Teile, wenn die
+  Revision der Oberanforderung gleich blieb. Die CSV der Matrix hat hinten die neue Spalte „Teil von“.
+- **Bericht `pruefzeugnis.json` in Formatversion 4:** dazu `anforderungen[].teil_von`, `null` ohne Oberanforderung.
+  `sichte` liest die Formatversionen 1 bis 4 und nennt bei einem offenen Teil die Oberanforderung. Programme, die
+  streng auf Formatversion 3 prüfen, brauchen eine Anpassung; die Felder der Version 3 bleiben gleich.
+- Skill mit dem Ablauf „Anforderung in Teile zerlegen“, Konventionen mit Abschnitt 15. Ohne Zeile `Teil von:` ändert
+  sich für ein Projekt nichts außer der leeren Spalte in der CSV und dem Feld im Bericht.
+
 ## 1.8.0 – 2026-12-21
 
 - **Klärungsliste (#12):** Offene Punkte, die nicht das Team erledigt, sondern der Auftraggeber oder ein anderer

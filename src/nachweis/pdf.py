@@ -12,6 +12,9 @@ Aufbau nach dem Muster vom 15.12.2026 (#40, #52):
 - Begründete Abweichungen, dann die Anforderungen im Einzelnen mit Wortlaut und Belegen (abschaltbar), dann die
   Hinweise.
 
+Teilanforderungen (ab 1.9.0) stehen in Übersicht und Einzelheiten eingerückt und mit Gliederungsnummer unter ihrer
+Oberanforderung. Der Bericht ist nach Kennung sortiert; die Reihenfolge der Spezifikation gibt der Aufrufer mit.
+
 Die Seitenzahlen der Übersicht kennt erst der fertige Satz: Die PDF wird deshalb zweimal gesetzt, beim zweiten Mal
 mit den Seiten aus dem ersten. Die Spalte Seite ist breit genug für jede Zahl, der Umbruch bleibt also gleich.
 """
@@ -24,16 +27,16 @@ from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
 from reportlab.lib.units import mm
-from reportlab.platypus import CondPageBreak, Flowable, KeepTogether, PageBreak, Paragraph, Spacer, Table
+from reportlab.platypus import CondPageBreak, Flowable, Indenter, KeepTogether, PageBreak, Paragraph, Spacer, Table
 
-from . import kuerzel, kundendokument, matrix
+from . import gliederung, kennungen, kuerzel, kundendokument, matrix
 from .dokumente import optionale_text
 from .gestaltung import Gestaltung
 from .pruefzeugnis import AUSZUG, TAG_NICHT_IM_BERICHT, ZUSAMMENFASSUNG
 from .satz import (  # noqa: F401 – ERKLAERUNG_*, SCHWARZ, Symbol, form, nicht_darstellbar und zeitpunkt für Tests
     BREITE, ERKLAERUNG_BASELINE, ERKLAERUNG_COMMIT, ETIKETT, H2, H3, KLEIN, OHNE_BEREICH, PRUEFSUMME, PUNKT, SCHWARZ,
-    ZELLE, ZELLE_FETT, Kopf, Symbol, abweichung, erste_seite, form, gruppenkopf, kacheln, kennung_text, kennung_zelle,
-    kunden_text, lesbar, logos, untereinander,
+    ZELLE, ZELLE_FETT, Kopf, Symbol, abweichung, einzug, erste_seite, form, gruppenkopf, kacheln, kennung_breite,
+    kennung_text, kennung_zelle, kunden_text, lesbar, logos, untereinander,
     mit_symbol, nicht_darstellbar, ohne_rand, p, setze, soll_ist, spalten, stil, tabelle, urteil, verbindlichkeit_kopf,
     verbindlichkeit_merkmal, wortlaut, zeitpunkt,
 )
@@ -66,8 +69,10 @@ def dokument_id(daten: dict) -> str:
 
 
 # [impl->req~PRZ-0005~4]
-def nachweis_text(belege: list[dict]) -> str:
-    """Wie eine Anforderung belegt ist, in Worten: „2 Tests, Messung“; ohne Beleg „–“."""
+# [impl->req~TEI-0007~1]
+def nachweis_text(belege: list[dict], teile: int = 0) -> str:
+    """Wie eine Anforderung belegt ist, in Worten: „2 Tests, Messung“, eine Oberanforderung mit der Zahl ihrer Teile;
+    ohne Beleg „–“."""
     zaehlung: dict[str, int] = {}
     for b in belege:
         if b["ergebnis"] == matrix.B_UNUMSETZBAR:
@@ -77,13 +82,13 @@ def nachweis_text(belege: list[dict]) -> str:
         else:
             wort = matrix.METHODEN.get(b["art"], b["art"])
         zaehlung[wort] = zaehlung.get(wort, 0) + 1
-    teile = []
+    worte = [f"{teile} Teil{'' if teile == 1 else 'e'}"] if teile else []
     for einzahl, mehrzahl in NACHWEIS_WORTE:
         n = zaehlung.pop(einzahl, 0)
         if n:
-            teile.append(einzahl if n == 1 else f"{n} {mehrzahl}")
-    teile += [w if n == 1 else f"{n} × {w}" for w, n in zaehlung.items()]
-    return ", ".join(teile) or "–"
+            worte.append(einzahl if n == 1 else f"{n} {mehrzahl}")
+    worte += [w if n == 1 else f"{n} × {w}" for w, n in zaehlung.items()]
+    return ", ".join(worte) or "–"
 
 
 def _kopf(daten: dict) -> Kopf:
@@ -198,15 +203,26 @@ def _deckblatt(daten: dict, kopf: Kopf, mit_logo: bool) -> list:
 # ------------------------------------------------------------------------------------------------ Folgeseiten
 
 
-def _gruppen(daten: dict, nach_bereich: bool) -> list[tuple[str, list[dict]]]:
-    """Anforderungen je Bereich in der Reihenfolge des Berichts; ohne Bereiche oder abgeschaltet eine Gruppe."""
+# [impl->req~TEI-0007~1]
+def _gruppen(daten: dict, nach_bereich: bool) -> list[tuple[str, list[gliederung.Platz[dict]]]]:
+    """Anforderungen je Bereich in der Reihenfolge des Berichts, Teile unter ihrer Oberanforderung und in deren Gruppe;
+    ohne Bereiche oder abgeschaltet eine Gruppe."""
     anforderungen = daten["anforderungen"]
-    if not nach_bereich or not any(a.get("bereich") for a in anforderungen):
-        return [("", anforderungen)]
-    gruppen: dict[str, list[dict]] = {}
-    for a in anforderungen:
-        gruppen.setdefault(a.get("bereich") or OHNE_BEREICH, []).append(a)
-    return list(gruppen.items())
+    gruppiert = nach_bereich and any(a.get("bereich") for a in anforderungen)
+    return gliederung.gliedere(
+        anforderungen, lambda a: a["kennung"], lambda a: a.get("teil_von"),
+        lambda a: (a.get("bereich") or OHNE_BEREICH) if gruppiert else "",
+    )
+
+
+# [impl->req~TEI-0007~1]
+def in_reihenfolge(daten: dict, reihenfolge: list[str]) -> dict:
+    """Mit Teilanforderungen stehen die Anforderungen in der Reihenfolge der Spezifikation – so tragen sie dieselben
+    Gliederungsnummern wie im Freigabedokument. Ohne bleibt es bei der Reihenfolge des Berichts."""
+    if not any(a.get("teil_von") for a in daten["anforderungen"]):
+        return daten
+    stelle = {k: i for i, k in enumerate(reihenfolge)}
+    return {**daten, "anforderungen": sorted(daten["anforderungen"], key=lambda a: stelle.get(a["kennung"], len(stelle)))}
 
 
 def _kuerzel(a: dict) -> str:
@@ -232,9 +248,10 @@ def _uebersicht(daten: dict, kopf: Kopf, gestaltung: Gestaltung, seiten: dict[st
     """Je Anforderung eine Zeile: wie sie belegt ist und auf welcher Seite ihre Einzelheiten stehen."""
     mit_seite = gestaltung.einzelheiten
     gruppen = _gruppen(daten, gestaltung.nach_bereich)
-    gruppiert = len(gruppen) > 1 or bool(gruppen[0][0])
+    gruppiert = any(name for name, _ in gruppen)
     namen = ["Kennung", "Anforderung", "Verbindlichkeit", "Nachweis", *(["Seite"] if mit_seite else []), "Ergebnis"]
-    breiten: list = [30, None, 16, 27, *([11] if mit_seite else []), 34]
+    angaben = [(kennung(x.eintrag), x.nummer, x.ebene) for _, liste in gruppen for x in liste]
+    breiten: list = [kennung_breite(angaben, 30), None, 16, 27, *([11] if mit_seite else []), 34]
     kopfzeile = spalten(*namen)
     kopfzeile[2] = verbindlichkeit_kopf()
     zeilen: list[list] = [kopfzeile]
@@ -246,21 +263,22 @@ def _uebersicht(daten: dict, kopf: Kopf, gestaltung: Gestaltung, seiten: dict[st
                 extra.append(("LINEBELOW", (0, len(zeilen)), (-1, len(zeilen)), 0, colors.white))
                 zeilen.append([""] * len(namen))
                 hoehen.append(3.5 * mm)
-            abgeschlossen = sum(a["ergebnis"] in matrix.ABGESCHLOSSEN for a in liste)
-            kurz = _kuerzel(liste[0])
+            abgeschlossen = sum(x.eintrag["ergebnis"] in matrix.ABGESCHLOSSEN for x in liste)
+            kurz = _kuerzel(liste[0].eintrag)
             titel = (f"<font color='#57606a'>{escape(kurz)}</font>&nbsp;&nbsp;" if kurz else "") + escape(lesbar(bereich))
             zellen, stil_ = gruppenkopf(titel, f"{abgeschlossen} von {len(liste)} abgeschlossen", len(namen), len(zeilen), 2)
             extra += stil_
             zeilen.append(zellen)
             hoehen.append(None)
-        for a in liste:
+        for platz in liste:
+            a = platz.eintrag
             seite = []
             if mit_seite:
                 zahl = seiten.get(_anker(a), 0)
                 seite = [Paragraph(f'<a href="#{_anker(a)}">{zahl}</a>', VERWEIS)]
             zeilen.append([
-                kennung_zelle(kennung(a), _kunde(a)), p(_titel(a), ZELLE), p(a["stufe"], ZELLE), p(nachweis_text(a["belege"]), ZELLE),
-                *seite, mit_symbol(a["ergebnis"]),
+                kennung_zelle(kennung(a), _kunde(a), nummer=platz.nummer, ebene=platz.ebene), p(_titel(a), ZELLE),
+                p(a["stufe"], ZELLE), p(nachweis_text(a["belege"], len(platz.teile)), ZELLE), *seite, mit_symbol(a["ergebnis"]),
             ])
             hoehen.append(None)
     anzahl = len(daten["anforderungen"])
@@ -322,46 +340,72 @@ def _szenarien(a: dict) -> list[tuple[str, list[tuple[str, str]]]]:
 # [impl->req~KUN-0005~1]
 # [impl->req~ABN-0009~3]
 # [impl->req~ABN-0013~1]
-def _einzelheiten(daten: dict, seiten: dict[str, int]) -> list:
+# [impl->req~TEI-0007~1]
+def _einzelheiten(daten: dict, nach_bereich: bool, seiten: dict[str, int]) -> list:
+    """Je Anforderung Wortlaut und Belege, in der Reihenfolge des Berichts; mit Teilanforderungen in der Reihenfolge
+    der Übersicht, denn die Gliederungsnummern zählen je Gruppe."""
     teile: list = [PageBreak(), p("Anforderungen im Einzelnen", H2)]
-    for a in daten["anforderungen"]:
-        # Bereich nur mit Legende; ein Bericht der Formatversion 1 hat das Feld nicht.
-        merkmale = [kunden_text(_kunde(a))] if _kunde(a) else []
-        merkmale += [f"Bereich {a['bereich']}"] if a.get("bereich") else []
-        merkmale += [verbindlichkeit_merkmal(a["stufe"])] + (["intern"] if a["intern"] else [])
-        titel = Paragraph(escape(lesbar(f"{kennung(a)}  {a['titel']}")), H3)
-        kopf = Table([[titel, mit_symbol(a["ergebnis"], ZELLE_FETT)]], colWidths=[BREITE - 44 * mm, 44 * mm])
-        kopf.setStyle(ohne_rand(("BOTTOMPADDING", (0, 0), (-1, -1), 1)))
-        anfang: list = [Marke(_anker(a), seiten), kopf, p(" · ".join(merkmale), KLEIN), Spacer(1, 4)]
-        if a.get("aussage") or a.get("szenarien"):  # Formatversion 1 hat die Felder nicht, leer heißt unbekannt
-            text = wortlaut(a["aussage"], a["nachweisarten"], _szenarien(a), verbindlichkeit=a["stufe"])
-        else:
-            text = [p(WORTLAUT_FEHLT, KLEIN)]
-        rest: list = [Spacer(1, 5), p("BELEGE", ETIKETT), Spacer(1, 2)]
-        tests = [b for b in a["belege"] if b["art"] in matrix.AUTOMATISCH]
-        andere = [b for b in a["belege"] if b["art"] not in matrix.AUTOMATISCH]
-        if tests:
-            zeilen = [spalten("Automatischer Test", "Ergebnis")] + [
-                [p(f"{matrix.METHODEN.get(b['art'], b['art'])}: {b['name']}", ZELLE), mit_symbol(b["ergebnis"])]
-                for b in tests
-            ]
-            rest.append(tabelle(zeilen, [None, 40]))
-        if andere:
-            if tests:
-                rest.append(Spacer(1, 3))
-            zeilen = [spalten("Nachweis", "Ergebnis", "Geprüft an", "Datum", "Prüfer")] + [
-                [p(f"{matrix.METHODEN.get(b['art'], b['art'])}: {b['name']}", ZELLE), mit_symbol(b["ergebnis"]),
-                 p(b["version"], ZELLE), p(b["datum"], ZELLE), p(b["pruefer"], ZELLE)]
-                for b in andere
-            ]
-            rest.append(tabelle(zeilen, [None, 33, 30, 19, 22]))
-        if not a["belege"]:
-            satz = " Als optionale Anforderung ohne Umsetzung ist das kein offener Punkt." if a["ergebnis"] == matrix.OPTIONAL else ""
-            rest.append(p("Keine Belege." + satz, KLEIN))
-        rest.append(Spacer(1, 9))
-        # Kopf und Anfang des Wortlauts bleiben zusammen; ein langer Wortlaut darf umbrechen.
-        teile += [CondPageBreak(35 * mm), KeepTogether(anfang + text[:1]), *text[1:], KeepTogether(rest)]
+    if any(a.get("teil_von") for a in daten["anforderungen"]):
+        gruppen = _gruppen(daten, nach_bereich)
+    else:
+        gruppen = [("", [gliederung.Platz(a) for a in daten["anforderungen"]])]
+    for bereich, liste in gruppen:
+        if bereich:
+            teile += [CondPageBreak(45 * mm), p(bereich.upper(), ETIKETT), Spacer(1, 5)]
+        for platz in liste:
+            teile += _einzelne(platz, seiten)
     return teile
+
+
+# [impl->req~PRZ-0005~4]
+# [impl->req~TEI-0007~1]
+def _einzelne(platz: gliederung.Platz[dict], seiten: dict[str, int]) -> list:
+    a = platz.eintrag
+    links = einzug(platz.ebene)
+    breite = BREITE - links
+    # Bereich nur mit Legende; ein Bericht der Formatversion 1 hat das Feld nicht.
+    merkmale = [kunden_text(_kunde(a))] if _kunde(a) else []
+    merkmale += [f"Bereich {a['bereich']}"] if a.get("bereich") else []
+    merkmale += [verbindlichkeit_merkmal(a["stufe"])] + (["intern"] if a["intern"] else [])
+    merkmale += [matrix.teile_text(t["kennung"] for t in platz.teile)] if platz.teile else []
+    merkmale += [f"Teil von {kennungen.kurzname(a['teil_von'])}"] if a.get("teil_von") else []
+    nummer = f"{platz.nummer}  " if platz.nummer else ""
+    titel = Paragraph(escape(lesbar(f"{nummer}{kennung(a)}  {a['titel']}")), H3)
+    kopf = Table([[titel, mit_symbol(a["ergebnis"], ZELLE_FETT)]], colWidths=[breite - 44 * mm, 44 * mm])
+    kopf.setStyle(ohne_rand(("BOTTOMPADDING", (0, 0), (-1, -1), 1)))
+    anfang: list = [Marke(_anker(a), seiten), kopf, p(" · ".join(merkmale), KLEIN), Spacer(1, 4)]
+    if a.get("aussage") or a.get("szenarien"):  # Formatversion 1 hat die Felder nicht, leer heißt unbekannt
+        text = wortlaut(a["aussage"], a["nachweisarten"], _szenarien(a), breite, verbindlichkeit=a["stufe"])
+    else:
+        text = [p(WORTLAUT_FEHLT, KLEIN)]
+    rest: list = [Spacer(1, 5), p("BELEGE", ETIKETT), Spacer(1, 2)]
+    tests = [b for b in a["belege"] if b["art"] in matrix.AUTOMATISCH]
+    andere = [b for b in a["belege"] if b["art"] not in matrix.AUTOMATISCH]
+    if tests:
+        zeilen = [spalten("Automatischer Test", "Ergebnis")] + [
+            [p(f"{matrix.METHODEN.get(b['art'], b['art'])}: {b['name']}", ZELLE), mit_symbol(b["ergebnis"])]
+            for b in tests
+        ]
+        rest.append(tabelle(zeilen, [None, 40], breite=breite))
+    if andere:
+        if tests:
+            rest.append(Spacer(1, 3))
+        zeilen = [spalten("Nachweis", "Ergebnis", "Geprüft an", "Datum", "Prüfer")] + [
+            [p(f"{matrix.METHODEN.get(b['art'], b['art'])}: {b['name']}", ZELLE), mit_symbol(b["ergebnis"]),
+             p(b["version"], ZELLE), p(b["datum"], ZELLE), p(b["pruefer"], ZELLE)]
+            for b in andere
+        ]
+        rest.append(tabelle(zeilen, [None, 33, 30, 19, 22], breite=breite))
+    if platz.teile:
+        namen = ", ".join(kennung(t) for t in platz.teile)
+        rest.append(p(f"Belegt durch die Teilanforderungen {namen}; ihre Belege stehen dort.", KLEIN))
+    elif not a["belege"]:
+        satz = " Als optionale Anforderung ohne Umsetzung ist das kein offener Punkt." if a["ergebnis"] == matrix.OPTIONAL else ""
+        rest.append(p("Keine Belege." + satz, KLEIN))
+    rest.append(Spacer(1, 9))
+    # Kopf und Anfang des Wortlauts bleiben zusammen; ein langer Wortlaut darf umbrechen.
+    teile = [CondPageBreak(35 * mm), KeepTogether(anfang + text[:1]), *text[1:], KeepTogether(rest)]
+    return [Indenter(left=links), *teile, Indenter(left=-links)] if links else teile
 
 
 # [impl->req~KUN-0006~1]
@@ -406,15 +450,19 @@ def _inhalt(daten: dict, kopf: Kopf, gestaltung: Gestaltung, mit_logo: bool, sei
         *_uebersicht(daten, kopf, gestaltung, seiten),
         *_kundendokument(daten),
         *_abweichungen(daten),
-        *(_einzelheiten(daten, neu) if gestaltung.einzelheiten else []),
+        *(_einzelheiten(daten, gestaltung.nach_bereich, neu) if gestaltung.einzelheiten else []),
         *_hinweise(daten),
     ]
 
 
 # [impl->req~PRZ-0005~4]
 # [impl->req~PRZ-0008~2]
-def schreibe(daten: dict, datei: Path, gestaltung: Gestaltung = Gestaltung()) -> Path:
-    """Schreibt die PDF aus einem Bericht (``pruefzeugnis.bericht``) in der Gestaltung aus ``nachweis.toml``."""
+def schreibe(
+    daten: dict, datei: Path, gestaltung: Gestaltung = Gestaltung(), reihenfolge: list[str] | None = None
+) -> Path:
+    """Schreibt die PDF aus einem Bericht (``pruefzeugnis.bericht``) in der Gestaltung aus ``nachweis.toml``.
+    ``reihenfolge`` sind die Kennungen ohne Revision, wie sie in der Spezifikation stehen."""
+    daten = in_reihenfolge(daten, reihenfolge or [])
     kopf = _kopf(daten)
     mit_logo = bool(logos(gestaltung))
     seiten: dict[str, int] = {}

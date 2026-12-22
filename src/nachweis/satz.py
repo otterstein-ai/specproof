@@ -96,6 +96,7 @@ NACHWEISARTEN = {
     "meas": "Messung",
     "demo": "Demonstration",
     "anal": "Analyse",
+    "req": "Teilanforderungen",
 }
 
 
@@ -207,11 +208,41 @@ def kunden_text(kundenkennungen) -> str:
     return f"Kunde {', '.join(kundenkennungen)}" if kundenkennungen else ""
 
 
-# [impl->req~KUN-0005~1]
-def kennung_zelle(text: str, kundenkennungen=(), art: ParagraphStyle | None = None) -> Paragraph:
-    """Die eigene Kennung, darunter klein die Kundenkennungen – so stehen beide in derselben Zelle."""
+EINZUG = 4 * mm  # je Ebene der Teilanforderungen
+HOECHSTER_EINZUG = 5  # Ebenen; tiefere stehen gleich weit rechts, sonst bliebe für den Text kein Platz
+
+
+# [impl->req~TEI-0007~1]
+def einzug(ebene: int) -> float:
+    return min(ebene, HOECHSTER_EINZUG) * EINZUG
+
+
+# [impl->req~TEI-0007~1]
+# [impl->req~MAT-0006~7]
+def kennung_breite(angaben: list[tuple[str, str, int]], mindestens: float, art: ParagraphStyle | None = None) -> float:
+    """Breite der Spalte Kennung in mm für (Kennung, Gliederungsnummer, Ebene): ohne Gliederungsnummern
+    ``mindestens``, sonst so breit, dass Einzug, Nummer und Kennung in eine Zeile passen."""
     art = art or ZELLE_FETT
+    noetig = [
+        einzug(ebene) + pdfmetrics.stringWidth(f"{nummer}  {text}", FETT, art.fontSize) + 8
+        for text, nummer, ebene in angaben if nummer
+    ]
+    return max([mindestens, *(min(b / mm, 2.2 * mindestens) for b in noetig)])
+
+
+# [impl->req~KUN-0005~1]
+# [impl->req~TEI-0007~1]
+def kennung_zelle(
+    text: str, kundenkennungen=(), art: ParagraphStyle | None = None, nummer: str = "", ebene: int = 0
+) -> Paragraph:
+    """Die eigene Kennung, darunter klein die Kundenkennungen – so stehen beide in derselben Zelle. Davor die
+    Gliederungsnummer, wenn es Teilanforderungen gibt; Teile sind eingerückt."""
+    art = art or ZELLE_FETT
+    if ebene:
+        art = ParagraphStyle(f"{art.name}_{ebene}", parent=art, leftIndent=einzug(ebene))
     html = escape(lesbar(text))
+    if nummer:
+        html = f"<font name='{SCHRIFT}' color='#57606a'>{escape(nummer)}</font>&nbsp;&nbsp;{html}"
     if kundenkennungen:
         groesse = max(art.fontSize - 1, 5)
         html += f"<br/><font name='{SCHRIFT}' size='{groesse}' color='#57606a'>{escape(lesbar(kunden_text(kundenkennungen)))}</font>"
@@ -568,7 +599,7 @@ def urteil(
     return aussagen([anforderungen, stand], breite)
 
 
-# [impl->req~MAT-0006~6]
+# [impl->req~MAT-0006~7]
 # [impl->req~ABN-0005~3]
 def kacheln(anzahl: dict[str, int], breite: float = BREITE) -> Table:
     """Je Ergebnis eine Kachel mit Zahl, Symbol und Wort – auch die Ergebnisse, die null Mal vorkommen."""

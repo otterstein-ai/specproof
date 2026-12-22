@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import datetime as dt
 import re
+import shutil
 import subprocess
 import tempfile
 import tomllib
 from contextlib import contextmanager
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
-from typing import Callable, Iterator
+from typing import Callable, Iterable, Iterator
 
 from . import (
     freigaben, gestaltung, grundausstattung, kennungen, klaerungen, kuerzel, kundendokument, manuell, matrix, oft, stand,
@@ -193,48 +194,168 @@ def weitere_verweise(wurzel: Path, quellen: list[str], zusaetzlich: tuple[str, .
     return zeilen
 
 
+class Quellen(list[str]):
+    """Quellen für OpenFastTrace. Mit Teilanforderungen steht statt der Spezifikationen eine Kopie darin (``kopie``);
+    ``im_projekt`` führt einen Pfad darin auf die Spezifikation im Projekt zurück."""
+
+    def __init__(self, pfade: Iterable[str], kopie: Path | None = None, spezifikationen: str = ""):
+        super().__init__(pfade)
+        # Der Name des temporären Ordners ist eindeutig. Der Weg dorthin nicht: OpenFastTrace kann ihn anders
+        # schreiben (Verknüpfung, Umlaut im Benutzernamen), deshalb zählt nur, was nach diesem Namen kommt.
+        self._marke = f"{kopie.parent.name}/{kopie.name}/" if kopie is not None else ""
+        self._spezifikationen = spezifikationen.replace("\\", "/").rstrip("/")
+
+    def im_projekt(self, pfad: str) -> str:
+        _, marke, rest = pfad.replace("\\", "/").partition(self._marke) if self._marke else ("", "", "")
+        return f"{self._spezifikationen}/{rest}" if marke else pfad
+
+
+# [impl->req~TEI-0005~1]
+def _kopiere_spezifikationen(ordner: Path, kopie: Path, anforderungen: list[kennungen.Anforderung]) -> None:
+    """Die Spezifikationen mit ``Covers:`` statt ``Teil von:`` – so versteht OpenFastTrace die Teilanforderung als
+    Abdeckung ihrer Oberanforderung. Die Zeile bleibt an ihrer Stelle, jede Zeilennummer stimmt also weiter."""
+    shutil.copytree(ordner, kopie)
+    ersetzen: dict[Path, dict[int, str]] = {}
+    for a in anforderungen:
+        if a.teil_von and a.zeilen_teil_von:
+            ersetzen.setdefault(a.datei, {})[a.zeilen_teil_von[0]] = f"Covers: `{a.teil_von}`"
+    for datei, neu in ersetzen.items():
+        ziel = kopie / datei.resolve().relative_to(ordner)
+        zeilen = ziel.read_bytes().decode("utf-8").splitlines(keepends=True)
+        for nummer, text in neu.items():
+            alt = zeilen[nummer - 1]
+            zeilen[nummer - 1] = text + alt[len(alt.rstrip("\r\n")):]
+        ziel.write_bytes("".join(zeilen).encode("utf-8"))
+
+
+def _mit_kopie(wurzel: Path, quellen: Iterable[str], ordner: Path, kopie: Path) -> list[str]:
+    """Die Quellen mit der Kopie statt des Ordners der Spezifikationen; eine Quelle, die ihn enthält, wird durch
+    ihren übrigen Inhalt ersetzt."""
+    ergebnis: list[str] = []
+    for quelle in quellen:
+        pfad = (wurzel / quelle).resolve()
+        if pfad == ordner or ordner in pfad.parents:
+            ergebnis.append(str(kopie / pfad.relative_to(ordner)))
+        elif pfad in ordner.parents:
+            ergebnis += _mit_kopie(wurzel, [(Path(quelle) / k.name).as_posix() for k in sorted(pfad.iterdir())], ordner, kopie)
+        else:
+            ergebnis.append(quelle)
+    return ergebnis
+
+
+def lies_elemente(oft_lauf: OftLauf, quellen: Quellen) -> list[oft.Element]:
+    """Was OpenFastTrace aus den Quellen liest, mit Fundstellen im Projekt."""
+    elemente = oft.lies_aspec(oft_lauf(["trace", "-o", "aspec", *quellen]).stdout)
+    return [replace(e, quelldatei=quellen.im_projekt(e.quelldatei)) for e in elemente]
+
+
+# [impl->req~TEI-0005~1]
 @contextmanager
 def trace_quellen(
     wurzel: Path, konfig: Konfiguration, anforderungen: list[kennungen.Anforderung], nachweise: list[manuell.ManuellerNachweis]
-) -> Iterator[list[str]]:
+) -> Iterator[Quellen]:
     """Quellen für OpenFastTrace: die konfigurierten plus eine erzeugte Datei mit den Verweisen aus manuellen
-    Nachweisen und aus Dateitypen, die OpenFastTrace selbst nicht liest."""
+    Nachweisen und aus Dateitypen, die OpenFastTrace selbst nicht liest. Mit Teilanforderungen steht statt der
+    Spezifikationen eine temporäre Kopie darin; das Arbeitsverzeichnis bleibt unberührt."""
     quellen = vorhandene_quellen(wurzel, konfig)
     zeilen = manuell.verweise(nachweise, kennungen.erwartete_kennungen(anforderungen), wurzel / konfig.nachweise)
     zeilen += weitere_verweise(wurzel, quellen, konfig.weitere_dateitypen)
-    with tempfile.TemporaryDirectory(prefix="nachweis-trace-") as verweisordner:
+    with tempfile.TemporaryDirectory(prefix="nachweis-trace-") as temporaer:
+        verweisordner = Path(temporaer) / "verweise"
+        kopie = None
+        if any(a.teil_von for a in anforderungen):
+            kopie = Path(temporaer) / "spezifikationen"
+            ordner = (wurzel / konfig.spezifikationen).resolve()
+            _kopiere_spezifikationen(ordner, kopie, anforderungen)
+            quellen = _mit_kopie(wurzel, quellen, ordner, kopie)
         if zeilen:
-            (Path(verweisordner) / "manuell.py").write_text(
+            verweisordner.mkdir()
+            (verweisordner / "manuell.py").write_text(
                 "# Von python -m nachweis erzeugt: Verweise aus manuellen Nachweisen und weiteren Dateitypen.\n"
                 + "\n".join(zeilen)
                 + "\n",
                 encoding="utf-8",
             )
-            quellen = [*quellen, verweisordner]
-        yield quellen
+            quellen = [*quellen, str(verweisordner)]
+        yield Quellen(quellen, kopie, konfig.spezifikationen)
+
+
+NUR_AUSGENOMMENE_TEILE = "nur ausgenommene Teile offen"
 
 
 # [impl->req~KET-0006~2]
+# [impl->req~TEI-0006~1]
 def ausnahmen(
     anforderungen: list[kennungen.Anforderung], elemente: list[oft.Element], nachweise: list[manuell.ManuellerNachweis]
 ) -> list[tuple[str, str]]:
     """(Kennung, Ergebnis) der Anforderungen, deren fehlende Abdeckung kein Fehler ist: ``SHOULD``/``SHOULD NOT``
-    begründet nicht umgesetzt, ``MAY`` ohne Umsetzung. Ein Verweis auf eine falsche Revision hebt die Ausnahme auf."""
+    begründet nicht umgesetzt, ``MAY`` ohne Umsetzung und eine Oberanforderung, der nur ausgenommene Teile fehlen –
+    OpenFastTrace zählt sie als eigenen Mangel. Ein Verweis auf eine falsche Revision hebt die Ausnahme auf."""
     nach_kennung = {e.kennung: e for e in elemente}
-    ergebnis: list[tuple[str, str]] = []
-    for a in anforderungen:
-        if len(a.kennungen) != 1:
-            continue
-        kennung = a.kennungen[0]
+    eindeutige = {a.kennungen[0]: a for a in anforderungen if len(a.kennungen) == 1}
+    arten: dict[str, str | None] = {}
+
+    def aktuelle(kennung: str) -> list[manuell.ManuellerNachweis]:
+        return manuell.juengste([n for n in nachweise if n.kennung == kennung])[0]
+
+    def teile(element: oft.Element) -> list[str]:
+        return [ab.kennung for ab in element.abdeckungen if ab.kennung in eindeutige]
+
+    def umgesetzt(kennung: str, gesehen: frozenset[str] = frozenset()) -> bool:
+        """Selbst umgesetzt oder über einen Teil; ein Kreis endet, statt endlos zu laufen."""
+        if kennung in gesehen:
+            return False
+        element = nach_kennung.get(kennung)
+        if matrix.ist_umgesetzt(element, aktuelle(kennung)):
+            return True
+        return element is not None and any(umgesetzt(k, gesehen | {kennung}) for k in teile(element))
+
+    def art(kennung: str) -> str | None:
+        if kennung not in arten:
+            arten[kennung] = None  # gilt, solange gerechnet wird: In einem Kreis ist nichts ausgenommen.
+            arten[kennung] = _art(kennung)
+        return arten[kennung]
+
+    def _art(kennung: str) -> str | None:
         element = nach_kennung.get(kennung)
         if element is None or element.abgedeckt or any(not ab.passende_revision for ab in element.abdeckungen):
+            return None
+        ausgenommen = {k for k in teile(element) if art(k)}
+        offen = [ab.kennung for ab in element.abdeckungen if not ab.abgedeckt]
+        if any(k not in ausgenommen for k in offen):
+            return None
+        begruendet = any(n.urteil == manuell.NICHT_UMSETZBAR for n in aktuelle(kennung))
+        eigene = matrix.ausnahme(eindeutige[kennung].stufe, umgesetzt(kennung), begruendet)
+        if eigene:
+            return eigene
+        return NUR_AUSGENOMMENE_TEILE if offen and not element.fehlende_arten else None
+
+    return [(k, a) for k in eindeutige for a in [art(k)] if a]
+
+
+# [impl->req~TEI-0005~1]
+def luecken_der_oberanforderungen(
+    anforderungen: list[kennungen.Anforderung], elemente: list[oft.Element], ausgenommen: set[str]
+) -> list[kennungen.Befund]:
+    """Je Oberanforderung mit Lücke die Stelle im Projekt und was fehlt: eigene Nachweisarten und offene Teile."""
+    nach_kennung = {e.kennung: e for e in elemente}
+    dateien = {k: a.datei for a in anforderungen for k in a.kennungen}
+    befunde: list[kennungen.Befund] = []
+    for ober in dict.fromkeys(a.teil_von for a in anforderungen if a.teil_von):
+        element = nach_kennung.get(ober)
+        if element is None or element.abgedeckt or ober in ausgenommen or ober not in dateien:
             continue
-        aktuell, _ = manuell.juengste([n for n in nachweise if n.kennung == kennung])
-        begruendet = any(n.urteil == manuell.NICHT_UMSETZBAR for n in aktuell)
-        art = matrix.ausnahme(a.stufe, matrix.ist_umgesetzt(element, aktuell), begruendet)
-        if art:
-            ergebnis.append((kennung, art))
-    return ergebnis
+        fehlt = [f"Nachweisart {art}" for art in element.fehlende_arten]
+        for ab in element.abdeckungen:
+            if ab.kennung in dateien and not ab.abgedeckt and ab.kennung not in ausgenommen:
+                arten = nach_kennung[ab.kennung].fehlende_arten if ab.kennung in nach_kennung else ()
+                fehlt.append(f"Teil {ab.name}" + (f" (ohne {', '.join(arten)})" if arten else ""))
+        befunde.append(kennungen.Befund(
+            dateien[ober], element.quellzeile,
+            f"Oberanforderung {kennungen.kurzname(ober)} ist nicht vollständig belegt"
+            + (f"; offen: {', '.join(fehlt)}" if fehlt else ""),
+        ))
+    return befunde
 
 
 def kunden_der_liste(dokument: kundendokument.Kundendokument | None, konfig: Konfiguration) -> set[str] | None:
@@ -309,8 +430,7 @@ def pruefe_projekt(
     nachweise = manuell.lies(wurzel / konfig.nachweise)
 
     with trace_quellen(wurzel, konfig, anforderungen, nachweise) as quellen:
-        aspec = oft_lauf(["trace", "-o", "aspec", *quellen])
-        elemente = oft.lies_aspec(aspec.stdout)
+        elemente = lies_elemente(oft_lauf, quellen)
         ergebnis.befunde += vergleiche_eingelesen(
             kennungen.erwartete_kennungen(anforderungen), elemente, konfig.spezifikationen
         )
@@ -321,4 +441,6 @@ def pruefe_projekt(
         ergebnis.oft_bericht = bericht
         if not ok:
             ergebnis.befunde.append("OpenFastTrace meldet Lücken in der Nachweiskette (Bericht siehe oben)")
+            ausgenommen = {k for k, _ in ergebnis.ausnahmen}
+            ergebnis.befunde += [str(b) for b in luecken_der_oberanforderungen(anforderungen, elemente, ausgenommen)]
     return ergebnis

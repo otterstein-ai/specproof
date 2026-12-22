@@ -29,12 +29,15 @@ def anforderung_neu(
     needs: str = "impl, utest",
     sichtbarkeit: str = "",
     kundenkennung: str | tuple[str, ...] = (),
+    teil_von: str = "",
 ) -> str:
     """Anforderung im Feldformat ab 1.1.0: Kennung, Feldzeilen, Aussage, Needs, Szenario. ``kundenkennung`` ist der
-    Wert einer Zeile ``Kundenkennung:`` oder mehrerer (ab 1.6.0)."""
+    Wert einer Zeile ``Kundenkennung:`` oder mehrerer (ab 1.6.0), ``teil_von`` die Oberanforderung mit Revision (ab
+    1.9.0)."""
     zeilen = (kundenkennung,) if isinstance(kundenkennung, str) else kundenkennung
     felder = f"Verbindlichkeit: {stufe}\n\n" + (f"Sichtbarkeit: {sichtbarkeit}\n\n" if sichtbarkeit else "")
     felder += "".join(f"Kundenkennung: {k}\n\n" for k in zeilen)
+    felder += f"Teil von: `{teil_von}`\n\n" if teil_von else ""
     return (
         f"### Requirement: {titel}\n`{kennung}`\n\n{felder}{aussage}\n\nNeeds: {needs}\n\n"
         "#### Scenario: S\n- **WHEN** a\n- **THEN** b\n"
