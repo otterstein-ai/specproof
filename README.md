@@ -122,11 +122,11 @@ OpenFastTrace und OpenSpec und ohne die Tests des Projekts.
 
 ## Beispiel
 
-[`beispiel/`](beispiel/) ist ein kleines, vollständiges Projekt: ein Temperaturlogger mit je einer
-Anforderung, die durch einen Test, eine Messung und eine Inspektion nachgewiesen wird, einer begründeten
-Abweichung (`SHOULD`), einer optionalen Anforderung (`MAY`) und einem Bestandteil aus einem anderen
-Repository, belegt durch die Inspektion seines Prüfzeugnisses. Sein README führt Schritt für Schritt von den
-Anforderungen über die Freigabe bis zur Abnahme, zum Prüfzeugnis und zum Export. Ein Integrationstest spielt
+[`beispiel/`](beispiel/) ist ein kleines, vollständiges Projekt: ein Temperaturlogger, der jede Möglichkeit des
+Werkzeugs mindestens einmal zeigt – jede Stufe der Verbindlichkeit, jede Nachweisart, Teilanforderungen, eine
+begründete Abweichung, Kundendokument, Klärungsliste, einen Bestandteil aus einem anderen Repository, jede Einstellung
+und jeden Befehl. Ein Test schlägt fehl, wenn etwas davon fehlt. Sein README führt Schritt für Schritt von den
+Anforderungen über die Freigabe bis zur Abnahme, zum Prüfzeugnis und zum Mutationslauf. Ein Integrationstest spielt
 genau diese Schritte bei jedem CI-Lauf durch.
 
 ## In einem Projekt einbinden

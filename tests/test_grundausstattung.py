@@ -1,12 +1,11 @@
-import argparse
 import re
 import tomllib
 from importlib import resources
 from pathlib import Path
 
-from hilfen import echtes_oft, messprotokoll
+from hilfen import befehle_der_kommandozeile, echtes_oft, messprotokoll, schluessel_der_vorlage
 from nachweis import (
-    __main__, __version__, ablauf, generator, grundausstattung, kennungen, kuerzel, matrix, pruefung, pruefzeugnis, stand,
+    __version__, ablauf, generator, grundausstattung, kennungen, kuerzel, matrix, pruefung, pruefzeugnis, stand,
 )
 from test_pruefzeugnis import beispiel_bericht
 
@@ -248,11 +247,6 @@ def test_claude_md_mit_einbindung_ohne_hinweis(tmp_path):
     assert not any(h.startswith("CLAUDE.md") for h in ergebnis.hinweise)
 
 
-def befehle_der_kommandozeile() -> list[str]:
-    unter = next(a for a in __main__.parser()._actions if isinstance(a, argparse._SubParsersAction))
-    return list(unter.choices)
-
-
 # [utest~test_skill_nennt_jeden_befehl~1->req~EIN-0010~1]
 def test_skill_nennt_jeden_befehl():
     zeilen = [z for z in grundausstattung.skill().splitlines() if z.startswith("| `python -m nachweis ")]
@@ -328,22 +322,6 @@ def test_skill_gleicht_version_und_tag_ab():
 def abschnitt_einstellungen() -> str:
     text = grundausstattung.skill()
     return text[text.index("## Einstellungen"):text.index("## Die Matrix lesen")]
-
-
-def schluessel_der_vorlage(name: str) -> set[tuple[str, str]]:
-    """(Abschnitt, Schlüssel) aus einer Vorlage, auch auskommentierte; die Einträge von [kuerzel] als einer."""
-    ergebnis: set[tuple[str, str]] = set()
-    abschnitt = ""
-    for zeile in grundausstattung.vorlage(name).splitlines():
-        zeile = zeile.lstrip("# ").rstrip()
-        kopf = re.fullmatch(r"\[(\w+)\]", zeile)
-        if kopf:
-            abschnitt = kopf.group(1)
-            if abschnitt == "kuerzel":
-                ergebnis.add((abschnitt, ""))
-        elif abschnitt and abschnitt != "kuerzel" and (treffer := re.match(r"([a-z_]+)\s*=", zeile)):
-            ergebnis.add((abschnitt, treffer.group(1)))
-    return ergebnis
 
 
 # [utest~test_skill_nennt_jede_einstellung_der_vorlagen~1->req~EIN-0017~1]

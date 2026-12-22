@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import argparse
+import re
 import subprocess
 from pathlib import Path
 
@@ -141,3 +143,28 @@ def vier_dokumente(ordner: Path, s, vorbehalte: list[str], form=None, projekt=No
         "Nachweismatrix": ausgabe.schreibe_pdf(m, ordner / "nachweismatrix.pdf", "Nachweismatrix", projekt, vorbehalte, form),
         "Prüfzeugnis": pdf.schreibe(daten, ordner / "pruefzeugnis.pdf", form),
     }
+
+
+def befehle_der_kommandozeile() -> list[str]:
+    from nachweis import __main__
+
+    unter = next(a for a in __main__.parser()._actions if isinstance(a, argparse._SubParsersAction))
+    return list(unter.choices)
+
+
+def schluessel_der_vorlage(name: str) -> set[tuple[str, str]]:
+    """(Abschnitt, Schlüssel) aus einer Vorlage, auch auskommentierte; die Einträge von [kuerzel] als einer."""
+    from nachweis import grundausstattung
+
+    ergebnis: set[tuple[str, str]] = set()
+    abschnitt = ""
+    for zeile in grundausstattung.vorlage(name).splitlines():
+        zeile = zeile.lstrip("# ").rstrip()
+        kopf = re.fullmatch(r"\[(\w+)\]", zeile)
+        if kopf:
+            abschnitt = kopf.group(1)
+            if abschnitt == "kuerzel":
+                ergebnis.add((abschnitt, ""))
+        elif abschnitt and abschnitt != "kuerzel" and (treffer := re.match(r"([a-z_]+)\s*=", zeile)):
+            ergebnis.add((abschnitt, treffer.group(1)))
+    return ergebnis

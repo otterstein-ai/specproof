@@ -1,0 +1,8 @@
+# Inspektionsprotokoll: belegt req~MNT-0001~1 (Needs: insp), eine Anforderung mit Sichtbarkeit: intern
+kennung = "req~MNT-0001~1"
+methode = "inspektion"
+version = "Muster 1, SN 0001"
+datum   = 2026-12-04
+pruefer = "M. Muster"
+urteil  = "bestanden"
+beschreibung = "Code durchsucht: Der Grenzwert steht nur in GRENZE_GRAD, alle anderen Stellen lesen ihn von dort."

@@ -1,0 +1,9 @@
+# Analyse als Beleg: weist req~REL-0001~1 durch Rechnung nach (Needs: anal).
+# Anders als an-01-knopfzelle.toml, das begründet, warum eine Anforderung nicht umsetzbar ist.
+kennung = "req~REL-0001~1"
+methode = "analyse"
+version = "Muster 1, SN 0001"
+datum   = 2026-12-04
+pruefer = "M. Muster"
+urteil  = "bestanden"
+beschreibung = "30 Tage zu 1440 Messungen sind 43200 Messwerte zu 2 Byte, zusammen 86,4 kB. Der Speicher hat 128 kB."

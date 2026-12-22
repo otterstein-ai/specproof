@@ -3,6 +3,14 @@
 Alle wesentlichen Änderungen an `nachweis`. Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX.Y.Z` auf dem Merge-Commit.
 
+## 1.10.0 – in Arbeit
+
+- **Beispielprojekt zeigt jede Möglichkeit:** Das Beispiel hat jetzt eine Oberanforderung mit zwei Teilen, Verbote
+  (`MUST NOT`, `SHOULD NOT`), Integrations- und Negativtest, Demonstration, Analyse als Beleg, eine interne Anforderung,
+  eine Nachbesserung nach einer nicht bestandenen Messung, alle Arten und Status der Klärungsliste, jede Einstellung und
+  eine Tabelle aller Befehle. Ein Test liest aus dem Werkzeug, was es gibt, und schlägt fehl, wenn etwas davon im
+  Beispiel fehlt. Am Werkzeug selbst ändert sich dadurch nichts.
+
 ## 1.9.0 – 2026-12-22
 
 - **Teilanforderungen (#15):** Eine Anforderung nennt mit der Zeile `` Teil von: `req~FNC-0010~1` `` ihre
