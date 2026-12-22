@@ -39,7 +39,7 @@ einer Prüfung durch Dritte nicht vorzeigbar.
 
 Bewusst nicht:
 
-- **Freigabedokument:** alter Wortlaut und Änderungsgrund für den Auftraggeber sind #19. Bestehende Dokumente und
+- **Freigabedokument:** alter Wortlaut und Änderungsgrund für den Auftraggeber sind #19 (Version 1.10.0). Bestehende Dokumente und
   der Bericht `pruefzeugnis.json` bleiben, wie sie sind.
 - **Jeder Commit eines Arbeitszweigs:** Zwischenstände sind Entwürfe; wer an ihnen geschrieben hat, steht trotzdem
   beim Eintrag (entschieden am 17.12.2026).
@@ -47,7 +47,7 @@ Bewusst nicht:
   ohne Netz und ohne Zugangsdaten.
 - **Historie der Nachweise** (Messprotokolle, Inspektionen): Die Nachweismatrix zeigt schon heute den Verlauf je
   Anforderung und Methode.
-- **Eigene Feldzeile `Änderungsgrund:`:** gehört zu #19.
+- **Eigene Feldzeile `Änderungsgrund:`:** gehört zu #19 (Version 1.10.0). Die Historie zeigt sie wie jede andere Feldzeile.
 
 ## Capabilities
 
@@ -64,12 +64,12 @@ heute für jeden Befehl und jede Einstellung.
 ## Impact
 
 - **Code:** neu `historie.py` (Stände lesen, vergleichen, Autoren, Vorschläge, Freigaben, Umstellungen); Befehl in
-  `__main__.py`; PDF in `dokumente.py` mit Markierung von Unterschieden in `satz.py`; CSV in `ausgabe.py`. Wieder
+  `__main__.py`; PDF in `dokumente.py`, Markierung der Unterschiede aus 1.10.0; CSV in `ausgabe.py`. Wieder
   verwendet: `kennungen.lies_anforderungen`, der Vergleich aus `aenderungen.py`, die Baselines aus `freigaben.py`,
   die Erkennung des flachen Klons aus `ablauf.py`.
 - **Vorlagen:** `skill.md.vorlage` (Befehl, Einstellung, wann man ihn braucht), beide `nachweis.toml`-Vorlagen
   (Abschnitt `[historie]` als Kommentar), `konventionen.md.vorlage`.
-- **Dokumente:** Konventionen (neuer Abschnitt Historie), README, CHANGELOG 1.10.0.
+- **Dokumente:** Konventionen (neuer Abschnitt Historie), README, CHANGELOG 1.11.0.
 - **Dieses Repository:** Legende um `HIS = "Historie"`; `[historie] umstellungen` nennt die Zuordnung der
   Umstellung aus 1.5.0, damit die Historie von `ABN-0001` bis zum 04.12.2026 zurückreicht.
 - **Verträglichkeit:** Nebenversion. Ein neuer Befehl und eine freiwillige Einstellung; nichts Bestehendes ändert

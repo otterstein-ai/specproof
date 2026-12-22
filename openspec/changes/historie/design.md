@@ -10,8 +10,9 @@ Anforderungen unter `ADDED`, `MODIFIED`, `REMOVED` und `RENAMED`. Baselines sind
 `nachweis.toml` dieses Stands, ohne das Arbeitsverzeichnis anzufassen; `aenderungen.vergleiche` vergleicht zwei
 Stände je Kennung.
 
-Für #18 ist am 17.12.2026 entschieden: aus Git abgeleitet, nur Stände des Hauptzweigs, intern, Version
-1.10.0, der Teil für das Freigabedokument später (#19).
+Für #18 ist am 17.12.2026 entschieden: aus Git abgeleitet, nur Stände des Hauptzweigs, intern. Am
+22.12.2026 kam die Reihenfolge dazu: zuerst das Freigabedokument mit alter Fassung und Änderungsgrund (#19, Version
+1.10.0), danach die Historie als Version 1.11.0.
 
 ## Goals / Non-Goals
 
@@ -92,8 +93,8 @@ Wortweise (`difflib` über Wörter) zwischen dem ganzen Block vorher und nachher
 Szenarien.
 
 - **Konsole:** wie `git diff --word-diff`: `[-28 °C-]{+30 °C+}`.
-- **PDF:** entfernt durchgestrichen, hinzugefügt unterstrichen – lesbar ohne Farbe, wie die Ergebnisse im
-  Prüfzeugnis.
+- **PDF:** entfernt durchgestrichen, hinzugefügt unterstrichen – lesbar ohne Farbe, wie im
+  Freigabedokument seit 1.10.0 (#19); Vergleich und Markierung kommen von dort.
 - **CSV:** beide Fassungen vollständig in eigenen Spalten; Werkzeuge bilden den Unterschied selbst.
 
 ### 5. Wer und wann
@@ -213,7 +214,7 @@ Zeile, nach Kennung und Zeit geordnet.
 - Das Protokoll ist für das Team. Es enthält Commit-Nummern, Zweig- und Vorschlagsnamen und den Abschnitt Why, der
   für das Team geschrieben ist. Für den Auftraggeber gibt es #19.
 - Bestehende Dokumente und `pruefzeugnis.json` bleiben unverändert; neu sind ein Befehl und die freiwillige
-  Einstellung `[historie] umstellungen`. Nebenversion: 1.10.0.
+  Einstellung `[historie] umstellungen`. Nebenversion: 1.11.0.
 
 ## Risks / Trade-offs
 
@@ -227,10 +228,6 @@ Zeile, nach Kennung und Zeit geordnet.
 
 ## Open Questions
 
-Zu entscheiden (Empfehlung in Klammern; der Vorschlag ist so geschrieben):
-
-1. Umgestellte Kennungen über eine ausdrückliche Liste fortführen (ja) – oder automatisch erkennen, oder gar nicht?
-2. Kette ab `HEAD` mit Zweig auf der ersten Seite (ja) – oder immer der Hauptzweig?
-3. Älteste Einträge zuerst (ja) – oder neueste zuerst?
-4. Ersten Absatz von `## Why` zeigen (ja) – oder nur Name und Datum des Vorschlags?
-5. Mitautoren aus `Co-Authored-By`, also auch KI-Assistenten, nennen (ja)?
+Keine. Entschieden am 17.12.2026, jeweils wie empfohlen: umgestellte Kennungen über eine ausdrückliche Liste, Kette ab
+`HEAD` mit Zweig auf der ersten Seite, älteste Einträge zuerst, erster Absatz von `## Why`, Mitautoren einschließlich
+KI-Assistenten.
