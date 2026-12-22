@@ -156,7 +156,7 @@ def vergleiche_eingelesen(erwartet: set[str], elemente: list[oft.Element], spezi
     return befunde
 
 
-# [impl->req~KET-0006~2]
+# [impl->req~KET-0006~3]
 def bewerte_trace(lauf: subprocess.CompletedProcess[str], ausgenommen: int = 0) -> tuple[bool, str]:
     """Liefert (ok, Bericht). Wirft OftFehler, wenn OpenFastTrace kein Urteil abgegeben hat.
 
@@ -299,12 +299,12 @@ def trace_quellen(
 NUR_AUSGENOMMENE_TEILE = "nur ausgenommene Teile offen"
 
 
-# [impl->req~KET-0006~2]
+# [impl->req~KET-0006~3]
 # [impl->req~TEI-0006~1]
 def ausnahmen(
     anforderungen: list[kennungen.Anforderung], elemente: list[oft.Element], nachweise: list[manuell.ManuellerNachweis]
 ) -> list[tuple[str, str]]:
-    """(Kennung, Ergebnis) der Anforderungen, deren fehlende Abdeckung kein Fehler ist: ``SHOULD``/``SHOULD NOT``
+    """(Kennung, Ergebnis) der Anforderungen, deren fehlende Abdeckung kein Fehler ist: ``SHOULD``
     begründet nicht umgesetzt, ``MAY`` ohne Umsetzung und eine Oberanforderung, der nur ausgenommene Teile fehlen –
     OpenFastTrace zählt sie als eigenen Mangel. Ein Verweis auf eine falsche Revision hebt die Ausnahme auf."""
     nach_kennung = {e.kennung: e for e in elemente}

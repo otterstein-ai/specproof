@@ -6,11 +6,11 @@
 #     with:
 #       fetch-depth: 0            # Historie und Tags: ohne sie sieht die Prüfung keine Baselines
 #   - …Tests des Projekts…
-#   - uses: otterstein-ai/specproof/aktion@<commit>  # v1.12.0 – Commit siehe unten
+#   - uses: otterstein-ai/specproof/aktion@<commit>  # v1.13.0 – Commit siehe unten
 #     if: ${{ !cancelled() }}     # auch nach roten Tests: die Dokumente zeigen, was fehlt
 #
 # Eingebunden wird über den Commit, nicht über den Tag: Ein Tag lässt sich verschieben, ein Commit nicht.
-# Den Commit einer Version nennt `git ls-remote https://github.com/otterstein-ai/specproof "refs/tags/v1.12.0^{}"`;
+# Den Commit einer Version nennt `git ls-remote https://github.com/otterstein-ai/specproof "refs/tags/v1.13.0^{}"`;
 # Dependabot (package-ecosystem github-actions) erneuert Commit und Kommentar.
 #
 # Der Baustein installiert das Werkzeug aus seinem eigenen Ordner – also genau in der eingebundenen Version.

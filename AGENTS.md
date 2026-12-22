@@ -6,8 +6,8 @@ Gilt für Menschen und KI-Assistenten (Claude Code, Codex, Copilot, …). Einen 
 
 - Dokumentation, Anforderungen, Commit-Nachrichten und PR-Texte auf Deutsch.
 - In Anforderungen bleiben die OpenSpec-Strukturüberschriften englisch. Die Schlüsselwörter der
-  Verbindlichkeit (`MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT`, `MAY`) stehen englisch und nur in der Zeile
-  `Verbindlichkeit:`, nie in der Aussage – siehe [docs/konventionen.md](docs/konventionen.md).
+  Verbindlichkeit (`MUST`, `SHOULD`, `MAY`) stehen englisch und nur in der Zeile `Verbindlichkeit:`, nie in der
+  Aussage. Ein Verbot sagt, was gilt („nur …“, „kein …“) – siehe [docs/konventionen.md](docs/konventionen.md).
 - Bezeichner im Code dürfen deutsch sein (Fachbegriffe wie im Text).
 
 ## Arbeitsweise

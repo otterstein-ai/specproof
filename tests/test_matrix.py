@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from nachweis import junit, kennungen, manuell, matrix, oft
 from nachweis.stand import Stand
 
@@ -228,7 +230,7 @@ BEGRUENDUNG = datensatz(
 )
 
 
-# [utest~test_should_technisch_nicht_moeglich_ist_begruendet~1->req~MAT-0010~1]
+# [utest~test_should_technisch_nicht_moeglich_ist_begruendet~1->req~MAT-0010~2]
 def test_should_technisch_nicht_moeglich_ist_begruendet():
     z = eine_zeile(anforderung_stufe("req~a~1", "SHOULD"), element("req~a~1", ("impl", "utest")), {}, [BEGRUENDUNG])
     assert z.ergebnis == matrix.BEGRUENDET and not z.offen and z.stufe == "SHOULD"
@@ -238,7 +240,7 @@ def test_should_technisch_nicht_moeglich_ist_begruendet():
     )
 
 
-# [utest~test_should_umgesetzt_test_rot_trotz_begruendung~1->req~MAT-0010~1]
+# [utest~test_should_umgesetzt_test_rot_trotz_begruendung~1->req~MAT-0010~2]
 def test_should_umgesetzt_test_rot_trotz_begruendung():
     z = eine_zeile(
         anforderung_stufe("req~a~1", "SHOULD"),
@@ -249,7 +251,7 @@ def test_should_umgesetzt_test_rot_trotz_begruendung():
     assert z.ergebnis == matrix.NICHT_ERFUELLT and z.begruendungen
 
 
-# [utest~test_should_umgesetzt_und_bestanden_ignoriert_begruendung~1->req~MAT-0010~1]
+# [utest~test_should_umgesetzt_und_bestanden_ignoriert_begruendung~1->req~MAT-0010~2]
 def test_should_umgesetzt_und_bestanden_ignoriert_begruendung():
     z = eine_zeile(
         anforderung_stufe("req~a~1", "SHOULD"),
@@ -260,20 +262,27 @@ def test_should_umgesetzt_und_bestanden_ignoriert_begruendung():
     assert z.ergebnis == matrix.ERFUELLT
 
 
-# [utest~test_should_ohne_alles_ist_nicht_geprueft~1->req~MAT-0010~1]
+# [utest~test_should_ohne_alles_ist_nicht_geprueft~1->req~MAT-0010~2]
 def test_should_ohne_alles_ist_nicht_geprueft():
     z = eine_zeile(anforderung_stufe("req~a~1", "SHOULD"), element("req~a~1", ("impl", "utest")))
     assert z.ergebnis == matrix.NICHT_GEPRUEFT and z.offen
 
 
-# [utest~test_should_not_eingehalten_ist_erfuellt~1->req~MAT-0010~1]
+# [utest~test_should_not_eingehalten_ist_erfuellt~1->req~MAT-0010~2]
 def test_should_not_eingehalten_ist_erfuellt():
     z = eine_zeile(
-        anforderung_stufe("req~a~1", "SHOULD NOT"),
+        anforderung_stufe("req~a~1", "SHOULD"),
         element("req~a~1", ("impl", "utest"), abdeckung("impl-a", art="impl"), abdeckung("test_ladezeit")),
         {"test_ladezeit": ergebnis("test_ladezeit", junit.BESTANDEN)},
     )
-    assert z.ergebnis == matrix.ERFUELLT and z.stufe == "SHOULD NOT"
+    assert z.ergebnis == matrix.ERFUELLT and z.stufe == "SHOULD"
+
+
+# [utest~test_begruendung_bei_frueherer_stufe~1->req~KET-0013~1]
+@pytest.mark.parametrize("stufe, ergebnis", [("SHOULD NOT", matrix.BEGRUENDET), ("MUST NOT", matrix.NICHT_ERFUELLT)])
+def test_begruendung_bei_frueherer_stufe(stufe, ergebnis):
+    z = eine_zeile(anforderung_stufe("req~a~1", stufe), element("req~a~1", ("impl", "utest")), {}, [BEGRUENDUNG])
+    assert z.ergebnis == ergebnis and z.stufe == stufe
 
 
 # [utest~test_may_ohne_umsetzung_ist_optional~1->req~MAT-0011~1]
@@ -301,7 +310,7 @@ def test_may_umgesetzt_ohne_test_ist_nicht_geprueft():
     assert z.ergebnis == matrix.NICHT_GEPRUEFT
 
 
-# [utest~test_must_mit_begruendung_ist_nicht_erfuellt~1->req~MAT-0012~1]
+# [utest~test_must_mit_begruendung_ist_nicht_erfuellt~1->req~MAT-0012~2]
 def test_must_mit_begruendung_ist_nicht_erfuellt():
     for anf in (anforderung_stufe("req~a~1", "MUST"), anforderung("req~a~1")):  # neue und alte Schreibweise
         z = eine_zeile(anf, element("req~a~1", ("impl", "utest")), {}, [BEGRUENDUNG])

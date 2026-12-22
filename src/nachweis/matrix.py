@@ -13,10 +13,11 @@ nicht (alte Messprotokolle bleiben im Repository liegen; veraltete Test-Tags mel
 
 Vorher gilt je Stufe (``Verbindlichkeit:``), wenn die Anforderung **nicht umgesetzt** ist – kein Umsetzungs- oder
 Testverweis zeigt auf sie, und kein Nachweisdatensatz zur aktuellen Revision ist bestanden oder durchgefallen:
-- ``SHOULD``/``SHOULD NOT`` mit Begründung („nicht umsetzbar“): **begründet nicht umgesetzt**;
+- ``SHOULD`` mit Begründung („nicht umsetzbar“): **begründet nicht umgesetzt**;
 - ``MAY``: **optional**.
-Bei ``MUST``/``MUST NOT`` zählt eine Begründung wie ein durchgefallener Beleg. Ist eine ``SHOULD``- oder
-``MAY``-Anforderung umgesetzt, gilt die Regel oben, und eine Begründung wird nur angezeigt.
+Bei ``MUST`` zählt eine Begründung wie ein durchgefallener Beleg. Ist eine ``SHOULD``- oder
+``MAY``-Anforderung umgesetzt, gilt die Regel oben, und eine Begründung wird nur angezeigt. Die früheren Stufen
+``MUST NOT`` und ``SHOULD NOT`` zählen wie ``MUST`` und ``SHOULD``.
 
 Je Anforderung und Methode zählt nur der jüngste Nachweisdatensatz; ältere stehen im Verlauf.
 
@@ -185,7 +186,7 @@ def ist_umgesetzt(element: oft.Element | None, nachweise_aktuell: list[manuell.M
     return any(n.urteil != manuell.NICHT_UMSETZBAR for n in nachweise_aktuell)
 
 
-# [impl->req~MAT-0010~1]
+# [impl->req~MAT-0010~2]
 # [impl->req~MAT-0011~1]
 def ausnahme(stufe: str, umgesetzt: bool, begruendet: bool) -> str | None:
     """BEGRUENDET oder OPTIONAL, wenn die Stufe die Anforderung ohne Umsetzung abschließt; sonst None."""
@@ -201,7 +202,7 @@ def ausnahme(stufe: str, umgesetzt: bool, begruendet: bool) -> str | None:
 # [impl->req~MAT-0001~1]
 # [impl->req~MAT-0002~1]
 # [impl->req~MAT-0007~1]
-# [impl->req~MAT-0012~1]
+# [impl->req~MAT-0012~2]
 def bewerte(
     verlangt: tuple[str, ...], belege: tuple[Beleg, ...], stufe: str = kennungen.ALTE_STUFE, umgesetzt: bool = True,
     mit_teilen: bool = False,
@@ -300,7 +301,7 @@ def teile_text(teile: Iterable[str]) -> str:
 
 
 # [impl->req~MAT-0013~1]
-# [impl->req~MAT-0010~1]
+# [impl->req~MAT-0010~2]
 # [impl->req~MAT-0011~1]
 def erzeuge(
     anforderungen: list[kennungen.Anforderung],

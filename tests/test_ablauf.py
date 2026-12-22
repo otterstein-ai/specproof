@@ -250,25 +250,31 @@ def validiere(wurzel: Path, ausgabe: str = AUFZEICHNUNG, code: int = 1) -> int:
     return ablauf.validiere_openspec(wurzel, openspec_lauf(ausgabe, code), lambda name: "npx")
 
 
-# [utest~test_sollte_und_darf_bestehen_die_validierung~1->req~EIN-0008~1]
+# [utest~test_sollte_und_darf_bestehen_die_validierung~1->req~EIN-0008~2]
 def test_sollte_und_darf_bestehen_die_validierung(tmp_path, capsys):
     assert validiere(openspec_projekt(tmp_path)) == 0
     ausgabe = capsys.readouterr().out
     assert "Übergangen: 2" in ausgabe and "In Ordnung." in ausgabe
 
 
-# [utest~test_ohne_stufe_und_ohne_schluesselwort_scheitert~1->req~EIN-0008~1]
+# [utest~test_ohne_stufe_und_ohne_schluesselwort_scheitert~1->req~EIN-0008~2]
 def test_ohne_stufe_und_ohne_schluesselwort_scheitert(tmp_path, capsys):
     assert validiere(openspec_projekt(tmp_path, stufe_spec=None)) == 1
     ausgabe = capsys.readouterr().out
     assert "[spec x]" in ausgabe and 'Requirement "Messwertspeicher" should contain SHALL or MUST' in ausgabe
 
 
+# [utest~test_validierung_wertet_should_not_wie_should~1->req~KET-0013~1]
+def test_validierung_wertet_should_not_wie_should(tmp_path, capsys):
+    assert validiere(openspec_projekt(tmp_path, stufe_spec="SHOULD NOT")) == 0
+    assert "Übergangen: 2 Warnung(en) „SHALL or MUST“ zu Anforderungen der Stufen SHOULD und MAY." in capsys.readouterr().out
+
+
 def test_stufe_must_ohne_schluesselwort_scheitert(tmp_path):
     assert validiere(openspec_projekt(tmp_path, stufe_spec="MUST")) == 1
 
 
-# [utest~test_anderer_befund_laesst_die_validierung_scheitern~1->req~EIN-0008~1]
+# [utest~test_anderer_befund_laesst_die_validierung_scheitern~1->req~EIN-0008~2]
 def test_anderer_befund_laesst_die_validierung_scheitern(tmp_path, capsys):
     daten = json.loads(AUFZEICHNUNG)
     daten["items"][1]["issues"].append(
@@ -278,7 +284,7 @@ def test_anderer_befund_laesst_die_validierung_scheitern(tmp_path, capsys):
     assert "Purpose section is too brief" in capsys.readouterr().out
 
 
-# [utest~test_darf_im_aenderungsvorschlag_wird_uebergangen~1->req~EIN-0008~1]
+# [utest~test_darf_im_aenderungsvorschlag_wird_uebergangen~1->req~EIN-0008~2]
 def test_darf_im_aenderungsvorschlag_wird_uebergangen(tmp_path):
     daten = json.loads(AUFZEICHNUNG)
     daten["items"] = daten["items"][:1]

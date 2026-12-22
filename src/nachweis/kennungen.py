@@ -7,7 +7,8 @@ Inhalt in Codeblöcken zählt nicht.
 
 Feldzeilen vor dem ersten Szenario (ab 1.1.0):
 - ``Verbindlichkeit: MUST`` – genau einer der Werte aus ``STUFEN``. Ohne diese Zeile ist es die alte
-  Schreibweise (``SHALL`` im Satz) mit der Stufe ``MUST``.
+  Schreibweise (``SHALL`` im Satz) mit der Stufe ``MUST``. ``MUST NOT`` und ``SHOULD NOT`` gab es bis 1.12.0; in
+  früheren Ständen bleiben sie lesbar (``FRUEHERE_STUFEN``).
 - ``Sichtbarkeit: intern`` – optional; ohne die Zeile ist die Anforderung für den Kunden bestimmt.
 - ``Kundenkennung: LH-017, Kap. 4.2.1`` – optional, auch mehrfach: Kennungen aus dem Kundendokument (ab 1.6.0).
 - ``Teil von: `req~kurzname~1` `` – optional: die Oberanforderung einer Teilanforderung (ab 1.9.0).
@@ -30,7 +31,10 @@ ANFORDERUNG = re.compile(r"^### Requirement:\s*(.*\S)")
 NAECHSTE_UEBERSCHRIFT = re.compile(r"^#{2,3} ")
 ZAUN = re.compile(r"^\s*(```|~~~)")
 
-STUFEN = ("MUST", "MUST NOT", "SHOULD", "SHOULD NOT", "MAY")
+STUFEN = ("MUST", "SHOULD", "MAY")
+# Verbotsstufen bis 1.12.0 und die Stufe, mit der ein Verbot heute geschrieben wird. Erlaubt sind sie nicht mehr, gelesen
+# werden sie weiter: Sonst gälte ein Verbot aus einer früheren Baseline als ``MUST`` und erschiene als Pflicht.
+FRUEHERE_STUFEN = {"MUST NOT": "MUST", "SHOULD NOT": "SHOULD"}
 ALTE_STUFE = "MUST"
 SOLL_STUFEN = ("SHOULD", "SHOULD NOT")
 DARF_STUFE = "MAY"
@@ -100,7 +104,7 @@ class Teile:
     szenarien: tuple[Szenario, ...]
 
 
-# [impl->req~KET-0007~1]
+# [impl->req~KET-0007~2]
 # [impl->req~KET-0008~1]
 # [impl->req~KUN-0001~1]
 # [impl->req~TEI-0001~1]
@@ -220,11 +224,12 @@ class Anforderung:
     def teile(self) -> Teile:
         return zerlege(self.text)
 
+    # [impl->req~KET-0013~1]
     @property
     def stufe(self) -> str:
-        """Verbindlichkeit; ohne (gültige) Zeile ``MUST`` – das meldet die Prüfung gesondert."""
+        """Verbindlichkeit, auch eine frühere; ohne (gültige) Zeile ``MUST`` – das meldet die Prüfung gesondert."""
         werte = self.teile.verbindlichkeit
-        return werte[0] if len(werte) == 1 and werte[0] in STUFEN else ALTE_STUFE
+        return werte[0] if len(werte) == 1 and (werte[0] in STUFEN or werte[0] in FRUEHERE_STUFEN) else ALTE_STUFE
 
     @property
     def intern(self) -> bool:
@@ -361,7 +366,7 @@ def sammle(spezifikationen: Path) -> list[Anforderung]:
     return anforderungen
 
 
-# [impl->req~KET-0007~1]
+# [impl->req~KET-0007~2]
 # [impl->req~KET-0008~1]
 def pruefe_felder(a: Anforderung) -> list[Befund]:
     t = a.teile
@@ -373,7 +378,13 @@ def pruefe_felder(a: Anforderung) -> list[Befund]:
     if len(t.verbindlichkeit) > 1:
         melde(f"mehrere Zeilen Verbindlichkeit ({', '.join(t.verbindlichkeit)}); erlaubt ist genau eine")
     for wert in t.verbindlichkeit:
-        if wert not in STUFEN:
+        if wert in FRUEHERE_STUFEN:
+            melde(
+                f"Verbindlichkeit „{wert}“ gibt es seit 1.13.0 nicht mehr: als {FRUEHERE_STUFEN[wert]} schreiben und die "
+                "Aussage umkehren („nur …“, „erst wenn …“ oder „kein …“). Nicht nur das Wort austauschen, sonst wird aus "
+                "dem Verbot eine Pflicht"
+            )
+        elif wert not in STUFEN:
             melde(f"Verbindlichkeit „{wert}“ ist unbekannt; erlaubt sind {', '.join(STUFEN)}")
     if t.verbindlichkeit:
         for wort in sorted(set(SCHLUESSELWORT.findall(t.pruefbar))):

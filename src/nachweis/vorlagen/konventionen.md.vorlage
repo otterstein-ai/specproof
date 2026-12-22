@@ -44,7 +44,7 @@ Unter der Überschrift, jeweils auf eigener Zeile:
   sonst reißen die Verweise in Code, Tests und Nachweisen. Sie ist im ganzen Repository eindeutig und wird nie
   wiederverwendet, auch nicht nach dem Streichen. Hat ein Projekt seine Kennungen doch einmal als Ganzes
   umgestellt, etwa auf eine Legende, hält `[historie] umstellungen` alte und neue fest (Abschnitt 16).
-- **Verbindlichkeit**: genau eine Zeile mit einer der fünf Stufen unten. Ein Schlüsselwort (`MUST`, `SHALL`,
+- **Verbindlichkeit**: genau eine Zeile mit einer der drei Stufen unten. Ein Schlüsselwort (`MUST`, `SHALL`,
   `SHOULD`, `MAY`, `REQUIRED`, `RECOMMENDED`, `OPTIONAL`) in der Aussage meldet die Prüfung; als Wort im
   Text gehört es in Backticks.
 - **Sichtbarkeit** (optional): `Sichtbarkeit: intern` kennzeichnet eine Anforderung, die nicht in einen
@@ -89,33 +89,51 @@ Unter der Überschrift, jeweils auf eigener Zeile:
 
 Projekte ohne Software verlangen typischerweise nur `insp`, `meas`, `demo` und `anal`.
 
-### Die fünf Stufen und ihr Abschluss
+### Die drei Stufen und ihr Abschluss
 
 Jede Stufe hat einen klaren Abschluss. Bis dahin ist die Anforderung **offen**.
 
 | Stufe | heißt | abgeschlossen, wenn … |
 |---|---|---|
 | `MUST` | muss | umgesetzt und alle verlangten Nachweise bestanden („erfüllt“) |
-| `MUST NOT` | darf nicht | nachgewiesen ist, dass es nicht eintritt („erfüllt“) |
 | `SHOULD` | soll | wie `MUST` – **oder** mit Nachweis begründet ist, dass es nicht umsetzbar ist („begründet nicht umgesetzt“) |
-| `SHOULD NOT` | soll nicht | wie `MUST NOT` – **oder** mit Nachweis begründet ist, dass es sich nicht verhindern lässt |
 | `MAY` | darf | nichts davon nötig: ohne Umsetzung „optional“. Ist sie umgesetzt, braucht sie bestandene Nachweise wie `MUST` |
 
 - Eine Begründung ist ein Nachweisdatensatz mit dem Urteil „nicht umsetzbar“ (Abschnitt 5). Sie zählt nur,
   solange die Anforderung **nicht umgesetzt** ist: Zeigt ein Umsetzungs- oder Testverweis auf sie oder liegt
   ein bestandener oder durchgefallener Datensatz vor, gilt sie wie `MUST`, und die Begründung wird nur
   angezeigt. Ein roter Test lässt sich nicht wegbegründen.
-- Bei `MUST` und `MUST NOT` zählt eine Begründung wie ein nicht bestandener Beleg: Die Anforderung ist
+- Bei `MUST` zählt eine Begründung wie ein nicht bestandener Beleg: Die Anforderung ist
   „nicht erfüllt“, bis sie geändert wird.
 - Beispiele: „Die App läuft auf einem iPhone 11“ (`SHOULD`) – die Analyse zeigt, dass es technisch nicht geht,
-  also Datensatz mit Begründung. „Die Ladezeit übersteigt 5 Sekunden“ (`SHOULD NOT`) – sonst umsetzen und
-  mit Test belegen.
+  also Datensatz mit Begründung. „Die Ladezeit übersteigt 5 Sekunden nicht“ (`SHOULD`) – umsetzen und mit Test
+  belegen.
 
 **In Freigabedokument und Prüfzeugnis** steht die Verbindlichkeit fett und in Worten unmittelbar vor der
-Aussage – „Muss:“, „Darf nicht:“, „Soll:“, „Soll nicht:“ oder „Darf:“, die Spalte „heißt“ oben – und in der
-Merkmalszeile als „Verbindlichkeit MUST“ (ab 1.7.0). Die Aussage einer `MUST NOT`-Anforderung beschreibt das
-verbotene Verhalten; mit dem Wort davor liest sie niemand als Zusage. Ein Szenario, das auf eine Seite passt,
-steht dort ungeteilt.
+Aussage – „Muss:“, „Soll:“ oder „Darf:“, die Spalte „heißt“ oben – und in der Merkmalszeile als „Verbindlichkeit
+MUST“ (ab 1.7.0). Ein Szenario, das auf eine Seite passt, steht dort ungeteilt.
+
+### Verbote
+
+Ein Satz sagt, **was gilt**, nie das verbotene Verhalten. So stimmt er auch dort, wo seine Zeile `Verbindlichkeit:`
+fehlt: im Diff, in einem Auszug, in einer Mail. Zwei Formen reichen für jedes Verbot:
+
+| Form | Wann | Beispiel mit `MUST` |
+|---|---|---|
+| **Bedingung** („nur …“, „erst wenn …“) | es gibt einen erlaubten Weg | Das Gerät überträgt Messdaten an Dritte nur mit Zustimmung des Nutzers. |
+| **Verneinung** („kein …“, „nie …“, „nicht …“) | es gibt keinen | Das Gerät speichert keine Standortdaten. |
+
+- **Beleg:** Mindestens ein Szenario beschreibt den Fall, der abgewiesen wird oder nicht eintritt: „WHEN die Zustimmung
+  fehlt, THEN verlässt kein Messwert das Gerät“. Bei einer Bedingung zeigt ein zweites den erlaubten Weg. Lässt sich
+  der verbotene Fall herstellen, belegt ihn `negtest`; lassen sich nicht alle Wege testen, belegt `anal` oder `insp`
+  den Rest.
+- **`MUST NOT` und `SHOULD NOT`** gab es bis 1.12.0. Ihre Aussage beschrieb das verbotene Verhalten („Das Gerät
+  überträgt Messdaten an Dritte“) und sagte allein gelesen das Gegenteil. Seit 1.13.0 meldet die Prüfung sie als Befund.
+- **Umschreiben:** zuerst den Satz umkehren, dann `MUST` oder `SHOULD` eintragen. **Nie nur das Wort austauschen**: Aus
+  dem Verbot würde eine Pflicht, und das kann die Prüfung nicht erkennen. Überschrift und Szenarien passen meist
+  unverändert. Ob die Revision steigt, sagt Abschnitt 3.
+- **Frühere Stände** bleiben, wie sie freigegeben wurden. Freigabedokument und Historie zeigen ein Verbot daraus weiter
+  als „Darf nicht:“ oder „Soll nicht:“ mit `MUST NOT` oder `SHOULD NOT`.
 
 ### Alte Schreibweise
 
@@ -161,6 +179,10 @@ ISO/IEC 25010:2023, ergänzt um Schnittstellen und Recht):
   Nachprüfung. Eine andere Verbindlichkeit ist eine Bedeutungsänderung.
 - Reine Umformulierung ohne Bedeutungsänderung behält die Revision. Im Zweifel erhöhen. Der Wechsel von
   der alten Schreibweise ins Feldformat mit `MUST` ist eine reine Umformulierung.
+- Dasselbe gilt für ein Verbot, das von `MUST NOT` zu `MUST` oder von `SHOULD NOT` zu `SHOULD` wechselt, wenn der neue
+  Satz **dasselbe verlangt**: Die Revision bleibt, die Belege gelten weiter. Nennt er eine Bedingung, die vorher nicht
+  dastand, steigt sie. Das nächste Freigabedokument führt die Anforderung unter „Text geändert, Revision gleich“ und zeigt
+  beide Fassungen. Als Änderungsgrund genügt „Verbot neu formuliert, Bedeutung unverändert“.
 - Umbenennen der Überschrift ändert die Kennung **nicht**.
 - Eine geänderte Zeile `Kundenkennung:` ändert die Bedeutung nicht und behält die Revision. Weil die Zeile zum
   Text gehört, führt das nächste Freigabedokument die Anforderung unter „Text geändert, Revision gleich“; der
@@ -273,9 +295,9 @@ Inspektion, Messung, Demonstration und Analyse werden als je eine TOML-Datei im 
   Anforderung mit `Needs: meas` ist mit einem passenden Messprotokoll verknüpft, ohne Code und Tests.
   (OpenFastTrace sieht die Datensätze nicht; `python -m nachweis` gibt ihm dafür erzeugte Verweise mit.)
   Ein Datensatz „nicht umsetzbar“ ist kein Beleg einer Nachweisart und geht nicht an OpenFastTrace.
-- Fehlende Abdeckung ist in der Prüfung **kein** Befund bei einer begründeten `SHOULD`- oder
-  `SHOULD NOT`-Anforderung und bei einer nicht umgesetzten `MAY`-Anforderung; die Prüfung nennt sie. Jeder
-  andere Mangel bleibt ein Befund, auch an diesen Anforderungen (etwa ein Verweis auf eine alte Revision).
+- Fehlende Abdeckung ist in der Prüfung **kein** Befund bei einer begründeten `SHOULD`-Anforderung und bei einer
+  nicht umgesetzten `MAY`-Anforderung; die Prüfung nennt sie. Jeder andere Mangel bleibt ein Befund, auch an
+  diesen Anforderungen (etwa ein Verweis auf eine alte Revision).
 
 ## 6. Nachweismatrix
 
@@ -298,9 +320,9 @@ Ergebnis je Anforderung:
 
 | Ergebnis | Wann |
 |---|---|
-| **begründet nicht umgesetzt** | `SHOULD`/`SHOULD NOT`, nicht umgesetzt, mit Datensatz „nicht umsetzbar“ |
+| **begründet nicht umgesetzt** | `SHOULD`, nicht umgesetzt, mit Datensatz „nicht umsetzbar“ |
 | **optional** | `MAY`, nicht umgesetzt |
-| **nicht erfüllt** | ein gültiger Beleg ist durchgefallen (Test fehlgeschlagen oder Fehler, Urteil „nicht bestanden“); oder `MUST`/`MUST NOT` mit Datensatz „nicht umsetzbar“ |
+| **nicht erfüllt** | ein gültiger Beleg ist durchgefallen (Test fehlgeschlagen oder Fehler, Urteil „nicht bestanden“); oder `MUST` mit Datensatz „nicht umsetzbar“ |
 | **nicht geprüft** | ein verknüpfter Test hat kein Ergebnis, wurde übersprungen oder sein Verweis ist mehrdeutig (auch wenn ein anderer bestanden hat); oder für eine verlangte Nachweisart fehlt ein bestandener, gültiger Beleg; oder es ist gar keine Nachweisart außer `impl` verlangt |
 | **erfüllt** | sonst |
 
@@ -500,7 +522,7 @@ Bericht trägt `auszug: true`. Freigabedokument, Abnahmeprotokoll und Nachweisma
 | `anforderungen[].bereich` | Bereich aus der Legende der Bereichskürzel (Abschnitt 2), etwa „Security“; leer ohne Legende |
 | `anforderungen[].kundenkennungen` | Kennungen aus den Zeilen `Kundenkennung:`, etwa `["LH-017"]`; leer ohne Zeile |
 | `anforderungen[].teil_von` | Oberanforderung mit Revision wie in der Zeile `Teil von:`, etwa `req~FNC-0010~1`; `null` ohne Zeile |
-| `anforderungen[].stufe` | `MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT` oder `MAY` |
+| `anforderungen[].stufe` | `MUST`, `SHOULD` oder `MAY`; in Berichten von Versionen vor 1.13.0 auch `MUST NOT` oder `SHOULD NOT` |
 | `anforderungen[].intern` | `true` bei `Sichtbarkeit: intern` |
 | `anforderungen[].aussage` | Aussage der Anforderung ohne Markdown-Zeichen; leer, wenn die Spezifikation sie nicht nennt |
 | `anforderungen[].nachweisarten` | verlangte Nachweisarten aus `Needs:`, etwa `["impl", "utest"]` |
@@ -645,9 +667,9 @@ ist ein Hinweis an das Team – Test ergänzen oder bewusst hinnehmen –, kein 
 - OpenSpec allein: `python -m nachweis validiere`. Es ruft OpenSpec mit fester Version im strengen Modus auf
   (`npx @fission-ai/openspec@2.3.0 validate --all --strict --json`) und setzt `DO_NOT_TRACK=1`, weil
   OpenSpec sonst anonyme Nutzungsdaten (Befehlsname, Version) sendet. OpenSpec 2.3.0 verlangt `SHALL` oder
-  `MUST` in jeder Anforderung; diese eine Warnung übergeht `validiere` bei den Stufen `SHOULD`, `SHOULD NOT`
-  und `MAY`. Jeder andere Befund lässt die Validierung scheitern. Direkt aufgerufen meldet OpenSpec solche
-  Anforderungen weiterhin.
+  `MUST` in jeder Anforderung; diese eine Warnung übergeht `validiere` bei den Stufen `SHOULD` und `MAY`.
+  Jeder andere Befund lässt die Validierung scheitern. Direkt aufgerufen meldet OpenSpec solche Anforderungen
+  weiterhin.
 - `python -m nachweis` lädt OpenFastTrace beim ersten Aufruf selbst herunter, in der im Code festgelegten
   Version und mit geprüfter Prüfsumme. Fertige Pakete gibt es für Windows x64, Linux x64 und macOS arm64;
   auf anderen Plattformen zeigt die Umgebungsvariable `NACHWEIS_OFT` auf ein vorhandenes
