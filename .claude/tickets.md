@@ -30,7 +30,8 @@ OpenSpec immer mit fester Version und `DO_NOT_TRACK=1`.
 
 ## Sammeldateien (nur am Ende anhängen)
 - `CHANGELOG.md` – nur im PR einer neuen Version; Datum ist der Tag des Release.
-- `nachweise/mutation.json` – nur im PR einer neuen Version, als letzter Commit.
+- `nachweise/mutation.json` – zurzeit in keinem PR: Der Mutationslauf ist bis #24 ausgesetzt
+  ([AGENTS.md](../AGENTS.md), Arbeitsweise). Danach wieder nur im PR einer neuen Version, als letzter Commit.
 
 ## Entscheidungen
 - `docs/adr/NNNN-<thema>.md`. Nummern werden im Voraus vergeben, sobald mehr als ein offenes Ticket ein ADR anlegt.
