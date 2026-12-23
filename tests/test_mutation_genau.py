@@ -453,6 +453,17 @@ def test_vermerk_im_wortlaut(tmp_path):
     assert datei.read_bytes() == '{\n  "grund": "überlebt"\n}\n'.encode()
 
 
+# [utest~test_unbrauchbarer_vermerk_im_wortlaut~1->req~MUT-0012~2]
+def test_unbrauchbarer_vermerk_im_wortlaut(tmp_path):
+    datei = tmp_path / "mutation.json"
+    assert mutation.lies_vermerk(datei) is None
+    for inhalt in ("[]", "{}", '{"format": 2, "anforderungen": {}}', '{"format": 1}', '{"format": 1, "anforderungen": []}'):
+        datei.write_text(inhalt, encoding="utf-8")
+        assert meldung(lambda: mutation.lies_vermerk(datei)) == f"{datei}: kein Mutationsvermerk im Format 1", inhalt
+    datei.write_text("{", encoding="utf-8")
+    assert meldung(lambda: mutation.lies_vermerk(datei)).startswith(f"{datei}: Vermerk nicht lesbar: Expecting property name")
+
+
 def matrix_daten(**angaben) -> dict:
     eintrag = {
         "zuordnung": mutation.TESTSUITE, "gueltig": 0, "erkannt": 0, "nicht_erkannt": [], "ohne_mutanten": [], "nicht_bestimmt": [],
