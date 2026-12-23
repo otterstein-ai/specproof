@@ -8,9 +8,12 @@ from pathlib import Path
 
 import pytest
 
-from nachweis import kennungen, klaerungen
+from hilfen import gezeichnet
+from nachweis import dokumente, kennungen, klaerungen
 from nachweis.klaerungen import Einstellung, Frist, Liste, Punkt
+from nachweis.matrix import Matrix
 from nachweis.pfade import NEU
+from nachweis.stand import Stand
 
 DATEI = Path("docs/klaerungen.md")
 KONFIG = Path("nachweis.toml")
@@ -339,3 +342,19 @@ def test_teile_des_freigabedokuments():
 def test_satz_der_ersten_seite(faellig, weitere, annahmen, satz):
     p = punkt()
     assert klaerungen.satz_der_ersten_seite(klaerungen.Freigabeteil((p,) * faellig, (p,) * annahmen, (p,) * weitere, ())) == satz
+
+
+# [utest~test_schmale_spalten_der_klaerungen_brechen_kein_wort~1->req~KLA-0008~1, req~KLA-0012~1]
+def test_schmale_spalten_der_klaerungen_brechen_kein_wort(tmp_path):
+    """Jede Art und eine Frist wie „baseline/1.10“ stehen in jeder Tabelle in einer Zeile."""
+    s = Stand("baseline/1.10", "a1b2c3d4e5f6", "2026-12-14T09:00:00+01:00", entwurf=False)
+    offen = tuple(punkt(f"K-{n}", art, frist=Frist("baseline/1.10", baseline="baseline/1.10")) for n, art in enumerate(klaerungen.ARTEN))
+    geklaert = tuple(punkt(f"K-{n}", art, "geklärt", antwort="Ja.") for n, art in enumerate(klaerungen.ARTEN, start=10))
+    freigabe = dokumente.schreibe_freigabe(
+        [], s, "baseline/1.10", dokumente.Projekt("P"), tmp_path / "f.pdf", klaerungen=klaerungen.Freigabeteil(offen, (), (), geklaert)
+    )
+    abnahme = dokumente.schreibe_abnahme(Matrix(s, []), dokumente.Projekt("P"), [], tmp_path / "a.pdf", klaerungen=list(offen))
+    for datei, tabellen in ((freigabe, 2), (abnahme, 1)):
+        texte = [f[1] for f in gezeichnet(datei)]
+        assert [texte.count(art) for art in klaerungen.ARTEN] == [tabellen] * 4
+        assert texte.count("baseline/1.10") == 4

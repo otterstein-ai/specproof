@@ -375,7 +375,7 @@ def _offene_punkte(punkte: tuple[Punkt, ...], titel: dict[str, str]) -> Table:
         [spalten("Nr", "Art", "Punkt", "Zuständig", "Bezug", "Frist")]
         + [[p(x.nr, ZELLE_FETT), p(x.art, ZELLE), p(x.punkt, ZELLE), p(x.zustaendig, ZELLE), _bezug(x.bezug, titel),
             p(x.frist.anzeige or "–", ZELLE)] for x in punkte],
-        [15, 19, None, 27, 38, 20],
+        [15, 21, None, 27, 38, 22],
     )
 
 
@@ -406,7 +406,7 @@ def _klaerungen(t: Freigabeteil, titel: dict[str, str]) -> list:
             [spalten("Nr", "Art", "Punkt", "Ergebnis", "Antwort")]
             + [[p(x.nr, ZELLE_FETT), p(x.art, ZELLE), p(x.punkt, ZELLE), p(x.status, ZELLE), p(x.antwort, ZELLE)]
                for x in t.geklaert],
-            [15, 19, None, 17, 55],
+            [15, 21, None, 17, 55],
         )]
     if not (t.faellig or t.annahmen or t.weitere or t.geklaert):
         teile.append(p("Keine offenen und keine geklärten Punkte.", KLEIN))
@@ -649,7 +649,7 @@ def schreibe_abnahme(
             [spalten("Nr", "Art", "Punkt", "Zuständig", "Frist")]
             + [[p(x.nr, ZELLE_FETT), p(x.art, ZELLE), p(x.punkt, ZELLE), p(x.zustaendig, ZELLE), p(x.frist.anzeige or "–", ZELLE)]
                for x in klaerungen],
-            [15, 19, None, 30, 22],
+            [15, 21, None, 30, 22],
         )]
     inhalt += _abweichungen(m)
     inhalt += _maengel()
