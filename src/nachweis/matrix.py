@@ -246,12 +246,13 @@ class _Vorstufe:
     verlangt: tuple[str, ...]  # ohne Umsetzung
     umgesetzt: bool
     teile: list[_Vorstufe] = field(default_factory=list)
+    im_kreis: bool = False  # über ``Teil von:`` Teil ihrer selbst
     fertig: tuple[str, bool] | None = None  # (Ergebnis, umgesetzt) samt Teilen
 
     # [impl->req~TEI-0006~1]
     def bewerte(self) -> tuple[str, bool]:
-        """(Ergebnis, umgesetzt), von unten nach oben. Ein Kreis – ein Befund der Prüfung – kommt hier nicht an:
-        ``gliedere`` setzt jeden Eintrag genau einmal."""
+        """(Ergebnis, umgesetzt), von unten nach oben. Ein Kreis – ein Befund der Prüfung – endet, denn ``gliedere``
+        setzt jeden Eintrag genau einmal; erfüllt ist darin nichts, gleich was ``Needs:`` verlangt."""
         if self.fertig is None:
             unten = [(t, *t.bewerte()) for t in self.teile]
             umgesetzt = self.umgesetzt or any(u for _, _, u in unten)
@@ -261,6 +262,8 @@ class _Vorstufe:
             ergebnis = bewerte(verlangt, z.belege, z.stufe, umgesetzt, bool(unten))
             if unten:
                 ergebnis = zusammengefasst(ergebnis, [self._beitrag(t, e) for t, e, _ in unten])
+            if self.im_kreis and ergebnis == ERFUELLT:
+                ergebnis = NICHT_GEPRUEFT
             self.fertig = ergebnis, umgesetzt
         return self.fertig
 
@@ -277,8 +280,11 @@ def _mit_teilen(vorstufen: list[_Vorstufe]) -> list[Zeile]:
     plaetze = [
         x for _, liste in gliederung.gliedere(vorstufen, lambda v: v.zeile.kennung, lambda v: v.zeile.teil_von) for x in liste
     ]
+    ober = {v.zeile.kennung: kennungen.ohne_revision(v.zeile.teil_von) for v in vorstufen if v.zeile.teil_von}
+    im_kreis = {k for kreis in kennungen.kreise(ober) for k in kreis}
     for x in plaetze:
         x.eintrag.teile = list(x.teile)
+        x.eintrag.im_kreis = x.eintrag.zeile.kennung in im_kreis
     zeilen = []
     for x in plaetze:
         zeile = replace(x.eintrag.zeile, ergebnis=x.eintrag.bewerte()[0])

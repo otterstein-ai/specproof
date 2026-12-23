@@ -363,9 +363,26 @@ def test_fehlerhafte_zerlegung_ist_nie_erfuellt():
     assert ergebnisse((ober(revision=2), *DREI[1:]), gruen)["FNC-0010"].ergebnis == matrix.NICHT_GEPRUEFT  # alter Verweis
     for allein, ausgang in ((ober(), {}), (ober(needs="req, utest"), {"FNC-0010": GUT})):  # req ohne Teile
         assert ergebnisse((allein,), ausgang)["FNC-0010"].ergebnis == matrix.NICHT_GEPRUEFT
-    kreis = (teil(11, "A", von="req~FNC-0012~1", needs="req"), teil(12, "B", von="req~FNC-0011~1", needs="req"))
-    z = ergebnisse(kreis, {})
-    assert len(z) == 2 and {x.ergebnis for x in z.values()} == {matrix.NICHT_GEPRUEFT}
+
+
+# [utest~test_kreis_ist_nie_erfuellt~1->req~TEI-0006~1]
+@pytest.mark.parametrize("needs", ["req", "utest", "req, utest"])
+def test_kreis_ist_nie_erfuellt(needs):
+    """Auch bei bestandenen Tests und gleich, was ``Needs:`` nennt. Was am Kreis nur hängt, behält sein Ergebnis."""
+    def im_kreis(*folge: int) -> tuple[str, ...]:
+        """Jede Anforderung ist Teil der nächsten, die letzte der ersten."""
+        return tuple(teil(n, f"T{n}", von=f"req~FNC-{m:04}~1", needs=needs) for n, m in zip(folge, folge[1:] + folge[:1]))
+
+    gruen = {f"FNC-{n:04}": GUT for n in range(11, 16)}
+    for folge in ((11,), (11, 12), (12, 11), (13, 11, 12)):
+        z = ergebnisse(im_kreis(*folge), gruen)
+        assert [x.ergebnis for x in z.values()] == [matrix.NICHT_GEPRUEFT] * len(folge), folge
+    z = ergebnisse((*im_kreis(11, 12), teil(14, "Daran", von="req~FNC-0011~1"), anforderung_neu("req~FNC-0015~1", "Daneben", needs="utest")), gruen)
+    assert {k: x.ergebnis for k, x in z.items()} == {
+        "FNC-0011": matrix.NICHT_GEPRUEFT, "FNC-0012": matrix.NICHT_GEPRUEFT, "FNC-0014": matrix.ERFUELLT, "FNC-0015": matrix.ERFUELLT,
+    }
+    rot = ergebnisse(im_kreis(11, 12), {**gruen, "FNC-0012": ROT})
+    assert rot["FNC-0012"].ergebnis == matrix.NICHT_ERFUELLT, "ein gescheiterter Test bleibt sichtbar"
 
 
 # [utest~test_kundenkennung_der_oberanforderung_folgt_den_teilen~1->req~TEI-0006~1]

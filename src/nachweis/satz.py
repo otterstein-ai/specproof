@@ -35,7 +35,7 @@ from reportlab.platypus import Flowable, KeepTogether, Paragraph, SimpleDocTempl
 from . import matrix
 from .kundendokument import ENTFAELLT, NICHT_AUFGEGRIFFEN
 from .gestaltung import Gestaltung
-from .stand import KEINE_BASELINE
+from .stand import baseline_in_worten
 
 ENTWURF = "ENTWURF"
 SCHRIFT, FETT = "Vera", "VeraBd"
@@ -581,7 +581,7 @@ def soll_ist(
     soll: str = "",
 ) -> Table:
     """Eine Zeile mit Soll (Baseline, sonst ``soll``), Ist (Tags und Commit) und Zeitpunkt samt Version des Werkzeugs."""
-    soll = soll or ("keine Baseline" if kopf.baseline == KEINE_BASELINE else f"Baseline {kopf.baseline}")
+    soll = soll or baseline_in_worten(kopf.baseline)
     zusatz = "" if kopf.tags else f"; {kopf.ohne_tag}"
     am, zone = zeitpunkt(kopf.zeitpunkt)
     unter_am = " · ".join(x for x in (f"Zeitzone {zone}" if zone else "", f"erzeugt mit {kopf.erzeugt_mit}") if x)
@@ -639,7 +639,8 @@ def urteil(
         kunde = f"{nicht_aufgegriffen} Kennung{'' if nicht_aufgegriffen == 1 else 'en'} des Kundendokuments nicht aufgegriffen"
         zaehlung = " · ".join(x for x in (zaehlung, kunde) if x)
     if offene == 0 and not nicht_aufgegriffen:
-        anforderungen = (matrix.ERFUELLT, f"Alle {gesamt} Anforderungen abgeschlossen", zaehlung)
+        alle = "Die Anforderung ist abgeschlossen" if gesamt == 1 else f"Alle {gesamt} Anforderungen abgeschlossen"
+        anforderungen = (matrix.ERFUELLT, alle, zaehlung)
     elif offene == 0:
         anforderungen = (NICHT_AUFGEGRIFFEN, "Anforderungen nicht abgeschlossen", zaehlung)
     else:

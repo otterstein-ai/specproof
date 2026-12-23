@@ -740,8 +740,8 @@ def _unterordner(git: stand.GitLauf) -> tuple[str, ...]:
 def _zweig(git: stand.GitLauf, bis: str, ist_head: bool) -> str:
     if not ist_head:
         return bis
-    lauf = git(["symbolic-ref", "--quiet", "--short", "HEAD"])
-    return lauf.stdout.strip() if lauf.returncode == 0 else ""
+    lauf = git(["symbolic-ref", "--quiet", "HEAD"])  # ohne --short: Heißt ein Tag genauso, stünde dort „heads/…“
+    return lauf.stdout.strip().removeprefix("refs/heads/") if lauf.returncode == 0 else ""
 
 
 # [impl->req~HIS-0001~1]

@@ -532,6 +532,18 @@ def test_freigegebene_fassung(projekt):
     assert [type(e) for e in verlauf(h, "SAF-0003").ereignisse] == [historie.Eintrag]  # kam erst danach
 
 
+# [utest~test_branch_heisst_wie_die_freigegebene_baseline~1->req~HIS-0005~1, req~HIS-0001~1]
+def test_branch_heisst_wie_die_freigegebene_baseline(projekt):
+    projekt.stand(saf())
+    freigegeben(projekt)
+    projekt.stand(saf(2, WARMER))
+    projekt.git("switch", "-q", "-c", "baseline/1.0")
+    h = lies(projekt)
+    assert [getattr(e, "revision", "") or e.art_text for e in verlauf(h).ereignisse] == ["neu, Revision 1", "1", "Revision 1 → 2"]
+    assert h.zweig == "baseline/1.0"
+    assert arten(projekt, bis="baseline/1.0") == [historie.NEU], "mit --bis gilt der Tag"
+
+
 # [utest~test_baseline_abseits_der_kette~1->req~HIS-0005~1]
 def test_baseline_abseits_der_kette(projekt):
     """Eine Baseline auf einem Seitenzweig steht nach dem Datum ihres Commits und zeigt dessen Fassung."""

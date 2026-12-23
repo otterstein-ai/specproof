@@ -92,6 +92,10 @@ def mutant(zeile: int = 1, status: str = "Survived", **angaben) -> dict:
         ({"schemaVersion": "1", "files": {"a.c": {"mutants": [7]}}}, "Mutant ? in a.c: Ort oder Status fehlt"),
         ({"schemaVersion": "1", "files": {"a.c": {"mutants": [{"status": "Killed"}]}}}, "Mutant ? in a.c: Ort oder Status fehlt"),
         ({"schemaVersion": "1", "files": {"a.c": {"mutants": [mutant(status="Neu")]}}}, "Mutant 1 in a.c: unbekannter Status Neu"),
+        *(({"schemaVersion": "1", "files": {"a.c": eintrag}}, "Bericht nicht lesbar: Der Eintrag zu a.c hat nicht den erwarteten Aufbau")
+          for eintrag in (None, 7, [], "x", {"mutants": None}, {"mutants": 7}, {"mutants": {}})),
+        *(({"schemaVersion": "1", "files": {"a.c": {"mutants": [{**mutant(), "location": ort}]}}}, "Mutant 1 in a.c: Ort oder Status fehlt")
+          for ort in (None, 7, {"start": None}, {"start": [1]})),
     ],
 )
 def test_unbrauchbare_berichte_im_wortlaut(tmp_path, bericht, text):
@@ -128,12 +132,14 @@ def test_tests_im_bericht(tmp_path):
     lege_an(tmp_path, "a.c")
     b = lies(tmp_path, {
         "schemaVersion": "1", "config": {"disableBail": True},
-        "testFiles": {"t\\a.test.js": {"tests": [{"id": 1, "name": "meldet"}, {"id": "2"}]}, "leer.js": {}, "kaputt.js": None},
+        "testFiles": {"t\\a.test.js": {"tests": [{"id": 1, "name": "meldet"}, {"id": "2"}]}, "leer.js": {}, "kaputt.js": None,
+                      "ohne.js": {"tests": None}, "fremd.js": {"tests": [7, {"id": 3, "name": "danach"}]}},
         "files": {"a.c": {"mutants": [mutant(status="Killed", killedBy=["1", 2, "9"], coveredBy=[1]), mutant(killedBy="1")]}},
     })
     assert b.testgenau
     assert list(b.tests) == [
         junit.TestErgebnis("meldet", junit.BESTANDEN, "", "a.test.js"), junit.TestErgebnis("", junit.BESTANDEN, "", "a.test.js"),
+        junit.TestErgebnis("danach", junit.BESTANDEN, "", "fremd.js"),
     ]
     assert [(m.erkannt_von, m.erreicht_von) for m in b.mutanten] == [
         ((("a.test.js", "meldet"), ("a.test.js", "")), (("a.test.js", "meldet"),)), (None, ()),
@@ -308,7 +314,13 @@ def test_umfang_python_im_einzelnen():
         ("int x;", 0, None),
         ("void f() {\n", 1, None),  # Block nicht geschlossen
         ("}\n", 1, None),
-        ("int x // offen", 1, None),
+        ("int x // offen", 1, (1, 1)),  # Das Dateiende beendet eine Anweisung …
+        ("int x\n  = 3\n", 1, None),  # … aber nur in einer Zeile: Mehrere können mehrere Anweisungen sein.
+        ("FOO(x)", 1, (1, 1)),
+        ("FOO(x\n)", 1, None),
+        ("int a[] = {1, 2", 1, None),
+        ("FOO(x", 1, None),
+        ("/* nur Text */\n\n", 1, None),
         ("int x // { offen\n;\n", 1, (1, 2)),
         ("/* offen\nint x;\n", 1, None),
         ("/**/ int x;\nint y;\n", 1, (1, 1)),
@@ -318,7 +330,10 @@ def test_umfang_python_im_einzelnen():
         ("int MAX() {\n  int X = 3;\n}\n", 1, (1, 3)),
         ('char *s = "";\nint y;\n', 1, (1, 1)),
         ('char *s = "x";\nint y = "z";\n', 1, (1, 1)),
-        ('char *s = "offen', 1, None),
+        ('char *s = "offen', 1, (1, 1)),  # ein einzelnes Anführungszeichen ist keine Zeichenkette
+        ("int x = 1'000;\nint y;\n", 1, (1, 1)),
+        ("int f() {\n  return 1'000;\n}\nint y;\n", 1, (1, 3)),
+        ('char *s = "eins \\\n } zwei";\nint y;\n', 1, (1, 2)),
         ('char *s() {\n  return "\\"}";\n}\n', 1, (1, 3)),
         ('char *s() {\n  return "\\"";\n}\n', 1, (1, 3)),
         ('char *s() {\n  return "}\\\\";\n}\n', 1, (1, 3)),
@@ -339,6 +354,18 @@ def test_umfang_c_im_einzelnen(text, zeile, erwartet):
         ("const a = [f()\n]\nfoo()\n", (1, 1)),  # nur runde Klammern halten eine Anweisung offen
         ("const a = `eins {\n zwei`\n  + f()\nbar()\n", (1, 3)),
         ("const a = `x\ny\nz`;\nfoo()\n", (1, 3)),
+        # Ein einzelnes Anführungszeichen verschluckt weder den Rest der Zeile noch das Zeilenende.
+        ("const a = s.replace(/'/g, '');\nfoo()\n", (1, 1)),
+        ("function f(s) {\n  if (/'/.test(s)) {\n    return 1;\n  }\n}\nfoo()\n", (1, 5)),
+        ('const f = (s) => {\n  return /"/.test(s);\n}\nfoo()\n', (1, 3)),
+        ("const f = (s) => {\n  return /`/.test(s);\n}\nfoo()\n", (1, 3)),
+        ("const a = <p>Wie geht's?</p>;\nfoo()\n", (1, 1)),
+        # Das Dateiende beendet eine Anweisung, auch ohne Zeilenende und Semikolon.
+        ("foo()", (1, 1)),
+        ("foo(\n  1\n)", (1, 3)),
+        ("const a = 5", (1, 1)),
+        ("const a = 5\n\n// Ende\n", (1, 1)),
+        ("const a = 5\nconst b = 6\n", None),
     ],
 )
 def test_umfang_javascript_im_einzelnen(text, erwartet):

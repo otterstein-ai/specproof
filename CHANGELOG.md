@@ -3,6 +3,26 @@
 Alle wesentlichen Änderungen an `nachweis`. Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX.Y.Z` auf dem Merge-Commit.
 
+## 1.13.1 – 2026-12-23
+
+Sieben Fehler behoben, gefunden bei der Auswertung des eigenen Mutationslaufs (#24). Keine Änderung an Anforderungen,
+Befehlen oder Einstellungen.
+
+- **Baseline übersehen (#42):** Hieß ein Branch genauso wie der Tag einer Baseline, übersah `pruefen` die Baseline. Ein Tag
+  ohne Freigabedatensatz blieb dann ohne Befund, und Historie und Freigabedokument verglichen nicht mit ihm. **Nach dem
+  Update kann `pruefen` deshalb einen Befund melden, der bisher fehlte.**
+- **Testergebnisse in geschachtelten Suiten (#43):** War `<testsuite>` das oberste Element einer JUnit-Datei, gingen die
+  Testfälle innerer Suiten verloren und standen in der Matrix als nicht gelaufen. pytest war nicht betroffen.
+- **Kreis in der Zerlegung (#47):** Anforderungen, die einander als Teil nennen, sind in der Matrix nie mehr „erfüllt“. Als
+  Fehler gemeldet hat `pruefen` den Kreis schon immer.
+- **Mutationsvermerk (#44, #45):** In JavaScript, TypeScript, C und C++ brachte ein einzelnes Anführungszeichen (`/'/`,
+  `1'000`) die Zuordnung der Mutanten durcheinander, und eine Anweisung am Dateiende ohne Semikolon blieb ohne Zuordnung.
+  Wo das zutraf, gilt der Vermerk als veraltet, bis er erneuert ist. Ein Bericht mit fehlerhaftem Aufbau führt jetzt zu
+  einer Meldung statt zu einem Python-Fehler.
+- **Entwurfshinweis (#46):** Dateinamen mit Leerzeichen und Umlaut oder mit `->` stehen richtig da.
+- **Texte (#41):** „Die Anforderung ist abgeschlossen“ statt „Alle 1 Anforderungen abgeschlossen“, „keine Baseline“ statt
+  „Baseline keine Baseline“, und zwei doppelte Wörter weniger.
+
 ## 1.13.0 – 2026-12-22
 
 - **Inkompatibel: `MUST NOT` und `SHOULD NOT` entfallen (#23).** Es bleiben `MUST`, `SHOULD` und `MAY`. Bei den beiden

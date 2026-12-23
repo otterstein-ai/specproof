@@ -471,9 +471,9 @@ def _pruefe_zeilen(a: Anforderung) -> list[Befund]:
     return befunde
 
 
-def _kreise(ober: dict[str, str]) -> list[list[str]]:
+def kreise(ober: dict[str, str]) -> list[list[str]]:
     """Jeder Kreis einmal, als Kennungen in der Folge „ist Teil von“."""
-    kreise: list[list[str]] = []
+    gefunden: list[list[str]] = []
     fertig: set[str] = set()
     for beginn in ober:
         pfad: list[str] = []
@@ -482,9 +482,9 @@ def _kreise(ober: dict[str, str]) -> list[list[str]]:
             pfad.append(k)
             k = ober[k]
         if k in pfad:
-            kreise.append(pfad[pfad.index(k):])
+            gefunden.append(pfad[pfad.index(k):])
         fertig.update(pfad)
-    return kreise
+    return gefunden
 
 
 # [impl->req~TEI-0002~1]
@@ -537,7 +537,7 @@ def pruefe_zerlegung(anforderungen: list[Anforderung]) -> list[Befund]:
                 f"{a.bezeichnung}: die Zeile „Teil von:“ nennt {kurzname(genannt)} in Revision {alt}, gültig ist Revision "
                 f"{neu} – prüfen, ob der Teil noch passt, dann den Verweis anpassen",
             ))
-    for kreis in _kreise(ober):
+    for kreis in kreise(ober):
         _, a = verzeichnis[kreis[0]]
         kette = ", ".join(f"{kurzname(k)} ist Teil von {kurzname(ober[k])}" for k in kreis)
         befunde.append(Befund(a.datei, a.zeilen_teil_von[0] if a.zeilen_teil_von else a.zeile, f"Kreis in der Zerlegung: {kette}"))

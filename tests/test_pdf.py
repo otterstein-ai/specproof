@@ -98,6 +98,8 @@ def test_urteil_in_zwei_aussagen(tmp_path):
     deckblatt = flach(texte[0])
     assert "Alle 6 Anforderungen abgeschlossen" in deckblatt and "Entwurf – nicht abnahmefähig" in deckblatt
     assert "Abnahmefähiger Stand" not in deckblatt
+    _, texte = pdf_aus(viele_anforderungen(SAUBER, 1), [], tmp_path / "r.pdf")
+    assert "Die Anforderung ist abgeschlossen" in flach(texte[0]) and "Alle 1" not in flach(texte[0])
 
 
 # [utest~test_entwurfsvermerk_auf_jeder_seite_mit_gegenprobe~1->req~PRZ-0005~4]

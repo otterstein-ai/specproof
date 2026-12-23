@@ -23,11 +23,6 @@ neu = "'UTF-8-SIG'"
 grund = "wie utf-8"
 
 [[stelle]]
-alt = "'latin-1'"
-neu = "'LATIN-1'"
-grund = "wie utf-8"
-
-[[stelle]]
 alt = "'git'"
 neu = "'GIT'"
 grund = "Windows unterscheidet bei Programmnamen nicht zwischen Groß- und Kleinschreibung; unter Linux startete nichts."
@@ -267,37 +262,7 @@ grund = "Der Wert wird nur mit „)“ verglichen."
 
 [[stelle]]
 datei = "mutation.py"
-funktion = "_umfang_klammern"
-alt = 'letztes = c'
-neu = 'letztes = None'
-grund = "An dieser Stelle ist c ein Anführungszeichen; der Wert wird nur mit „)“ verglichen."
-
-[[stelle]]
-datei = "mutation.py"
 funktion = "schreibe_vermerk"
 alt = 'ensure_ascii=False'
 neu = 'ensure_ascii=None'
 grund = "Ein Schalter, der nur auf wahr oder falsch geprüft wird."
-
-# ---------------------------------------------------------------- echte Fehler mit Ticket: Der Eintrag entfällt mit der Korrektur
-
-[[stelle]]
-datei = "mutation.py"
-funktion = "lies_bericht"
-alt = 'if isinstance(eintrag, dict) else []'
-neu = 'if isinstance(eintrag, dict) or True else []'
-grund = "#45: Ein fehlerhafter Dateieintrag bricht so oder so mit einem Python-Fehler ab."
-
-[[stelle]]
-datei = "mutation.py"
-funktion = "_umfang_klammern"
-alt = "text[j] == '\\n' and c != '`'"
-neu = "text[j] == 'XX\\nXX' and c != '`'"
-grund = "#44: einzelnes Anführungszeichen"
-
-[[stelle]]
-datei = "mutation.py"
-funktion = "_umfang_klammern"
-alt = 'break'
-neu = 'return'
-grund = "#44: einzelnes Anführungszeichen"

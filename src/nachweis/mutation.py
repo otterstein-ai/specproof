@@ -176,6 +176,11 @@ def _kurz(text: str) -> str:
     return text if len(text) <= BESCHREIBUNG_MAX else text[: BESCHREIBUNG_MAX - 1] + "…"
 
 
+def _objekt(wert: object) -> dict:
+    """Der Wert, wenn er ein JSON-Objekt ist, sonst ein leeres."""
+    return wert if isinstance(wert, dict) else {}
+
+
 # [impl->req~MUT-0001~1]
 # [impl->req~MUT-0002~1]
 # [impl->req~MUT-0005~1]
@@ -185,14 +190,14 @@ def lies_bericht(datei: Path, dateien: Dateien) -> Bericht:
         daten = json.loads(datei.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as fehler:
         raise MutationFehler(f"{datei}: Bericht nicht lesbar: {fehler}") from None
-    if not isinstance(daten, dict) or not isinstance(daten.get("files"), dict):
+    if not isinstance(_objekt(daten).get("files"), dict):
         raise MutationFehler(f"{datei}: kein Bericht im Format mutation-testing-report-schema (files fehlt)")
     version = str(daten.get("schemaVersion", ""))
     if version.split(".")[0] != "1":
         raise MutationFehler(f"{datei}: Schemaversion {version or '(keine)'} – unterstützt ist Hauptversion 1")
-    rahmen = daten.get("framework") if isinstance(daten.get("framework"), dict) else {}
+    rahmen = _objekt(daten.get("framework"))
     werkzeug = " ".join(str(rahmen.get(k, "")) for k in ("name", "version")).strip() or "unbekanntes Werkzeug"
-    einstellungen = daten.get("config") if isinstance(daten.get("config"), dict) else {}
+    einstellungen = _objekt(daten.get("config"))
     testdateien = daten.get("testFiles") if isinstance(daten.get("testFiles"), dict) else None
     testgenau = testdateien is not None and einstellungen.get("disableBail") is True
     wurzel_im_bericht = str(daten.get("projectRoot") or "")
@@ -200,7 +205,10 @@ def lies_bericht(datei: Path, dateien: Dateien) -> Bericht:
     tests: dict[str, Test] = {}
     faelle: list[junit.TestErgebnis] = []
     for pfad, inhalt in (testdateien or {}).items():
-        for t in inhalt.get("tests", []) if isinstance(inhalt, dict) else []:
+        genannt = _objekt(inhalt).get("tests")
+        for t in genannt if isinstance(genannt, list) else []:
+            if not isinstance(t, dict):
+                continue
             fall = junit.TestErgebnis(
                 name=junit.basisname(str(t.get("name", ""))), status=junit.BESTANDEN, datum="",
                 gruppe=junit.basisgruppe(pfad.replace("\\", "/")),
@@ -210,10 +218,12 @@ def lies_bericht(datei: Path, dateien: Dateien) -> Bericht:
 
     bericht = Bericht(str(datei), werkzeug, testgenau, tests=junit.Testergebnisse(faelle))
     for pfad, eintrag in daten["files"].items():
-        mutanten = eintrag.get("mutants", []) if isinstance(eintrag, dict) else []
+        mutanten = eintrag.get("mutants", []) if isinstance(eintrag, dict) else None
+        if not isinstance(mutanten, list):
+            raise MutationFehler(f"{datei}: Bericht nicht lesbar: Der Eintrag zu {pfad} hat nicht den erwarteten Aufbau")
         for m in mutanten:
-            kennung = m.get("id", "?") if isinstance(m, dict) else "?"
-            start = ((m.get("location") or {}).get("start") or {}) if isinstance(m, dict) else {}
+            kennung = _objekt(m).get("id", "?")
+            start = _objekt(_objekt(_objekt(m).get("location")).get("start"))
             if not isinstance(start.get("line"), int) or not m.get("status"):
                 raise MutationFehler(f"{datei}: Mutant {kennung} in {pfad}: Ort oder Status fehlt")
             if m["status"] == PENDING:
@@ -351,13 +361,15 @@ def _umfang_python(text: str, zeile: int) -> tuple[int, int] | None:
 def _umfang_klammern(text: str, zeile: int, ohne_semikolon: bool) -> tuple[int, int] | None:
     """Ab der ersten Codezeile bis zur passenden ``}`` oder bis ``;`` auf oberster Ebene. Kommentare, Zeichenketten
     und Zeichenkonstanten zählen nicht. ``ohne_semikolon`` (JavaScript, TypeScript): Eine Zeile, die auf oberster
-    Ebene mit ``}`` oder ``)`` endet, beendet die Anweisung auch ohne Semikolon."""
+    Ebene mit ``}`` oder ``)`` endet, beendet die Anweisung auch ohne Semikolon. Fehlt es am Dateiende, ist nur eine
+    einzelne Zeile sicher eine einzige Anweisung; bei mehreren bleibt der Umfang unbestimmt."""
     zeilen = text.split("\n")
     if not 1 <= zeile <= len(zeilen):
         return None
+    text += "\n"  # Die letzte Zeile endet auch ohne Zeilenende.
     i, n, nr = sum(len(z) + 1 for z in zeilen[: zeile - 1]), len(text), zeile
     anfang: int | None = None
-    geschweift = rund = 0
+    geschweift = rund = letzte = 0
     letztes = ""
     while i < n:
         c = text[i]
@@ -368,8 +380,7 @@ def _umfang_klammern(text: str, zeile: int, ohne_semikolon: bool) -> tuple[int, 
             i += 1
             continue
         if text.startswith("//", i):
-            ende = text.find("\n", i)
-            i = n if ende == -1 else ende
+            i = text.index("\n", i)
             continue
         if text.startswith("/*", i):
             ende = text.find("*/", i + 2)
@@ -390,17 +401,12 @@ def _umfang_klammern(text: str, zeile: int, ohne_semikolon: bool) -> tuple[int, 
                 return anfang, ende_nr
         if c in "\"'`":
             j = i + 1
-            while j < n and text[j] != c:
-                if text[j] == "\\":
-                    j += 1
-                elif text[j] == "\n" and c != "`":
-                    break
-                j += 1
-            nr += text.count("\n", i, min(j, n))
-            i = j + 1
-            letztes = c
-            continue
-        if c == "(":
+            while j < n and text[j] != c and (c == "`" or text[j] != "\n"):
+                j += 2 if text[j] == "\\" else 1
+            if text.startswith(c, j):  # sonst steht es allein, etwa in /'/ oder 1'000, und zählt wie jedes Zeichen
+                nr += text.count("\n", i, j)
+                i = j
+        elif c == "(":
             rund += 1
         elif c == ")":
             rund -= 1
@@ -414,9 +420,9 @@ def _umfang_klammern(text: str, zeile: int, ohne_semikolon: bool) -> tuple[int, 
                 return anfang, nr
         elif c == ";" and geschweift == 0 and rund <= 0:
             return anfang, nr
-        letztes = c
+        letztes, letzte = c, nr
         i += 1
-    return None
+    return (anfang, letzte) if anfang == letzte and geschweift == 0 and rund == 0 else None
 
 
 # [impl->req~MUT-0006~1]

@@ -1,7 +1,7 @@
 $ python -m nachweis sichte ausgabe/pruefzeugnis.json
 Prüfzeugnis Schalter · erzeugt mit nachweis 0.0.0 · Format 4
 Prüfsumme: passt (sha256:ff38148acda2d25a8c9751d3dd3736f20edb267ba23a57c65ac9bca8c6706b15)
-Stand: Baseline keine Baseline · Commit 111111111111 (kein Tag) · 2026-12-07T09:30:00+01:00
+Stand: keine Baseline · Commit 111111111111 (kein Tag) · 2026-12-07T09:30:00+01:00
 Abnahmefähig: nein
   - Es gibt keine Baseline: Der Anforderungsstand ist nicht vom Auftraggeber freigegeben.
 Ergebnis: 1 erfüllt, 0 nicht erfüllt, 0 nicht geprüft, 0 begründet nicht umgesetzt, 0 optional (von 1)

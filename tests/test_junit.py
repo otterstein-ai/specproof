@@ -81,6 +81,31 @@ def test_einzelne_testsuite_ohne_huelle(tmp_path):
     assert junit.lies([schreibe(tmp_path, xml)]).finde("test_alarm").status == junit.BESTANDEN
 
 
+# [utest~test_geschachtelte_suiten~1->req~MAT-0007~1]
+@pytest.mark.parametrize("huelle", ["testsuite", "testsuites"])
+def test_geschachtelte_suiten(tmp_path, huelle):
+    """Jeder Testfall zählt, gleich wie tief er steht, und keiner doppelt. Ohne eigenes Datum gilt das der Suite darüber."""
+    xml = (
+        f'<{huelle} timestamp="2026-12-01T08:00:00"><properties/>{fall("a", "test_aussen")}'
+        f'<testsuite>{fall("b", "test_innen")}<testsuite>{fall("c", "test_tief", "<failure/>")}</testsuite></testsuite>'
+        f'<testsuite timestamp="2026-12-03T08:00:00"><testsuite>{fall("d", "test_neben")}</testsuite></testsuite></{huelle}>'
+    )
+    assert list(junit.lies([schreibe(tmp_path, xml)])) == [
+        junit.TestErgebnis("test_aussen", junit.BESTANDEN, "2026-12-01", "a"),
+        junit.TestErgebnis("test_innen", junit.BESTANDEN, "2026-12-01", "b"),
+        junit.TestErgebnis("test_tief", junit.FEHLGESCHLAGEN, "2026-12-01", "c"),
+        junit.TestErgebnis("test_neben", junit.BESTANDEN, "2026-12-03", "d"),
+    ]
+
+
+# [utest~test_geschachtelte_kopien_zaehlen_einmal~1->req~MAT-0014~1]
+def test_geschachtelte_kopien_zaehlen_einmal(tmp_path):
+    innen = fall("mutants/tests/test_a.py", "test_x")
+    xml = f"<testsuite><testsuite><testsuite>{innen}</testsuite></testsuite></testsuite>"
+    ergebnisse = junit.lies([schreibe(tmp_path, xml)])
+    assert (len(ergebnisse), ergebnisse.uebergangen) == (0, 1)
+
+
 # [utest~test_gleichnamige_tests_ohne_verweis_sind_kein_fehler~1->req~MAT-0007~1]
 def test_gleichnamige_tests_ohne_verweis_sind_kein_fehler(tmp_path):
     xml = suite(fall("tests.a", "test_init"), fall("tests.b", "test_init"), fall("tests.a", "test_alarm"))

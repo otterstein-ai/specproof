@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-import codecs
 import datetime as dt
 import io
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Iterable
+from typing import Callable, Iterable, Iterator
 
 GitLauf = Callable[[list[str]], subprocess.CompletedProcess[str]]
 KEINE_BASELINE = "keine Baseline"
@@ -58,13 +57,14 @@ def lies_objekte(wurzel: Path, kennungen: Iterable[str]) -> dict[str, str]:
     return ergebnis
 
 
-def _pfad(zeile: str) -> str:
-    """Pfad aus einer Zeile von `git status --porcelain`; bei Umbenennung der neue Name."""
-    pfad = zeile[3:].split(" -> ")[-1].strip()
-    if pfad.startswith('"'):
-        # Git setzt Pfade mit Sonderzeichen in Anführungszeichen, Bytes als Oktal-Escapes.
-        pfad = codecs.escape_decode(pfad[1:-1].encode("latin-1", "backslashreplace"))[0].decode("utf-8", "replace")
-    return pfad
+def _pfade(ausgabe: str) -> Iterator[str]:
+    """Pfade aus `git status --porcelain -z`: Dort stehen sie, wie sie heißen, ohne Anführungszeichen und Umschreibung."""
+    eintraege = iter(ausgabe.split("\0"))
+    for eintrag in eintraege:
+        if eintrag:
+            yield eintrag[3:]
+            if "R" in eintrag[:2] or "C" in eintrag[:2]:
+                next(eintraege)  # Umbenannt oder kopiert: Der alte Name folgt als eigener Eintrag und zählt nicht.
 
 
 # [impl->req~MAT-0005~3]
@@ -73,8 +73,8 @@ def _pfad(zeile: str) -> str:
 def ermittle(git: GitLauf, baseline: str | None = None, jetzt: dt.datetime | None = None) -> Stand:
     commit_lauf = git(["rev-parse", "--short=12", "HEAD"])
     commit = commit_lauf.stdout.strip() if commit_lauf.returncode == 0 else "unbekannt"
-    status = git(["status", "--porcelain"])
-    aenderungen = tuple(sorted(_pfad(z) for z in status.stdout.splitlines() if z.strip()))
+    status = git(["status", "--porcelain", "-z"])
+    aenderungen = tuple(sorted(_pfade(status.stdout)))
     # Ohne lesbaren Git-Status lässt sich ein sauberer Stand nicht belegen: dann Entwurf.
     entwurf = status.returncode != 0 or bool(aenderungen) or commit == "unbekannt"
     if baseline is None:
@@ -92,6 +92,11 @@ def tags_am(git: GitLauf, commit: str = "HEAD") -> tuple[str, ...]:
     if lauf.returncode != 0:
         return ()
     return tuple(sorted(t.strip() for t in lauf.stdout.splitlines() if t.strip() and not t.strip().startswith(BASELINE_PRAEFIX)))
+
+
+def baseline_in_worten(baseline: str) -> str:
+    """„Baseline baseline/1.0“ oder „keine Baseline“."""
+    return baseline if baseline == KEINE_BASELINE else f"Baseline {baseline}"
 
 
 def commit_mit_tags(s: Stand) -> str:

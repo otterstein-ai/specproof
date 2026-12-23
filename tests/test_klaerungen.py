@@ -687,7 +687,7 @@ def test_offene_zulieferung_im_abnahmeprotokoll(git_repo, tmp_path, monkeypatch,
 def test_offene_klaerung_laesst_urteil_unberuehrt(git_repo, tmp_path, monkeypatch):
     code, aus = abnahme_mit(git_repo, tmp_path, monkeypatch, ZULIEFERUNG, "--streng")
     assert code == 0
-    assert "Anforderungen abgeschlossen" in pdf_seiten(aus / "abnahmeprotokoll.pdf")[0]
+    assert "Die Anforderung ist abgeschlossen" in pdf_seiten(aus / "abnahmeprotokoll.pdf")[0]
     assert "K-004" not in pdf_text(aus / "pruefzeugnis.pdf")
     bericht = json.loads((aus / "pruefzeugnis.json").read_text(encoding="utf-8"))
     assert "K-004" not in json.dumps(bericht, ensure_ascii=False) and bericht["hinweise"] == []

@@ -18,6 +18,7 @@ from pathlib import Path
 
 from . import kennungen, kundendokument, matrix
 from .dokumente import Projekt, ohne_markdown
+from .stand import baseline_in_worten
 
 # 1: bis 1.4.0; 2: ab 1.5.0, dazu Tags, Bereich, Wortlaut und Vermerk Auszug; 3: ab 1.6.0, Kundendokument;
 # 4: ab 1.9.0, Oberanforderung
@@ -331,7 +332,7 @@ def sichte(daten: dict) -> Sichtung:
         zeilen.append(f"Prüfsumme: passt ({angegeben})")
     else:
         zeilen.append(f"Prüfsumme: passt NICHT – im Bericht {angegeben}, berechnet {berechnet}")
-    zeilen.append(f"Stand: Baseline {s['baseline']} · Commit {s['commit']} ({tag_text(daten)}) · {s['zeitpunkt']}")
+    zeilen.append(f"Stand: {baseline_in_worten(s['baseline'])} · Commit {s['commit']} ({tag_text(daten)}) · {s['zeitpunkt']}")
     if s["entwurf"] or s["vorbehalte"]:
         zeilen.append("Abnahmefähig: nein")
         zeilen += [f"  - {v}" for v in s["vorbehalte"]]
