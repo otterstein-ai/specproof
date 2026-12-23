@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import subprocess
+import sys
 from io import BytesIO
 from pathlib import Path
 
@@ -117,6 +118,22 @@ def test_bild_ausserhalb_des_repositorys(projekt, pfad):
     (projekt.wurzel.parent / "fremd.png").write_bytes(bild())
     fund, = mit_aussage(projekt, f"Text.\n\n![Startbild]({pfad})")
     assert f"„{pfad}“ liegt außerhalb des Repositorys" in fund
+
+
+# [utest~test_verknuepfung_aus_dem_repository_hinaus~1->req~KET-0014~1]
+def test_verknuepfung_aus_dem_repository_hinaus(projekt, tmp_path_factory):
+    """Der Pfad liegt im Repository, die Datei nicht: Git hielte nur die Verknüpfung fest."""
+    fremd = tmp_path_factory.mktemp("fremd")
+    (fremd / "start.png").write_bytes(bild())
+    verknuepfung = projekt.wurzel / ORDNER / "fremd"
+    if sys.platform == "win32":  # eine Verbindung zu einem Ordner braucht dort keine besonderen Rechte
+        import _winapi
+
+        _winapi.CreateJunction(str(fremd), str(verknuepfung))
+    else:
+        verknuepfung.symlink_to(fremd, target_is_directory=True)
+    fund, = mit_aussage(projekt, "Text.\n\n![Startbild](fremd/start.png)")
+    assert "„fremd/start.png“ liegt außerhalb des Repositorys" in fund
 
 
 # [utest~test_bild_an_der_falschen_stelle~1->req~KET-0014~1]
@@ -510,9 +527,14 @@ def test_bild_mit_umlaut_im_namen(projekt):
 
 # [utest~test_pruefung_nennt_ersetztes_bild_ohne_grund~1->req~ABN-0018~1]
 def test_pruefung_nennt_ersetztes_bild_ohne_grund(freigegebenes):
+    def hinweise() -> list[str]:
+        ergebnis = pruefung.pruefe_projekt(freigegebenes.wurzel, ALLES_NACHGEWIESEN, stand.git_lauf(freigegebenes.wurzel))
+        return [h for h in ergebnis.hinweise if "Änderungsgrund" in h]
+
+    assert hinweise() == []  # dasselbe Bild wie in der Baseline ist keine Änderung
     freigegebenes.schreibe_bytes(f"{ORDNER}/bilder/start.png", bild("blue"))
-    ergebnis = pruefung.pruefe_projekt(freigegebenes.wurzel, ALLES_NACHGEWIESEN)
-    assert any("1 Anforderung seit baseline/1.0 geändert, ohne neuen Änderungsgrund: USE-0001" in h for h in ergebnis.hinweise)
+    hinweis, = hinweise()
+    assert "1 Anforderung seit baseline/1.0 geändert, ohne neuen Änderungsgrund: USE-0001" in hinweis
 
 
 # [utest~test_viele_bilder_in_mehreren_aufrufen~1->req~ABN-0004~4]
