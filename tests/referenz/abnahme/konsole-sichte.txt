@@ -1,6 +1,6 @@
 $ python -m nachweis sichte ausgabe/pruefzeugnis.json
 Prüfzeugnis Temperaturlogger (Beispiel) · erzeugt mit nachweis 0.0.0 · Format 4
-Prüfsumme: passt (sha256:7a5316a9229e436781b55ac1b1e8446c0cbda0b1e56752b5797d6fbd34353e67)
+Prüfsumme: passt (sha256:f552fafe168ca8ce120ac2a056961c6bd358ec5bd82cbe9b96b8c6b1b861933e)
 Stand: Baseline baseline/1.0 · Commit 222222222222 (v1.0.0) · 2026-12-07T09:30:00+01:00
 Abnahmefähig: ja
 Ergebnis: 11 erfüllt, 0 nicht erfüllt, 0 nicht geprüft, 1 begründet nicht umgesetzt, 1 optional (von 13)

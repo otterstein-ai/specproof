@@ -14,8 +14,8 @@ from pathlib import Path
 from typing import Callable, Iterable, Iterator
 
 from . import (
-    aenderungen, freigaben, gestaltung, grundausstattung, historie, kennungen, klaerungen, kuerzel, kundendokument,
-    manuell, matrix, oft, pfade, staende, stand,
+    aenderungen, bilder, freigaben, gestaltung, grundausstattung, historie, kennungen, klaerungen, kuerzel,
+    kundendokument, manuell, matrix, oft, pfade, staende, stand,
 )
 from .dokumente import Projekt
 
@@ -448,10 +448,12 @@ def pruefe_projekt(
     # [impl->req~EIN-0011~2]
     ergebnis = Ergebnis(len(anforderungen), befunde, hinweise=grundausstattung.veraltete_anweisungen(wurzel, konfig.pfade))
     ergebnis.befunde += [str(b) for b in kennungen.pruefe(anforderungen)]
+    # [impl->req~KET-0014~1]
+    ergebnis.befunde += [str(b) for b in bilder.pruefe(anforderungen, wurzel, git)]
     if konfig.legende is not None:  # Kürzel sind freiwillig: ohne Legende keine Prüfung des Formats
         ergebnis.befunde += [str(b) for b in kuerzel.pruefe_legende(konfig.legende, wurzel / KONFIGDATEI)]
         ergebnis.befunde += [str(b) for b in kuerzel.pruefe_kurznamen(anforderungen, konfig.legende)]
-    ohne_grund = hinweis_ohne_grund(git, freigaben_, anforderungen)
+    ohne_grund = hinweis_ohne_grund(git, freigaben_, bilder.im_arbeitsverzeichnis(anforderungen, wurzel, git))
     if ohne_grund:
         ergebnis.hinweise.append(ohne_grund)
     # [impl->req~KUN-0002~1]

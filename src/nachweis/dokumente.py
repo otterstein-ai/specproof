@@ -15,28 +15,33 @@ Projekt, Parteien, Soll, Ist und Zeitpunkt; Fußzeile mit Stand und Seite, bei e
 from __future__ import annotations
 
 import textwrap
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from itertools import zip_longest
 from pathlib import Path
 
 from reportlab.lib.units import mm
+from reportlab.lib.utils import ImageReader
 from reportlab.platypus import CondPageBreak, Indenter, KeepTogether, PageBreak, Paragraph, Spacer, Table
 
 from . import __version__, gliederung, historie, kennungen, kuerzel
 from .aenderungen import Aenderungen, Eintrag, inhalt
 from .fassungen import Fassung, fassung, gegenueber, ohne_markdown
+from .kennungen import BILDSTELLE
 from .klaerungen import ARTEN, AUFTRAG, Freigabeteil, Punkt, satz_der_ersten_seite
 from .gestaltung import Gestaltung
 from .kundendokument import NICHT_AUFGEGRIFFEN, Abdeckung, Zuordnung
 from .matrix import BEGRUENDET, ERFUELLT, METHODEN, NICHT_ERFUELLT, OPTIONAL, Matrix, teile_text
 from .satz import (
     BREITE, EINZUG, ENTFERNT, ETIKETT, GRUEN, H2, H3, HINTERGRUND, KLEIN, NEU, OHNE_BEREICH, TEXT, TEXT_FETT, ZELLE,
-    ZELLE_FETT, Kopf, absaetze, abweichung, angekreuzt, aussagen, datum, einzug, erste_seite, gruppenkopf, gruppentitel,
+    ZELLE_FETT, Abbildung, Kopf, absaetze, abweichung, angekreuzt, aussagen, datum, einzug, erste_seite, gruppenkopf, gruppentitel,
     kacheln, kennung_text, kennung_zelle, kunden_text, logos, markup, mit_symbol, ohne_rand, p, setze, soll_ist, spalten,
     symbol, tabelle, untereinander, unterschriften, urteil, verbindlichkeit_merkmal, wortlaut_in_worten, zeitpunkt,
 )
 from .stand import Stand, entwurfsgrund
 
 ENTWURF_FREIGABE = "Entwurf – nicht freigabefähig"
+MASSGEBLICH = "Maßgeblich ist der Wortlaut"
+MASSGEBLICH_MIT_BILDERN = "Maßgeblich sind Wortlaut und Bilder"
 ENTWURF_ABNAHME = "Entwurf – nicht abnahmefähig"
 
 
@@ -150,10 +155,32 @@ def _angaben_im_vergleich(x: Eintrag) -> list[str]:
     return angaben
 
 
+BILD_GEAENDERT = "Bild geändert"
+
+
+@dataclass(frozen=True)
+class Bilder:
+    """Die Bilder beider Stände nach ihrer Objektkennung; None ist eines, das sich nicht lesen lässt."""
+
+    je_kennung: dict[str, ImageReader | None] = field(default_factory=dict)
+
+    # [impl->req~ABN-0023~1]
+    def von(self, a: kennungen.Anforderung, aus: str = "", geaendert: tuple[bool, ...] = ()) -> list[Abbildung]:
+        """Je Bild dieser Fassung, was an seiner Stelle steht. ``aus`` ist die Baseline, aus der die Fassung kommt."""
+        return [
+            Abbildung(
+                self.je_kennung.get(kennung),
+                hinweis=f"Bild aus {aus} nicht lesbar" if aus else f"Bild {b.pfad} nicht lesbar",
+                vermerk=BILD_GEAENDERT if anders else "",
+            )
+            for b, kennung, anders in zip_longest(a.teile.bilder, a.bildkennungen, geaendert)
+        ]
+
+
 # [impl->req~ABN-0016~1]
-def _fassung(f: Fassung, bezeichnung: str) -> list:
-    """Eine Fassung vollständig: Bezeichnung, Titel, Verbindlichkeit, Aussage, Nachweisarten und Szenarien."""
-    text = wortlaut_in_worten(f.aussage, f.nachweis, f.szenarien, BREITE - EINZUG, f.wort)
+def _fassung(f: Fassung, bezeichnung: str, abbildungen: list[Abbildung]) -> list:
+    """Eine Fassung vollständig: Bezeichnung, Titel, Verbindlichkeit, Aussage mit Bildern, Nachweisarten und Szenarien."""
+    text = wortlaut_in_worten(f.aussage, f.nachweis, f.szenarien, BREITE - EINZUG, f.wort, abbildungen)
     anfang = [p(bezeichnung, ETIKETT), Spacer(1, 2), p(f.titel, TEXT_FETT), *text[:1]]
     return [Spacer(1, 8), Indenter(left=EINZUG), KeepTogether(anfang), *text[1:], Indenter(left=-EINZUG)]
 
@@ -161,13 +188,15 @@ def _fassung(f: Fassung, bezeichnung: str) -> list:
 # [impl->req~ABN-0015~1]
 # [impl->req~ABN-0016~1]
 # [impl->req~ABN-0017~1]
-def _im_wortlaut(feld: str, x: Eintrag, von: str) -> list:
+# [impl->req~ABN-0023~1]
+def _im_wortlaut(feld: str, x: Eintrag, von: str, bilder: Bilder) -> list:
     """Eine geänderte oder entfallene Anforderung unter der Tabelle ihrer Gruppe: warum, was galt, was gilt."""
     bisher = f"Bisher ({von}, Rev. {x.revision_alt})"
     revision = _revision(feld, x.revision_alt, x.revision_neu)
     kopf = [p(f"{x.kennung.removeprefix('req~')} {revision}  {ohne_markdown(x.titel)}", H3)]
     if x.fassung_neu is None:
-        return [CondPageBreak(35 * mm), Spacer(1, 10), *kopf, *_fassung(fassung(x.fassung_alt), bisher)]
+        f = fassung(x.fassung_alt, BILDSTELLE)
+        return [CondPageBreak(35 * mm), Spacer(1, 10), *kopf, *_fassung(f, bisher, bilder.von(x.fassung_alt, von))]
     gruende = [ohne_markdown(g) for g in x.gruende] or ([KEIN_GRUND] if x.ohne_grund else [])
     kopf += [Paragraph(f"<b>Änderungsgrund:</b> {markup(g)}", TEXT) for g in gruende]
     angaben = _angaben_im_vergleich(x)
@@ -175,17 +204,31 @@ def _im_wortlaut(feld: str, x: Eintrag, von: str) -> list:
     teile = [CondPageBreak(35 * mm), Spacer(1, 10), *kopf]
     if x.nur_zuordnung:
         return teile + ([] if angaben else [p(NUR_REIHENFOLGE, KLEIN)])
-    alt, neu, anders = gegenueber(fassung(x.fassung_alt), fassung(x.fassung_neu))
+    alt, neu, anders = gegenueber(fassung(x.fassung_alt, BILDSTELLE), fassung(x.fassung_neu, BILDSTELLE))
     if not anders:
-        gleich = inhalt(x.fassung_alt) == inhalt(x.fassung_neu)
-        teile.append(p("Wortlaut gleich." if angaben else NUR_REVISION if gleich else NUR_REIHENFOLGE, KLEIN))
-    return teile + _fassung(alt, bisher) + _fassung(neu, f"Neu (Rev. {x.revision_neu})")
+        teile.append(p(_wortlaut_gleich(x, bool(angaben)), KLEIN))
+    return [
+        *teile,
+        *_fassung(alt, bisher, bilder.von(x.fassung_alt, von)),
+        *_fassung(neu, f"Neu (Rev. {x.revision_neu})", bilder.von(x.fassung_neu, geaendert=x.bild_geaendert)),
+    ]
+
+
+# [impl->req~ABN-0017~1]
+# [impl->req~ABN-0023~1]
+def _wortlaut_gleich(x: Eintrag, angaben: bool) -> str:
+    """Was sich geändert hat, wenn der lesbare Text beider Fassungen gleich ist."""
+    if x.geaenderte_bilder:
+        return f"Wortlaut gleich; {BILD_GEAENDERT}: {', '.join(f'„{b}“' for b in x.geaenderte_bilder)}."
+    if angaben:
+        return "Wortlaut gleich."
+    return NUR_REVISION if inhalt(x.fassung_alt) == inhalt(x.fassung_neu) else NUR_REIHENFOLGE
 
 
 # [impl->req~ABN-0003~2]
-# [impl->req~ABN-0004~3]
+# [impl->req~ABN-0004~4]
 # [impl->req~TEI-0008~1]
-def _aenderungen(a: Aenderungen) -> list:
+def _aenderungen(a: Aenderungen, bilder: Bilder = Bilder()) -> list:
     """Neu, geändert (alte und neue Revision), entfallen und „Text geändert, Revision gleich“ je als Tabelle, darunter
     die geänderten mit Grund und beiden Fassungen und die entfallenen mit der letzten; die unveränderten nur als Zahl."""
     teile: list = [CondPageBreak(50 * mm), p(f"Änderungen gegenüber {a.von}", H2), p(aenderungen_text(a) + ".", KLEIN)]
@@ -196,9 +239,11 @@ def _aenderungen(a: Aenderungen) -> list:
             continue
         teile += [Spacer(1, 10 if teile[3:] else 4), p(name, H3), Spacer(1, 2)]
         if feld == "text_geaendert":
-            was = "Der Text oder die Zerlegung in Teile" if any(zerlegung_text(x) for x in eintraege) else "Der Text"
+            was = ["Der Text"]
+            was += ["ein Bild"] if any(x.geaenderte_bilder for x in eintraege) else []
+            was += ["die Zerlegung in Teile"] if any(zerlegung_text(x) for x in eintraege) else []
             teile.append(p(
-                f"{was} hat sich geändert, die Revision nicht. Das ist bei einer reinen Umformulierung erlaubt – "
+                f"{' oder '.join(was)} hat sich geändert, die Revision nicht. Das ist bei einer reinen Umformulierung erlaubt – "
                 "bitte prüfen, ob die Bedeutung gleich geblieben ist.",
                 KLEIN,
             ))
@@ -214,7 +259,7 @@ def _aenderungen(a: Aenderungen) -> list:
             teile += [Spacer(1, 4), p(ZEICHENERKLAERUNG, KLEIN)]
             erklaert = True
         for x in mit_wortlaut:
-            teile += _im_wortlaut(feld, x, a.von)
+            teile += _im_wortlaut(feld, x, a.von, bilder)
     return teile
 
 
@@ -330,7 +375,7 @@ def _offene_punkte(punkte: tuple[Punkt, ...], titel: dict[str, str]) -> Table:
         [spalten("Nr", "Art", "Punkt", "Zuständig", "Bezug", "Frist")]
         + [[p(x.nr, ZELLE_FETT), p(x.art, ZELLE), p(x.punkt, ZELLE), p(x.zustaendig, ZELLE), _bezug(x.bezug, titel),
             p(x.frist.anzeige or "–", ZELLE)] for x in punkte],
-        [15, 19, None, 27, 38, 20],
+        [15, 21, None, 27, 38, 22],
     )
 
 
@@ -361,7 +406,7 @@ def _klaerungen(t: Freigabeteil, titel: dict[str, str]) -> list:
             [spalten("Nr", "Art", "Punkt", "Ergebnis", "Antwort")]
             + [[p(x.nr, ZELLE_FETT), p(x.art, ZELLE), p(x.punkt, ZELLE), p(x.status, ZELLE), p(x.antwort, ZELLE)]
                for x in t.geklaert],
-            [15, 19, None, 17, 55],
+            [15, 21, None, 17, 55],
         )]
     if not (t.faellig or t.annahmen or t.weitere or t.geklaert):
         teile.append(p("Keine offenen und keine geklärten Punkte.", KLEIN))
@@ -369,9 +414,10 @@ def _klaerungen(t: Freigabeteil, titel: dict[str, str]) -> list:
 
 
 # [impl->req~TEI-0007~1]
-def _anforderung(platz: gliederung.Platz[kennungen.Anforderung], bereich: str) -> list:
+# [impl->req~ABN-0022~1]
+def _anforderung(platz: gliederung.Platz[kennungen.Anforderung], bereich: str, bilder: Bilder) -> list:
     a = platz.eintrag
-    f = fassung(a)
+    f = fassung(a, BILDSTELLE)
     kennung, revision = a.kennungen[0].rsplit("~", 1)
     # [impl->req~KUN-0005~1]
     kunde = [kunden_text(a.kundenkennungen)] if a.kundenkennungen else []
@@ -380,7 +426,7 @@ def _anforderung(platz: gliederung.Platz[kennungen.Anforderung], bereich: str) -
     merkmale += [teile_text(x.kennungen[0] for x in platz.teile)] if platz.teile else []
     merkmale += [f"Teil von {kennungen.kurzname(a.teil_von)}"] if a.teil_von else []
     links = einzug(platz.ebene)
-    text = wortlaut_in_worten(f.aussage, f.nachweis, f.szenarien, BREITE - links, f.wort)
+    text = wortlaut_in_worten(f.aussage, f.nachweis, f.szenarien, BREITE - links, f.wort, bilder.von(a))
     nummer = f"{platz.nummer}  " if platz.nummer else ""
     anfang = [p(f"{nummer}{kennung_text(kennung, revision)}  {a.titel}", H3), p(" · ".join(merkmale), KLEIN), Spacer(1, 4)]
     teile = [CondPageBreak(35 * mm), KeepTogether(anfang + text[:1]), *text[1:], Spacer(1, 10)]
@@ -407,6 +453,7 @@ def _gruppenbalken(kurz: str, name: str, anzahl: int) -> Table:
 # [impl->req~PRZ-0008~2]
 # [impl->req~KLA-0008~1]
 # [impl->req~KLA-0010~1]
+# [impl->req~ABN-0021~1]
 def schreibe_freigabe(
     anforderungen: list[kennungen.Anforderung],
     stand: Stand,
@@ -419,10 +466,12 @@ def schreibe_freigabe(
     kundendokument: Abdeckung | None = None,
     klaerungen: Freigabeteil | None = None,
     bezugstitel: dict[str, str] | None = None,
+    bilder: Bilder = Bilder(),
 ) -> Path:
     """Das Freigabedokument als PDF. ``bereiche`` ist die Legende der Bereichskürzel; ohne sie gruppiert es nach
     Fähigkeit (Ordner der Spezifikation). ``kundendokument`` ist die Zuordnung zum Kundendokument, ``klaerungen``
-    der Teil aus der Klärungsliste; ohne sie fehlt der Abschnitt."""
+    der Teil aus der Klärungsliste; ohne sie fehlt der Abschnitt. ``bilder`` sind die Bilder dieses Stands und des
+    vorigen."""
     gueltig = [a for a in anforderungen if len(a.kennungen) == 1]
     kopf = _kopf(
         "Freigabe des Anforderungsstands", projekt, stand, baseline, stand.entwurf,
@@ -442,8 +491,9 @@ def schreibe_freigabe(
         ),
         Spacer(1, 6 * mm),
         p(
-            f"Dieses Dokument führt {_alle(len(gueltig))} des Stands {stand.commit} im Wortlaut auf. Maßgeblich ist "
-            "der Text im Repository zu diesem Commit."
+            f"Dieses Dokument führt {_alle(len(gueltig))} des Stands {stand.commit} im Wortlaut auf. "
+            f"{MASSGEBLICH_MIT_BILDERN if any(a.teile.bilder for a in gueltig) else MASSGEBLICH} in diesem Dokument; der "
+            "Commit nennt den Stand im Repository, aus dem es erzeugt wurde."
         ),
         p(f"Anforderungen je {art}", H2),
         tabelle(
@@ -458,7 +508,7 @@ def schreibe_freigabe(
     if klaerungen is not None:
         inhalt += [Spacer(1, 3), p(satz_der_ersten_seite(klaerungen), KLEIN)]
     if aenderungen is not None:
-        inhalt += [PageBreak(), *_aenderungen(aenderungen)]
+        inhalt += [PageBreak(), *_aenderungen(aenderungen, bilder)]
     if kundendokument is not None:
         inhalt += _abdeckung(kundendokument)
     if klaerungen is not None:
@@ -471,7 +521,8 @@ def schreibe_freigabe(
                    Spacer(1, 4 * mm)]
         erste = False
         for platz in liste:
-            inhalt += _anforderung(platz, kuerzel.bereich(platz.eintrag.kennungen[0], bereiche) if bereiche is not None else "")
+            bereich = kuerzel.bereich(platz.eintrag.kennungen[0], bereiche) if bereiche is not None else ""
+            inhalt += _anforderung(platz, bereich, bilder)
 
     inhalt += [
         PageBreak(),
@@ -598,7 +649,7 @@ def schreibe_abnahme(
             [spalten("Nr", "Art", "Punkt", "Zuständig", "Frist")]
             + [[p(x.nr, ZELLE_FETT), p(x.art, ZELLE), p(x.punkt, ZELLE), p(x.zustaendig, ZELLE), p(x.frist.anzeige or "–", ZELLE)]
                for x in klaerungen],
-            [15, 19, None, 30, 22],
+            [15, 21, None, 30, 22],
         )]
     inhalt += _abweichungen(m)
     inhalt += _maengel()

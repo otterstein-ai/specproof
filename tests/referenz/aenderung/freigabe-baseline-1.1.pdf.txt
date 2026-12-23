@@ -3,7 +3,7 @@ Author: nachweis
 Subject: Commit 444444444444
 Creator: nachweis 0.0.0
 
-== Seite 1 von 60, 595.3 × 841.9
+== Seite 1 von 59, 595.3 × 841.9
 57.0 714.5  fett 8.0 #57606a „FREIGABE DES ANFORDERUNGSSTANDS“
 57.0 685.5  fett 24.0 #000000 „Temperaturlogger (Beispiel)“
 57.0 667.5  normal 10.0 #57606a „Auftraggeber Muster GmbH · Auftragnehmer Beispiel Entwicklung“
@@ -29,45 +29,46 @@ Linie #cf222e 4.0: ab 51.0 585.2, bis 51.0 644.7
 404.3 521.3  normal 7.5 #57606a „nachweis 0.0.0“
 Linie #d0d7de 0.5: ab 199.0 516.3, bis 199.0 565.3
 Linie #d0d7de 0.5: ab 396.3 516.3, bis 396.3 565.3
-57.0 490.3  normal 9.0 #000000 „Dieses Dokument führt alle 13 Anforderungen des Stands 444444444444 im Wortlaut auf. Maßgeblich ist“
-57.0 478.3  normal 9.0 #000000 „der Text im Repository zu diesem Commit.“
-57.0 450.8  fett 12.5 #000000 „Anforderungen je Bereich“
-60.0 432.2  fett 7.5 #57606a „Bereich“
-468.2 432.2  fett 7.5 #57606a „Anforderungen“
-60.0 417.0  normal 8.0 #000000 „SAF Safety“
-468.2 417.0  normal 8.0 #000000 „1“
-60.0 401.8  normal 8.0 #000000 „FNC Funktion“
-468.2 401.8  normal 8.0 #000000 „1“
-60.0 386.6  normal 8.0 #000000 „REG Normen und Recht“
-468.2 386.6  normal 8.0 #000000 „1“
-60.0 371.4  normal 8.0 #000000 „PFM Leistung“
-468.2 371.4  normal 8.0 #000000 „1“
-60.0 356.2  normal 8.0 #000000 „INF Schnittstellen“
-468.2 356.2  normal 8.0 #000000 „1“
-60.0 341.0  normal 8.0 #000000 „USE Bedienbarkeit“
-468.2 341.0  normal 8.0 #000000 „4“
-60.0 325.8  normal 8.0 #000000 „SEC Security“
-468.2 325.8  normal 8.0 #000000 „2“
-60.0 310.6  normal 8.0 #000000 „REL Zuverlässigkeit“
-468.2 310.6  normal 8.0 #000000 „1“
-60.0 295.4  normal 8.0 #000000 „MNT Wartbarkeit“
-468.2 295.4  normal 8.0 #000000 „1“
-60.0 280.2  fett 8.0 #000000 „Gesamt“
-468.2 280.2  fett 8.0 #000000 „13“
-Linie #d0d7de 0.4: ab 57.0 427.6, bis 550.3 427.6
-Linie #d0d7de 0.4: ab 57.0 412.4, bis 550.3 412.4
-Linie #d0d7de 0.4: ab 57.0 397.2, bis 550.3 397.2
-Linie #d0d7de 0.4: ab 57.0 382.0, bis 550.3 382.0
-Linie #d0d7de 0.4: ab 57.0 366.8, bis 550.3 366.8
-Linie #d0d7de 0.4: ab 57.0 351.6, bis 550.3 351.6
-Linie #d0d7de 0.4: ab 57.0 336.4, bis 550.3 336.4
-Linie #d0d7de 0.4: ab 57.0 321.2, bis 550.3 321.2
-Linie #d0d7de 0.4: ab 57.0 306.0, bis 550.3 306.0
-Linie #d0d7de 0.4: ab 57.0 290.8, bis 550.3 290.8
-Linie #d0d7de 0.4: ab 57.0 275.6, bis 550.3 275.6
-Linie #57606a 0.9: ab 57.0 427.6, bis 550.3 427.6
-57.0 265.1  normal 7.5 #57606a „Gegenüber baseline/1.0: 1 neu, 1 geändert, 1 entfallen, 5 Text geändert bei gleicher Revision, 6 unverändert.“
-57.0 252.6  normal 7.5 #57606a „2 offene Klärungen. 1 Annahme gilt mit dieser Freigabe als bestätigt.“
+57.0 490.3  normal 9.0 #000000 „Dieses Dokument führt alle 13 Anforderungen des Stands 444444444444 im Wortlaut auf. Maßgeblich“
+57.0 478.3  normal 9.0 #000000 „sind Wortlaut und Bilder in diesem Dokument; der Commit nennt den Stand im Repository, aus dem es“
+57.0 466.3  normal 9.0 #000000 „erzeugt wurde.“
+57.0 438.8  fett 12.5 #000000 „Anforderungen je Bereich“
+60.0 420.2  fett 7.5 #57606a „Bereich“
+468.2 420.2  fett 7.5 #57606a „Anforderungen“
+60.0 405.0  normal 8.0 #000000 „SAF Safety“
+468.2 405.0  normal 8.0 #000000 „1“
+60.0 389.8  normal 8.0 #000000 „FNC Funktion“
+468.2 389.8  normal 8.0 #000000 „1“
+60.0 374.6  normal 8.0 #000000 „REG Normen und Recht“
+468.2 374.6  normal 8.0 #000000 „1“
+60.0 359.4  normal 8.0 #000000 „PFM Leistung“
+468.2 359.4  normal 8.0 #000000 „1“
+60.0 344.2  normal 8.0 #000000 „INF Schnittstellen“
+468.2 344.2  normal 8.0 #000000 „1“
+60.0 329.0  normal 8.0 #000000 „USE Bedienbarkeit“
+468.2 329.0  normal 8.0 #000000 „4“
+60.0 313.8  normal 8.0 #000000 „SEC Security“
+468.2 313.8  normal 8.0 #000000 „2“
+60.0 298.6  normal 8.0 #000000 „REL Zuverlässigkeit“
+468.2 298.6  normal 8.0 #000000 „1“
+60.0 283.4  normal 8.0 #000000 „MNT Wartbarkeit“
+468.2 283.4  normal 8.0 #000000 „1“
+60.0 268.2  fett 8.0 #000000 „Gesamt“
+468.2 268.2  fett 8.0 #000000 „13“
+Linie #d0d7de 0.4: ab 57.0 415.6, bis 550.3 415.6
+Linie #d0d7de 0.4: ab 57.0 400.4, bis 550.3 400.4
+Linie #d0d7de 0.4: ab 57.0 385.2, bis 550.3 385.2
+Linie #d0d7de 0.4: ab 57.0 370.0, bis 550.3 370.0
+Linie #d0d7de 0.4: ab 57.0 354.8, bis 550.3 354.8
+Linie #d0d7de 0.4: ab 57.0 339.6, bis 550.3 339.6
+Linie #d0d7de 0.4: ab 57.0 324.4, bis 550.3 324.4
+Linie #d0d7de 0.4: ab 57.0 309.2, bis 550.3 309.2
+Linie #d0d7de 0.4: ab 57.0 294.0, bis 550.3 294.0
+Linie #d0d7de 0.4: ab 57.0 278.8, bis 550.3 278.8
+Linie #d0d7de 0.4: ab 57.0 263.6, bis 550.3 263.6
+Linie #57606a 0.9: ab 57.0 415.6, bis 550.3 415.6
+57.0 253.1  normal 7.5 #57606a „Gegenüber baseline/1.0: 1 neu, 1 geändert, 1 entfallen, 5 Text geändert bei gleicher Revision, 6 unverändert.“
+57.0 240.6  normal 7.5 #57606a „2 offene Klärungen. 1 Annahme gilt mit dieser Freigabe als bestätigt.“
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
 255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
 Bild 900 × 300 (07b3b5385c9f): 51.0 745.5 bis 187.1 790.9
@@ -77,9 +78,9 @@ Bild 900 × 300 (15fdf4a4bf76): 408.2 745.5 bis 544.3 790.9
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-490.0 29.8  normal 7.5 #57606a „Seite 1 von 60“
+490.0 29.8  normal 7.5 #57606a „Seite 1 von 59“
 
-== Seite 2 von 60, 595.3 × 841.9
+== Seite 2 von 59, 595.3 × 841.9
 57.0 772.4  fett 12.5 #000000 „Änderungen gegenüber baseline/1.0“
 57.0 756.4  normal 7.5 #57606a „1 neu, 1 geändert, 1 entfallen, 5 Text geändert bei gleicher Revision, 6 unverändert.“
 57.0 740.4  fett 10.0 #000000 „Neu“
@@ -190,9 +191,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-490.0 29.8  normal 7.5 #57606a „Seite 2 von 60“
+490.0 29.8  normal 7.5 #57606a „Seite 2 von 59“
 
-== Seite 3 von 60, 595.3 × 841.9
+== Seite 3 von 59, 595.3 × 841.9
 60.0 774.8  fett 7.5 #57606a „Kennung“
 145.1 774.8  fett 7.5 #57606a „Revision“
 241.4 774.8  fett 7.5 #57606a „Titel“
@@ -296,9 +297,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-490.0 29.8  normal 7.5 #57606a „Seite 3 von 60“
+490.0 29.8  normal 7.5 #57606a „Seite 3 von 59“
 
-== Seite 4 von 60, 595.3 × 841.9
+== Seite 4 von 59, 595.3 × 841.9
 57.0 764.9  fett 10.0 #000000 „USE-0002 Rev. 1 Statusleuchte“
 57.0 752.9  fett 9.0 #000000 „Änderungsgrund:“ + normal 9.0 #000000 „ kein Grund angegeben“
 57.0 740.9  normal 9.0 #000000 „Teile hinzugekommen: USE-0005“
@@ -306,31 +307,35 @@ Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 68.4 712.4  fett 8.0 #57606a „Bisher (baseline/1.0, Rev. 1)“
 68.4 699.4  fett 9.0 #000000 „Statusleuchte“
 68.4 687.4  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Eine Statusleuchte zeigt den Zustand des Geräts in zwei Farben.“
-68.4 676.9  normal 7.5 #57606a „Nachweis: Teilanforderungen“
-Fläche #f6f8fa: Rechteck 68.4 671.9 bis 550.3 655.5
-71.4 661.9  fett 8.0 #000000 „Szenario: Zwei Zustände“
-71.4 646.0  fett 7.5 #57606a „WHEN“
-113.9 645.5  normal 8.0 #000000 „das Gerät misst“
-71.4 631.6  fett 7.5 #57606a „THEN“
-113.9 631.1  normal 8.0 #000000 „leuchtet die Statusleuchte in genau einer der beiden Farben“
-Linie #d0d7de 0.4: ab 68.4 655.5, bis 550.3 655.5
-Linie #d0d7de 0.4: ab 68.4 641.1, bis 550.3 641.1
-Linie #d0d7de 0.4: ab 68.4 626.7, bis 550.3 626.7
-68.4 610.7  fett 8.0 #57606a „Neu (Rev. 1)“
-68.4 597.7  fett 9.0 #000000 „Statusleuchte“
-68.4 585.7  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Eine Statusleuchte zeigt den Zustand des Geräts in zwei Farben.“
-68.4 575.2  normal 7.5 #57606a „Nachweis: Teilanforderungen“
-Fläche #f6f8fa: Rechteck 68.4 570.2 bis 550.3 553.8
-71.4 560.2  fett 8.0 #000000 „Szenario: Zwei Zustände“
-71.4 544.3  fett 7.5 #57606a „WHEN“
-113.9 543.8  normal 8.0 #000000 „das Gerät misst“
-71.4 529.9  fett 7.5 #57606a „THEN“
-113.9 529.4  normal 8.0 #000000 „leuchtet die Statusleuchte in genau einer der beiden Farben“
-Linie #d0d7de 0.4: ab 68.4 553.8, bis 550.3 553.8
-Linie #d0d7de 0.4: ab 68.4 539.4, bis 550.3 539.4
-Linie #d0d7de 0.4: ab 68.4 525.0, bis 550.3 525.0
-57.0 505.0  fett 10.0 #000000 „USE-0005 Rev. 1 Kein Blenden im Dunkeln“
-57.0 493.0  normal 9.0 #000000 „Teil von keiner -“ + normal 9.0 #000000 „> USE-0002 Rev. 1“
+Bild 520 × 212 (e0fe5a75759b): 68.4 520.4 bis 458.4 679.4
+68.4 509.9  normal 7.5 #57606a „Gerät von vorn: grün ohne Alarm, rot bei Alarm“
+68.4 495.4  normal 7.5 #57606a „Nachweis: Teilanforderungen“
+Fläche #f6f8fa: Rechteck 68.4 490.4 bis 550.3 474.0
+71.4 480.4  fett 8.0 #000000 „Szenario: Zwei Zustände“
+71.4 464.5  fett 7.5 #57606a „WHEN“
+113.9 464.0  normal 8.0 #000000 „das Gerät misst“
+71.4 450.1  fett 7.5 #57606a „THEN“
+113.9 449.6  normal 8.0 #000000 „leuchtet die Statusleuchte in genau einer der beiden Farben“
+Linie #d0d7de 0.4: ab 68.4 474.0, bis 550.3 474.0
+Linie #d0d7de 0.4: ab 68.4 459.6, bis 550.3 459.6
+Linie #d0d7de 0.4: ab 68.4 445.2, bis 550.3 445.2
+68.4 429.2  fett 8.0 #57606a „Neu (Rev. 1)“
+68.4 416.2  fett 9.0 #000000 „Statusleuchte“
+68.4 404.2  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Eine Statusleuchte zeigt den Zustand des Geräts in zwei Farben.“
+Bild 520 × 212 (e0fe5a75759b): 68.4 237.2 bis 458.4 396.2
+68.4 226.7  normal 7.5 #57606a „Gerät von vorn: grün ohne Alarm, rot bei Alarm“
+68.4 212.2  normal 7.5 #57606a „Nachweis: Teilanforderungen“
+Fläche #f6f8fa: Rechteck 68.4 207.2 bis 550.3 190.8
+71.4 197.2  fett 8.0 #000000 „Szenario: Zwei Zustände“
+71.4 181.3  fett 7.5 #57606a „WHEN“
+113.9 180.8  normal 8.0 #000000 „das Gerät misst“
+71.4 166.9  fett 7.5 #57606a „THEN“
+113.9 166.4  normal 8.0 #000000 „leuchtet die Statusleuchte in genau einer der beiden Farben“
+Linie #d0d7de 0.4: ab 68.4 190.8, bis 550.3 190.8
+Linie #d0d7de 0.4: ab 68.4 176.4, bis 550.3 176.4
+Linie #d0d7de 0.4: ab 68.4 162.0, bis 550.3 162.0
+57.0 142.0  fett 10.0 #000000 „USE-0005 Rev. 1 Kein Blenden im Dunkeln“
+57.0 130.0  normal 9.0 #000000 „Teil von keiner -“ + normal 9.0 #000000 „> USE-0002 Rev. 1“
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
 255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
 51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
@@ -339,9 +344,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-490.0 29.8  normal 7.5 #57606a „Seite 4 von 60“
+490.0 29.8  normal 7.5 #57606a „Seite 4 von 59“
 
-== Seite 5 von 60, 595.3 × 841.9
+== Seite 5 von 59, 595.3 × 841.9
 57.0 772.4  fett 12.5 #000000 „Kundendokument: Lastenheft Muster GmbH, Fassung 1“
 57.0 756.4  normal 7.5 #57606a „3 Kennungen: 1 aufgegriffen, 1 entfallen, 1 nicht aufgegriffen. Mit der Freigabe bestätigt der Auftraggeber die Zuordnung und“
 57.0 746.9  normal 7.5 #57606a „die entfallenen Kennungen; die nicht aufgegriffenen bleiben bis zur Abnahme offene Punkte.“
@@ -393,9 +398,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-490.0 29.8  normal 7.5 #57606a „Seite 5 von 60“
+490.0 29.8  normal 7.5 #57606a „Seite 5 von 59“
 
-== Seite 6 von 60, 595.3 × 841.9
+== Seite 6 von 59, 595.3 × 841.9
 57.0 772.4  fett 12.5 #000000 „Klärungen“
 57.0 756.4  normal 7.5 #57606a „2 offene Klärungen. 1 Annahme gilt mit dieser Freigabe als bestätigt. Offene Punkte hindern die Freigabe nicht: Der“
 57.0 746.9  normal 7.5 #57606a „Auftraggeber gibt in Kenntnis dieser Punkte frei.“
@@ -418,83 +423,83 @@ Linie #57606a 0.9: ab 57.0 698.7, bis 550.3 698.7
 57.0 649.5  fett 10.0 #000000 „Weitere offene Punkte“
 60.0 634.4  fett 7.5 #57606a „Nr“
 102.5 634.4  fett 7.5 #57606a „Art“
-156.4 634.4  fett 7.5 #57606a „Punkt“
-312.3 634.4  fett 7.5 #57606a „Zuständig“
-388.8 634.4  fett 7.5 #57606a „Bezug“
-496.6 634.4  fett 7.5 #57606a „Frist“
-60.0 609.2  fett 8.0 #000000 „K-001“
-102.5 609.2  normal 8.0 #000000 „Frage“
-156.4 619.2  normal 8.0 #000000 „Soll der Alarm nach dem Quittieren“
-156.4 609.2  normal 8.0 #000000 „erneut auslösen, solange die“
-156.4 599.2  normal 8.0 #000000 „Temperatur über 28 °C bleibt?“
-312.3 609.2  normal 8.0 #000000 „Muster GmbH“
-388.8 619.2  normal 8.0 #000000 „SAF-0001 Alarm bei“
-388.8 609.2  normal 8.0 #000000 „Übertemperatur“
-388.8 599.2  normal 8.0 #000000 „LH-1.1 Temperaturalarm“
-496.6 609.2  normal 8.0 #000000 „baseline/1.0“
+162.1 634.4  fett 7.5 #57606a „Punkt“
+306.6 634.4  fett 7.5 #57606a „Zuständig“
+383.2 634.4  fett 7.5 #57606a „Bezug“
+490.9 634.4  fett 7.5 #57606a „Frist“
+60.0 604.2  fett 8.0 #000000 „K-001“
+102.5 604.2  normal 8.0 #000000 „Frage“
+162.1 619.2  normal 8.0 #000000 „Soll der Alarm nach dem“
+162.1 609.2  normal 8.0 #000000 „Quittieren erneut auslösen,“
+162.1 599.2  normal 8.0 #000000 „solange die Temperatur über 28“
+162.1 589.2  normal 8.0 #000000 „°C bleibt?“
+306.6 604.2  normal 8.0 #000000 „Muster GmbH“
+383.2 614.2  normal 8.0 #000000 „SAF-0001 Alarm bei“
+383.2 604.2  normal 8.0 #000000 „Übertemperatur“
+383.2 594.2  normal 8.0 #000000 „LH-1.1 Temperaturalarm“
+490.9 604.2  normal 8.0 #000000 „baseline/1.0“
 Linie #d0d7de 0.4: ab 57.0 629.8, bis 550.3 629.8
-Linie #d0d7de 0.4: ab 57.0 594.6, bis 550.3 594.6
+Linie #d0d7de 0.4: ab 57.0 584.6, bis 550.3 584.6
 Linie #57606a 0.9: ab 57.0 629.8, bis 550.3 629.8
-54.0 584.5  fett 7.5 #57606a „Nr“
-96.5 584.5  fett 7.5 #57606a „Art“
-150.4 584.5  fett 7.5 #57606a „Punkt“
-306.3 584.5  fett 7.5 #57606a „Zuständig“
-382.8 584.5  fett 7.5 #57606a „Bezug“
-490.6 584.5  fett 7.5 #57606a „Frist“
-150.4 569.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
-150.4 559.3  normal 8.0 #000000 „Lagerraum 1? Gilt die neue Grenze“
-150.4 549.3  normal 8.0 #000000 „auch in Lagerraum 2? Gilt die neue“
-150.4 539.3  normal 8.0 #000000 „Grenze auch in Lagerraum 3? Gilt die“
-150.4 529.3  normal 8.0 #000000 „neue Grenze auch in Lagerraum 4?“
-150.4 519.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
-150.4 509.3  normal 8.0 #000000 „Lagerraum 5? Gilt die neue Grenze“
-150.4 499.3  normal 8.0 #000000 „auch in Lagerraum 6? Gilt die neue“
-150.4 489.3  normal 8.0 #000000 „Grenze auch in Lagerraum 7? Gilt die“
-150.4 479.3  normal 8.0 #000000 „neue Grenze auch in Lagerraum 8?“
-150.4 469.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
-150.4 459.3  normal 8.0 #000000 „Lagerraum 9? Gilt die neue Grenze“
-150.4 449.3  normal 8.0 #000000 „auch in Lagerraum 10? Gilt die neue“
-150.4 439.3  normal 8.0 #000000 „Grenze auch in Lagerraum 11? Gilt“
-150.4 429.3  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 419.3  normal 8.0 #000000 „12? Gilt die neue Grenze auch in“
-150.4 409.3  normal 8.0 #000000 „Lagerraum 13? Gilt die neue Grenze“
-150.4 399.3  normal 8.0 #000000 „auch in Lagerraum 14? Gilt die neue“
-150.4 389.3  normal 8.0 #000000 „Grenze auch in Lagerraum 15? Gilt“
-150.4 379.3  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 369.3  normal 8.0 #000000 „16? Gilt die neue Grenze auch in“
-150.4 359.3  normal 8.0 #000000 „Lagerraum 17? Gilt die neue Grenze“
-150.4 349.3  normal 8.0 #000000 „auch in Lagerraum 18? Gilt die neue“
-150.4 339.3  normal 8.0 #000000 „Grenze auch in Lagerraum 19? Gilt“
-150.4 329.3  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 319.3  normal 8.0 #000000 „20? Gilt die neue Grenze auch in“
-150.4 309.3  normal 8.0 #000000 „Lagerraum 21? Gilt die neue Grenze“
-150.4 299.3  normal 8.0 #000000 „auch in Lagerraum 22? Gilt die neue“
-150.4 289.3  normal 8.0 #000000 „Grenze auch in Lagerraum 23? Gilt“
-150.4 279.3  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 269.3  normal 8.0 #000000 „24? Gilt die neue Grenze auch in“
-150.4 259.3  normal 8.0 #000000 „Lagerraum 25? Gilt die neue Grenze“
-150.4 249.3  normal 8.0 #000000 „auch in Lagerraum 26? Gilt die neue“
-150.4 239.3  normal 8.0 #000000 „Grenze auch in Lagerraum 27? Gilt“
-150.4 229.3  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 219.3  normal 8.0 #000000 „28? Gilt die neue Grenze auch in“
-150.4 209.3  normal 8.0 #000000 „Lagerraum 29? Gilt die neue Grenze“
-150.4 199.3  normal 8.0 #000000 „auch in Lagerraum 30? Gilt die neue“
-150.4 189.3  normal 8.0 #000000 „Grenze auch in Lagerraum 31? Gilt“
-150.4 179.3  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 169.3  normal 8.0 #000000 „32? Gilt die neue Grenze auch in“
-150.4 159.3  normal 8.0 #000000 „Lagerraum 33? Gilt die neue Grenze“
-150.4 149.3  normal 8.0 #000000 „auch in Lagerraum 34? Gilt die neue“
-150.4 139.3  normal 8.0 #000000 „Grenze auch in Lagerraum 35? Gilt“
-150.4 129.3  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 119.3  normal 8.0 #000000 „36? Gilt die neue Grenze auch in“
-150.4 109.3  normal 8.0 #000000 „Lagerraum 37? Gilt die neue Grenze“
-150.4 99.3  normal 8.0 #000000 „auch in Lagerraum 38? Gilt die neue“
-150.4 89.3  normal 8.0 #000000 „Grenze auch in Lagerraum 39? Gilt“
-150.4 79.3  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 69.3  normal 8.0 #000000 „40? Gilt die neue Grenze auch in“
-Linie #d0d7de 0.4: ab 51.0 579.9, bis 544.3 579.9
-Linie #d0d7de 0.4: ab 51.0 579.9, bis 544.3 579.9
-Linie #57606a 0.9: ab 51.0 579.9, bis 544.3 579.9
+54.0 574.5  fett 7.5 #57606a „Nr“
+96.5 574.5  fett 7.5 #57606a „Art“
+156.1 574.5  fett 7.5 #57606a „Punkt“
+300.6 574.5  fett 7.5 #57606a „Zuständig“
+377.2 574.5  fett 7.5 #57606a „Bezug“
+484.9 574.5  fett 7.5 #57606a „Frist“
+156.1 559.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 549.3  normal 8.0 #000000 „Lagerraum 1? Gilt die neue“
+156.1 539.3  normal 8.0 #000000 „Grenze auch in Lagerraum 2? Gilt“
+156.1 529.3  normal 8.0 #000000 „die neue Grenze auch in“
+156.1 519.3  normal 8.0 #000000 „Lagerraum 3? Gilt die neue“
+156.1 509.3  normal 8.0 #000000 „Grenze auch in Lagerraum 4? Gilt“
+156.1 499.3  normal 8.0 #000000 „die neue Grenze auch in“
+156.1 489.3  normal 8.0 #000000 „Lagerraum 5? Gilt die neue“
+156.1 479.3  normal 8.0 #000000 „Grenze auch in Lagerraum 6? Gilt“
+156.1 469.3  normal 8.0 #000000 „die neue Grenze auch in“
+156.1 459.3  normal 8.0 #000000 „Lagerraum 7? Gilt die neue“
+156.1 449.3  normal 8.0 #000000 „Grenze auch in Lagerraum 8? Gilt“
+156.1 439.3  normal 8.0 #000000 „die neue Grenze auch in“
+156.1 429.3  normal 8.0 #000000 „Lagerraum 9? Gilt die neue“
+156.1 419.3  normal 8.0 #000000 „Grenze auch in Lagerraum 10?“
+156.1 409.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 399.3  normal 8.0 #000000 „Lagerraum 11? Gilt die neue“
+156.1 389.3  normal 8.0 #000000 „Grenze auch in Lagerraum 12?“
+156.1 379.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 369.3  normal 8.0 #000000 „Lagerraum 13? Gilt die neue“
+156.1 359.3  normal 8.0 #000000 „Grenze auch in Lagerraum 14?“
+156.1 349.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 339.3  normal 8.0 #000000 „Lagerraum 15? Gilt die neue“
+156.1 329.3  normal 8.0 #000000 „Grenze auch in Lagerraum 16?“
+156.1 319.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 309.3  normal 8.0 #000000 „Lagerraum 17? Gilt die neue“
+156.1 299.3  normal 8.0 #000000 „Grenze auch in Lagerraum 18?“
+156.1 289.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 279.3  normal 8.0 #000000 „Lagerraum 19? Gilt die neue“
+156.1 269.3  normal 8.0 #000000 „Grenze auch in Lagerraum 20?“
+156.1 259.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 249.3  normal 8.0 #000000 „Lagerraum 21? Gilt die neue“
+156.1 239.3  normal 8.0 #000000 „Grenze auch in Lagerraum 22?“
+156.1 229.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 219.3  normal 8.0 #000000 „Lagerraum 23? Gilt die neue“
+156.1 209.3  normal 8.0 #000000 „Grenze auch in Lagerraum 24?“
+156.1 199.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 189.3  normal 8.0 #000000 „Lagerraum 25? Gilt die neue“
+156.1 179.3  normal 8.0 #000000 „Grenze auch in Lagerraum 26?“
+156.1 169.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 159.3  normal 8.0 #000000 „Lagerraum 27? Gilt die neue“
+156.1 149.3  normal 8.0 #000000 „Grenze auch in Lagerraum 28?“
+156.1 139.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 129.3  normal 8.0 #000000 „Lagerraum 29? Gilt die neue“
+156.1 119.3  normal 8.0 #000000 „Grenze auch in Lagerraum 30?“
+156.1 109.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 99.3  normal 8.0 #000000 „Lagerraum 31? Gilt die neue“
+156.1 89.3  normal 8.0 #000000 „Grenze auch in Lagerraum 32?“
+156.1 79.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 69.3  normal 8.0 #000000 „Lagerraum 33? Gilt die neue“
+Linie #d0d7de 0.4: ab 51.0 569.9, bis 544.3 569.9
+Linie #d0d7de 0.4: ab 51.0 569.9, bis 544.3 569.9
+Linie #57606a 0.9: ab 51.0 569.9, bis 544.3 569.9
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
 255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
 51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
@@ -503,92 +508,92 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-490.0 29.8  normal 7.5 #57606a „Seite 6 von 60“
+490.0 29.8  normal 7.5 #57606a „Seite 6 von 59“
 
-== Seite 7 von 60, 595.3 × 841.9
+== Seite 7 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
-54.0 540.9  fett 8.0 #000000 „K-006“
-96.5 540.9  normal 8.0 #000000 „Frage“
-150.4 759.6  normal 8.0 #000000 „Lagerraum 41? Gilt die neue Grenze“
-150.4 749.6  normal 8.0 #000000 „auch in Lagerraum 42? Gilt die neue“
-150.4 739.6  normal 8.0 #000000 „Grenze auch in Lagerraum 43? Gilt“
-150.4 729.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 719.6  normal 8.0 #000000 „44? Gilt die neue Grenze auch in“
-150.4 709.6  normal 8.0 #000000 „Lagerraum 45? Gilt die neue Grenze“
-150.4 699.6  normal 8.0 #000000 „auch in Lagerraum 46? Gilt die neue“
-150.4 689.6  normal 8.0 #000000 „Grenze auch in Lagerraum 47? Gilt“
-150.4 679.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 669.6  normal 8.0 #000000 „48? Gilt die neue Grenze auch in“
-150.4 659.6  normal 8.0 #000000 „Lagerraum 49? Gilt die neue Grenze“
-150.4 649.6  normal 8.0 #000000 „auch in Lagerraum 50? Gilt die neue“
-150.4 639.6  normal 8.0 #000000 „Grenze auch in Lagerraum 51? Gilt“
-150.4 629.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 619.6  normal 8.0 #000000 „52? Gilt die neue Grenze auch in“
-150.4 609.6  normal 8.0 #000000 „Lagerraum 53? Gilt die neue Grenze“
-150.4 599.6  normal 8.0 #000000 „auch in Lagerraum 54? Gilt die neue“
-150.4 589.6  normal 8.0 #000000 „Grenze auch in Lagerraum 55? Gilt“
-150.4 579.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 569.6  normal 8.0 #000000 „56? Gilt die neue Grenze auch in“
-150.4 559.6  normal 8.0 #000000 „Lagerraum 57? Gilt die neue Grenze“
-150.4 549.6  normal 8.0 #000000 „auch in Lagerraum 58? Gilt die neue“
-150.4 539.6  normal 8.0 #000000 „Grenze auch in Lagerraum 59? Gilt“
-150.4 529.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 519.6  normal 8.0 #000000 „60? Gilt die neue Grenze auch in“
-150.4 509.6  normal 8.0 #000000 „Lagerraum 61? Gilt die neue Grenze“
-150.4 499.6  normal 8.0 #000000 „auch in Lagerraum 62? Gilt die neue“
-150.4 489.6  normal 8.0 #000000 „Grenze auch in Lagerraum 63? Gilt“
-150.4 479.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 469.6  normal 8.0 #000000 „64? Gilt die neue Grenze auch in“
-150.4 459.6  normal 8.0 #000000 „Lagerraum 65? Gilt die neue Grenze“
-150.4 449.6  normal 8.0 #000000 „auch in Lagerraum 66? Gilt die neue“
-150.4 439.6  normal 8.0 #000000 „Grenze auch in Lagerraum 67? Gilt“
-150.4 429.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 419.6  normal 8.0 #000000 „68? Gilt die neue Grenze auch in“
-150.4 409.6  normal 8.0 #000000 „Lagerraum 69? Gilt die neue Grenze“
-150.4 399.6  normal 8.0 #000000 „auch in Lagerraum 70? Gilt die neue“
-150.4 389.6  normal 8.0 #000000 „Grenze auch in Lagerraum 71? Gilt“
-150.4 379.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 369.6  normal 8.0 #000000 „72? Gilt die neue Grenze auch in“
-150.4 359.6  normal 8.0 #000000 „Lagerraum 73? Gilt die neue Grenze“
-150.4 349.6  normal 8.0 #000000 „auch in Lagerraum 74? Gilt die neue“
-150.4 339.6  normal 8.0 #000000 „Grenze auch in Lagerraum 75? Gilt“
-150.4 329.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 319.6  normal 8.0 #000000 „76? Gilt die neue Grenze auch in“
-150.4 309.6  normal 8.0 #000000 „Lagerraum 77? Gilt die neue Grenze“
-150.4 299.6  normal 8.0 #000000 „auch in Lagerraum 78? Gilt die neue“
-150.4 289.6  normal 8.0 #000000 „Grenze auch in Lagerraum 79? Gilt“
-150.4 279.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 269.6  normal 8.0 #000000 „80? Gilt die neue Grenze auch in“
-150.4 259.6  normal 8.0 #000000 „Lagerraum 81? Gilt die neue Grenze“
-150.4 249.6  normal 8.0 #000000 „auch in Lagerraum 82? Gilt die neue“
-150.4 239.6  normal 8.0 #000000 „Grenze auch in Lagerraum 83? Gilt“
-150.4 229.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 219.6  normal 8.0 #000000 „84? Gilt die neue Grenze auch in“
-150.4 209.6  normal 8.0 #000000 „Lagerraum 85? Gilt die neue Grenze“
-150.4 199.6  normal 8.0 #000000 „auch in Lagerraum 86? Gilt die neue“
-150.4 189.6  normal 8.0 #000000 „Grenze auch in Lagerraum 87? Gilt“
-150.4 179.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 169.6  normal 8.0 #000000 „88? Gilt die neue Grenze auch in“
-150.4 159.6  normal 8.0 #000000 „Lagerraum 89? Gilt die neue Grenze“
-150.4 149.6  normal 8.0 #000000 „auch in Lagerraum 90? Gilt die neue“
-150.4 139.6  normal 8.0 #000000 „Grenze auch in Lagerraum 91? Gilt“
-150.4 129.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 119.6  normal 8.0 #000000 „92? Gilt die neue Grenze auch in“
-150.4 109.6  normal 8.0 #000000 „Lagerraum 93? Gilt die neue Grenze“
-150.4 99.6  normal 8.0 #000000 „auch in Lagerraum 94? Gilt die neue“
-150.4 89.6  normal 8.0 #000000 „Grenze auch in Lagerraum 95? Gilt“
-150.4 79.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 69.6  normal 8.0 #000000 „96? Gilt die neue Grenze auch in“
-306.3 545.9  normal 8.0 #000000 „Beispiel“
-306.3 535.9  normal 8.0 #000000 „Entwicklung“
-382.8 545.9  normal 8.0 #000000 „SAF-0001 Alarm bei“
-382.8 535.9  normal 8.0 #000000 „Übertemperatur“
-490.6 540.9  normal 8.0 #000000 „15.01.2027“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
+54.0 538.4  fett 8.0 #000000 „K-006“
+96.5 538.4  normal 8.0 #000000 „Frage“
+156.1 759.6  normal 8.0 #000000 „Grenze auch in Lagerraum 34?“
+156.1 749.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 739.6  normal 8.0 #000000 „Lagerraum 35? Gilt die neue“
+156.1 729.6  normal 8.0 #000000 „Grenze auch in Lagerraum 36?“
+156.1 719.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 709.6  normal 8.0 #000000 „Lagerraum 37? Gilt die neue“
+156.1 699.6  normal 8.0 #000000 „Grenze auch in Lagerraum 38?“
+156.1 689.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 679.6  normal 8.0 #000000 „Lagerraum 39? Gilt die neue“
+156.1 669.6  normal 8.0 #000000 „Grenze auch in Lagerraum 40?“
+156.1 659.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 649.6  normal 8.0 #000000 „Lagerraum 41? Gilt die neue“
+156.1 639.6  normal 8.0 #000000 „Grenze auch in Lagerraum 42?“
+156.1 629.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 619.6  normal 8.0 #000000 „Lagerraum 43? Gilt die neue“
+156.1 609.6  normal 8.0 #000000 „Grenze auch in Lagerraum 44?“
+156.1 599.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 589.6  normal 8.0 #000000 „Lagerraum 45? Gilt die neue“
+156.1 579.6  normal 8.0 #000000 „Grenze auch in Lagerraum 46?“
+156.1 569.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 559.6  normal 8.0 #000000 „Lagerraum 47? Gilt die neue“
+156.1 549.6  normal 8.0 #000000 „Grenze auch in Lagerraum 48?“
+156.1 539.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 529.6  normal 8.0 #000000 „Lagerraum 49? Gilt die neue“
+156.1 519.6  normal 8.0 #000000 „Grenze auch in Lagerraum 50?“
+156.1 509.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 499.6  normal 8.0 #000000 „Lagerraum 51? Gilt die neue“
+156.1 489.6  normal 8.0 #000000 „Grenze auch in Lagerraum 52?“
+156.1 479.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 469.6  normal 8.0 #000000 „Lagerraum 53? Gilt die neue“
+156.1 459.6  normal 8.0 #000000 „Grenze auch in Lagerraum 54?“
+156.1 449.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 439.6  normal 8.0 #000000 „Lagerraum 55? Gilt die neue“
+156.1 429.6  normal 8.0 #000000 „Grenze auch in Lagerraum 56?“
+156.1 419.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 409.6  normal 8.0 #000000 „Lagerraum 57? Gilt die neue“
+156.1 399.6  normal 8.0 #000000 „Grenze auch in Lagerraum 58?“
+156.1 389.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 379.6  normal 8.0 #000000 „Lagerraum 59? Gilt die neue“
+156.1 369.6  normal 8.0 #000000 „Grenze auch in Lagerraum 60?“
+156.1 359.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 349.6  normal 8.0 #000000 „Lagerraum 61? Gilt die neue“
+156.1 339.6  normal 8.0 #000000 „Grenze auch in Lagerraum 62?“
+156.1 329.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 319.6  normal 8.0 #000000 „Lagerraum 63? Gilt die neue“
+156.1 309.6  normal 8.0 #000000 „Grenze auch in Lagerraum 64?“
+156.1 299.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 289.6  normal 8.0 #000000 „Lagerraum 65? Gilt die neue“
+156.1 279.6  normal 8.0 #000000 „Grenze auch in Lagerraum 66?“
+156.1 269.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 259.6  normal 8.0 #000000 „Lagerraum 67? Gilt die neue“
+156.1 249.6  normal 8.0 #000000 „Grenze auch in Lagerraum 68?“
+156.1 239.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 229.6  normal 8.0 #000000 „Lagerraum 69? Gilt die neue“
+156.1 219.6  normal 8.0 #000000 „Grenze auch in Lagerraum 70?“
+156.1 209.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 199.6  normal 8.0 #000000 „Lagerraum 71? Gilt die neue“
+156.1 189.6  normal 8.0 #000000 „Grenze auch in Lagerraum 72?“
+156.1 179.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 169.6  normal 8.0 #000000 „Lagerraum 73? Gilt die neue“
+156.1 159.6  normal 8.0 #000000 „Grenze auch in Lagerraum 74?“
+156.1 149.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 139.6  normal 8.0 #000000 „Lagerraum 75? Gilt die neue“
+156.1 129.6  normal 8.0 #000000 „Grenze auch in Lagerraum 76?“
+156.1 119.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 109.6  normal 8.0 #000000 „Lagerraum 77? Gilt die neue“
+156.1 99.6  normal 8.0 #000000 „Grenze auch in Lagerraum 78?“
+156.1 89.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 79.6  normal 8.0 #000000 „Lagerraum 79? Gilt die neue“
+156.1 69.6  normal 8.0 #000000 „Grenze auch in Lagerraum 80?“
+300.6 543.4  normal 8.0 #000000 „Beispiel“
+300.6 533.4  normal 8.0 #000000 „Entwicklung“
+377.2 543.4  normal 8.0 #000000 „SAF-0001 Alarm bei“
+377.2 533.4  normal 8.0 #000000 „Übertemperatur“
+484.9 538.4  normal 8.0 #000000 „15.01.2027“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -599,46 +604,75 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-490.0 29.8  normal 7.5 #57606a „Seite 7 von 60“
+490.0 29.8  normal 7.5 #57606a „Seite 7 von 59“
 
-== Seite 8 von 60, 595.3 × 841.9
+== Seite 8 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
-150.4 759.6  normal 8.0 #000000 „Lagerraum 97? Gilt die neue Grenze“
-150.4 749.6  normal 8.0 #000000 „auch in Lagerraum 98? Gilt die neue“
-150.4 739.6  normal 8.0 #000000 „Grenze auch in Lagerraum 99? Gilt“
-150.4 729.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
-150.4 719.6  normal 8.0 #000000 „100? Gilt die neue Grenze auch in“
-150.4 709.6  normal 8.0 #000000 „Lagerraum 101? Gilt die neue Grenze“
-150.4 699.6  normal 8.0 #000000 „auch in Lagerraum 102? Gilt die“
-150.4 689.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum“
-150.4 679.6  normal 8.0 #000000 „103? Gilt die neue Grenze auch in“
-150.4 669.6  normal 8.0 #000000 „Lagerraum 104? Gilt die neue Grenze“
-150.4 659.6  normal 8.0 #000000 „auch in Lagerraum 105? Gilt die“
-150.4 649.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum“
-150.4 639.6  normal 8.0 #000000 „106? Gilt die neue Grenze auch in“
-150.4 629.6  normal 8.0 #000000 „Lagerraum 107? Gilt die neue Grenze“
-150.4 619.6  normal 8.0 #000000 „auch in Lagerraum 108? Gilt die“
-150.4 609.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum“
-150.4 599.6  normal 8.0 #000000 „109? Gilt die neue Grenze auch in“
-150.4 589.6  normal 8.0 #000000 „Lagerraum 110? Gilt die neue Grenze“
-150.4 579.6  normal 8.0 #000000 „auch in Lagerraum 111? Gilt die“
-150.4 569.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum“
-150.4 559.6  normal 8.0 #000000 „112? Gilt die neue Grenze auch in“
-150.4 549.6  normal 8.0 #000000 „Lagerraum 113? Gilt die neue Grenze“
-150.4 539.6  normal 8.0 #000000 „auch in Lagerraum 114? Gilt die“
-150.4 529.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum“
-150.4 519.6  normal 8.0 #000000 „115? Gilt die neue Grenze auch in“
-150.4 509.6  normal 8.0 #000000 „Lagerraum 116? Gilt die neue Grenze“
-150.4 499.6  normal 8.0 #000000 „auch in Lagerraum 117? Gilt die“
-150.4 489.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum“
-150.4 479.6  normal 8.0 #000000 „118? Gilt die neue Grenze auch in“
-150.4 469.6  normal 8.0 #000000 „Lagerraum 119? Gilt die neue Grenze“
-150.4 459.6  normal 8.0 #000000 „auch in Lagerraum 120?“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
+156.1 759.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 749.6  normal 8.0 #000000 „Lagerraum 81? Gilt die neue“
+156.1 739.6  normal 8.0 #000000 „Grenze auch in Lagerraum 82?“
+156.1 729.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 719.6  normal 8.0 #000000 „Lagerraum 83? Gilt die neue“
+156.1 709.6  normal 8.0 #000000 „Grenze auch in Lagerraum 84?“
+156.1 699.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 689.6  normal 8.0 #000000 „Lagerraum 85? Gilt die neue“
+156.1 679.6  normal 8.0 #000000 „Grenze auch in Lagerraum 86?“
+156.1 669.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 659.6  normal 8.0 #000000 „Lagerraum 87? Gilt die neue“
+156.1 649.6  normal 8.0 #000000 „Grenze auch in Lagerraum 88?“
+156.1 639.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 629.6  normal 8.0 #000000 „Lagerraum 89? Gilt die neue“
+156.1 619.6  normal 8.0 #000000 „Grenze auch in Lagerraum 90?“
+156.1 609.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 599.6  normal 8.0 #000000 „Lagerraum 91? Gilt die neue“
+156.1 589.6  normal 8.0 #000000 „Grenze auch in Lagerraum 92?“
+156.1 579.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 569.6  normal 8.0 #000000 „Lagerraum 93? Gilt die neue“
+156.1 559.6  normal 8.0 #000000 „Grenze auch in Lagerraum 94?“
+156.1 549.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 539.6  normal 8.0 #000000 „Lagerraum 95? Gilt die neue“
+156.1 529.6  normal 8.0 #000000 „Grenze auch in Lagerraum 96?“
+156.1 519.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 509.6  normal 8.0 #000000 „Lagerraum 97? Gilt die neue“
+156.1 499.6  normal 8.0 #000000 „Grenze auch in Lagerraum 98?“
+156.1 489.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 479.6  normal 8.0 #000000 „Lagerraum 99? Gilt die neue“
+156.1 469.6  normal 8.0 #000000 „Grenze auch in Lagerraum 100?“
+156.1 459.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 449.6  normal 8.0 #000000 „Lagerraum 101? Gilt die neue“
+156.1 439.6  normal 8.0 #000000 „Grenze auch in Lagerraum 102?“
+156.1 429.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 419.6  normal 8.0 #000000 „Lagerraum 103? Gilt die neue“
+156.1 409.6  normal 8.0 #000000 „Grenze auch in Lagerraum 104?“
+156.1 399.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 389.6  normal 8.0 #000000 „Lagerraum 105? Gilt die neue“
+156.1 379.6  normal 8.0 #000000 „Grenze auch in Lagerraum 106?“
+156.1 369.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 359.6  normal 8.0 #000000 „Lagerraum 107? Gilt die neue“
+156.1 349.6  normal 8.0 #000000 „Grenze auch in Lagerraum 108?“
+156.1 339.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 329.6  normal 8.0 #000000 „Lagerraum 109? Gilt die neue“
+156.1 319.6  normal 8.0 #000000 „Grenze auch in Lagerraum 110?“
+156.1 309.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 299.6  normal 8.0 #000000 „Lagerraum 111? Gilt die neue“
+156.1 289.6  normal 8.0 #000000 „Grenze auch in Lagerraum 112?“
+156.1 279.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 269.6  normal 8.0 #000000 „Lagerraum 113? Gilt die neue“
+156.1 259.6  normal 8.0 #000000 „Grenze auch in Lagerraum 114?“
+156.1 249.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 239.6  normal 8.0 #000000 „Lagerraum 115? Gilt die neue“
+156.1 229.6  normal 8.0 #000000 „Grenze auch in Lagerraum 116?“
+156.1 219.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 209.6  normal 8.0 #000000 „Lagerraum 117? Gilt die neue“
+156.1 199.6  normal 8.0 #000000 „Grenze auch in Lagerraum 118?“
+156.1 189.6  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+156.1 179.6  normal 8.0 #000000 „Lagerraum 119? Gilt die neue“
+156.1 169.6  normal 8.0 #000000 „Grenze auch in Lagerraum 120?“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -649,15 +683,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-490.0 29.8  normal 7.5 #57606a „Seite 8 von 60“
+490.0 29.8  normal 7.5 #57606a „Seite 8 von 59“
 
-== Seite 9 von 60, 595.3 × 841.9
+== Seite 9 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -668,15 +702,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-490.0 29.8  normal 7.5 #57606a „Seite 9 von 60“
+490.0 29.8  normal 7.5 #57606a „Seite 9 von 59“
 
-== Seite 10 von 60, 595.3 × 841.9
+== Seite 10 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -687,15 +721,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 10 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 10 von 59“
 
-== Seite 11 von 60, 595.3 × 841.9
+== Seite 11 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -706,15 +740,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 11 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 11 von 59“
 
-== Seite 12 von 60, 595.3 × 841.9
+== Seite 12 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -725,15 +759,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 12 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 12 von 59“
 
-== Seite 13 von 60, 595.3 × 841.9
+== Seite 13 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -744,15 +778,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 13 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 13 von 59“
 
-== Seite 14 von 60, 595.3 × 841.9
+== Seite 14 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -763,15 +797,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 14 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 14 von 59“
 
-== Seite 15 von 60, 595.3 × 841.9
+== Seite 15 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -782,15 +816,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 15 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 15 von 59“
 
-== Seite 16 von 60, 595.3 × 841.9
+== Seite 16 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -801,15 +835,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 16 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 16 von 59“
 
-== Seite 17 von 60, 595.3 × 841.9
+== Seite 17 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -820,15 +854,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 17 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 17 von 59“
 
-== Seite 18 von 60, 595.3 × 841.9
+== Seite 18 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -839,15 +873,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 18 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 18 von 59“
 
-== Seite 19 von 60, 595.3 × 841.9
+== Seite 19 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -858,15 +892,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 19 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 19 von 59“
 
-== Seite 20 von 60, 595.3 × 841.9
+== Seite 20 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -877,15 +911,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 20 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 20 von 59“
 
-== Seite 21 von 60, 595.3 × 841.9
+== Seite 21 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -896,15 +930,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 21 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 21 von 59“
 
-== Seite 22 von 60, 595.3 × 841.9
+== Seite 22 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -915,15 +949,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 22 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 22 von 59“
 
-== Seite 23 von 60, 595.3 × 841.9
+== Seite 23 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -934,15 +968,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 23 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 23 von 59“
 
-== Seite 24 von 60, 595.3 × 841.9
+== Seite 24 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -953,15 +987,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 24 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 24 von 59“
 
-== Seite 25 von 60, 595.3 × 841.9
+== Seite 25 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -972,15 +1006,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 25 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 25 von 59“
 
-== Seite 26 von 60, 595.3 × 841.9
+== Seite 26 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -991,15 +1025,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 26 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 26 von 59“
 
-== Seite 27 von 60, 595.3 × 841.9
+== Seite 27 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1010,15 +1044,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 27 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 27 von 59“
 
-== Seite 28 von 60, 595.3 × 841.9
+== Seite 28 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1029,15 +1063,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 28 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 28 von 59“
 
-== Seite 29 von 60, 595.3 × 841.9
+== Seite 29 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1048,15 +1082,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 29 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 29 von 59“
 
-== Seite 30 von 60, 595.3 × 841.9
+== Seite 30 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1067,15 +1101,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 30 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 30 von 59“
 
-== Seite 31 von 60, 595.3 × 841.9
+== Seite 31 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1086,15 +1120,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 31 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 31 von 59“
 
-== Seite 32 von 60, 595.3 × 841.9
+== Seite 32 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1105,15 +1139,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 32 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 32 von 59“
 
-== Seite 33 von 60, 595.3 × 841.9
+== Seite 33 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1124,15 +1158,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 33 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 33 von 59“
 
-== Seite 34 von 60, 595.3 × 841.9
+== Seite 34 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1143,15 +1177,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 34 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 34 von 59“
 
-== Seite 35 von 60, 595.3 × 841.9
+== Seite 35 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1162,15 +1196,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 35 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 35 von 59“
 
-== Seite 36 von 60, 595.3 × 841.9
+== Seite 36 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1181,15 +1215,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 36 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 36 von 59“
 
-== Seite 37 von 60, 595.3 × 841.9
+== Seite 37 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1200,15 +1234,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 37 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 37 von 59“
 
-== Seite 38 von 60, 595.3 × 841.9
+== Seite 38 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1219,15 +1253,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 38 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 38 von 59“
 
-== Seite 39 von 60, 595.3 × 841.9
+== Seite 39 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1238,15 +1272,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 39 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 39 von 59“
 
-== Seite 40 von 60, 595.3 × 841.9
+== Seite 40 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1257,15 +1291,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 40 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 40 von 59“
 
-== Seite 41 von 60, 595.3 × 841.9
+== Seite 41 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1276,15 +1310,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 41 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 41 von 59“
 
-== Seite 42 von 60, 595.3 × 841.9
+== Seite 42 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1295,15 +1329,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 42 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 42 von 59“
 
-== Seite 43 von 60, 595.3 × 841.9
+== Seite 43 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1314,15 +1348,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 43 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 43 von 59“
 
-== Seite 44 von 60, 595.3 × 841.9
+== Seite 44 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1333,15 +1367,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 44 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 44 von 59“
 
-== Seite 45 von 60, 595.3 × 841.9
+== Seite 45 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1352,15 +1386,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 45 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 45 von 59“
 
-== Seite 46 von 60, 595.3 × 841.9
+== Seite 46 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1371,15 +1405,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 46 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 46 von 59“
 
-== Seite 47 von 60, 595.3 × 841.9
+== Seite 47 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1390,15 +1424,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 47 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 47 von 59“
 
-== Seite 48 von 60, 595.3 × 841.9
+== Seite 48 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1409,15 +1443,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 48 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 48 von 59“
 
-== Seite 49 von 60, 595.3 × 841.9
+== Seite 49 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1428,15 +1462,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 49 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 49 von 59“
 
-== Seite 50 von 60, 595.3 × 841.9
+== Seite 50 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1447,15 +1481,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 50 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 50 von 59“
 
-== Seite 51 von 60, 595.3 × 841.9
+== Seite 51 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1466,15 +1500,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 51 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 51 von 59“
 
-== Seite 52 von 60, 595.3 × 841.9
+== Seite 52 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1485,15 +1519,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 52 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 52 von 59“
 
-== Seite 53 von 60, 595.3 × 841.9
+== Seite 53 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1504,15 +1538,15 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 53 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 53 von 59“
 
-== Seite 54 von 60, 595.3 × 841.9
+== Seite 54 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
@@ -1523,16 +1557,17 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 54 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 54 von 59“
 
-== Seite 55 von 60, 595.3 × 841.9
+== Seite 55 von 59, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
+156.1 774.8  fett 7.5 #57606a „Punkt“
+300.6 774.8  fett 7.5 #57606a „Zuständig“
+377.2 774.8  fett 7.5 #57606a „Bezug“
+484.9 774.8  fett 7.5 #57606a „Frist“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #d0d7de 0.4: ab 51.0 64.2, bis 544.3 64.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
 255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
@@ -1542,29 +1577,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 55 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 55 von 59“
 
-== Seite 56 von 60, 595.3 × 841.9
-54.0 774.8  fett 7.5 #57606a „Nr“
-96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
-306.3 774.8  fett 7.5 #57606a „Zuständig“
-382.8 774.8  fett 7.5 #57606a „Bezug“
-490.6 774.8  fett 7.5 #57606a „Frist“
-Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
-Linie #d0d7de 0.4: ab 51.0 64.4, bis 544.3 64.4
-Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
-271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
-255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
-51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
-412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
-Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
-Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
-51.0 29.8  fett 7.5 #cf222e „ENTWURF“
-98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 56 von 60“
-
-== Seite 57 von 60, 595.3 × 841.9
+== Seite 56 von 59, 595.3 × 841.9
 Fläche #e6eaef: Rechteck 51.0 784.9 bis 544.3 761.9
 55.0 769.4  fett 10.5 #57606a „SAF“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Safety“
 482.6 771.9  normal 8.0 #57606a „1 Anforderung“
@@ -1650,9 +1665,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 57 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 56 von 59“
 
-== Seite 58 von 60, 595.3 × 841.9
+== Seite 57 von 59, 595.3 × 841.9
 Fläche #e6eaef: Rechteck 51.0 773.5 bis 544.3 750.5
 55.0 758.0  fett 10.5 #57606a „INF“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Schnittstellen“
 482.6 760.5  normal 8.0 #57606a „1 Anforderung“
@@ -1679,55 +1694,44 @@ Linie #24292f 1.6: ab 51.0 599.7, bis 544.3 599.7
 57.0 555.3  fett 10.0 #000000 „1 USE-0002 Rev. 1 Statusleuchte“
 57.0 544.8  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit MUST · Teile USE-0003, USE-0004, USE-0005“
 57.0 529.8  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Eine Statusleuchte zeigt den Zustand des Geräts in zwei Farben.“
-57.0 519.3  normal 7.5 #57606a „Nachweis: Teilanforderungen“
-Fläche #f6f8fa: Rechteck 57.0 514.3 bis 550.3 497.9
-60.0 504.3  fett 8.0 #000000 „Szenario: Zwei Zustände“
-60.0 488.4  fett 7.5 #57606a „WHEN“
-102.5 487.9  normal 8.0 #000000 „das Gerät misst“
-60.0 474.0  fett 7.5 #57606a „THEN“
-102.5 473.5  normal 8.0 #000000 „leuchtet die Statusleuchte in genau einer der beiden Farben“
-Linie #d0d7de 0.4: ab 57.0 497.9, bis 550.3 497.9
-Linie #d0d7de 0.4: ab 57.0 483.5, bis 550.3 483.5
-Linie #d0d7de 0.4: ab 57.0 469.1, bis 550.3 469.1
-68.4 449.1  fett 10.0 #000000 „1.1 USE-0003 Rev. 1 Grün im Normalbetrieb“
-68.4 438.6  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit MUST · Teil von USE-0002“
-68.4 423.6  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Ohne Alarm leuchtet die Statusleuchte grün.“
-68.4 413.1  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Test“
-Fläche #f6f8fa: Rechteck 68.4 408.1 bis 550.3 391.7
-71.4 398.1  fett 8.0 #000000 „Szenario: Unter der Grenze“
-71.4 382.2  fett 7.5 #57606a „WHEN“
-113.9 381.7  normal 8.0 #000000 „die gemessene Temperatur 20 °C beträgt“
-71.4 367.8  fett 7.5 #57606a „THEN“
-113.9 367.3  normal 8.0 #000000 „leuchtet die Statusleuchte grün“
-Linie #d0d7de 0.4: ab 68.4 391.7, bis 550.3 391.7
-Linie #d0d7de 0.4: ab 68.4 377.3, bis 550.3 377.3
-Linie #d0d7de 0.4: ab 68.4 362.9, bis 550.3 362.9
-68.4 342.9  fett 10.0 #000000 „1.2 USE-0004 Rev. 1 Rot bei Alarm“
-68.4 332.4  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit MUST · Teil von USE-0002“
-68.4 317.4  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Bei Alarm leuchtet die Statusleuchte rot.“
-68.4 306.9  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Integrationstest“
-Fläche #f6f8fa: Rechteck 68.4 301.9 bis 550.3 285.5
-71.4 291.9  fett 8.0 #000000 „Szenario: Vom Sensor bis zur Leuchte“
-71.4 276.0  fett 7.5 #57606a „WHEN“
-113.9 275.5  normal 8.0 #000000 „der Sensor 28,5 °C liefert und das Gerät einen Messzyklus durchläuft“
-71.4 261.6  fett 7.5 #57606a „THEN“
-113.9 261.1  normal 8.0 #000000 „leuchtet die Statusleuchte rot“
-Linie #d0d7de 0.4: ab 68.4 285.5, bis 550.3 285.5
-Linie #d0d7de 0.4: ab 68.4 271.1, bis 550.3 271.1
-Linie #d0d7de 0.4: ab 68.4 256.7, bis 550.3 256.7
-68.4 236.7  fett 10.0 #000000 „1.3 USE-0005 Rev. 1 Kein Blenden im Dunkeln“
-68.4 226.2  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit SHOULD · Teil von USE-0002“
-68.4 211.2  fett 9.0 #000000 „Soll:“ + normal 9.0 #000000 „ Die Statusleuchte blendet im abgedunkelten Raum nicht.“
-68.4 200.7  normal 7.5 #57606a „Nachweis: Demonstration“
-Fläche #f6f8fa: Rechteck 68.4 195.7 bis 550.3 179.3
-71.4 185.7  fett 8.0 #000000 „Szenario: Gerät am Nachttisch“
-71.4 169.8  fett 7.5 #57606a „WHEN“
-113.9 169.3  normal 8.0 #000000 „das Gerät im abgedunkelten Raum einen Meter neben dem Betrachter steht“
-71.4 155.4  fett 7.5 #57606a „THEN“
-113.9 154.9  normal 8.0 #000000 „empfindet er die Statusleuchte nicht als störend“
-Linie #d0d7de 0.4: ab 68.4 179.3, bis 550.3 179.3
-Linie #d0d7de 0.4: ab 68.4 164.9, bis 550.3 164.9
-Linie #d0d7de 0.4: ab 68.4 150.5, bis 550.3 150.5
+Bild 520 × 212 (e0fe5a75759b): 57.0 362.8 bis 447.0 521.8
+57.0 352.3  normal 7.5 #57606a „Gerät von vorn: grün ohne Alarm, rot bei Alarm“
+57.0 337.8  normal 7.5 #57606a „Nachweis: Teilanforderungen“
+Fläche #f6f8fa: Rechteck 57.0 332.8 bis 550.3 316.4
+60.0 322.8  fett 8.0 #000000 „Szenario: Zwei Zustände“
+60.0 306.9  fett 7.5 #57606a „WHEN“
+102.5 306.4  normal 8.0 #000000 „das Gerät misst“
+60.0 292.5  fett 7.5 #57606a „THEN“
+102.5 292.0  normal 8.0 #000000 „leuchtet die Statusleuchte in genau einer der beiden Farben“
+Linie #d0d7de 0.4: ab 57.0 316.4, bis 550.3 316.4
+Linie #d0d7de 0.4: ab 57.0 302.0, bis 550.3 302.0
+Linie #d0d7de 0.4: ab 57.0 287.6, bis 550.3 287.6
+68.4 267.6  fett 10.0 #000000 „1.1 USE-0003 Rev. 1 Grün im Normalbetrieb“
+68.4 257.1  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit MUST · Teil von USE-0002“
+68.4 242.1  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Ohne Alarm leuchtet die Statusleuchte grün.“
+68.4 231.6  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Test“
+Fläche #f6f8fa: Rechteck 68.4 226.6 bis 550.3 210.2
+71.4 216.6  fett 8.0 #000000 „Szenario: Unter der Grenze“
+71.4 200.7  fett 7.5 #57606a „WHEN“
+113.9 200.2  normal 8.0 #000000 „die gemessene Temperatur 20 °C beträgt“
+71.4 186.3  fett 7.5 #57606a „THEN“
+113.9 185.8  normal 8.0 #000000 „leuchtet die Statusleuchte grün“
+Linie #d0d7de 0.4: ab 68.4 210.2, bis 550.3 210.2
+Linie #d0d7de 0.4: ab 68.4 195.8, bis 550.3 195.8
+Linie #d0d7de 0.4: ab 68.4 181.4, bis 550.3 181.4
+68.4 161.4  fett 10.0 #000000 „1.2 USE-0004 Rev. 1 Rot bei Alarm“
+68.4 150.9  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit MUST · Teil von USE-0002“
+68.4 135.9  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Bei Alarm leuchtet die Statusleuchte rot.“
+68.4 125.4  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Integrationstest“
+Fläche #f6f8fa: Rechteck 68.4 120.4 bis 550.3 104.0
+71.4 110.4  fett 8.0 #000000 „Szenario: Vom Sensor bis zur Leuchte“
+71.4 94.5  fett 7.5 #57606a „WHEN“
+113.9 94.0  normal 8.0 #000000 „der Sensor 28,5 °C liefert und das Gerät einen Messzyklus durchläuft“
+71.4 80.1  fett 7.5 #57606a „THEN“
+113.9 79.6  normal 8.0 #000000 „leuchtet die Statusleuchte rot“
+Linie #d0d7de 0.4: ab 68.4 104.0, bis 550.3 104.0
+Linie #d0d7de 0.4: ab 68.4 89.6, bis 550.3 89.6
+Linie #d0d7de 0.4: ab 68.4 75.2, bis 550.3 75.2
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
 255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
 51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
@@ -1736,75 +1740,88 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 58 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 57 von 59“
 
-== Seite 59 von 60, 595.3 × 841.9
-Fläche #e6eaef: Rechteck 51.0 773.5 bis 544.3 750.5
-55.0 758.0  fett 10.5 #57606a „SEC“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Security“
-472.6 760.5  normal 8.0 #57606a „2 Anforderungen“
-Linie #24292f 1.6: ab 51.0 773.5, bis 544.3 773.5
-57.0 729.2  fett 10.0 #000000 „1 SEC-0001 Rev. 1 Keine Messwerte an fremde Geräte“
-57.0 718.7  normal 7.5 #57606a „Bereich Security · Verbindlichkeit MUST“
-57.0 703.7  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Das Gerät sendet Messwerte nur an ein gekoppeltes Gerät.“
-57.0 693.2  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Negativtest“
-Fläche #f6f8fa: Rechteck 57.0 688.2 bis 550.3 671.8
-60.0 678.2  fett 8.0 #000000 „Szenario: Fremdes Gerät fragt an“
-60.0 662.3  fett 7.5 #57606a „WHEN“
-102.5 661.8  normal 8.0 #000000 „ein nicht gekoppeltes Gerät Messwerte anfordert“
-60.0 647.9  fett 7.5 #57606a „THEN“
-102.5 647.4  normal 8.0 #000000 „erhält es keine“
-Linie #d0d7de 0.4: ab 57.0 671.8, bis 550.3 671.8
-Linie #d0d7de 0.4: ab 57.0 657.4, bis 550.3 657.4
-Linie #d0d7de 0.4: ab 57.0 643.0, bis 550.3 643.0
-57.0 623.0  fett 10.0 #000000 „2 SEC-0002 Rev. 1 Kopplung nur mit Bestätigung“
+== Seite 58 von 59, 595.3 × 841.9
+68.4 774.9  fett 10.0 #000000 „1.3 USE-0005 Rev. 1 Kein Blenden im Dunkeln“
+68.4 764.4  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit SHOULD · Teil von USE-0002“
+68.4 749.4  fett 9.0 #000000 „Soll:“ + normal 9.0 #000000 „ Die Statusleuchte blendet im abgedunkelten Raum nicht.“
+68.4 738.9  normal 7.5 #57606a „Nachweis: Demonstration“
+Fläche #f6f8fa: Rechteck 68.4 733.9 bis 550.3 717.5
+71.4 723.9  fett 8.0 #000000 „Szenario: Gerät am Nachttisch“
+71.4 708.0  fett 7.5 #57606a „WHEN“
+113.9 707.5  normal 8.0 #000000 „das Gerät im abgedunkelten Raum einen Meter neben dem Betrachter steht“
+71.4 693.6  fett 7.5 #57606a „THEN“
+113.9 693.1  normal 8.0 #000000 „empfindet er die Statusleuchte nicht als störend“
+Linie #d0d7de 0.4: ab 68.4 717.5, bis 550.3 717.5
+Linie #d0d7de 0.4: ab 68.4 703.1, bis 550.3 703.1
+Linie #d0d7de 0.4: ab 68.4 688.7, bis 550.3 688.7
+Fläche #e6eaef: Rechteck 51.0 667.3 bis 544.3 644.3
+55.0 651.8  fett 10.5 #57606a „SEC“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Security“
+472.6 654.3  normal 8.0 #57606a „2 Anforderungen“
+Linie #24292f 1.6: ab 51.0 667.3, bis 544.3 667.3
+57.0 623.0  fett 10.0 #000000 „1 SEC-0001 Rev. 1 Keine Messwerte an fremde Geräte“
 57.0 612.5  normal 7.5 #57606a „Bereich Security · Verbindlichkeit MUST“
-57.0 597.5  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Das Gerät koppelt sich mit einem anderen Gerät erst, wenn der Nutzer das bestätigt:“
-57.0 585.5  normal 9.0 #000000 „- am Gerät mit der Taste oder“
-57.0 573.5  normal 9.0 #000000 „- in der App -“ + normal 9.0 #000000 „> „Koppeln“.“
-57.0 563.0  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Negativtest“
-Fläche #f6f8fa: Rechteck 57.0 558.0 bis 550.3 541.6
-60.0 548.0  fett 8.0 #000000 „Szenario: Ohne Bestätigung“
-60.0 532.1  fett 7.5 #57606a „WHEN“
-102.5 531.6  normal 8.0 #000000 „ein fremdes Gerät die Kopplung anfragt und niemand sie bestätigt“
-60.0 517.7  fett 7.5 #57606a „THEN“
-102.5 517.2  normal 8.0 #000000 „bleibt es ungekoppelt“
-Linie #d0d7de 0.4: ab 57.0 541.6, bis 550.3 541.6
-Linie #d0d7de 0.4: ab 57.0 527.2, bis 550.3 527.2
-Linie #d0d7de 0.4: ab 57.0 512.8, bis 550.3 512.8
-Fläche #e6eaef: Rechteck 51.0 491.5 bis 544.3 468.5
-55.0 476.0  fett 10.5 #57606a „REL“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Zuverlässigkeit“
-482.6 478.5  normal 8.0 #57606a „1 Anforderung“
-Linie #24292f 1.6: ab 51.0 491.5, bis 544.3 491.5
-57.0 447.1  fett 10.0 #000000 „1 REL-0001 Rev. 1 Messwerte von 30 Tagen“
-57.0 436.6  normal 7.5 #57606a „Bereich Zuverlässigkeit · Verbindlichkeit MUST“
-57.0 421.6  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Der Speicher fasst die Messwerte von 30 Tagen bei einer Messung je Minute.“
-57.0 411.1  normal 7.5 #57606a „Nachweis: Analyse“
-Fläche #f6f8fa: Rechteck 57.0 406.1 bis 550.3 389.7
-60.0 396.1  fett 8.0 #000000 „Szenario: Speicherbedarf“
-60.0 380.2  fett 7.5 #57606a „WHEN“
-102.5 379.7  normal 8.0 #000000 „das Gerät 30 Tage lang jede Minute misst“
-60.0 365.8  fett 7.5 #57606a „THEN“
-102.5 365.3  normal 8.0 #000000 „ist kein Messwert überschrieben“
-Linie #d0d7de 0.4: ab 57.0 389.7, bis 550.3 389.7
-Linie #d0d7de 0.4: ab 57.0 375.3, bis 550.3 375.3
-Linie #d0d7de 0.4: ab 57.0 360.9, bis 550.3 360.9
-Fläche #e6eaef: Rechteck 51.0 339.6 bis 544.3 316.6
-55.0 324.1  fett 10.5 #57606a „MNT“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Wartbarkeit“
-482.6 326.6  normal 8.0 #57606a „1 Anforderung“
-Linie #24292f 1.6: ab 51.0 339.6, bis 544.3 339.6
-57.0 295.2  fett 10.0 #000000 „1 MNT-0001 Rev. 1 Grenzwert an einer Stelle“
-57.0 284.7  normal 7.5 #57606a „Bereich Wartbarkeit · Verbindlichkeit MUST · intern“
-57.0 269.7  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Der Grenzwert des Alarms steht im Code an genau einer Stelle.“
-57.0 259.2  normal 7.5 #57606a „Nachweis: Inspektion“
-Fläche #f6f8fa: Rechteck 57.0 254.2 bis 550.3 237.8
-60.0 244.2  fett 8.0 #000000 „Szenario: Durchsicht“
-60.0 228.3  fett 7.5 #57606a „WHEN“
-102.5 227.8  normal 8.0 #000000 „ein Entwickler den Code nach dem Grenzwert durchsucht“
-60.0 213.9  fett 7.5 #57606a „THEN“
-102.5 213.4  normal 8.0 #000000 „findet er genau eine Festlegung“
-Linie #d0d7de 0.4: ab 57.0 237.8, bis 550.3 237.8
-Linie #d0d7de 0.4: ab 57.0 223.4, bis 550.3 223.4
-Linie #d0d7de 0.4: ab 57.0 209.0, bis 550.3 209.0
+57.0 597.5  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Das Gerät sendet Messwerte nur an ein gekoppeltes Gerät.“
+57.0 587.0  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Negativtest“
+Fläche #f6f8fa: Rechteck 57.0 582.0 bis 550.3 565.6
+60.0 572.0  fett 8.0 #000000 „Szenario: Fremdes Gerät fragt an“
+60.0 556.1  fett 7.5 #57606a „WHEN“
+102.5 555.6  normal 8.0 #000000 „ein nicht gekoppeltes Gerät Messwerte anfordert“
+60.0 541.7  fett 7.5 #57606a „THEN“
+102.5 541.2  normal 8.0 #000000 „erhält es keine“
+Linie #d0d7de 0.4: ab 57.0 565.6, bis 550.3 565.6
+Linie #d0d7de 0.4: ab 57.0 551.2, bis 550.3 551.2
+Linie #d0d7de 0.4: ab 57.0 536.8, bis 550.3 536.8
+57.0 516.8  fett 10.0 #000000 „2 SEC-0002 Rev. 1 Kopplung nur mit Bestätigung“
+57.0 506.3  normal 7.5 #57606a „Bereich Security · Verbindlichkeit MUST“
+57.0 491.3  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Das Gerät koppelt sich mit einem anderen Gerät erst, wenn der Nutzer das bestätigt:“
+57.0 479.3  normal 9.0 #000000 „- am Gerät mit der Taste oder“
+57.0 467.3  normal 9.0 #000000 „- in der App -“ + normal 9.0 #000000 „> „Koppeln“.“
+57.0 456.8  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Negativtest“
+Fläche #f6f8fa: Rechteck 57.0 451.8 bis 550.3 435.4
+60.0 441.8  fett 8.0 #000000 „Szenario: Ohne Bestätigung“
+60.0 425.9  fett 7.5 #57606a „WHEN“
+102.5 425.4  normal 8.0 #000000 „ein fremdes Gerät die Kopplung anfragt und niemand sie bestätigt“
+60.0 411.5  fett 7.5 #57606a „THEN“
+102.5 411.0  normal 8.0 #000000 „bleibt es ungekoppelt“
+Linie #d0d7de 0.4: ab 57.0 435.4, bis 550.3 435.4
+Linie #d0d7de 0.4: ab 57.0 421.0, bis 550.3 421.0
+Linie #d0d7de 0.4: ab 57.0 406.6, bis 550.3 406.6
+Fläche #e6eaef: Rechteck 51.0 385.3 bis 544.3 362.3
+55.0 369.8  fett 10.5 #57606a „REL“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Zuverlässigkeit“
+482.6 372.3  normal 8.0 #57606a „1 Anforderung“
+Linie #24292f 1.6: ab 51.0 385.3, bis 544.3 385.3
+57.0 340.9  fett 10.0 #000000 „1 REL-0001 Rev. 1 Messwerte von 30 Tagen“
+57.0 330.4  normal 7.5 #57606a „Bereich Zuverlässigkeit · Verbindlichkeit MUST“
+57.0 315.4  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Der Speicher fasst die Messwerte von 30 Tagen bei einer Messung je Minute.“
+57.0 304.9  normal 7.5 #57606a „Nachweis: Analyse“
+Fläche #f6f8fa: Rechteck 57.0 299.9 bis 550.3 283.5
+60.0 289.9  fett 8.0 #000000 „Szenario: Speicherbedarf“
+60.0 274.0  fett 7.5 #57606a „WHEN“
+102.5 273.5  normal 8.0 #000000 „das Gerät 30 Tage lang jede Minute misst“
+60.0 259.6  fett 7.5 #57606a „THEN“
+102.5 259.1  normal 8.0 #000000 „ist kein Messwert überschrieben“
+Linie #d0d7de 0.4: ab 57.0 283.5, bis 550.3 283.5
+Linie #d0d7de 0.4: ab 57.0 269.1, bis 550.3 269.1
+Linie #d0d7de 0.4: ab 57.0 254.7, bis 550.3 254.7
+Fläche #e6eaef: Rechteck 51.0 233.4 bis 544.3 210.4
+55.0 217.9  fett 10.5 #57606a „MNT“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Wartbarkeit“
+482.6 220.4  normal 8.0 #57606a „1 Anforderung“
+Linie #24292f 1.6: ab 51.0 233.4, bis 544.3 233.4
+57.0 189.0  fett 10.0 #000000 „1 MNT-0001 Rev. 1 Grenzwert an einer Stelle“
+57.0 178.5  normal 7.5 #57606a „Bereich Wartbarkeit · Verbindlichkeit MUST · intern“
+57.0 163.5  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Der Grenzwert des Alarms steht im Code an genau einer Stelle.“
+57.0 153.0  normal 7.5 #57606a „Nachweis: Inspektion“
+Fläche #f6f8fa: Rechteck 57.0 148.0 bis 550.3 131.6
+60.0 138.0  fett 8.0 #000000 „Szenario: Durchsicht“
+60.0 122.1  fett 7.5 #57606a „WHEN“
+102.5 121.6  normal 8.0 #000000 „ein Entwickler den Code nach dem Grenzwert durchsucht“
+60.0 107.7  fett 7.5 #57606a „THEN“
+102.5 107.2  normal 8.0 #000000 „findet er genau eine Festlegung“
+Linie #d0d7de 0.4: ab 57.0 131.6, bis 550.3 131.6
+Linie #d0d7de 0.4: ab 57.0 117.2, bis 550.3 117.2
+Linie #d0d7de 0.4: ab 57.0 102.8, bis 550.3 102.8
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
 255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
 51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
@@ -1813,9 +1830,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 59 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 58 von 59“
 
-== Seite 60 von 60, 595.3 × 841.9
+== Seite 59 von 59, 595.3 × 841.9
 57.0 772.4  fett 12.5 #000000 „Freigabe“
 57.0 754.9  normal 9.0 #000000 „Der Auftraggeber gibt den oben aufgeführten Anforderungsstand (13 Anforderungen, Commit“
 57.0 742.9  normal 9.0 #000000 „444444444444) als Baseline baseline/1.1 frei.“
@@ -1834,4 +1851,4 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 60 von 60“
+485.2 29.8  normal 7.5 #57606a „Seite 59 von 59“

@@ -91,6 +91,9 @@ Die Kette: Anforderung → Umsetzung → Beleg.
    - Needs: `impl` (Umsetzung), `utest`, `itest`, `negtest` (Tests), `insp`, `meas`, `demo`, `anal` (Inspektion,
      Messung, Demonstration, Analyse; belegt durch einen Datensatz eines Menschen), `req` (belegt durch
      Teilanforderungen, Ablauf 11).
+   - Bild (optional): vor dem ersten Szenario in einer eigenen Zeile `![Beschreibung](bilder/<name>.png)`, die Datei (PNG
+     oder JPG) im Vorschlag neben der `spec.md` unter `bilder/`. Was gilt, steht im Satz; das Bild erläutert ihn. Nur ein
+     Bild verwenden, das ein Mensch geliefert oder bestätigt hat: Der Auftraggeber unterschreibt es mit.
    - Verlangt eine Vorgabe mehrere Dinge, die unabhängig voneinander erfüllt oder verfehlt werden können, wird sie
      zerlegt (Ablauf 11).
    - Jedes Szenario ist ein Abnahmekriterium.
@@ -106,7 +109,8 @@ Die Kette: Anforderung → Umsetzung → Beleg.
    alle, durch Kommas getrennt. Verweise nie wörtlich in Testdaten oder Zeichenketten schreiben: OpenFastTrace
    liest sie auch dort.
 2. Im selben Pull Request archivieren: `npx --yes @fission-ai/openspec@{{OPENSPEC}} archive <name> --yes`. Damit
-   geht der Vorschlag in `openspec/specs/` über. Bei `MODIFIED` mit neuer Revision alle Verweise auf die neue
+   geht der Vorschlag in `openspec/specs/` über. **Bilder nimmt OpenSpec nicht mit:** Sie mit `git mv` aus
+   `specs/<faehigkeit>/bilder/` des archivierten Vorschlags nach `openspec/specs/<faehigkeit>/bilder/` verschieben. Bei `MODIFIED` mit neuer Revision alle Verweise auf die neue
    Revision heben; hat die Anforderung Teile, gilt dazu Ablauf 11, Schritt 5.
 3. Tests mit JUnit-Ausgabe laufen lassen (etwa `pytest --junitxml=ausgabe/junit.xml`), dann
    `python -m nachweis pruefen` und `python -m nachweis validiere`. `python -m nachweis matrix` zeigt das
@@ -124,6 +128,9 @@ Die Kette: Anforderung → Umsetzung → Beleg.
 | `hat keine OpenFastTrace-Kennung`, `hat keine Needs-Zeile` | Feldzeile fehlt. | Im Vorschlag ergänzen. |
 | `die Aussage enthält das Schlüsselwort …` | `MUST` und Co. stehen im Satz. | Aus der Aussage nehmen; als Wort im Text in Backticks setzen. |
 | `Verbindlichkeit „MUST NOT“ gibt es seit 1.13.0 nicht mehr`, ebenso `SHOULD NOT` | Ein Verbot in der früheren Schreibweise. | Umschreiben (Ablauf 14). Nie nur das Wort austauschen: Aus dem Verbot würde eine Pflicht. |
+| `… ein Bild steht in einer eigenen Zeile der Aussage, vor dem ersten Szenario` | Das Bild steht im Satz, in einer Liste, in einer Feldzeile oder in einem Szenario. | In eine eigene Zeile der Aussage setzen; ein Szenario verweist mit der Beschreibung darauf. |
+| `Bild „…“ nicht gefunden` | Die Datei fehlt neben der Spezifikation, oft nach dem Archivieren. | Aus dem archivierten Vorschlag holen (Ablauf 2, Schritt 2) oder den Pfad berichtigen. |
+| `ist eine Webadresse`, `liegt außerhalb des Repositorys`, `wird von Git ignoriert`, `ist kein lesbares Bild`, `hat keine Beschreibung` | Das Freigabedokument könnte das Bild nicht zeigen. | Als PNG oder JPG neben der Spezifikation einchecken, mit Beschreibung. |
 | `Kennung … ist mehrfach vergeben` | Zwei Anforderungen, eine Kennung. | Einer einen neuen Kurznamen geben. |
 | `hat nicht das Format <KÜRZEL>-<NNNN>`, `Kürzel … steht nicht in der Legende` | Der Kurzname passt nicht zur Legende. | In einem Vorschlag, der noch nicht freigegeben ist, die Kennung mit `python -m nachweis kennung <KÜRZEL>` neu holen; sonst einem Menschen melden. |
 | `Kürzel … in [kuerzel] …`, `Abschnitt [kuerzel] hat keinen Eintrag` | Die Legende selbst ist fehlerhaft. | Einem Menschen melden; die Legende legt das Projekt fest. |
@@ -164,7 +171,8 @@ Für `insp`, `meas`, `demo` und `anal` braucht es einen Datensatz unter `{{NACHW
 1. Auf einem committeten Stand `python -m nachweis freigabe --baseline baseline/<x.y>` aufrufen. Das
    Freigabedokument `ausgabe/freigabe-baseline-<x.y>.pdf` führt alle Anforderungen im Wortlaut auf, ab der
    zweiten Baseline vorn mit den Änderungen gegenüber der letzten freigegebenen; die Ausgabe nennt sie auch. Zu jeder
-   geänderten Anforderung zeigt es den Änderungsgrund und die bisherige über der neuen Fassung. Vorher
+   geänderten Anforderung zeigt es den Änderungsgrund und die bisherige über der neuen Fassung. Maßgeblich ist, was in
+   diesem Dokument steht, Bilder eingeschlossen. Vorher
    `python -m nachweis pruefen` aufrufen: Ein Hinweis nennt, wo der Grund noch fehlt.
 2. Der Auftraggeber unterschreibt. Ein Mensch legt das unterschriebene Dokument und den Freigabedatensatz unter
    `{{FREIGABEN}}` ab und setzt den Tag (Konventionen, Abschnitt 7).
@@ -429,7 +437,9 @@ Kennung, einen eigenen Beleg und ein eigenes Ergebnis (Konventionen, Abschnitt 1
    Änderungen seit der letzten Baseline bleiben beide Gründe stehen, je in einer eigenen Zeile.
 5. Den Grund allein zu ergänzen oder zu berichtigen, erhöht die Revision nicht. Hat sich nur `Kundenkennung:` oder
    `Teil von:` geändert, braucht es keinen.
-6. Nach der Freigabe des Vorschlags umsetzen (Ablauf 2); hat die Anforderung Teile, gilt Ablauf 11, Schritt 5.
+6. Ein ausgetauschtes Bild ist eine Änderung wie ein anderer Satz. Es bekommt einen neuen Dateinamen, damit auch die
+   Historie den Wechsel zeigt; das alte wird gelöscht. Das Freigabedokument zeigt beide.
+7. Nach der Freigabe des Vorschlags umsetzen (Ablauf 2); hat die Anforderung Teile, gilt Ablauf 11, Schritt 5.
 
 ### 13. Sagen, wer was wann geändert hat
 

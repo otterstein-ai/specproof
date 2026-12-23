@@ -135,6 +135,8 @@ Verbindlichkeit: MUST
 
 Eine Statusleuchte zeigt den Zustand des Geräts in zwei Farben.
 
+![Gerät von vorn: grün ohne Alarm, rot bei Alarm](bilder/statusleuchte.png)
+
 Needs: req
 
 Scenario: Zwei Zustände

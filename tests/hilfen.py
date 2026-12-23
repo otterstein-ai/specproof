@@ -84,6 +84,12 @@ class GitRepo:
         datei.write_text(text, encoding="utf-8", newline="\n")
         return datei
 
+    def schreibe_bytes(self, pfad: str, inhalt: bytes) -> Path:
+        datei = self.wurzel / pfad
+        datei.parent.mkdir(parents=True, exist_ok=True)
+        datei.write_bytes(inhalt)
+        return datei
+
     def commit(self, nachricht: str = "Stand") -> str:
         self.git("add", "-A")
         self.git("commit", "-q", "-m", nachricht)
@@ -123,6 +129,41 @@ def pdf_seiten(datei: Path) -> list[str]:
 
 def pdf_text(datei: Path) -> str:
     return " ".join(pdf_seiten(datei))
+
+
+def bild(farbe="red", groesse: tuple[int, int] = (400, 200), art: str = "PNG", modus: str = "RGB", **angaben) -> bytes:
+    """Eine einfarbige Bilddatei. ``angaben`` gehen an ``Image.save``, etwa ``exif`` oder ``transparency``."""
+    from io import BytesIO
+
+    from PIL import Image
+
+    datei = BytesIO()
+    Image.new(modus, groesse, farbe).save(datei, art, **angaben)
+    return datei.getvalue()
+
+
+def gezeichnet(datei: Path) -> list[tuple[int, str, tuple[float, float, float, float], object]]:
+    """Was auf den Seiten einer PDF steht, von oben nach unten: (Seite, Text oder „Bild“, (links, unten, Breite, Höhe),
+    Farbe in der Mitte des Bilds). Beim Text zählt nur die Lage der Grundlinie."""
+    from pypdf import PdfReader
+
+    funde: list = []
+    for nummer, seite in enumerate(PdfReader(str(datei)).pages, start=1):
+        farben = {x.name.rsplit(".", 1)[0]: x.image for x in seite.images}
+
+        def lies_bild(operator, operanden, matrix, _, nummer=nummer, farben=farben):
+            if operator == b"Do":
+                pixel = farben[operanden[0].lstrip("/")].convert("RGB")
+                farbe = pixel.getpixel((pixel.width // 2, pixel.height // 2))
+                funde.append((nummer, "Bild", (matrix[4], matrix[5], matrix[0], matrix[3]), farbe))
+
+        def lies_text(text, matrix, textmatrix, *_, nummer=nummer):
+            if text.strip():
+                links, unten = matrix[4] + textmatrix[4], matrix[5] + textmatrix[5]
+                funde.append((nummer, " ".join(text.split()), (links, unten, 0, 0), None))
+
+        seite.extract_text(visitor_operand_before=lies_bild, visitor_text=lies_text)
+    return sorted(funde, key=lambda f: (f[0], -f[2][1]))
 
 
 def vier_dokumente(ordner: Path, s, vorbehalte: list[str], form=None, projekt=None) -> dict[str, Path]:

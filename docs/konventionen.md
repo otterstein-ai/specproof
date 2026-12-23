@@ -17,6 +17,8 @@ Baseline-Regel (Abschnitt 7) durch; die Struktur aus Abschnitt 1 prüft `python 
   Verhalten („Falls …, dann …“).
 - Jede Anforderung hat mindestens ein Szenario (`#### Scenario:` mit **WHEN**/**THEN**). Das Szenario ist
   das Abnahmekriterium.
+- Der Auftraggeber gibt nur Anforderungen frei. Die Einleitung einer Spezifikation (`## Purpose`) steht nicht im
+  Freigabedokument; was gelten soll, gehört in eine Anforderung.
 
 ## 2. Kennung, Feldzeilen und Nachweisarten
 
@@ -135,6 +137,33 @@ fehlt: im Diff, in einem Auszug, in einer Mail. Zwei Formen reichen für jedes V
 - **Frühere Stände** bleiben, wie sie freigegeben wurden. Freigabedokument und Historie zeigen ein Verbot daraus weiter
   als „Darf nicht:“ oder „Soll nicht:“ mit `MUST NOT` oder `SHOULD NOT`.
 
+### Bilder
+
+Eine Anforderung kann ein Bild zeigen, etwa eine Ansicht des Bildschirms oder eine Zeichnung (ab 1.14.0). Es steht vor dem
+ersten Szenario in einer eigenen Zeile, wie in Markdown üblich:
+
+    Nach der Anmeldung erscheint die Startseite.
+
+    ![Startseite nach der Anmeldung](bilder/startseite.png)
+
+- **Datei:** PNG oder JPG im Repository, am besten im Ordner `bilder/` neben der `spec.md`; der Pfad gilt ab deren Ordner.
+  PNG eignet sich für Zeichnungen und Bildschirmansichten, JPG für Fotos.
+- **Beschreibung:** Sie steht im Freigabedokument unter dem Bild und im Prüfzeugnis an seiner Stelle. Szenarien verweisen
+  mit ihr auf das Bild: „wie im Bild „Startseite nach der Anmeldung““.
+- **Was gilt, steht im Satz.** Das Bild erläutert ihn. Ob Bild und Satz dasselbe sagen, prüft kein Werkzeug. Was nur im
+  Bild zu sehen ist, lässt sich auch nicht einzeln belegen.
+- **Freigabedokument:** Das Bild steht an seiner Stelle zwischen den Absätzen, höchstens so breit wie der Text und höchstens
+  eine halbe Seite hoch. Beide Fassungen einer geänderten Anforderung zeigen ihr eigenes Bild.
+- **Ersetzen:** neues Bild, neuer Dateiname, und die Revision steigt, wenn sich die Bedeutung ändert (Abschnitt 3). Wer die
+  Datei unter gleichem Namen austauscht, ändert die Anforderung auch: Das nächste Freigabedokument führt sie unter „Text
+  geändert, Revision gleich“ und vermerkt „Bild geändert“. Die Historie (Abschnitt 16) zeigt einen solchen Austausch nicht.
+- **Vorschlag:** Das Bild liegt im Vorschlag neben dessen `spec.md`. `openspec archive` übernimmt nur den Text: Beim
+  Archivieren kommt die Datei von Hand mit nach `openspec/specs/<faehigkeit>/bilder/`. Fehlt sie dort, meldet das die
+  Prüfung.
+- **Prüfung:** `python -m nachweis pruefen` meldet jedes Bild, das im Freigabedokument fehlen würde: an anderer Stelle als
+  oben beschrieben, ohne Beschreibung, mit einer Webadresse, außerhalb des Repositorys, von Git ignoriert, nicht vorhanden
+  oder kein lesbares PNG oder JPG. Die Schreibweise in Backticks oder in einem Codeblock ist Text.
+
 ### Alte Schreibweise
 
 Eine Anforderung ohne Zeile `Verbindlichkeit:` mit `SHALL` im Satz (Format bis 1.0) gilt in allen
@@ -183,6 +212,8 @@ ISO/IEC 25010:2023, ergänzt um Schnittstellen und Recht):
   Satz **dasselbe verlangt**: Die Revision bleibt, die Belege gelten weiter. Nennt er eine Bedingung, die vorher nicht
   dastand, steigt sie. Das nächste Freigabedokument führt die Anforderung unter „Text geändert, Revision gleich“ und zeigt
   beide Fassungen. Als Änderungsgrund genügt „Verbot neu formuliert, Bedeutung unverändert“.
+- Ein anderes Bild ist eine Änderung wie ein anderer Satz: Zeigt es etwas Neues, steigt die Revision; ist es nur schärfer
+  oder übersichtlicher, bleibt sie.
 - Umbenennen der Überschrift ändert die Kennung **nicht**.
 - Eine geänderte Zeile `Kundenkennung:` ändert die Bedeutung nicht und behält die Revision. Weil die Zeile zum
   Text gehört, führt das nächste Freigabedokument die Anforderung unter „Text geändert, Revision gleich“; der
@@ -355,7 +386,9 @@ auf dem Commit, den der Auftraggeber freigegeben hat. **Ein Tag ohne Freigabe is
 
    Es steht in `ausgabe/freigabe-baseline-1.0.pdf` und führt alle Anforderungen im Wortlaut auf – je Bereich
    (mit Legende) oder je Fähigkeit, mit Verbindlichkeit, Aussage, Nachweisarten in Worten und Szenarien, ohne
-   Markdown-Zeichen –, mit Commit und Unterschriftsfeld. Ab der zweiten Baseline nennt es vorn die Änderungen
+   Markdown-Zeichen, mit den Bildern an ihrer Stelle –, mit Commit und Unterschriftsfeld. **Maßgeblich ist das
+   Dokument** (ab 1.14.0): Wortlaut und Bilder gelten so, wie sie dort stehen; der Commit nennt den Stand im Repository,
+   aus dem es erzeugt wurde. Ab der zweiten Baseline nennt es vorn die Änderungen
    gegenüber der letzten freigegebenen: neu, geändert (Revision alt → neu), entfallen und gesondert **„Text
    geändert, Revision gleich“** – erlaubt bei reiner Umformulierung, aber vor der Freigabe bewusst ansehen.
    Zeilenumbrüche und Leerzeichen allein zählen nicht als Änderung. Zu jeder geänderten Anforderung stehen dort der

@@ -67,10 +67,10 @@ Linie #ffffff 2.0: ab 445.6 339.6, bis 445.6 398.6
 57.0 264.0  fett 8.0 #57606a „ÜBER DIESES DOKUMENT“
 57.0 252.5  normal 7.5 #57606a „Das Prüfzeugnis zeigt, was der genannte Stand belegt hat: je Anforderung, was sie verlangt, ihr Ergebnis und die Belege dazu –“
 57.0 243.0  normal 7.5 #57606a „automatische Tests sowie Inspektionen, Messungen, Demonstrationen und Analysen eines Prüfers. Der Bericht“
-57.0 233.5  normal 7.5 #57606a „pruefzeugnis.json enthält dieselben Angaben für Werkzeuge. Die Dokument-ID 7a5316a9229e auf jeder Seite sind die ersten“
+57.0 233.5  normal 7.5 #57606a „pruefzeugnis.json enthält dieselben Angaben für Werkzeuge. Die Dokument-ID f552fafe168c auf jeder Seite sind die ersten“
 57.0 224.0  normal 7.5 #57606a „zwölf Zeichen seiner Prüfsumme; „python -m nachweis sichte pruefzeugnis.json“ prüft sie.“
 57.0 212.5  normal 7.5 #57606a „Prüfsumme des Berichts:“
-57.0 203.5  normal 7.0 #57606a „sha256:7a5316a9229e436781b55ac1b1e8446c0cbda0b1e56752b5797d6fbd34353e67“
+57.0 203.5  normal 7.0 #57606a „sha256:f552fafe168ca8ce120ac2a056961c6bd358ec5bd82cbe9b96b8c6b1b861933e“
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
 255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
 Bild 900 × 300 (07b3b5385c9f): 51.0 745.5 bis 187.1 790.9
@@ -78,7 +78,7 @@ Bild 900 × 300 (07b3b5385c9f): 51.0 745.5 bis 187.1 790.9
 Bild 900 × 300 (15fdf4a4bf76): 408.2 745.5 bis 544.3 790.9
 485.3 736.4  normal 6.5 #8c959f „AUFTRAGNEHMER“
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
-51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222 · Dokument-ID 7a5316a9229e“
+51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222 · Dokument-ID f552fafe168c“
 494.8 29.8  normal 7.5 #57606a „Seite 1 von 7“
 
 == Seite 2 von 7, 595.3 × 841.9
@@ -306,7 +306,7 @@ Linie #57606a 0.9: ab 57.0 114.0, bis 550.3 114.0
 447.4 810.7  fett 7.5 #57606a „abnahmefähiger Stand“
 Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
-51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222 · Dokument-ID 7a5316a9229e“
+51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222 · Dokument-ID f552fafe168c“
 494.8 29.8  normal 7.5 #57606a „Seite 2 von 7“
 Verweis 425.7 678.1 430.8 688.1: Seite 4 bei 57.0 760.9
 Verweis 425.7 619.9 430.8 629.9: Seite 4 bei 57.0 529.4
@@ -314,8 +314,8 @@ Verweis 425.7 566.8 430.8 576.8: Seite 4 bei 57.0 361.3
 Verweis 425.7 513.7 430.8 523.7: Seite 4 bei 57.0 193.2
 Verweis 425.7 460.6 430.8 470.6: Seite 5 bei 57.0 726.0
 Verweis 425.7 445.4 430.8 455.4: Seite 5 bei 57.0 593.3
-Verweis 425.7 430.2 430.8 440.2: Seite 5 bei 68.4 460.6
-Verweis 425.7 415.0 430.8 425.0: Seite 5 bei 68.4 307.5
+Verweis 425.7 430.2 430.8 440.2: Seite 5 bei 68.4 448.6
+Verweis 425.7 415.0 430.8 425.0: Seite 5 bei 68.4 295.5
 Verweis 425.7 399.8 430.8 409.8: Seite 6 bei 57.0 796.9
 Verweis 425.7 351.7 430.8 361.7: Seite 6 bei 57.0 628.8
 Verweis 425.7 298.5 430.8 308.5: Seite 6 bei 57.0 438.7
@@ -349,7 +349,7 @@ Linie #57606a 0.9: ab 57.0 770.2, bis 550.3 770.2
 447.4 810.7  fett 7.5 #57606a „abnahmefähiger Stand“
 Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
-51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222 · Dokument-ID 7a5316a9229e“
+51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222 · Dokument-ID f552fafe168c“
 494.8 29.8  normal 7.5 #57606a „Seite 3 von 7“
 
 == Seite 4 von 7, 595.3 × 841.9
@@ -485,7 +485,7 @@ Linie #d0d7de 0.4: ab 57.0 77.0, bis 550.3 77.0
 447.4 810.7  fett 7.5 #57606a „abnahmefähiger Stand“
 Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
-51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222 · Dokument-ID 7a5316a9229e“
+51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222 · Dokument-ID f552fafe168c“
 494.8 29.8  normal 7.5 #57606a „Seite 4 von 7“
 
 == Seite 5 von 7, 595.3 × 841.9
@@ -529,77 +529,78 @@ Linie #ffffff 1.3: ab 421.7 574.8, bis 423.3 573.2, bis 425.9 576.3
 432.6 571.8  fett 8.0 #000000 „erfüllt“
 57.0 559.8  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit MUST · Teile USE-0003, USE-0004“
 57.0 544.8  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Eine Statusleuchte zeigt den Zustand des Geräts in zwei Farben.“
-57.0 534.3  normal 7.5 #57606a „Nachweis: Teilanforderungen“
-Fläche #f6f8fa: Rechteck 57.0 529.3 bis 550.3 512.9
-60.0 519.3  fett 8.0 #000000 „Szenario: Zwei Zustände“
-60.0 503.4  fett 7.5 #57606a „WHEN“
-102.5 502.9  normal 8.0 #000000 „das Gerät misst“
-60.0 489.0  fett 7.5 #57606a „THEN“
-102.5 488.5  normal 8.0 #000000 „leuchtet die Statusleuchte in genau einer der beiden Farben“
-Linie #d0d7de 0.4: ab 57.0 512.9, bis 550.3 512.9
-Linie #d0d7de 0.4: ab 57.0 498.5, bis 550.3 498.5
-Linie #d0d7de 0.4: ab 57.0 484.1, bis 550.3 484.1
-57.0 471.1  fett 8.0 #57606a „BELEGE“
-57.0 459.6  normal 7.5 #57606a „Belegt durch die Teilanforderungen USE-0003 Rev. 1, USE-0004 Rev. 1; ihre Belege stehen dort.“
-62.4 438.6  fett 10.0 #000000 „2.1 USE-0003 Rev. 1 Grün im Normalbetrieb“
-Fläche #1a7f37: Kreis 419.5 437.8 bis 428.0 446.3
-Linie #ffffff 1.3: ab 421.7 442.1, bis 423.3 440.5, bis 425.9 443.6
-432.6 439.1  fett 8.0 #000000 „erfüllt“
-68.4 427.1  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit MUST · Teil von USE-0002“
-68.4 412.1  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Ohne Alarm leuchtet die Statusleuchte grün.“
-68.4 401.6  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Test“
-Fläche #f6f8fa: Rechteck 68.4 396.6 bis 550.3 380.2
-71.4 386.6  fett 8.0 #000000 „Szenario: Unter der Grenze“
-71.4 370.7  fett 7.5 #57606a „WHEN“
-113.9 370.2  normal 8.0 #000000 „die gemessene Temperatur 20 °C beträgt“
-71.4 356.3  fett 7.5 #57606a „THEN“
-113.9 355.8  normal 8.0 #000000 „leuchtet die Statusleuchte grün“
-Linie #d0d7de 0.4: ab 68.4 380.2, bis 550.3 380.2
-Linie #d0d7de 0.4: ab 68.4 365.8, bis 550.3 365.8
-Linie #d0d7de 0.4: ab 68.4 351.4, bis 550.3 351.4
-68.4 338.4  fett 8.0 #57606a „BELEGE“
-71.4 324.3  fett 7.5 #57606a „Automatischer Test“
-439.9 324.3  fett 7.5 #57606a „Ergebnis“
-71.4 309.1  normal 8.0 #000000 „Test: test_gruen_ohne_alarm“
-Fläche #1a7f37: Kreis 439.9 307.8 bis 448.4 316.3
-Linie #ffffff 1.3: ab 442.1 312.1, bis 443.6 310.5, bis 446.2 313.6
-452.9 309.1  normal 8.0 #000000 „bestanden“
-Linie #d0d7de 0.4: ab 68.4 319.7, bis 550.3 319.7
-Linie #d0d7de 0.4: ab 68.4 304.5, bis 550.3 304.5
-Linie #57606a 0.9: ab 68.4 319.7, bis 550.3 319.7
-62.4 285.5  fett 10.0 #000000 „2.2 USE-0004 Rev. 1 Rot bei Alarm“
-Fläche #1a7f37: Kreis 419.5 284.7 bis 428.0 293.2
-Linie #ffffff 1.3: ab 421.7 289.0, bis 423.3 287.4, bis 425.9 290.5
-432.6 286.0  fett 8.0 #000000 „erfüllt“
-68.4 274.0  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit MUST · Teil von USE-0002“
-68.4 259.0  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Bei Alarm leuchtet die Statusleuchte rot.“
-68.4 248.5  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Integrationstest“
-Fläche #f6f8fa: Rechteck 68.4 243.5 bis 550.3 227.1
-71.4 233.5  fett 8.0 #000000 „Szenario: Vom Sensor bis zur Leuchte“
-71.4 217.6  fett 7.5 #57606a „WHEN“
-113.9 217.1  normal 8.0 #000000 „der Sensor 28,5 °C liefert und das Gerät einen Messzyklus durchläuft“
-71.4 203.2  fett 7.5 #57606a „THEN“
-113.9 202.7  normal 8.0 #000000 „leuchtet die Statusleuchte rot“
-Linie #d0d7de 0.4: ab 68.4 227.1, bis 550.3 227.1
-Linie #d0d7de 0.4: ab 68.4 212.7, bis 550.3 212.7
-Linie #d0d7de 0.4: ab 68.4 198.3, bis 550.3 198.3
-68.4 185.3  fett 8.0 #57606a „BELEGE“
-71.4 171.2  fett 7.5 #57606a „Automatischer Test“
-439.9 171.2  fett 7.5 #57606a „Ergebnis“
-71.4 156.0  normal 8.0 #000000 „Integrationstest: test_rot_vom_sensor_bis_zur_leuchte“
-Fläche #1a7f37: Kreis 439.9 154.7 bis 448.4 163.2
-Linie #ffffff 1.3: ab 442.1 159.0, bis 443.6 157.4, bis 446.2 160.5
-452.9 156.0  normal 8.0 #000000 „bestanden“
-Linie #d0d7de 0.4: ab 68.4 166.6, bis 550.3 166.6
-Linie #d0d7de 0.4: ab 68.4 151.4, bis 550.3 151.4
-Linie #57606a 0.9: ab 68.4 166.6, bis 550.3 166.6
+57.0 532.8  normal 9.0 #000000 „Bild: Gerät von vorn: grün ohne Alarm, rot bei Alarm“
+57.0 522.3  normal 7.5 #57606a „Nachweis: Teilanforderungen“
+Fläche #f6f8fa: Rechteck 57.0 517.3 bis 550.3 500.9
+60.0 507.3  fett 8.0 #000000 „Szenario: Zwei Zustände“
+60.0 491.4  fett 7.5 #57606a „WHEN“
+102.5 490.9  normal 8.0 #000000 „das Gerät misst“
+60.0 477.0  fett 7.5 #57606a „THEN“
+102.5 476.5  normal 8.0 #000000 „leuchtet die Statusleuchte in genau einer der beiden Farben“
+Linie #d0d7de 0.4: ab 57.0 500.9, bis 550.3 500.9
+Linie #d0d7de 0.4: ab 57.0 486.5, bis 550.3 486.5
+Linie #d0d7de 0.4: ab 57.0 472.1, bis 550.3 472.1
+57.0 459.1  fett 8.0 #57606a „BELEGE“
+57.0 447.6  normal 7.5 #57606a „Belegt durch die Teilanforderungen USE-0003 Rev. 1, USE-0004 Rev. 1; ihre Belege stehen dort.“
+62.4 426.6  fett 10.0 #000000 „2.1 USE-0003 Rev. 1 Grün im Normalbetrieb“
+Fläche #1a7f37: Kreis 419.5 425.8 bis 428.0 434.3
+Linie #ffffff 1.3: ab 421.7 430.1, bis 423.3 428.5, bis 425.9 431.6
+432.6 427.1  fett 8.0 #000000 „erfüllt“
+68.4 415.1  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit MUST · Teil von USE-0002“
+68.4 400.1  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Ohne Alarm leuchtet die Statusleuchte grün.“
+68.4 389.6  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Test“
+Fläche #f6f8fa: Rechteck 68.4 384.6 bis 550.3 368.2
+71.4 374.6  fett 8.0 #000000 „Szenario: Unter der Grenze“
+71.4 358.7  fett 7.5 #57606a „WHEN“
+113.9 358.2  normal 8.0 #000000 „die gemessene Temperatur 20 °C beträgt“
+71.4 344.3  fett 7.5 #57606a „THEN“
+113.9 343.8  normal 8.0 #000000 „leuchtet die Statusleuchte grün“
+Linie #d0d7de 0.4: ab 68.4 368.2, bis 550.3 368.2
+Linie #d0d7de 0.4: ab 68.4 353.8, bis 550.3 353.8
+Linie #d0d7de 0.4: ab 68.4 339.4, bis 550.3 339.4
+68.4 326.4  fett 8.0 #57606a „BELEGE“
+71.4 312.3  fett 7.5 #57606a „Automatischer Test“
+439.9 312.3  fett 7.5 #57606a „Ergebnis“
+71.4 297.1  normal 8.0 #000000 „Test: test_gruen_ohne_alarm“
+Fläche #1a7f37: Kreis 439.9 295.8 bis 448.4 304.3
+Linie #ffffff 1.3: ab 442.1 300.1, bis 443.6 298.5, bis 446.2 301.6
+452.9 297.1  normal 8.0 #000000 „bestanden“
+Linie #d0d7de 0.4: ab 68.4 307.7, bis 550.3 307.7
+Linie #d0d7de 0.4: ab 68.4 292.5, bis 550.3 292.5
+Linie #57606a 0.9: ab 68.4 307.7, bis 550.3 307.7
+62.4 273.5  fett 10.0 #000000 „2.2 USE-0004 Rev. 1 Rot bei Alarm“
+Fläche #1a7f37: Kreis 419.5 272.7 bis 428.0 281.2
+Linie #ffffff 1.3: ab 421.7 277.0, bis 423.3 275.4, bis 425.9 278.5
+432.6 274.0  fett 8.0 #000000 „erfüllt“
+68.4 262.0  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit MUST · Teil von USE-0002“
+68.4 247.0  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Bei Alarm leuchtet die Statusleuchte rot.“
+68.4 236.5  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Integrationstest“
+Fläche #f6f8fa: Rechteck 68.4 231.5 bis 550.3 215.1
+71.4 221.5  fett 8.0 #000000 „Szenario: Vom Sensor bis zur Leuchte“
+71.4 205.6  fett 7.5 #57606a „WHEN“
+113.9 205.1  normal 8.0 #000000 „der Sensor 28,5 °C liefert und das Gerät einen Messzyklus durchläuft“
+71.4 191.2  fett 7.5 #57606a „THEN“
+113.9 190.7  normal 8.0 #000000 „leuchtet die Statusleuchte rot“
+Linie #d0d7de 0.4: ab 68.4 215.1, bis 550.3 215.1
+Linie #d0d7de 0.4: ab 68.4 200.7, bis 550.3 200.7
+Linie #d0d7de 0.4: ab 68.4 186.3, bis 550.3 186.3
+68.4 173.3  fett 8.0 #57606a „BELEGE“
+71.4 159.2  fett 7.5 #57606a „Automatischer Test“
+439.9 159.2  fett 7.5 #57606a „Ergebnis“
+71.4 144.0  normal 8.0 #000000 „Integrationstest: test_rot_vom_sensor_bis_zur_leuchte“
+Fläche #1a7f37: Kreis 439.9 142.7 bis 448.4 151.2
+Linie #ffffff 1.3: ab 442.1 147.0, bis 443.6 145.4, bis 446.2 148.5
+452.9 144.0  normal 8.0 #000000 „bestanden“
+Linie #d0d7de 0.4: ab 68.4 154.6, bis 550.3 154.6
+Linie #d0d7de 0.4: ab 68.4 139.4, bis 550.3 139.4
+Linie #57606a 0.9: ab 68.4 154.6, bis 550.3 154.6
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
 255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
 51.0 810.7  fett 7.5 #57606a „Prüfzeugnis Temperaturlogger (Beispiel)“
 447.4 810.7  fett 7.5 #57606a „abnahmefähiger Stand“
 Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
-51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222 · Dokument-ID 7a5316a9229e“
+51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222 · Dokument-ID f552fafe168c“
 494.8 29.8  normal 7.5 #57606a „Seite 5 von 7“
 
 == Seite 6 von 7, 595.3 × 841.9
@@ -736,7 +737,7 @@ Linie #57606a 0.9: ab 57.0 129.7, bis 550.3 129.7
 447.4 810.7  fett 7.5 #57606a „abnahmefähiger Stand“
 Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
-51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222 · Dokument-ID 7a5316a9229e“
+51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222 · Dokument-ID f552fafe168c“
 494.8 29.8  normal 7.5 #57606a „Seite 6 von 7“
 
 == Seite 7 von 7, 595.3 × 841.9
@@ -779,5 +780,5 @@ Linie #57606a 0.9: ab 57.0 641.0, bis 550.3 641.0
 447.4 810.7  fett 7.5 #57606a „abnahmefähiger Stand“
 Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
-51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222 · Dokument-ID 7a5316a9229e“
+51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222 · Dokument-ID f552fafe168c“
 494.8 29.8  normal 7.5 #57606a „Seite 7 von 7“

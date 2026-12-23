@@ -38,6 +38,11 @@ def git_lauf(wurzel: Path) -> GitLauf:
 
 
 def lies_objekte(wurzel: Path, kennungen: Iterable[str]) -> dict[str, str]:
+    """Wie ``lies_objekte_roh``, als Text."""
+    return {k: inhalt.decode("utf-8", "replace") for k, inhalt in lies_objekte_roh(wurzel, kennungen).items()}
+
+
+def lies_objekte_roh(wurzel: Path, kennungen: Iterable[str]) -> dict[str, bytes]:
     """Inhalt vieler Dateien nach ihrer Objektkennung, in einem einzigen Git-Prozess. Was es nicht gibt, fehlt."""
     gesucht = list(dict.fromkeys(kennungen))
     if not gesucht:
@@ -45,7 +50,7 @@ def lies_objekte(wurzel: Path, kennungen: Iterable[str]) -> dict[str, str]:
     eingabe = "".join(f"{k}\n" for k in gesucht).encode()
     lauf = subprocess.run(["git", "cat-file", "--batch"], cwd=wurzel, input=eingabe, capture_output=True)
     ausgabe = io.BytesIO(lauf.stdout)
-    ergebnis: dict[str, str] = {}
+    ergebnis: dict[str, bytes] = {}
     for kennung in gesucht:
         kopf = ausgabe.readline().split()  # „<Objekt> blob <Länge>“ oder „<Objekt> missing“
         if len(kopf) != 3:
@@ -53,7 +58,7 @@ def lies_objekte(wurzel: Path, kennungen: Iterable[str]) -> dict[str, str]:
         inhalt = ausgabe.read(int(kopf[2]))
         ausgabe.readline()  # das Zeilenende hinter dem Inhalt
         if kopf[1] == b"blob":
-            ergebnis[kennung] = inhalt.decode("utf-8", "replace")
+            ergebnis[kennung] = inhalt
     return ergebnis
 
 

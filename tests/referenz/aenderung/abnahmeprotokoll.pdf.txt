@@ -112,19 +112,19 @@ Linie #57606a 0.9: ab 57.0 281.9, bis 550.3 281.9
 57.0 156.7  fett 10.0 #000000 „Offene Klärungen (ohne Einfluss auf das Urteil)“
 60.0 141.6  fett 7.5 #57606a „Nr“
 102.5 141.6  fett 7.5 #57606a „Art“
-156.4 141.6  fett 7.5 #57606a „Punkt“
+162.1 141.6  fett 7.5 #57606a „Punkt“
 405.9 141.6  fett 7.5 #57606a „Zuständig“
 490.9 141.6  fett 7.5 #57606a „Frist“
 60.0 121.4  fett 8.0 #000000 „K-001“
 102.5 121.4  normal 8.0 #000000 „Frage“
-156.4 126.4  normal 8.0 #000000 „Soll der Alarm nach dem Quittieren erneut auslösen,“
-156.4 116.4  normal 8.0 #000000 „solange die Temperatur über 28 °C bleibt?“
+162.1 126.4  normal 8.0 #000000 „Soll der Alarm nach dem Quittieren erneut auslösen,“
+162.1 116.4  normal 8.0 #000000 „solange die Temperatur über 28 °C bleibt?“
 405.9 121.4  normal 8.0 #000000 „Muster GmbH“
 490.9 121.4  normal 8.0 #000000 „baseline/1.0“
 60.0 96.2  fett 8.0 #000000 „K-002“
 102.5 96.2  normal 8.0 #000000 „Annahme“
-156.4 101.2  normal 8.0 #000000 „Die Messgenauigkeit gilt zwischen 0 und 40 °C; außerhalb“
-156.4 91.2  normal 8.0 #000000 „ist keine verlangt.“
+162.1 101.2  normal 8.0 #000000 „Die Messgenauigkeit gilt zwischen 0 und 40 °C; außerhalb“
+162.1 91.2  normal 8.0 #000000 „ist keine verlangt.“
 405.9 96.2  normal 8.0 #000000 „Muster GmbH“
 490.9 96.2  normal 8.0 #000000 „–“
 Linie #d0d7de 0.4: ab 57.0 137.0, bis 550.3 137.0
@@ -145,84 +145,84 @@ Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 == Seite 2 von 4, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
+156.1 774.8  fett 7.5 #57606a „Punkt“
 399.9 774.8  fett 7.5 #57606a „Zuständig“
 484.9 774.8  fett 7.5 #57606a „Frist“
-54.0 185.8  fett 8.0 #000000 „K-006“
-96.5 185.8  normal 8.0 #000000 „Frage“
-150.4 759.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 1? Gilt die neue“
-150.4 749.6  normal 8.0 #000000 „Grenze auch in Lagerraum 2? Gilt die neue Grenze auch in“
-150.4 739.6  normal 8.0 #000000 „Lagerraum 3? Gilt die neue Grenze auch in Lagerraum 4?“
-150.4 729.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 5? Gilt die neue“
-150.4 719.6  normal 8.0 #000000 „Grenze auch in Lagerraum 6? Gilt die neue Grenze auch in“
-150.4 709.6  normal 8.0 #000000 „Lagerraum 7? Gilt die neue Grenze auch in Lagerraum 8?“
-150.4 699.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 9? Gilt die neue“
-150.4 689.6  normal 8.0 #000000 „Grenze auch in Lagerraum 10? Gilt die neue Grenze auch in“
-150.4 679.6  normal 8.0 #000000 „Lagerraum 11? Gilt die neue Grenze auch in Lagerraum 12?“
-150.4 669.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 13? Gilt die neue“
-150.4 659.6  normal 8.0 #000000 „Grenze auch in Lagerraum 14? Gilt die neue Grenze auch in“
-150.4 649.6  normal 8.0 #000000 „Lagerraum 15? Gilt die neue Grenze auch in Lagerraum 16?“
-150.4 639.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 17? Gilt die neue“
-150.4 629.6  normal 8.0 #000000 „Grenze auch in Lagerraum 18? Gilt die neue Grenze auch in“
-150.4 619.6  normal 8.0 #000000 „Lagerraum 19? Gilt die neue Grenze auch in Lagerraum 20?“
-150.4 609.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 21? Gilt die neue“
-150.4 599.6  normal 8.0 #000000 „Grenze auch in Lagerraum 22? Gilt die neue Grenze auch in“
-150.4 589.6  normal 8.0 #000000 „Lagerraum 23? Gilt die neue Grenze auch in Lagerraum 24?“
-150.4 579.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 25? Gilt die neue“
-150.4 569.6  normal 8.0 #000000 „Grenze auch in Lagerraum 26? Gilt die neue Grenze auch in“
-150.4 559.6  normal 8.0 #000000 „Lagerraum 27? Gilt die neue Grenze auch in Lagerraum 28?“
-150.4 549.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 29? Gilt die neue“
-150.4 539.6  normal 8.0 #000000 „Grenze auch in Lagerraum 30? Gilt die neue Grenze auch in“
-150.4 529.6  normal 8.0 #000000 „Lagerraum 31? Gilt die neue Grenze auch in Lagerraum 32?“
-150.4 519.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 33? Gilt die neue“
-150.4 509.6  normal 8.0 #000000 „Grenze auch in Lagerraum 34? Gilt die neue Grenze auch in“
-150.4 499.6  normal 8.0 #000000 „Lagerraum 35? Gilt die neue Grenze auch in Lagerraum 36?“
-150.4 489.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 37? Gilt die neue“
-150.4 479.6  normal 8.0 #000000 „Grenze auch in Lagerraum 38? Gilt die neue Grenze auch in“
-150.4 469.6  normal 8.0 #000000 „Lagerraum 39? Gilt die neue Grenze auch in Lagerraum 40?“
-150.4 459.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 41? Gilt die neue“
-150.4 449.6  normal 8.0 #000000 „Grenze auch in Lagerraum 42? Gilt die neue Grenze auch in“
-150.4 439.6  normal 8.0 #000000 „Lagerraum 43? Gilt die neue Grenze auch in Lagerraum 44?“
-150.4 429.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 45? Gilt die neue“
-150.4 419.6  normal 8.0 #000000 „Grenze auch in Lagerraum 46? Gilt die neue Grenze auch in“
-150.4 409.6  normal 8.0 #000000 „Lagerraum 47? Gilt die neue Grenze auch in Lagerraum 48?“
-150.4 399.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 49? Gilt die neue“
-150.4 389.6  normal 8.0 #000000 „Grenze auch in Lagerraum 50? Gilt die neue Grenze auch in“
-150.4 379.6  normal 8.0 #000000 „Lagerraum 51? Gilt die neue Grenze auch in Lagerraum 52?“
-150.4 369.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 53? Gilt die neue“
-150.4 359.6  normal 8.0 #000000 „Grenze auch in Lagerraum 54? Gilt die neue Grenze auch in“
-150.4 349.6  normal 8.0 #000000 „Lagerraum 55? Gilt die neue Grenze auch in Lagerraum 56?“
-150.4 339.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 57? Gilt die neue“
-150.4 329.6  normal 8.0 #000000 „Grenze auch in Lagerraum 58? Gilt die neue Grenze auch in“
-150.4 319.6  normal 8.0 #000000 „Lagerraum 59? Gilt die neue Grenze auch in Lagerraum 60?“
-150.4 309.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 61? Gilt die neue“
-150.4 299.6  normal 8.0 #000000 „Grenze auch in Lagerraum 62? Gilt die neue Grenze auch in“
-150.4 289.6  normal 8.0 #000000 „Lagerraum 63? Gilt die neue Grenze auch in Lagerraum 64?“
-150.4 279.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 65? Gilt die neue“
-150.4 269.6  normal 8.0 #000000 „Grenze auch in Lagerraum 66? Gilt die neue Grenze auch in“
-150.4 259.6  normal 8.0 #000000 „Lagerraum 67? Gilt die neue Grenze auch in Lagerraum 68?“
-150.4 249.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 69? Gilt die neue“
-150.4 239.6  normal 8.0 #000000 „Grenze auch in Lagerraum 70? Gilt die neue Grenze auch in“
-150.4 229.6  normal 8.0 #000000 „Lagerraum 71? Gilt die neue Grenze auch in Lagerraum 72?“
-150.4 219.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 73? Gilt die neue“
-150.4 209.6  normal 8.0 #000000 „Grenze auch in Lagerraum 74? Gilt die neue Grenze auch in“
-150.4 199.6  normal 8.0 #000000 „Lagerraum 75? Gilt die neue Grenze auch in Lagerraum 76?“
-150.4 189.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 77? Gilt die neue“
-150.4 179.6  normal 8.0 #000000 „Grenze auch in Lagerraum 78? Gilt die neue Grenze auch in“
-150.4 169.6  normal 8.0 #000000 „Lagerraum 79? Gilt die neue Grenze auch in Lagerraum 80?“
-150.4 159.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 81? Gilt die neue“
-150.4 149.6  normal 8.0 #000000 „Grenze auch in Lagerraum 82? Gilt die neue Grenze auch in“
-150.4 139.6  normal 8.0 #000000 „Lagerraum 83? Gilt die neue Grenze auch in Lagerraum 84?“
-150.4 129.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 85? Gilt die neue“
-150.4 119.6  normal 8.0 #000000 „Grenze auch in Lagerraum 86? Gilt die neue Grenze auch in“
-150.4 109.6  normal 8.0 #000000 „Lagerraum 87? Gilt die neue Grenze auch in Lagerraum 88?“
-150.4 99.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 89? Gilt die neue“
-150.4 89.6  normal 8.0 #000000 „Grenze auch in Lagerraum 90? Gilt die neue Grenze auch in“
-150.4 79.6  normal 8.0 #000000 „Lagerraum 91? Gilt die neue Grenze auch in Lagerraum 92?“
-150.4 69.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 93? Gilt die neue“
-399.9 193.3  normal 8.0 #000000 „Beispiel“
-399.9 183.3  normal 8.0 #000000 „Entwicklung“
-484.9 185.8  normal 8.0 #000000 „15.01.2027“
+54.0 175.8  fett 8.0 #000000 „K-006“
+96.5 175.8  normal 8.0 #000000 „Frage“
+156.1 759.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 1? Gilt die neue“
+156.1 749.6  normal 8.0 #000000 „Grenze auch in Lagerraum 2? Gilt die neue Grenze auch in“
+156.1 739.6  normal 8.0 #000000 „Lagerraum 3? Gilt die neue Grenze auch in Lagerraum 4?“
+156.1 729.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 5? Gilt die neue“
+156.1 719.6  normal 8.0 #000000 „Grenze auch in Lagerraum 6? Gilt die neue Grenze auch in“
+156.1 709.6  normal 8.0 #000000 „Lagerraum 7? Gilt die neue Grenze auch in Lagerraum 8?“
+156.1 699.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 9? Gilt die neue“
+156.1 689.6  normal 8.0 #000000 „Grenze auch in Lagerraum 10? Gilt die neue Grenze auch“
+156.1 679.6  normal 8.0 #000000 „in Lagerraum 11? Gilt die neue Grenze auch in Lagerraum“
+156.1 669.6  normal 8.0 #000000 „12? Gilt die neue Grenze auch in Lagerraum 13? Gilt die“
+156.1 659.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 14? Gilt die neue Grenze“
+156.1 649.6  normal 8.0 #000000 „auch in Lagerraum 15? Gilt die neue Grenze auch in“
+156.1 639.6  normal 8.0 #000000 „Lagerraum 16? Gilt die neue Grenze auch in Lagerraum“
+156.1 629.6  normal 8.0 #000000 „17? Gilt die neue Grenze auch in Lagerraum 18? Gilt die“
+156.1 619.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 19? Gilt die neue Grenze“
+156.1 609.6  normal 8.0 #000000 „auch in Lagerraum 20? Gilt die neue Grenze auch in“
+156.1 599.6  normal 8.0 #000000 „Lagerraum 21? Gilt die neue Grenze auch in Lagerraum“
+156.1 589.6  normal 8.0 #000000 „22? Gilt die neue Grenze auch in Lagerraum 23? Gilt die“
+156.1 579.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 24? Gilt die neue Grenze“
+156.1 569.6  normal 8.0 #000000 „auch in Lagerraum 25? Gilt die neue Grenze auch in“
+156.1 559.6  normal 8.0 #000000 „Lagerraum 26? Gilt die neue Grenze auch in Lagerraum“
+156.1 549.6  normal 8.0 #000000 „27? Gilt die neue Grenze auch in Lagerraum 28? Gilt die“
+156.1 539.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 29? Gilt die neue Grenze“
+156.1 529.6  normal 8.0 #000000 „auch in Lagerraum 30? Gilt die neue Grenze auch in“
+156.1 519.6  normal 8.0 #000000 „Lagerraum 31? Gilt die neue Grenze auch in Lagerraum“
+156.1 509.6  normal 8.0 #000000 „32? Gilt die neue Grenze auch in Lagerraum 33? Gilt die“
+156.1 499.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 34? Gilt die neue Grenze“
+156.1 489.6  normal 8.0 #000000 „auch in Lagerraum 35? Gilt die neue Grenze auch in“
+156.1 479.6  normal 8.0 #000000 „Lagerraum 36? Gilt die neue Grenze auch in Lagerraum“
+156.1 469.6  normal 8.0 #000000 „37? Gilt die neue Grenze auch in Lagerraum 38? Gilt die“
+156.1 459.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 39? Gilt die neue Grenze“
+156.1 449.6  normal 8.0 #000000 „auch in Lagerraum 40? Gilt die neue Grenze auch in“
+156.1 439.6  normal 8.0 #000000 „Lagerraum 41? Gilt die neue Grenze auch in Lagerraum“
+156.1 429.6  normal 8.0 #000000 „42? Gilt die neue Grenze auch in Lagerraum 43? Gilt die“
+156.1 419.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 44? Gilt die neue Grenze“
+156.1 409.6  normal 8.0 #000000 „auch in Lagerraum 45? Gilt die neue Grenze auch in“
+156.1 399.6  normal 8.0 #000000 „Lagerraum 46? Gilt die neue Grenze auch in Lagerraum“
+156.1 389.6  normal 8.0 #000000 „47? Gilt die neue Grenze auch in Lagerraum 48? Gilt die“
+156.1 379.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 49? Gilt die neue Grenze“
+156.1 369.6  normal 8.0 #000000 „auch in Lagerraum 50? Gilt die neue Grenze auch in“
+156.1 359.6  normal 8.0 #000000 „Lagerraum 51? Gilt die neue Grenze auch in Lagerraum“
+156.1 349.6  normal 8.0 #000000 „52? Gilt die neue Grenze auch in Lagerraum 53? Gilt die“
+156.1 339.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 54? Gilt die neue Grenze“
+156.1 329.6  normal 8.0 #000000 „auch in Lagerraum 55? Gilt die neue Grenze auch in“
+156.1 319.6  normal 8.0 #000000 „Lagerraum 56? Gilt die neue Grenze auch in Lagerraum“
+156.1 309.6  normal 8.0 #000000 „57? Gilt die neue Grenze auch in Lagerraum 58? Gilt die“
+156.1 299.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 59? Gilt die neue Grenze“
+156.1 289.6  normal 8.0 #000000 „auch in Lagerraum 60? Gilt die neue Grenze auch in“
+156.1 279.6  normal 8.0 #000000 „Lagerraum 61? Gilt die neue Grenze auch in Lagerraum“
+156.1 269.6  normal 8.0 #000000 „62? Gilt die neue Grenze auch in Lagerraum 63? Gilt die“
+156.1 259.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 64? Gilt die neue Grenze“
+156.1 249.6  normal 8.0 #000000 „auch in Lagerraum 65? Gilt die neue Grenze auch in“
+156.1 239.6  normal 8.0 #000000 „Lagerraum 66? Gilt die neue Grenze auch in Lagerraum“
+156.1 229.6  normal 8.0 #000000 „67? Gilt die neue Grenze auch in Lagerraum 68? Gilt die“
+156.1 219.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 69? Gilt die neue Grenze“
+156.1 209.6  normal 8.0 #000000 „auch in Lagerraum 70? Gilt die neue Grenze auch in“
+156.1 199.6  normal 8.0 #000000 „Lagerraum 71? Gilt die neue Grenze auch in Lagerraum“
+156.1 189.6  normal 8.0 #000000 „72? Gilt die neue Grenze auch in Lagerraum 73? Gilt die“
+156.1 179.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 74? Gilt die neue Grenze“
+156.1 169.6  normal 8.0 #000000 „auch in Lagerraum 75? Gilt die neue Grenze auch in“
+156.1 159.6  normal 8.0 #000000 „Lagerraum 76? Gilt die neue Grenze auch in Lagerraum“
+156.1 149.6  normal 8.0 #000000 „77? Gilt die neue Grenze auch in Lagerraum 78? Gilt die“
+156.1 139.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 79? Gilt die neue Grenze“
+156.1 129.6  normal 8.0 #000000 „auch in Lagerraum 80? Gilt die neue Grenze auch in“
+156.1 119.6  normal 8.0 #000000 „Lagerraum 81? Gilt die neue Grenze auch in Lagerraum“
+156.1 109.6  normal 8.0 #000000 „82? Gilt die neue Grenze auch in Lagerraum 83? Gilt die“
+156.1 99.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 84? Gilt die neue Grenze“
+156.1 89.6  normal 8.0 #000000 „auch in Lagerraum 85? Gilt die neue Grenze auch in“
+156.1 79.6  normal 8.0 #000000 „Lagerraum 86? Gilt die neue Grenze auch in Lagerraum“
+156.1 69.6  normal 8.0 #000000 „87? Gilt die neue Grenze auch in Lagerraum 88? Gilt die“
+399.9 183.3  normal 8.0 #000000 „Beispiel“
+399.9 173.3  normal 8.0 #000000 „Entwicklung“
+484.9 175.8  normal 8.0 #000000 „15.01.2027“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
@@ -239,39 +239,43 @@ Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 == Seite 3 von 4, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
-150.4 774.8  fett 7.5 #57606a „Punkt“
+156.1 774.8  fett 7.5 #57606a „Punkt“
 399.9 774.8  fett 7.5 #57606a „Zuständig“
 484.9 774.8  fett 7.5 #57606a „Frist“
-150.4 759.6  normal 8.0 #000000 „Grenze auch in Lagerraum 94? Gilt die neue Grenze auch in“
-150.4 749.6  normal 8.0 #000000 „Lagerraum 95? Gilt die neue Grenze auch in Lagerraum 96?“
-150.4 739.6  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 97? Gilt die neue“
-150.4 729.6  normal 8.0 #000000 „Grenze auch in Lagerraum 98? Gilt die neue Grenze auch in“
-150.4 719.6  normal 8.0 #000000 „Lagerraum 99? Gilt die neue Grenze auch in Lagerraum“
-150.4 709.6  normal 8.0 #000000 „100? Gilt die neue Grenze auch in Lagerraum 101? Gilt die“
-150.4 699.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 102? Gilt die neue Grenze“
-150.4 689.6  normal 8.0 #000000 „auch in Lagerraum 103? Gilt die neue Grenze auch in“
-150.4 679.6  normal 8.0 #000000 „Lagerraum 104? Gilt die neue Grenze auch in Lagerraum“
-150.4 669.6  normal 8.0 #000000 „105? Gilt die neue Grenze auch in Lagerraum 106? Gilt die“
-150.4 659.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 107? Gilt die neue Grenze“
-150.4 649.6  normal 8.0 #000000 „auch in Lagerraum 108? Gilt die neue Grenze auch in“
-150.4 639.6  normal 8.0 #000000 „Lagerraum 109? Gilt die neue Grenze auch in Lagerraum“
-150.4 629.6  normal 8.0 #000000 „110? Gilt die neue Grenze auch in Lagerraum 111? Gilt die“
-150.4 619.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 112? Gilt die neue Grenze“
-150.4 609.6  normal 8.0 #000000 „auch in Lagerraum 113? Gilt die neue Grenze auch in“
-150.4 599.6  normal 8.0 #000000 „Lagerraum 114? Gilt die neue Grenze auch in Lagerraum“
-150.4 589.6  normal 8.0 #000000 „115? Gilt die neue Grenze auch in Lagerraum 116? Gilt die“
-150.4 579.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 117? Gilt die neue Grenze“
-150.4 569.6  normal 8.0 #000000 „auch in Lagerraum 118? Gilt die neue Grenze auch in“
-150.4 559.6  normal 8.0 #000000 „Lagerraum 119? Gilt die neue Grenze auch in Lagerraum“
-150.4 549.6  normal 8.0 #000000 „120?“
+156.1 759.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 89? Gilt die neue Grenze“
+156.1 749.6  normal 8.0 #000000 „auch in Lagerraum 90? Gilt die neue Grenze auch in“
+156.1 739.6  normal 8.0 #000000 „Lagerraum 91? Gilt die neue Grenze auch in Lagerraum“
+156.1 729.6  normal 8.0 #000000 „92? Gilt die neue Grenze auch in Lagerraum 93? Gilt die“
+156.1 719.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 94? Gilt die neue Grenze“
+156.1 709.6  normal 8.0 #000000 „auch in Lagerraum 95? Gilt die neue Grenze auch in“
+156.1 699.6  normal 8.0 #000000 „Lagerraum 96? Gilt die neue Grenze auch in Lagerraum“
+156.1 689.6  normal 8.0 #000000 „97? Gilt die neue Grenze auch in Lagerraum 98? Gilt die“
+156.1 679.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 99? Gilt die neue Grenze“
+156.1 669.6  normal 8.0 #000000 „auch in Lagerraum 100? Gilt die neue Grenze auch in“
+156.1 659.6  normal 8.0 #000000 „Lagerraum 101? Gilt die neue Grenze auch in Lagerraum“
+156.1 649.6  normal 8.0 #000000 „102? Gilt die neue Grenze auch in Lagerraum 103? Gilt die“
+156.1 639.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 104? Gilt die neue Grenze“
+156.1 629.6  normal 8.0 #000000 „auch in Lagerraum 105? Gilt die neue Grenze auch in“
+156.1 619.6  normal 8.0 #000000 „Lagerraum 106? Gilt die neue Grenze auch in Lagerraum“
+156.1 609.6  normal 8.0 #000000 „107? Gilt die neue Grenze auch in Lagerraum 108? Gilt die“
+156.1 599.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 109? Gilt die neue Grenze“
+156.1 589.6  normal 8.0 #000000 „auch in Lagerraum 110? Gilt die neue Grenze auch in“
+156.1 579.6  normal 8.0 #000000 „Lagerraum 111? Gilt die neue Grenze auch in Lagerraum“
+156.1 569.6  normal 8.0 #000000 „112? Gilt die neue Grenze auch in Lagerraum 113? Gilt die“
+156.1 559.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 114? Gilt die neue Grenze“
+156.1 549.6  normal 8.0 #000000 „auch in Lagerraum 115? Gilt die neue Grenze auch in“
+156.1 539.6  normal 8.0 #000000 „Lagerraum 116? Gilt die neue Grenze auch in Lagerraum“
+156.1 529.6  normal 8.0 #000000 „117? Gilt die neue Grenze auch in Lagerraum 118? Gilt die“
+156.1 519.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 119? Gilt die neue Grenze“
+156.1 509.6  normal 8.0 #000000 „auch in Lagerraum 120?“
 Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
-Linie #d0d7de 0.4: ab 51.0 307.4, bis 544.3 307.4
+Linie #d0d7de 0.4: ab 51.0 287.4, bis 544.3 287.4
 Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
-57.0 282.9  fett 12.5 #000000 „Begründete Abweichungen“
-57.0 264.4  fett 10.0 #000000 „PFM-0001 Rev. 1 – Ein Jahr mit einer Knopfzelle“
-57.0 250.4  normal 9.0 #000000 „Der Sensor braucht im Messbetrieb im Mittel 45 µA. Eine CR2032 (225 mAh) reicht damit für etwa sieben“
-57.0 238.4  normal 9.0 #000000 „Monate, nicht für ein Jahr; ein sparsamerer Sensor mit gleicher Genauigkeit ist nicht lieferbar.“
-57.0 227.9  normal 7.5 #57606a „Analyse an-01-knopfzelle.toml · M. Muster · 2026-12-04“
+57.0 262.9  fett 12.5 #000000 „Begründete Abweichungen“
+57.0 244.4  fett 10.0 #000000 „PFM-0001 Rev. 1 – Ein Jahr mit einer Knopfzelle“
+57.0 230.4  normal 9.0 #000000 „Der Sensor braucht im Messbetrieb im Mittel 45 µA. Eine CR2032 (225 mAh) reicht damit für etwa sieben“
+57.0 218.4  normal 9.0 #000000 „Monate, nicht für ein Jahr; ein sparsamerer Sensor mit gleicher Genauigkeit ist nicht lieferbar.“
+57.0 207.9  normal 7.5 #57606a „Analyse an-01-knopfzelle.toml · M. Muster · 2026-12-04“
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
 255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
 51.0 810.7  fett 7.5 #57606a „Abnahmeprotokoll Temperaturlogger (Beispiel)“

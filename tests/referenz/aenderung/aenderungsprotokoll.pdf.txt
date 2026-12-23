@@ -547,84 +547,80 @@ Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 68.4 719.9  normal 7.5 #57606a „Test · Commit 111111111111“
 68.4 710.4  normal 7.5 #57606a „ohne Änderungsvorschlag“
 68.4 696.9  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Eine Statusleuchte zeigt den Zustand des Geräts in zwei Farben.“
-68.4 683.9  normal 7.5 #57606a „Nachweis: Teilanforderungen“
-Fläche #f6f8fa: Rechteck 68.4 676.4 bis 550.3 660.0
-71.4 666.4  fett 8.0 #000000 „Szenario: Zwei Zustände“
-71.4 650.5  fett 7.5 #57606a „WHEN“
-113.9 650.0  normal 8.0 #000000 „das Gerät misst“
-71.4 636.1  fett 7.5 #57606a „THEN“
-113.9 635.6  normal 8.0 #000000 „leuchtet die Statusleuchte in genau einer der beiden Farben“
-Linie #d0d7de 0.4: ab 68.4 660.0, bis 550.3 660.0
-Linie #d0d7de 0.4: ab 68.4 645.6, bis 550.3 645.6
-Linie #d0d7de 0.4: ab 68.4 631.2, bis 550.3 631.2
-Fläche #eef8f0: Rechteck 68.4 624.2 bis 550.3 607.2
-Fläche #1a7f37: Kreis 74.4 611.9 bis 82.9 620.4
-Linie #ffffff 1.3: ab 76.6 616.2, bis 78.1 614.6, bis 80.7 617.7
-88.2 613.2  fett 8.0 #000000 „freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1“
-Linie #1a7f37 2.5: ab 68.4 607.2, bis 68.4 624.2
-57.0 581.2  fett 10.0 #000000 „USE-0003 Grün im Normalbetrieb“
-57.0 570.7  normal 7.5 #57606a „aktuell Revision 1 · 1 Eintrag“
-68.4 552.7  fett 9.0 #000000 „05.12.2026 neu, Revision 1“
-68.4 542.2  normal 7.5 #57606a „Test · Commit 111111111111“
-68.4 532.7  normal 7.5 #57606a „ohne Änderungsvorschlag“
-68.4 519.2  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Ohne Alarm leuchtet die Statusleuchte grün.“
-68.4 506.2  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Test“
-Fläche #f6f8fa: Rechteck 68.4 498.7 bis 550.3 482.3
-71.4 488.7  fett 8.0 #000000 „Szenario: Unter der Grenze“
-71.4 472.8  fett 7.5 #57606a „WHEN“
-113.9 472.3  normal 8.0 #000000 „die gemessene Temperatur 20 °C beträgt“
-71.4 458.4  fett 7.5 #57606a „THEN“
-113.9 457.9  normal 8.0 #000000 „leuchtet die Statusleuchte grün“
-Linie #d0d7de 0.4: ab 68.4 482.3, bis 550.3 482.3
-Linie #d0d7de 0.4: ab 68.4 467.9, bis 550.3 467.9
-Linie #d0d7de 0.4: ab 68.4 453.5, bis 550.3 453.5
-Fläche #eef8f0: Rechteck 68.4 446.5 bis 550.3 429.5
-Fläche #1a7f37: Kreis 74.4 434.2 bis 82.9 442.7
-Linie #ffffff 1.3: ab 76.6 438.5, bis 78.1 436.9, bis 80.7 440.0
-88.2 435.5  fett 8.0 #000000 „freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1“
-Linie #1a7f37 2.5: ab 68.4 429.5, bis 68.4 446.5
-57.0 403.5  fett 10.0 #000000 „USE-0004 Rot bei Alarm“
-57.0 393.0  normal 7.5 #57606a „aktuell Revision 1 · 1 Eintrag“
-68.4 375.0  fett 9.0 #000000 „05.12.2026 neu, Revision 1“
-68.4 364.5  normal 7.5 #57606a „Test · Commit 111111111111“
-68.4 355.0  normal 7.5 #57606a „ohne Änderungsvorschlag“
-68.4 341.5  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Bei Alarm leuchtet die Statusleuchte rot.“
-68.4 328.5  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Integrationstest“
-Fläche #f6f8fa: Rechteck 68.4 321.0 bis 550.3 304.6
-71.4 311.0  fett 8.0 #000000 „Szenario: Vom Sensor bis zur Leuchte“
-71.4 295.1  fett 7.5 #57606a „WHEN“
-113.9 294.6  normal 8.0 #000000 „der Sensor 28,5 °C liefert und das Gerät einen Messzyklus durchläuft“
-71.4 280.7  fett 7.5 #57606a „THEN“
-113.9 280.2  normal 8.0 #000000 „leuchtet die Statusleuchte rot“
-Linie #d0d7de 0.4: ab 68.4 304.6, bis 550.3 304.6
-Linie #d0d7de 0.4: ab 68.4 290.2, bis 550.3 290.2
-Linie #d0d7de 0.4: ab 68.4 275.8, bis 550.3 275.8
-Fläche #eef8f0: Rechteck 68.4 268.8 bis 550.3 251.8
-Fläche #1a7f37: Kreis 74.4 256.5 bis 82.9 265.0
-Linie #ffffff 1.3: ab 76.6 260.8, bis 78.1 259.2, bis 80.7 262.3
-88.2 257.8  fett 8.0 #000000 „freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1“
-Linie #1a7f37 2.5: ab 68.4 251.8, bis 68.4 268.8
-57.0 225.8  fett 10.0 #000000 „USE-0005 Kein Blenden im Dunkeln“
-57.0 215.3  normal 7.5 #57606a „aktuell Revision 1 · 2 Einträge“
-68.4 197.3  fett 9.0 #000000 „05.12.2026 neu, Revision 1“
-68.4 186.8  normal 7.5 #57606a „Test · Commit 111111111111“
-68.4 177.3  normal 7.5 #57606a „ohne Änderungsvorschlag“
-68.4 163.8  fett 9.0 #000000 „Soll:“ + normal 9.0 #000000 „ Die Statusleuchte blendet im abgedunkelten Raum nicht.“
-68.4 150.8  normal 7.5 #57606a „Nachweis: Demonstration“
-Fläche #f6f8fa: Rechteck 68.4 143.3 bis 550.3 126.9
-71.4 133.3  fett 8.0 #000000 „Szenario: Gerät am Nachttisch“
-71.4 117.4  fett 7.5 #57606a „WHEN“
-113.9 116.9  normal 8.0 #000000 „das Gerät im abgedunkelten Raum einen Meter neben dem Betrachter steht“
-71.4 103.0  fett 7.5 #57606a „THEN“
-113.9 102.5  normal 8.0 #000000 „empfindet er die Statusleuchte nicht als störend“
-Linie #d0d7de 0.4: ab 68.4 126.9, bis 550.3 126.9
-Linie #d0d7de 0.4: ab 68.4 112.5, bis 550.3 112.5
-Linie #d0d7de 0.4: ab 68.4 98.1, bis 550.3 98.1
-Fläche #eef8f0: Rechteck 68.4 91.1 bis 550.3 74.1
-Fläche #1a7f37: Kreis 74.4 78.8 bis 82.9 87.3
-Linie #ffffff 1.3: ab 76.6 83.1, bis 78.1 81.5, bis 80.7 84.6
-88.2 80.1  fett 8.0 #000000 „freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1“
-Linie #1a7f37 2.5: ab 68.4 74.1, bis 68.4 91.1
+68.4 684.9  normal 9.0 #000000 „Bild: Gerät von vorn: grün ohne Alarm, rot bei Alarm“
+68.4 671.9  normal 7.5 #57606a „Nachweis: Teilanforderungen“
+Fläche #f6f8fa: Rechteck 68.4 664.4 bis 550.3 648.0
+71.4 654.4  fett 8.0 #000000 „Szenario: Zwei Zustände“
+71.4 638.5  fett 7.5 #57606a „WHEN“
+113.9 638.0  normal 8.0 #000000 „das Gerät misst“
+71.4 624.1  fett 7.5 #57606a „THEN“
+113.9 623.6  normal 8.0 #000000 „leuchtet die Statusleuchte in genau einer der beiden Farben“
+Linie #d0d7de 0.4: ab 68.4 648.0, bis 550.3 648.0
+Linie #d0d7de 0.4: ab 68.4 633.6, bis 550.3 633.6
+Linie #d0d7de 0.4: ab 68.4 619.2, bis 550.3 619.2
+Fläche #eef8f0: Rechteck 68.4 612.2 bis 550.3 595.2
+Fläche #1a7f37: Kreis 74.4 599.9 bis 82.9 608.4
+Linie #ffffff 1.3: ab 76.6 604.2, bis 78.1 602.6, bis 80.7 605.7
+88.2 601.2  fett 8.0 #000000 „freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1“
+Linie #1a7f37 2.5: ab 68.4 595.2, bis 68.4 612.2
+57.0 569.2  fett 10.0 #000000 „USE-0003 Grün im Normalbetrieb“
+57.0 558.7  normal 7.5 #57606a „aktuell Revision 1 · 1 Eintrag“
+68.4 540.7  fett 9.0 #000000 „05.12.2026 neu, Revision 1“
+68.4 530.2  normal 7.5 #57606a „Test · Commit 111111111111“
+68.4 520.7  normal 7.5 #57606a „ohne Änderungsvorschlag“
+68.4 507.2  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Ohne Alarm leuchtet die Statusleuchte grün.“
+68.4 494.2  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Test“
+Fläche #f6f8fa: Rechteck 68.4 486.7 bis 550.3 470.3
+71.4 476.7  fett 8.0 #000000 „Szenario: Unter der Grenze“
+71.4 460.8  fett 7.5 #57606a „WHEN“
+113.9 460.3  normal 8.0 #000000 „die gemessene Temperatur 20 °C beträgt“
+71.4 446.4  fett 7.5 #57606a „THEN“
+113.9 445.9  normal 8.0 #000000 „leuchtet die Statusleuchte grün“
+Linie #d0d7de 0.4: ab 68.4 470.3, bis 550.3 470.3
+Linie #d0d7de 0.4: ab 68.4 455.9, bis 550.3 455.9
+Linie #d0d7de 0.4: ab 68.4 441.5, bis 550.3 441.5
+Fläche #eef8f0: Rechteck 68.4 434.5 bis 550.3 417.5
+Fläche #1a7f37: Kreis 74.4 422.2 bis 82.9 430.7
+Linie #ffffff 1.3: ab 76.6 426.5, bis 78.1 424.9, bis 80.7 428.0
+88.2 423.5  fett 8.0 #000000 „freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1“
+Linie #1a7f37 2.5: ab 68.4 417.5, bis 68.4 434.5
+57.0 391.5  fett 10.0 #000000 „USE-0004 Rot bei Alarm“
+57.0 381.0  normal 7.5 #57606a „aktuell Revision 1 · 1 Eintrag“
+68.4 363.0  fett 9.0 #000000 „05.12.2026 neu, Revision 1“
+68.4 352.5  normal 7.5 #57606a „Test · Commit 111111111111“
+68.4 343.0  normal 7.5 #57606a „ohne Änderungsvorschlag“
+68.4 329.5  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Bei Alarm leuchtet die Statusleuchte rot.“
+68.4 316.5  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Integrationstest“
+Fläche #f6f8fa: Rechteck 68.4 309.0 bis 550.3 292.6
+71.4 299.0  fett 8.0 #000000 „Szenario: Vom Sensor bis zur Leuchte“
+71.4 283.1  fett 7.5 #57606a „WHEN“
+113.9 282.6  normal 8.0 #000000 „der Sensor 28,5 °C liefert und das Gerät einen Messzyklus durchläuft“
+71.4 268.7  fett 7.5 #57606a „THEN“
+113.9 268.2  normal 8.0 #000000 „leuchtet die Statusleuchte rot“
+Linie #d0d7de 0.4: ab 68.4 292.6, bis 550.3 292.6
+Linie #d0d7de 0.4: ab 68.4 278.2, bis 550.3 278.2
+Linie #d0d7de 0.4: ab 68.4 263.8, bis 550.3 263.8
+Fläche #eef8f0: Rechteck 68.4 256.8 bis 550.3 239.8
+Fläche #1a7f37: Kreis 74.4 244.5 bis 82.9 253.0
+Linie #ffffff 1.3: ab 76.6 248.8, bis 78.1 247.2, bis 80.7 250.3
+88.2 245.8  fett 8.0 #000000 „freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1“
+Linie #1a7f37 2.5: ab 68.4 239.8, bis 68.4 256.8
+57.0 213.8  fett 10.0 #000000 „USE-0005 Kein Blenden im Dunkeln“
+57.0 203.3  normal 7.5 #57606a „aktuell Revision 1 · 2 Einträge“
+68.4 185.3  fett 9.0 #000000 „05.12.2026 neu, Revision 1“
+68.4 174.8  normal 7.5 #57606a „Test · Commit 111111111111“
+68.4 165.3  normal 7.5 #57606a „ohne Änderungsvorschlag“
+68.4 151.8  fett 9.0 #000000 „Soll:“ + normal 9.0 #000000 „ Die Statusleuchte blendet im abgedunkelten Raum nicht.“
+68.4 138.8  normal 7.5 #57606a „Nachweis: Demonstration“
+Fläche #f6f8fa: Rechteck 68.4 131.3 bis 550.3 114.9
+71.4 121.3  fett 8.0 #000000 „Szenario: Gerät am Nachttisch“
+71.4 105.4  fett 7.5 #57606a „WHEN“
+113.9 104.9  normal 8.0 #000000 „das Gerät im abgedunkelten Raum einen Meter neben dem Betrachter steht“
+71.4 91.0  fett 7.5 #57606a „THEN“
+113.9 90.5  normal 8.0 #000000 „empfindet er die Statusleuchte nicht als störend“
+Linie #d0d7de 0.4: ab 68.4 114.9, bis 550.3 114.9
+Linie #d0d7de 0.4: ab 68.4 100.5, bis 550.3 100.5
+Linie #d0d7de 0.4: ab 68.4 86.1, bis 550.3 86.1
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
 255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
 51.0 810.7  fett 7.5 #57606a „Änderungsprotokoll Temperaturlogger (Beispiel)“
@@ -636,10 +632,15 @@ Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 494.8 29.8  normal 7.5 #57606a „Seite 7 von 8“
 
 == Seite 8 von 8, 595.3 × 841.9
-68.4 775.9  fett 9.0 #000000 „05.12.2026 Feldzeile geändert“
-68.4 765.4  normal 7.5 #57606a „Test, E. Entwicklung · übernommen von Test · Commit 444444444444 · #7 (hoehere-grenze)“
-68.4 755.9  normal 7.5 #57606a „ohne Änderungsvorschlag“
-68.4 742.4  normal 9.0 #000000 „Teil von: – -“ + normal 9.0 #000000 „> USE-0002 Rev. 1“
+Fläche #eef8f0: Rechteck 68.4 784.9 bis 550.3 767.9
+Fläche #1a7f37: Kreis 74.4 772.6 bis 82.9 781.1
+Linie #ffffff 1.3: ab 76.6 776.9, bis 78.1 775.3, bis 80.7 778.4
+88.2 773.9  fett 8.0 #000000 „freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1“
+Linie #1a7f37 2.5: ab 68.4 767.9, bis 68.4 784.9
+68.4 751.9  fett 9.0 #000000 „05.12.2026 Feldzeile geändert“
+68.4 741.4  normal 7.5 #57606a „Test, E. Entwicklung · übernommen von Test · Commit 444444444444 · #7 (hoehere-grenze)“
+68.4 731.9  normal 7.5 #57606a „ohne Änderungsvorschlag“
+68.4 718.4  normal 9.0 #000000 „Teil von: – -“ + normal 9.0 #000000 „> USE-0002 Rev. 1“
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
 255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
 51.0 810.7  fett 7.5 #57606a „Änderungsprotokoll Temperaturlogger (Beispiel)“

@@ -5,7 +5,7 @@ from __future__ import annotations
 import tomllib
 from pathlib import PurePosixPath, Path
 
-from . import kennungen
+from . import bilder, kennungen
 from .stand import GitLauf
 
 KONFIGDATEI = "nachweis.toml"
@@ -30,9 +30,23 @@ def _spezifikationen(git: GitLauf, stand: str) -> str:
     return ordner_aus(git(["show", f"{stand}:{KONFIGDATEI}"]).stdout)
 
 
+def _bildkennungen(git: GitLauf, stand: str, pfade: list[str]) -> dict[str, str]:
+    """Die Objektkennung jeder Datei, die es in diesem Stand gibt."""
+    ergebnis: dict[str, str] = {}
+    for i in range(0, len(pfade), bilder.JE_AUFRUF):
+        # -z: Pfade mit Umlaut stehen sonst umschrieben und in Anführungszeichen.
+        for zeile in git(["ls-tree", "-z", stand, "--", *pfade[i:i + bilder.JE_AUFRUF]]).stdout.split("\0"):
+            angaben, _, pfad = zeile.partition("\t")
+            if angaben:
+                ergebnis[pfad] = angaben.split()[2]  # „100644 blob <Objekt>“
+    return ergebnis
+
+
 # [impl->req~ABN-0003~2]
+# [impl->req~ABN-0004~4]
 def lies_stand(git: GitLauf, stand: str) -> list[kennungen.Anforderung]:
-    """Alle Anforderungen aus ``<spezifikationen>/**/spec.md`` im Stand ``stand`` (Tag, Branch, Commit)."""
+    """Alle Anforderungen aus ``<spezifikationen>/**/spec.md`` im Stand ``stand`` (Tag, Branch, Commit), mit den
+    Objektkennungen ihrer Bilder."""
     if git(["rev-parse", "--verify", f"{stand}^{{commit}}"]).returncode != 0:
         raise StandFehler(f"Stand {stand} gibt es im Repository nicht")
     ordner = _spezifikationen(git, stand)
@@ -46,4 +60,4 @@ def lies_stand(git: GitLauf, stand: str) -> list[kennungen.Anforderung]:
         if inhalt.returncode != 0:
             raise StandFehler(f"{datei} im Stand {stand} nicht lesbar: {inhalt.stderr.strip()}")
         anforderungen += kennungen.lies_anforderungen(inhalt.stdout, Path(datei))
-    return anforderungen
+    return bilder.mit_bildkennungen(anforderungen, Path(), lambda pfade: _bildkennungen(git, stand, pfade))

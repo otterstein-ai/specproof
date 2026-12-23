@@ -68,19 +68,19 @@ Linie #ffffff 2.0: ab 445.6 339.6, bis 445.6 398.6
 57.0 268.1  fett 10.0 #000000 „Offene Klärungen (ohne Einfluss auf das Urteil)“
 60.0 253.0  fett 7.5 #57606a „Nr“
 102.5 253.0  fett 7.5 #57606a „Art“
-156.4 253.0  fett 7.5 #57606a „Punkt“
+162.1 253.0  fett 7.5 #57606a „Punkt“
 405.9 253.0  fett 7.5 #57606a „Zuständig“
 490.9 253.0  fett 7.5 #57606a „Frist“
 60.0 232.8  fett 8.0 #000000 „K-001“
 102.5 232.8  normal 8.0 #000000 „Frage“
-156.4 237.8  normal 8.0 #000000 „Soll der Alarm nach dem Quittieren erneut auslösen,“
-156.4 227.8  normal 8.0 #000000 „solange die Temperatur über 28 °C bleibt?“
+162.1 237.8  normal 8.0 #000000 „Soll der Alarm nach dem Quittieren erneut auslösen,“
+162.1 227.8  normal 8.0 #000000 „solange die Temperatur über 28 °C bleibt?“
 405.9 232.8  normal 8.0 #000000 „Muster GmbH“
 490.9 232.8  normal 8.0 #000000 „baseline/1.0“
 60.0 207.6  fett 8.0 #000000 „K-002“
 102.5 207.6  normal 8.0 #000000 „Annahme“
-156.4 212.6  normal 8.0 #000000 „Die Messgenauigkeit gilt zwischen 0 und 40 °C; außerhalb“
-156.4 202.6  normal 8.0 #000000 „ist keine verlangt.“
+162.1 212.6  normal 8.0 #000000 „Die Messgenauigkeit gilt zwischen 0 und 40 °C; außerhalb“
+162.1 202.6  normal 8.0 #000000 „ist keine verlangt.“
 405.9 207.6  normal 8.0 #000000 „Muster GmbH“
 490.9 207.6  normal 8.0 #000000 „–“
 Linie #d0d7de 0.4: ab 57.0 248.4, bis 550.3 248.4

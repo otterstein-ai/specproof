@@ -62,7 +62,8 @@ fest.*
   Verbindlichkeit in Worten vor jeder Aussage („Muss:“, „Soll:“, „Darf:“), ab der zweiten Freigabe vorn mit den
   Änderungen seit der letzten. Zu jeder geänderten Anforderung stehen dort der Grund (`Änderungsgrund:`) und die
   bisherige über der neuen Fassung, Entferntes durchgestrichen und Neues unterstrichen; Textänderungen ohne erhöhte
-  Revision stehen gesondert.
+  Revision stehen gesondert. Bilder einer Anforderung (PNG, JPG) stehen an ihrer Stelle im Text, und maßgeblich ist, was
+  im Dokument steht.
 - **Historie je Anforderung:** `python -m nachweis historie SAF-0001` zeigt, wer eine Anforderung wann geändert hat, was
   genau und aus welchem Vorschlag, und in welcher Baseline sie freigegeben ist – aus der Git-Historie, ohne dass jemand
   etwas pflegt. PDF und CSV sind interne Unterlagen; umgestellte Kennungen führt die Historie unter der neuen fort.
@@ -117,7 +118,7 @@ ein vorhandenes OpenFastTrace-Programm. Alle PDF setzt [ReportLab](https://www.r
 (BSD), das `pip` mit installiert – ohne Browser und ohne Systembibliotheken ([ADR 0003](docs/adr/0003-pdf-technik.md)).
 
 ```bash
-pip install "git+https://github.com/otterstein-ai/specproof@v1.13.1"
+pip install "git+https://github.com/otterstein-ai/specproof@v1.14.0"
 ```
 
 **Erprobte Größe:** Ein künstliches Projekt mit 500 Anforderungen, jede mit Umsetzung und Test, durchläuft
@@ -198,7 +199,7 @@ Einzelheiten: [Konventionen, Abschnitt 11](docs/konventionen.md#11-ki-assistente
   with:
     fetch-depth: 0                       # Historie und Tags, sonst bricht die Prüfung ab
 # … Tests des Projekts …
-- uses: otterstein-ai/specproof/aktion@<commit>   # v1.13.1 – Commit siehe unten
+- uses: otterstein-ai/specproof/aktion@<commit>   # v1.14.0 – Commit siehe unten
   if: ${{ !cancelled() }}
 ```
 
@@ -206,7 +207,7 @@ Der Baustein installiert `nachweis` in genau der eingebundenen Version und legt 
 Nachweismatrix und Prüfzeugnis als Artefakt `nachweis-berichte` ab – auch wenn etwas fehlschlägt.
 
 Eingebunden wird über den Commit, nicht über den Tag: Ein Tag lässt sich verschieben, ein Commit nicht. Den
-Commit einer Version nennt `git ls-remote https://github.com/otterstein-ai/specproof "refs/tags/v1.13.1^{}"`.
+Commit einer Version nennt `git ls-remote https://github.com/otterstein-ai/specproof "refs/tags/v1.14.0^{}"`.
 Neue Versionen schlägt Dependabot vor und erneuert dabei Commit und Kommentar:
 
 ```yaml
@@ -238,7 +239,7 @@ jobs:
 **Andere CI** (GitLab, Jenkins, …) – mit voller Git-Historie, Python und Node.js:
 
 ```bash
-pip install "git+https://github.com/otterstein-ai/specproof@v1.13.1"
+pip install "git+https://github.com/otterstein-ai/specproof@v1.14.0"
 python -m nachweis ci                    # Rückgabewert ≠ 0, wenn ein Schritt fehlschlägt; Dokumente in ausgabe/
 python -m nachweis ci --release-anhang anhang.txt   # bei einem Release: die anzuhängenden Dateien, leer heißt keine
 ```

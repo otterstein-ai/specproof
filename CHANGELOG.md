@@ -3,6 +3,26 @@
 Alle wesentlichen Änderungen an `nachweis`. Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX.Y.Z` auf dem Merge-Commit.
 
+## 1.14.0 – 2026-12-23
+
+- **Bilder in Anforderungen (#52):** Steht in einer Anforderung `![Startbild](bilder/start.png)` in einer eigenen Zeile,
+  zeigt das Freigabedokument das Bild an dieser Stelle mit der Beschreibung darunter. Bisher stand dort nur die
+  Schreibweise, und der Auftraggeber unterschrieb etwas, das er nicht sah. Erlaubt sind PNG und JPG aus dem Repository. Das
+  Prüfzeugnis nennt die Beschreibung.
+- **Maßgeblich ist das Freigabedokument.** Auf der ersten Seite steht jetzt „Maßgeblich ist der Wortlaut in diesem Dokument;
+  der Commit nennt den Stand im Repository, aus dem es erzeugt wurde.“, mit Bildern „Maßgeblich sind Wortlaut und Bilder in
+  diesem Dokument“. Bisher verwies der Satz auf den Text im Repository, den der Auftraggeber meist nicht lesen kann. **Der
+  Satz ist ein Formulierungsvorschlag, keine Rechtsberatung;** bereits unterschriebene Dokumente ändert er nicht.
+- **Ausgetauschtes Bild ist eine Änderung:** Ein anderes Bild unter gleichem Namen fiel bisher nirgends auf. Jetzt steht die
+  Anforderung im nächsten Freigabedokument unter „Text geändert, Revision gleich“, mit dem bisherigen Bild über dem neuen und
+  dem Vermerk „Bild geändert“.
+- **Neuer Befund:** `pruefen` meldet jedes Bild, das im Freigabedokument fehlen würde, etwa mitten im Satz, in einem Szenario,
+  ohne Beschreibung, als Webadresse, als SVG oder ohne Datei. **Nennt ein Projekt schon Bilder, kann die Prüfung nach dem
+  Update deshalb scheitern.** Die Konventionen beschreiben die Schreibweise (Abschnitt 2, „Bilder“).
+- **Beim Archivieren:** `openspec archive` übernimmt nur den Text. Bilder kommen von Hand mit; der Skill nennt den Schritt.
+- **Klärungen (#53):** „Widerspruch“ und Fristen wie „baseline/1.10“ brechen in den Tabellen nicht mehr mitten im Wort um.
+- Das Beispielprojekt zeigt ein Bild bei der Statusleuchte.
+
 ## 1.13.1 – 2026-12-23
 
 Sieben Fehler behoben, gefunden bei der Auswertung des eigenen Mutationslaufs (#24). Keine Änderung an Anforderungen,

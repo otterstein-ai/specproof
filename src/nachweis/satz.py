@@ -18,21 +18,25 @@ from __future__ import annotations
 
 import datetime as dt
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
 from io import BytesIO
+from itertools import groupby
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.units import mm
+from reportlab.lib.units import inch, mm
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Flowable, KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from . import matrix
+from .kennungen import BILDSTELLE
 from .kundendokument import ENTFAELLT, NICHT_AUFGEGRIFFEN
 from .gestaltung import Gestaltung
 from .stand import baseline_in_worten
@@ -164,6 +168,7 @@ GRUPPE_ZAHL = stil("gruppe_zahl", fontSize=8, leading=13, textColor=GRAU, alignm
 GRUPPE_KLEIN = stil("gruppe_klein", fontName=FETT, fontSize=8.5, leading=10.5)  # für Tabellen in kleiner Schrift
 GRUPPE_KLEIN_ZAHL = stil("gruppe_klein_zahl", fontSize=7, leading=10.5, textColor=GRAU, alignment=2)
 PRUEFSUMME = stil("pruefsumme", fontSize=7, leading=9.5, textColor=GRAU)
+HINWEIS = stil("hinweis", textColor=GRAU, borderColor=LINIE, borderWidth=0.5, borderPadding=5, leftIndent=5, rightIndent=5)
 PUNKT = stil("punkt", leftIndent=10, bulletIndent=0, spaceAfter=2)
 SCHRITT_WORT = stil("schritt_wort", fontName=FETT, fontSize=7.5, leading=10, textColor=GRAU)
 
@@ -698,15 +703,63 @@ def verbindlichkeit_kopf(art: ParagraphStyle = KOPF) -> Paragraph:
     return Paragraph("Verbind-<br/>lichkeit", art)
 
 
+@dataclass(frozen=True)
+class Abbildung:
+    """Was an einer ``BILDSTELLE`` steht: das Bild oder, wenn es nicht lesbar ist, ein Hinweis."""
+
+    bild: ImageReader | None
+    hinweis: str = ""
+    vermerk: str = ""  # hinter der Beschreibung, etwa „Bild geändert“
+
+
+BILD_HOEHE = HOCH[1] / 2
+BILDPUNKT = inch / 96  # so groß zeigt ihn auch ein Browser; größer wäre er nur gröber
+
+
+class Rasterbild(Flowable):
+    """Ein Bild ohne Verzerrung: höchstens so breit wie der Text, höchstens eine halbe Seite hoch, nie vergrößert."""
+
+    def __init__(self, bild: ImageReader):
+        super().__init__()
+        self.bild = bild
+
+    def wrap(self, breite: float, _):
+        b, h = self.bild.getSize()
+        faktor = min(BILDPUNKT, breite / b, BILD_HOEHE / h)
+        self.width, self.height = b * faktor, h * faktor
+        return self.width, self.height
+
+    def draw(self):
+        self.canv.drawImage(self.bild, 0, 0, self.width, self.height)
+
+
+# [impl->req~ABN-0022~1]
+# [impl->req~ABN-0023~1]
+def _abbildung(a: Abbildung, beschreibung: str) -> KeepTogether:
+    """Das Bild und darunter seine Beschreibung (Markup), immer auf derselben Seite."""
+    bild = Rasterbild(a.bild) if a.bild is not None else p(a.hinweis, HINWEIS)
+    darunter = f"{beschreibung} – <b>{markup(a.vermerk)}</b>" if a.vermerk else beschreibung
+    luft = 0 if a.bild is not None else HINWEIS.borderPadding  # den Rahmen zeichnet ReportLab außen um den Absatz
+    return KeepTogether([Spacer(1, 5 + luft), bild, Spacer(1, 3 + luft), Paragraph(darunter, KLEIN), Spacer(1, 5)])
+
+
 # [impl->req~ABN-0009~4]
-def aussage_mit_verbindlichkeit(text: str, wort: str | None) -> list[Paragraph]:
-    """Die Absätze der Aussage; vor dem ersten steht fett die Verbindlichkeit in Worten, vor einer Aufzählung als
-    eigene Zeile. Ohne Aussage gibt es kein Wort."""
-    teile = absaetze(text) if text else []
+def aussage_mit_verbindlichkeit(text: str, wort: str | None, abbildungen: Sequence[Abbildung] = ()) -> list:
+    """Die Absätze und Bilder der Aussage; vor dem ersten steht fett die Verbindlichkeit in Worten, vor einer Aufzählung
+    oder einem Bild als eigene Zeile. Ohne Aussage gibt es kein Wort."""
+    teile: list[str] = []
+    for absatz in absaetze(text) if text else []:
+        for ist_bild, zeilen in groupby(absatz.split("<br/>"), lambda z: BILDSTELLE in z):
+            teile += zeilen if ist_bild else ["<br/>".join(zeilen)]
     if teile and wort:
         marke = f"<b>{markup(wort)}:</b>"
-        teile = [marke, *teile] if AUFZAEHLUNG.match(text) else [f"{marke} {teile[0]}", *teile[1:]]
-    return [Paragraph(a, TEXT) for a in teile]
+        eigene_zeile = AUFZAEHLUNG.match(text) or BILDSTELLE in teile[0]
+        teile = [marke, *teile] if eigene_zeile else [f"{marke} {teile[0]}", *teile[1:]]
+    folge = iter(abbildungen)
+    return [
+        _abbildung(next(folge, Abbildung(None)), a.replace(BILDSTELLE, "")) if BILDSTELLE in a else Paragraph(a, TEXT)
+        for a in teile
+    ]
 
 
 def fliesstext(aussage: str) -> str:
@@ -727,11 +780,15 @@ def wortlaut(aussage: str, nachweisarten, szenarien, breite: float = BREITE, ver
 # [impl->req~ABN-0009~4]
 # [impl->req~ABN-0013~1]
 # [impl->req~PRZ-0010~1]
-def wortlaut_in_worten(aussage: str, nachweis: str, szenarien, breite: float = BREITE, wort: str | None = None) -> list:
+def wortlaut_in_worten(
+    aussage: str, nachweis: str, szenarien, breite: float = BREITE, wort: str | None = None,
+    abbildungen: Sequence[Abbildung] = (),
+) -> list:
     """Was eine Anforderung verlangt: Verbindlichkeit in Worten, Aussage, verlangte Nachweisarten in Worten,
     Szenarien mit Schlüsselwort und Text. ``szenarien`` ist eine Liste aus (Name, [(Schlüsselwort, Text), …]).
-    Ein Szenario, das auf eine Seite passt, trennt kein Seitenumbruch."""
-    teile: list = aussage_mit_verbindlichkeit(aussage, wort)
+    Ein Szenario, das auf eine Seite passt, trennt kein Seitenumbruch. ``abbildungen`` gehören der Reihe nach zu den
+    ``BILDSTELLEN`` der Aussage."""
+    teile: list = aussage_mit_verbindlichkeit(aussage, wort, abbildungen)
     if nachweis:
         teile.append(p(f"Nachweis: {nachweis}", KLEIN))
     for name, schritte in szenarien:
