@@ -226,6 +226,13 @@ neu = "arten[kennung] = ''"
 grund = "Der vorläufige Wert gegen einen Kreis wird nur auf wahr oder falsch geprüft."
 
 [[stelle]]
+datei = "pruefung.py"
+funktion = "Quellen.im_projekt"
+alt = ".partition(self._marke)"
+neu = ".rpartition(self._marke)"
+grund = "Der Name des temporären Ordners ist zufällig und steht im Pfad nur einmal."
+
+[[stelle]]
 datei = "pruefzeugnis.py"
 funktion = "pruefsumme"
 alt = "ensure_ascii=False"
@@ -266,3 +273,17 @@ funktion = "schreibe_vermerk"
 alt = 'ensure_ascii=False'
 neu = 'ensure_ascii=None'
 grund = "Ein Schalter, der nur auf wahr oder falsch geprüft wird."
+
+[[stelle]]
+datei = "stand.py"
+funktion = "_pfade"
+alt = "'R' in eintrag[:2]"
+neu = "'R' in eintrag[:3]"
+grund = "Das dritte Zeichen ist immer das Leerzeichen vor dem Pfad."
+
+[[stelle]]
+datei = "stand.py"
+funktion = "_pfade"
+alt = "'C' in eintrag[:2]"
+neu = "'C' in eintrag[:3]"
+grund = "Das dritte Zeichen ist immer das Leerzeichen vor dem Pfad."
