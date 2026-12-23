@@ -94,6 +94,11 @@ def tags_am(git: GitLauf, commit: str = "HEAD") -> tuple[str, ...]:
     return tuple(sorted(t.strip() for t in lauf.stdout.splitlines() if t.strip() and not t.strip().startswith(BASELINE_PRAEFIX)))
 
 
+def baseline_in_worten(baseline: str) -> str:
+    """„Baseline baseline/1.0“ oder „keine Baseline“."""
+    return baseline if baseline == KEINE_BASELINE else f"Baseline {baseline}"
+
+
 def commit_mit_tags(s: Stand) -> str:
     """„4c1da1885630 (v1.0.0)“ – Tags in Klammern hinter dem Commit, ohne Tag nur der Commit."""
     return f"{s.commit} ({', '.join(s.tags)})" if s.tags else s.commit

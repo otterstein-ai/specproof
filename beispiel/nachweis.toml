@@ -15,7 +15,7 @@ junit = ["ausgabe/junit.xml"]
 # Manuelle Nachweise (Inspektion, Messung, Demonstration, Analyse) als TOML
 nachweise = "nachweis/nachweise"
 ausgabe = "ausgabe"
-titel = "Nachweismatrix Temperaturlogger"
+titel = "Nachweismatrix"
 
 [projekt]
 # Erscheinen in Freigabedokument, Abnahmeprotokoll und Prüfzeugnis

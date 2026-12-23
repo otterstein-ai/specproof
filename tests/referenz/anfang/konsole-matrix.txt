@@ -1,5 +1,5 @@
 $ python -m nachweis matrix --streng
-Nachweismatrix · Baseline keine Baseline · Commit 111111111111 · ENTWURF
+Nachweismatrix · keine Baseline · Commit 111111111111 · ENTWURF
   Es gibt keine Baseline: Der Anforderungsstand ist nicht vom Auftraggeber freigegeben.
 1 erfüllt, 0 nicht erfüllt, 0 nicht geprüft, 0 begründet nicht umgesetzt, 0 optional (von 1)
   Hinweis: 1 Testergebnis(se) aus Arbeitskopien von Mutationswerkzeugen (.stryker-tmp/, mutants/, mutants.) übergangen

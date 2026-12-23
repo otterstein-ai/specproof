@@ -101,7 +101,7 @@ def _matrix(argumente: argparse.Namespace) -> int:
     )
 
     anzahl = m.anzahl()
-    print(f"Nachweismatrix · Baseline {m.stand.baseline} · Commit {m.stand.commit}" + (" · ENTWURF" if gruende else ""))
+    print(f"Nachweismatrix · {stand.baseline_in_worten(m.stand.baseline)} · Commit {m.stand.commit}" + (" · ENTWURF" if gruende else ""))
     for g in gruende:
         print(f"  {g}")
     print(", ".join(f"{anzahl[e]} {e}" for e in matrix.ERGEBNISSE) + f" (von {len(m.zeilen)})")
@@ -162,7 +162,7 @@ def _abnahme_lauf(argumente: argparse.Namespace) -> tuple[int, matrix.Matrix, li
         gestaltung.append, zu_klaerungen.append,
     )
     anzahl = m.anzahl()
-    print(f"Abnahmeprotokoll · Baseline {m.stand.baseline} · Commit {m.stand.commit}")
+    print(f"Abnahmeprotokoll · {stand.baseline_in_worten(m.stand.baseline)} · Commit {m.stand.commit}")
     print(", ".join(f"{anzahl[x]} {x}" for x in matrix.ERGEBNISSE) + f" (von {len(m.zeilen)})")
     if gruende:
         print("ENTWURF – nicht abnahmefähig:")
@@ -173,7 +173,7 @@ def _abnahme_lauf(argumente: argparse.Namespace) -> tuple[int, matrix.Matrix, li
         print(f"  Hinweis: {h}")
     # [impl->req~KLA-0012~1]
     for k in zu_klaerungen:
-        print(f"  Klärungsliste: {k}")
+        print(f"  {k}")
     # [impl->req~PRZ-0009~2]
     for g in gestaltung:
         print(f"  Gestaltung der Dokumente: {g}")

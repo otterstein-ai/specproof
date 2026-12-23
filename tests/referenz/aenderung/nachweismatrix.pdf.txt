@@ -1,10 +1,10 @@
-Title: Nachweismatrix Temperaturlogger Temperaturlogger (Beispiel)
+Title: Nachweismatrix Temperaturlogger (Beispiel)
 Author: nachweis
 Subject: Commit 444444444444
 Creator: nachweis 0.0.0
 
 == Seite 1 von 3, 841.9 × 595.3
-57.0 467.9  fett 8.0 #57606a „NACHWEISMATRIX TEMPERATURLOGGER“
+57.0 467.9  fett 8.0 #57606a „NACHWEISMATRIX“
 57.0 438.9  fett 24.0 #000000 „Temperaturlogger (Beispiel)“
 57.0 420.9  normal 10.0 #57606a „Auftraggeber Muster GmbH · Auftragnehmer Beispiel Entwicklung“
 Fläche #fff1f0: Rechteck 51.0 403.7 bis 790.9 344.2
@@ -248,7 +248,7 @@ Linie #57606a 0.9: ab 57.0 202.1, bis 796.9 202.1
 Linie #57606a 0.9: ab 57.0 92.3, bis 796.9 92.3
 394.9 576.9  normal 7.0 #57606a „Beispielprojekt“
 379.1 18.4  normal 7.0 #57606a „Bestellung 4500012345“
-51.0 564.1  fett 7.5 #57606a „Nachweismatrix Temperaturlogger Temperaturlogger (Beispiel)“
+51.0 564.1  fett 7.5 #57606a „Nachweismatrix Temperaturlogger (Beispiel)“
 655.6 564.1  fett 7.5 #cf222e „ENTWURF – nicht abnahmefähig“
 Linie #d0d7de 0.5: ab 51.0 559.8, bis 790.9 559.8
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 790.9 41.1
@@ -342,7 +342,7 @@ Linie #57606a 0.9: ab 57.0 412.5, bis 796.9 412.5
 57.0 358.2  normal 7.5 #57606a „Dieselben Zeilen stehen zum Filtern und Sortieren in nachweismatrix.csv.“
 394.9 576.9  normal 7.0 #57606a „Beispielprojekt“
 379.1 18.4  normal 7.0 #57606a „Bestellung 4500012345“
-51.0 564.1  fett 7.5 #57606a „Nachweismatrix Temperaturlogger Temperaturlogger (Beispiel)“
+51.0 564.1  fett 7.5 #57606a „Nachweismatrix Temperaturlogger (Beispiel)“
 655.6 564.1  fett 7.5 #cf222e „ENTWURF – nicht abnahmefähig“
 Linie #d0d7de 0.5: ab 51.0 559.8, bis 790.9 559.8
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 790.9 41.1

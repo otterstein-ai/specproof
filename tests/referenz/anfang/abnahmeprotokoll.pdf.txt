@@ -11,7 +11,7 @@ Fläche #eef8f0: Rechteck 51.0 690.0 bis 544.3 641.5
 Fläche #fff1f0: Rechteck 51.0 641.5 bis 544.3 593.0
 Fläche #1a7f37: Kreis 59.0 653.5 bis 84.5 679.0
 Linie #ffffff 3.8: ab 65.7 666.3, bis 70.2 661.4, bis 78.2 670.9
-101.5 667.0  fett 15.0 #000000 „Alle 1 Anforderungen abgeschlossen“
+101.5 667.0  fett 15.0 #000000 „Die Anforderung ist abgeschlossen“
 101.5 653.0  normal 8.5 #000000 „1 erfüllt“
 Fläche #cf222e: Kreis 59.0 605.0 bis 84.5 630.5
 Linie #ffffff 3.8: ab 66.7 612.7, bis 76.9 622.9

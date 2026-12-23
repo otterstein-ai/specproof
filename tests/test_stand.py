@@ -162,6 +162,11 @@ def test_tags_am_commit_ohne_baselines():
     assert ohne.tags == () and stand.commit_mit_tags(ohne) == "abc123def456"
 
 
+def test_baseline_in_worten():
+    assert stand.baseline_in_worten("baseline/1.0") == "Baseline baseline/1.0"
+    assert stand.baseline_in_worten(stand.KEINE_BASELINE) == "keine Baseline"
+
+
 # [utest~test_tags_im_echten_repository~1->req~PRZ-0001~5]
 def test_tags_im_echten_repository(git_repo):
     git_repo.schreibe("a.txt", "a")

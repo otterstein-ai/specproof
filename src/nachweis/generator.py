@@ -418,7 +418,7 @@ def offene_klaerungen(
     offen = liste.offene()
     if offen:
         anzahl = "1 offene Klärung" if len(offen) == 1 else f"{len(offen)} offene Klärungen"
-        melde(f"{anzahl} im Abnahmeprotokoll, ohne Einfluss auf das Urteil: " + ", ".join(x.nr for x in offen))
+        melde(f"Klärungsliste: {anzahl} im Abnahmeprotokoll, ohne Einfluss auf das Urteil: " + ", ".join(x.nr for x in offen))
     return offen
 
 
