@@ -117,8 +117,9 @@ def _status(testfall: ET.Element) -> str:
 # [impl->req~MAT-0007~1]
 # [impl->req~MAT-0014~1]
 def lies(dateien: list[Path]) -> Testergebnisse:
-    """Liest alle Testfälle. Gleiche Namen in verschiedenen Gruppen sind kein Fehler. Testfälle aus Arbeitskopien
-    von Mutationswerkzeugen zählen nicht, nur ihre Anzahl."""
+    """Liest alle Testfälle, mit dem Datum ihrer Suite oder der nächsten darüber, die eines nennt. Gleiche Namen in
+    verschiedenen Gruppen sind kein Fehler. Testfälle aus Arbeitskopien von Mutationswerkzeugen zählen nicht, nur ihre
+    Anzahl."""
     faelle: list[TestErgebnis] = []
     uebergangen = 0
     for datei in dateien:
@@ -126,9 +127,10 @@ def lies(dateien: list[Path]) -> Testergebnisse:
             wurzel = ET.parse(datei).getroot()
         except (ET.ParseError, OSError) as fehler:
             raise JunitFehler(f"{datei}: Testergebnis nicht lesbar: {fehler}") from None
-        suiten = [wurzel] if wurzel.tag == "testsuite" else list(wurzel.iter("testsuite"))
-        for suite in suiten:
-            datum = (suite.get("timestamp") or "")[:10]
+        geerbt: dict[ET.Element, str] = {}
+        for suite in wurzel.iter():  # von außen nach innen: Suiten dürfen geschachtelt sein, auch unter <testsuite>
+            datum = suite.get("timestamp", "")[:10] or geerbt.get(suite, "")
+            geerbt.update(dict.fromkeys(suite, datum))
             for testfall in suite.findall("testcase"):
                 klasse = testfall.get("classname", "")
                 if klasse.replace("\\", "/").startswith(ARBEITSKOPIEN):
