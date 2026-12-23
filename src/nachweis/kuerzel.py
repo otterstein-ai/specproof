@@ -76,7 +76,7 @@ def _zeile(text: str, kuerzel: str | None) -> int:
 # [impl->req~KET-0010~1]
 def pruefe_legende(legende: Legende, datei: Path) -> list[Befund]:
     """Befunde zur Legende selbst: falsch geformtes Kürzel, fehlender Bereich, leerer Abschnitt."""
-    text = datei.read_text(encoding="utf-8") if datei.is_file() else ""
+    text = datei.read_text(encoding="utf-8")
     if not legende.tabelle:
         return [Befund(datei, _zeile(text, None), f"„{ABSCHNITT}“ ist kein Abschnitt [{ABSCHNITT}] mit Einträgen")]
     if not legende.eintraege:

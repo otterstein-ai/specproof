@@ -72,11 +72,11 @@ def _anforderungen_des_eintrags(openspec: Path, eintrag: dict, pfad: str) -> lis
 def _uebergehbar(openspec: Path, eintrag: dict, befund: dict) -> bool:
     if befund.get("level") != "WARNING":
         return False
-    treffer = OHNE_SHALL.search(str(befund.get("message", "")))
+    treffer = OHNE_SHALL.search(str(befund.get("message")))
     if treffer is None:
         return False
     gleichnamig = [
-        a for a in _anforderungen_des_eintrags(openspec, eintrag, str(befund.get("path", ""))) if a.titel == treffer.group(1)
+        a for a in _anforderungen_des_eintrags(openspec, eintrag, str(befund.get("path"))) if a.titel == treffer.group(1)
     ]
     return bool(gleichnamig) and all(a.stufe in STUFEN_OHNE_SHALL for a in gleichnamig)
 
@@ -100,18 +100,16 @@ def bewerte_openspec(wurzel: Path, ausgabe: str, rueckgabe: int) -> int:
     befunde: list[str] = []
     uebergangen = 0
     for eintrag in eintraege:
-        offen = 0
         for befund in eintrag.get("issues", []):
             if befund.get("level") not in ("ERROR", "WARNING"):
                 continue
             if _uebergehbar(openspec, eintrag, befund):
                 uebergangen += 1
                 continue
-            offen += 1
             befunde.append(
                 f"  {befund.get('level')} [{eintrag.get('type')} {eintrag.get('id')}] {befund.get('path', '')}: {befund.get('message', '')}"
             )
-        if not eintrag.get("valid", True) and offen == 0 and not eintrag.get("issues"):
+        if not eintrag.get("valid", True) and not eintrag.get("issues"):
             befunde.append(f"  [{eintrag.get('type')} {eintrag.get('id')}] ungültig ohne Befund")
     print(f"OpenSpec {OPENSPEC_VERSION}: {len(eintraege)} Einträge geprüft.")
     if uebergangen:
@@ -140,9 +138,9 @@ def validiere_openspec(wurzel: Path, lauf: Lauf = subprocess.run, finde: Callabl
     ergebnis = lauf(
         befehl, cwd=wurzel, env={**os.environ, **OHNE_NUTZUNGSDATEN}, capture_output=True, text=True, encoding="utf-8"
     )
-    if ergebnis.stderr and ergebnis.stderr.strip():
+    if ergebnis.stderr.strip():
         print(ergebnis.stderr.strip())
-    return bewerte_openspec(wurzel, ergebnis.stdout or "", ergebnis.returncode)
+    return bewerte_openspec(wurzel, ergebnis.stdout, ergebnis.returncode)
 
 
 # [impl->req~EIN-0002~2]

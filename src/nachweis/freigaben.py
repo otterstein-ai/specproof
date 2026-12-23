@@ -102,12 +102,10 @@ def baselines(git: GitLauf) -> list[Baseline]:
         return []
     ergebnis = []
     for zeile in lauf.stdout.splitlines():
-        teile = zeile.split("\t")
-        if len(teile) < 2 or not teile[0].startswith(PRAEFIX):
-            continue
-        # Annotierter Tag: %(*objectname) ist der Commit, %(objectname) das Tag-Objekt.
-        commit = teile[2] if len(teile) > 2 and teile[2] else teile[1]
-        ergebnis.append(Baseline(name=teile[0], commit=commit.lower()))
+        name, objekt, ziel = zeile.split("\t")
+        if name.startswith(PRAEFIX):  # das Muster trifft auch ein Tag, das nur „baseline“ heißt
+            # Annotiertes Tag: %(*objectname) ist der Commit, %(objectname) das Tag-Objekt.
+            ergebnis.append(Baseline(name=name, commit=(ziel or objekt).lower()))
     return ergebnis
 
 
@@ -118,7 +116,7 @@ def pruefe(alle_baselines: list[Baseline], freigaben: list[Freigabe]) -> list[st
     for f in freigaben:
         nach_name.setdefault(f.baseline, []).append(f)
     for b in alle_baselines:
-        datensaetze = nach_name.get(b.name, [])
+        datensaetze = nach_name.get(b.name)
         if not datensaetze:
             befunde.append(f"Baseline-Tag {b.name} hat keinen Freigabedatensatz – ein Tag ohne Freigabe ist keine Baseline")
             continue

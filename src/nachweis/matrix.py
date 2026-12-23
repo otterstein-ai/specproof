@@ -204,8 +204,7 @@ def ausnahme(stufe: str, umgesetzt: bool, begruendet: bool) -> str | None:
 # [impl->req~MAT-0007~1]
 # [impl->req~MAT-0012~2]
 def bewerte(
-    verlangt: tuple[str, ...], belege: tuple[Beleg, ...], stufe: str = kennungen.ALTE_STUFE, umgesetzt: bool = True,
-    mit_teilen: bool = False,
+    verlangt: tuple[str, ...], belege: tuple[Beleg, ...], stufe: str, umgesetzt: bool, mit_teilen: bool
 ) -> str:
     """Das Ergebnis aus den eigenen Belegen. ``mit_teilen``: Die Anforderung hat Teilanforderungen; verlangt sie
     keine eigenen Belege, fehlt ihr auch keiner."""
@@ -248,17 +247,13 @@ class _Vorstufe:
     umgesetzt: bool
     teile: list[_Vorstufe] = field(default_factory=list)
     fertig: tuple[str, bool] | None = None  # (Ergebnis, umgesetzt) samt Teilen
-    in_arbeit: bool = False
 
     # [impl->req~TEI-0006~1]
     def bewerte(self) -> tuple[str, bool]:
-        """(Ergebnis, umgesetzt), von unten nach oben. Ein Kreis – ein Befund der Prüfung – bleibt „nicht geprüft“."""
-        if self.in_arbeit:
-            return NICHT_GEPRUEFT, False
+        """(Ergebnis, umgesetzt), von unten nach oben. Ein Kreis – ein Befund der Prüfung – kommt hier nicht an:
+        ``gliedere`` setzt jeden Eintrag genau einmal."""
         if self.fertig is None:
-            self.in_arbeit = True
             unten = [(t, *t.bewerte()) for t in self.teile]
-            self.in_arbeit = False
             umgesetzt = self.umgesetzt or any(u for _, _, u in unten)
             z = self.zeile
             # Ohne Teile bleibt die Nachweisart req verlangt und damit unbelegt.
@@ -325,11 +320,8 @@ def erzeuge(
         hinweis = "" if element else NICHT_EINGELESEN
         verlangt = tuple(n for n in (element.needs if element else ()) if n not in OHNE_BELEG)
 
-        belege: list[Beleg] = []
-        if element:
-            belege += [
-                _automatischer_beleg(ab, ergebnisse, stand) for ab in element.abdeckungen if ab.art in AUTOMATISCH
-            ]
+        abdeckungen = element.abdeckungen if element else ()
+        belege = [_automatischer_beleg(ab, ergebnisse, stand) for ab in abdeckungen if ab.art in AUTOMATISCH]
         eigene = [n for n in nachweise if kennungen.ohne_revision(n.kennung) == ohne_rev]
         aktuell, verlauf = manuell.juengste([n for n in eigene if n.kennung == kennung])
         belege += [_manueller_beleg(n, kennung) for n in eigene if n.kennung != kennung or n in aktuell]
