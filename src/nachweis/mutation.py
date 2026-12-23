@@ -351,13 +351,15 @@ def _umfang_python(text: str, zeile: int) -> tuple[int, int] | None:
 def _umfang_klammern(text: str, zeile: int, ohne_semikolon: bool) -> tuple[int, int] | None:
     """Ab der ersten Codezeile bis zur passenden ``}`` oder bis ``;`` auf oberster Ebene. Kommentare, Zeichenketten
     und Zeichenkonstanten zählen nicht. ``ohne_semikolon`` (JavaScript, TypeScript): Eine Zeile, die auf oberster
-    Ebene mit ``}`` oder ``)`` endet, beendet die Anweisung auch ohne Semikolon."""
+    Ebene mit ``}`` oder ``)`` endet, beendet die Anweisung auch ohne Semikolon. Fehlt es am Dateiende, ist nur eine
+    einzelne Zeile sicher eine einzige Anweisung; bei mehreren bleibt der Umfang unbestimmt."""
     zeilen = text.split("\n")
     if not 1 <= zeile <= len(zeilen):
         return None
+    text += "\n"  # Die letzte Zeile endet auch ohne Zeilenende.
     i, n, nr = sum(len(z) + 1 for z in zeilen[: zeile - 1]), len(text), zeile
     anfang: int | None = None
-    geschweift = rund = 0
+    geschweift = rund = letzte = 0
     letztes = ""
     while i < n:
         c = text[i]
@@ -368,8 +370,7 @@ def _umfang_klammern(text: str, zeile: int, ohne_semikolon: bool) -> tuple[int, 
             i += 1
             continue
         if text.startswith("//", i):
-            ende = text.find("\n", i)
-            i = n if ende == -1 else ende
+            i = text.index("\n", i)
             continue
         if text.startswith("/*", i):
             ende = text.find("*/", i + 2)
@@ -390,17 +391,12 @@ def _umfang_klammern(text: str, zeile: int, ohne_semikolon: bool) -> tuple[int, 
                 return anfang, ende_nr
         if c in "\"'`":
             j = i + 1
-            while j < n and text[j] != c:
-                if text[j] == "\\":
-                    j += 1
-                elif text[j] == "\n" and c != "`":
-                    break
-                j += 1
-            nr += text.count("\n", i, min(j, n))
-            i = j + 1
-            letztes = c
-            continue
-        if c == "(":
+            while j < n and text[j] != c and (c == "`" or text[j] != "\n"):
+                j += 2 if text[j] == "\\" else 1
+            if text.startswith(c, j):  # sonst steht es allein, etwa in /'/ oder 1'000, und zählt wie jedes Zeichen
+                nr += text.count("\n", i, j)
+                i = j
+        elif c == "(":
             rund += 1
         elif c == ")":
             rund -= 1
@@ -414,9 +410,9 @@ def _umfang_klammern(text: str, zeile: int, ohne_semikolon: bool) -> tuple[int, 
                 return anfang, nr
         elif c == ";" and geschweift == 0 and rund <= 0:
             return anfang, nr
-        letztes = c
+        letztes, letzte = c, nr
         i += 1
-    return None
+    return (anfang, letzte) if anfang == letzte and geschweift == 0 and rund == 0 else None
 
 
 # [impl->req~MUT-0006~1]
