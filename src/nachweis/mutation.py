@@ -95,7 +95,7 @@ class Bericht:
     untersucht: set[str] = field(default_factory=set)
     mutanten: list[Mutant] = field(default_factory=list)
     verworfen: list[str] = field(default_factory=list)
-    tests: junit.Testergebnisse | None = None
+    tests: junit.Testergebnisse = field(default_factory=junit.Testergebnisse)
 
 
 @dataclass(frozen=True)
@@ -149,13 +149,13 @@ def ordne_pfad(pfad: str, dateien: Dateien, wurzel_im_bericht: str = "") -> str:
             pass
     elif (wurzel / voll).is_file():
         return PurePosixPath(voll).as_posix()
-    teile = [t for t in voll.split("/") if t and not _LAUFWERK.match(t + "/")]
+    teile = [t for t in voll.split("/") if t]
     for laenge in range(len(teile), 0, -1):
         endstueck = "/".join(teile[-laenge:])
         treffer = [d for d in dateien.liste() if d == endstueck or d.endswith("/" + endstueck)]
         if len(treffer) == 1:
             return treffer[0]
-        if len(treffer) > 1:
+        if treffer:
             raise MutationFehler(f"Pfad {pfad} ist nicht eindeutig: {', '.join(treffer)}")
     raise MutationFehler(f"Pfad {pfad} passt zu keiner Datei im Repository")
 
@@ -165,7 +165,7 @@ def _einheitlich(text: str) -> str:
 
 
 def _lies_text(datei: Path) -> str:
-    return _einheitlich(datei.read_text(encoding="utf-8", errors="replace"))
+    return datei.read_text(encoding="utf-8", errors="replace")  # read_text vereinheitlicht die Zeilenenden
 
 
 # --- Berichte im offenen Format --------------------------------------------------------------------------------
@@ -200,7 +200,7 @@ def lies_bericht(datei: Path, dateien: Dateien) -> Bericht:
     tests: dict[str, Test] = {}
     faelle: list[junit.TestErgebnis] = []
     for pfad, inhalt in (testdateien or {}).items():
-        for t in (inhalt or {}).get("tests", []) if isinstance(inhalt, dict) else []:
+        for t in inhalt.get("tests", []) if isinstance(inhalt, dict) else []:
             fall = junit.TestErgebnis(
                 name=junit.basisname(str(t.get("name", ""))), status=junit.BESTANDEN, datum="",
                 gruppe=junit.basisgruppe(pfad.replace("\\", "/")),
@@ -208,7 +208,7 @@ def lies_bericht(datei: Path, dateien: Dateien) -> Bericht:
             tests[str(t.get("id"))] = (fall.gruppe, fall.name)
             faelle.append(fall)
 
-    bericht = Bericht(str(datei), werkzeug, testgenau, tests=junit.Testergebnisse(faelle) if testgenau else None)
+    bericht = Bericht(str(datei), werkzeug, testgenau, tests=junit.Testergebnisse(faelle))
     for pfad, eintrag in daten["files"].items():
         mutanten = eintrag.get("mutants", []) if isinstance(eintrag, dict) else []
         for m in mutanten:
@@ -271,7 +271,7 @@ def _mutmut_status(code: object) -> str:
 
 def _aenderung(zeilen: list[str], spannen: dict, name: str) -> str:
     """Erste geänderte Zeile der Mutante gegenüber dem Original, beide aus der mutierten Kopie."""
-    original = name.rsplit("__mutmut_", 1)[0] + "__mutmut_orig"
+    original = name.rpartition("__mutmut_")[0] + "__mutmut_orig"
     if name not in spannen or original not in spannen:
         return "Änderung unbekannt"
     alt = [z.replace(original, name) for z in zeilen[spannen[original][0] - 1 : spannen[original][1]]]
@@ -323,7 +323,7 @@ def lies_mutmut(ordner: Path, wurzel: Path) -> Bericht:
             status = _mutmut_status(codes.get(schluessel))
             if status == PENDING:
                 raise MutationFehler(f"{ordner}: Mutant {schluessel} in {relativ} ist nicht geprüft – der Lauf ist unvollständig")
-            name = schluessel.rsplit(".", 1)[-1]
+            name = schluessel.rpartition(".")[2]
             beschreibung = _aenderung(zeilen, spannen.get("spans", {}), name)
             bericht.mutanten.append(Mutant(relativ, ort[0], _kurz(beschreibung), status))
     return bericht
@@ -337,17 +337,15 @@ def _umfang_python(text: str, zeile: int) -> tuple[int, int] | None:
         baum = ast.parse(text)
     except (SyntaxError, ValueError):
         return None
-    beste: tuple[int, int] | None = None
+    bloecke: list[tuple[int, int]] = []
     for knoten in ast.walk(baum):
         if not isinstance(knoten, ast.stmt):
             continue
         anfang = min([knoten.lineno, *(d.lineno for d in getattr(knoten, "decorator_list", []))])
-        if anfang < zeile:
-            continue
-        kandidat = (anfang, -(knoten.end_lineno or knoten.lineno))
-        if beste is None or kandidat < beste:
-            beste = kandidat
-    return (beste[0], -beste[1]) if beste else None
+        if anfang >= zeile:
+            bloecke.append((anfang, knoten.end_lineno or anfang))
+    # der früheste Block; beginnen mehrere in derselben Zeile, der längste
+    return min(bloecke, key=lambda b: (b[0], -b[1]), default=None)
 
 
 def _umfang_klammern(text: str, zeile: int, ohne_semikolon: bool) -> tuple[int, int] | None:
@@ -364,18 +362,18 @@ def _umfang_klammern(text: str, zeile: int, ohne_semikolon: bool) -> tuple[int, 
     while i < n:
         c = text[i]
         if c == "\n":
-            if ohne_semikolon and anfang is not None and geschweift == 0 and rund == 0 and letztes in ("}", ")"):
+            if ohne_semikolon and anfang is not None and geschweift == 0 and rund == 0 and letztes == ")":
                 return anfang, nr
             nr += 1
             i += 1
             continue
         if text.startswith("//", i):
             ende = text.find("\n", i)
-            i = n if ende < 0 else ende
+            i = n if ende == -1 else ende
             continue
         if text.startswith("/*", i):
             ende = text.find("*/", i + 2)
-            if ende < 0:
+            if ende == -1:
                 return None
             nr += text.count("\n", i, ende)
             i = ende + 2
@@ -510,7 +508,7 @@ class Auswertung:
 def _tests_der_anforderung(bericht: Bericht, namen: list[str]) -> set[Test]:
     gefunden: set[Test] = set()
     for name in namen:
-        treffer = bericht.tests.finde(name) if bericht.tests is not None else None
+        treffer = bericht.tests.finde(name)
         if isinstance(treffer, junit.TestErgebnis):
             gefunden.add((treffer.gruppe, treffer.name))
     return gefunden
@@ -538,7 +536,7 @@ def bewerte_mutant(m: Mutant, eigene: set[Test] | None) -> str | None:
 # [impl->req~MUT-0014~1]
 def werte_aus(berichte: list[Bericht], je_anforderung: dict[str, list[Stelle]], quellen: Quelltexte) -> list[Auswertung]:
     """Je Anforderung mit mindestens einer Umsetzungsstelle in einer untersuchten Datei."""
-    untersucht = set().union(*(b.untersucht for b in berichte)) if berichte else set()
+    untersucht = set().union(*(b.untersucht for b in berichte))
     ergebnis = []
     for kennung, liste in sorted(je_anforderung.items()):
         umsetzungen = [s for s in liste if s.art == "impl"]
@@ -546,6 +544,8 @@ def werte_aus(berichte: list[Bericht], je_anforderung: dict[str, list[Stelle]], 
             continue
         testnamen = [s.name for s in liste if s.art in AUTOMATISCH]
         a = Auswertung(kennung, TESTS_DER_ANFORDERUNG, fingerabdruck=fingerabdruck(liste, quellen))
+        # je Bericht die Tests der Anforderung; None: Der Bericht nennt sie nicht, es zählt die gesamte Testsuite
+        eigene = [_tests_der_anforderung(b, testnamen) if b.testgenau else None for b in berichte]
         gezaehlt: set[tuple[int, int]] = set()
         for s in umsetzungen:
             bereich = quellen.umfang(s)
@@ -555,30 +555,27 @@ def werte_aus(berichte: list[Bericht], je_anforderung: dict[str, list[Stelle]], 
             if s.datei not in untersucht:
                 a.nicht_untersucht.append(s)
                 continue
-            getroffen = False
-            for bi, b in enumerate(berichte):
-                eigene = _tests_der_anforderung(b, testnamen) if b.testgenau else None
-                for mi, m in enumerate(b.mutanten):
-                    if m.datei != s.datei or not bereich[0] <= m.zeile <= bereich[1]:
-                        continue
-                    getroffen = True
-                    if (bi, mi) in gezaehlt:
-                        continue  # liegt auch im Umfang einer anderen Stelle derselben Anforderung
-                    gezaehlt.add((bi, mi))
-                    if m.status not in GUELTIG:
-                        continue
-                    if not b.testgenau:
-                        a.zuordnung = TESTSUITE
-                    a.gueltig += 1
-                    grund = bewerte_mutant(m, eigene)
-                    if grund is None:
-                        a.erkannt += 1
-                    else:
-                        a.nicht_erkannt.append(
-                            {"datei": m.datei, "zeile": m.zeile, "beschreibung": m.beschreibung, "grund": grund}
-                        )
+            getroffen = [
+                (bi, mi) for bi, b in enumerate(berichte) for mi, m in enumerate(b.mutanten)
+                if m.datei == s.datei and bereich[0] <= m.zeile <= bereich[1]
+            ]
             if not getroffen:
                 a.ohne_mutanten.append(s)
+            for bi, mi in getroffen:
+                m = berichte[bi].mutanten[mi]
+                if (bi, mi) in gezaehlt or m.status not in GUELTIG:
+                    continue  # gezählt: liegt auch im Umfang einer anderen Stelle derselben Anforderung
+                gezaehlt.add((bi, mi))
+                if eigene[bi] is None:
+                    a.zuordnung = TESTSUITE
+                a.gueltig += 1
+                grund = bewerte_mutant(m, eigene[bi])
+                if grund is None:
+                    a.erkannt += 1
+                else:
+                    a.nicht_erkannt.append(
+                        {"datei": m.datei, "zeile": m.zeile, "beschreibung": m.beschreibung, "grund": grund}
+                    )
         ergebnis.append(a)
     return ergebnis
 
@@ -682,14 +679,14 @@ def matrixtext(
             teile.append("nicht untersucht" + (": " + _orte([_ort(s) for s in rest]) if offen else ""))
         return " | ".join(teile)
 
-    if eintrag.get("gueltig", 0):
-        kopf = f"{eintrag['erkannt']} von {eintrag['gueltig']} erkannt ({eintrag.get('zuordnung', TESTSUITE)}, Lauf vom {datum})"
+    if eintrag["gueltig"]:
+        kopf = f"{eintrag['erkannt']} von {eintrag['gueltig']} erkannt ({eintrag['zuordnung']}, Lauf vom {datum})"
     else:
         kopf = f"keine Mutanten (Lauf vom {datum})"
     if fingerabdruck(liste, quellen) != eintrag.get("pruefsummen"):
         kopf = "veraltet: Code oder Tests geändert seit dem Lauf – " + kopf
     teile = [kopf]
-    erste, weitere = auszug(eintrag.get("nicht_erkannt", []))
+    erste, weitere = auszug(eintrag["nicht_erkannt"])
     teile += [nicht_erkannt_text(n) for n in erste]
     if weitere:
         teile.append(weitere_text(weitere, vermerk))

@@ -84,6 +84,7 @@ def test_sammle_liest_alle_spezifikationen(tmp_path):
         (ordner / "spec.md").write_text(spezifikation(anforderung(name, f"`{kennung}`\n\nNeeds: impl")), encoding="utf-8")
     alle = kennungen.sammle(tmp_path)
     assert kennungen.erwartete_kennungen(alle) == {"req~eins~1", "req~zwei~3"}
+    assert [a.datei for a in alle] == [tmp_path / "eins" / "spec.md", tmp_path / "zwei" / "spec.md"]
 
 
 def test_anforderungstext_ohne_kennungszeile():

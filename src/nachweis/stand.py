@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import codecs
 import datetime as dt
+import io
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
@@ -29,7 +30,7 @@ def git_lauf(wurzel: Path) -> GitLauf:
     def lauf(args: list[str]) -> subprocess.CompletedProcess[str]:
         try:
             return subprocess.run(
-                ["git", *args], cwd=wurzel, capture_output=True, text=True, encoding="utf-8", errors="replace"
+                ["git", *args], cwd=wurzel, capture_output=True, encoding="utf-8", errors="replace"
             )
         except FileNotFoundError:
             return subprocess.CompletedProcess(["git", *args], 127, "", "git ist nicht installiert")
@@ -42,27 +43,25 @@ def lies_objekte(wurzel: Path, kennungen: Iterable[str]) -> dict[str, str]:
     gesucht = list(dict.fromkeys(kennungen))
     if not gesucht:
         return {}
-    eingabe = "".join(f"{k}\n" for k in gesucht).encode("ascii")
-    roh = subprocess.run(["git", "cat-file", "--batch"], cwd=wurzel, input=eingabe, capture_output=True).stdout
+    eingabe = "".join(f"{k}\n" for k in gesucht).encode()
+    lauf = subprocess.run(["git", "cat-file", "--batch"], cwd=wurzel, input=eingabe, capture_output=True)
+    ausgabe = io.BytesIO(lauf.stdout)
     ergebnis: dict[str, str] = {}
-    stelle = 0
     for kennung in gesucht:
-        ende = roh.find(b"\n", stelle)
-        kopf = roh[stelle:ende].split()  # „<Objekt> blob <Länge>“ oder „<Objekt> missing“
-        stelle = ende + 1
+        kopf = ausgabe.readline().split()  # „<Objekt> blob <Länge>“ oder „<Objekt> missing“
         if len(kopf) != 3:
             continue
-        laenge = int(kopf[2])
+        inhalt = ausgabe.read(int(kopf[2]))
+        ausgabe.readline()  # das Zeilenende hinter dem Inhalt
         if kopf[1] == b"blob":
-            ergebnis[kennung] = roh[stelle:stelle + laenge].decode("utf-8", "replace")
-        stelle += laenge + 1
+            ergebnis[kennung] = inhalt.decode("utf-8", "replace")
     return ergebnis
 
 
 def _pfad(zeile: str) -> str:
     """Pfad aus einer Zeile von `git status --porcelain`; bei Umbenennung der neue Name."""
     pfad = zeile[3:].split(" -> ")[-1].strip()
-    if len(pfad) >= 2 and pfad.startswith('"') and pfad.endswith('"'):
+    if pfad.startswith('"'):
         # Git setzt Pfade mit Sonderzeichen in Anführungszeichen, Bytes als Oktal-Escapes.
         pfad = codecs.escape_decode(pfad[1:-1].encode("latin-1", "backslashreplace"))[0].decode("utf-8", "replace")
     return pfad
@@ -75,12 +74,12 @@ def ermittle(git: GitLauf, baseline: str | None = None, jetzt: dt.datetime | Non
     commit_lauf = git(["rev-parse", "--short=12", "HEAD"])
     commit = commit_lauf.stdout.strip() if commit_lauf.returncode == 0 else "unbekannt"
     status = git(["status", "--porcelain"])
-    aenderungen = tuple(sorted(_pfad(z) for z in status.stdout.splitlines() if z.strip())) if status.returncode == 0 else ()
+    aenderungen = tuple(sorted(_pfad(z) for z in status.stdout.splitlines() if z.strip()))
     # Ohne lesbaren Git-Status lässt sich ein sauberer Stand nicht belegen: dann Entwurf.
     entwurf = status.returncode != 0 or bool(aenderungen) or commit == "unbekannt"
     if baseline is None:
         tag = git(["describe", "--tags", "--abbrev=0", "--match", "baseline/*"])
-        baseline = tag.stdout.strip() if tag.returncode == 0 and tag.stdout.strip() else KEINE_BASELINE
+        baseline = tag.stdout.strip() or KEINE_BASELINE
     zeitpunkt = (jetzt or dt.datetime.now().astimezone()).isoformat(timespec="seconds")
     return Stand(
         baseline=baseline, commit=commit, zeitpunkt=zeitpunkt, entwurf=entwurf, aenderungen=aenderungen, tags=tags_am(git)

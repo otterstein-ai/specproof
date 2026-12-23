@@ -29,6 +29,8 @@ jobs:
         run: pip install -e ".[test]"
 
       - name: Tests
+        env:
+          PYTHONWARNDEFAULTENCODING: "1"  # Zeichensatz fehlt im eigenen Code: Test scheitert (pyproject.toml)
         run: pytest --junitxml=ausgabe/junit.xml
 
       # Derselbe Baustein, den andere Projekte mit otterstein-ai/specproof/aktion@<commit> einbinden.
@@ -69,6 +71,8 @@ jobs:
         run: pip install -e ".[test]"
 
       - name: Tests
+        env:
+          PYTHONWARNDEFAULTENCODING: "1"  # Zeichensatz fehlt im eigenen Code: Test scheitert (pyproject.toml)
         run: pytest
 
   # Dokumente an das Release: dieselben Schritte wie pruefen, mit Schreibrecht nur für diesen Job.
@@ -90,6 +94,8 @@ jobs:
         run: pip install -e ".[test]"
 
       - name: Tests
+        env:
+          PYTHONWARNDEFAULTENCODING: "1"  # Zeichensatz fehlt im eigenen Code: Test scheitert (pyproject.toml)
         run: pytest --junitxml=ausgabe/junit.xml
 
       - name: Nachweis und Prüfzeugnis (eigener Baustein)

@@ -53,7 +53,7 @@ class Mehrdeutig:
 
 # [impl->req~MAT-0008~1]
 def basisname(name: str) -> str:
-    return PARAMETER.sub("", name.strip()).split("/", 1)[0]
+    return PARAMETER.sub("", name.strip()).partition("/")[0]
 
 
 # [impl->req~MAT-0008~1]
@@ -96,7 +96,7 @@ class Testergebnisse:
         voll = self._nach_voller_kennung.get(verweis)
         if voll is not None:
             return voll
-        kandidaten = self._nach_name.get(verweis, [])
+        kandidaten = self._nach_name.get(verweis)
         if not kandidaten:
             return None
         if len(kandidaten) > 1:
@@ -130,7 +130,8 @@ def lies(dateien: list[Path]) -> Testergebnisse:
         for suite in suiten:
             datum = (suite.get("timestamp") or "")[:10]
             for testfall in suite.findall("testcase"):
-                if testfall.get("classname", "").replace("\\", "/").startswith(ARBEITSKOPIEN):
+                klasse = testfall.get("classname", "")
+                if klasse.replace("\\", "/").startswith(ARBEITSKOPIEN):
                     uebergangen += 1
                     continue
                 faelle.append(
@@ -138,7 +139,7 @@ def lies(dateien: list[Path]) -> Testergebnisse:
                         name=basisname(testfall.get("name", "")),
                         status=_status(testfall),
                         datum=datum,
-                        gruppe=basisgruppe(testfall.get("classname", "")),
+                        gruppe=basisgruppe(klasse),
                     )
                 )
     return Testergebnisse(faelle, uebergangen)

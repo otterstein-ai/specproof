@@ -210,15 +210,17 @@ class Quellen(list[str]):
     """Quellen für OpenFastTrace. Mit Teilanforderungen oder Änderungsgründen steht statt der Spezifikationen eine
     Kopie darin (``kopie``); ``im_projekt`` führt einen Pfad darin auf die Spezifikation im Projekt zurück."""
 
-    def __init__(self, pfade: Iterable[str], kopie: Path | None = None, spezifikationen: str = ""):
+    def __init__(self, pfade: Iterable[str], kopie: Path | None, spezifikationen: str):
         super().__init__(pfade)
         # Der Name des temporären Ordners ist eindeutig. Der Weg dorthin nicht: OpenFastTrace kann ihn anders
         # schreiben (Verknüpfung, Umlaut im Benutzernamen), deshalb zählt nur, was nach diesem Namen kommt.
-        self._marke = f"{kopie.parent.name}/{kopie.name}/" if kopie is not None else ""
+        self._marke = f"{kopie.parent.name}/{kopie.name}/" if kopie is not None else None
         self._spezifikationen = spezifikationen.replace("\\", "/").rstrip("/")
 
     def im_projekt(self, pfad: str) -> str:
-        _, marke, rest = pfad.replace("\\", "/").partition(self._marke) if self._marke else ("", "", "")
+        if self._marke is None:
+            return pfad
+        _, marke, rest = pfad.replace("\\", "/").partition(self._marke)
         return f"{self._spezifikationen}/{rest}" if marke else pfad
 
 
@@ -437,16 +439,14 @@ def pruefe_projekt(
     wurzel: Path, oft_lauf: OftLauf, git: stand.GitLauf | None = None, heute: dt.date | None = None
 ) -> Ergebnis:
     konfig = lies_konfiguration(wurzel)
-    ergebnis = Ergebnis()
-    # [impl->req~EIN-0011~2]
-    ergebnis.hinweise += grundausstattung.veraltete_anweisungen(wurzel, konfig.pfade)
     git = git or stand.git_lauf(wurzel)
     # Keine Baseline ohne belegte Freigabe (docs/konventionen.md Abschnitt 7).
     freigaben_ = freigaben.lies(wurzel / konfig.freigaben)
-    ergebnis.befunde += freigaben.pruefe(freigaben.baselines(git), freigaben_)
+    befunde = freigaben.pruefe(freigaben.baselines(git), freigaben_)
 
     anforderungen = kennungen.sammle(wurzel / konfig.spezifikationen)
-    ergebnis.anforderungen = len(anforderungen)
+    # [impl->req~EIN-0011~2]
+    ergebnis = Ergebnis(len(anforderungen), befunde, hinweise=grundausstattung.veraltete_anweisungen(wurzel, konfig.pfade))
     ergebnis.befunde += [str(b) for b in kennungen.pruefe(anforderungen)]
     if konfig.legende is not None:  # Kürzel sind freiwillig: ohne Legende keine Prüfung des Formats
         ergebnis.befunde += [str(b) for b in kuerzel.pruefe_legende(konfig.legende, wurzel / KONFIGDATEI)]

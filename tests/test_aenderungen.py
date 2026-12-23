@@ -1,8 +1,9 @@
+import subprocess
 from pathlib import Path
 
 import pytest
 
-from hilfen import anforderung_md, pdf_text, spec_md
+from hilfen import anforderung_md, anforderung_neu, pdf_text, spec_md
 from nachweis import aenderungen, generator, kennungen, staende, stand
 
 DATEI = Path("openspec/specs/x/spec.md")
@@ -64,6 +65,63 @@ def test_nur_leerraum_ist_keine_aenderung():
     )
     a = aenderungen.vergleiche(ALT, neu, "baseline/1.0", "HEAD")
     assert a.leer and a.unveraendert == 3
+
+
+# [utest~test_verglichener_inhalt~1->req~ABN-0004~3]
+def test_verglichener_inhalt():
+    [a] = lies(anforderung_neu(
+        "req~a~1", "Titel", aussage="Änderungsgrund: neu\n\nEine\n  Aussage.", kundenkennung="LH-1", teil_von="req~o~1"
+    ))
+    rest = "Eine Aussage. Needs: impl, utest #### Scenario: S - **WHEN** a - **THEN** b"
+    assert aenderungen.inhalt(a) == f"Titel Verbindlichkeit: MUST Kundenkennung: LH-1 Teil von: `req~o~1` {rest}"
+    assert aenderungen.inhalt(a, False) == f"Titel Verbindlichkeit: MUST {rest}"
+
+
+# [utest~test_alle_angaben_des_vergleichs~1->req~ABN-0003~2, req~ABN-0015~1, req~ABN-0016~1, req~KUN-0005~1, req~TEI-0008~1]
+def test_alle_angaben_des_vergleichs():
+    """Jede Angabe eines Eintrags, dazu die Fassungen, die ``==`` nicht vergleicht; die Reihenfolge ist die der Kennungen."""
+    n = anforderung_neu
+    alt = lies(
+        n("req~weg~2", "Weg", kundenkennung="K-1"), n("req~anders~1", "Anders", aussage="Alt.", kundenkennung="K-2"),
+        n("req~ober~1", "Ober", needs="req"), n("req~teil~1", "Teil", teil_von="req~ober~1"), n("req~bezug~1", "Bezug"),
+        n("req~grund~1", "Grund", aussage="Änderungsgrund: eins\n\nAlt."), n("req~bleibt~1", "Bleibt"), n("req~aus~1", "Aus"),
+        n("req~ober2~1", "Ober 2", needs="req"), n("req~teil2~1", "Teil 2", teil_von="req~ober2~1"),
+    )
+    neu = lies(
+        n("req~zu~1", "Zu", kundenkennung="K-3"), n("req~dazu~1", "Dazu", teil_von="req~ober~1"),
+        n("req~anders~2", "Anders neu", aussage="Neu.", kundenkennung="K-4"), n("req~ober~1", "Ober", needs="req"),
+        n("req~teil~1", "Teil", teil_von="req~ober~1"), n("req~bezug~1", "Bezug", kundenkennung="K-5"),
+        n("req~grund~1", "Grund", aussage="Änderungsgrund: eins\n\nÄnderungsgrund: zwei\n\nNeu."), n("req~bleibt~1", "Bleibt"),
+        n("req~ober2~1", "Ober 2", needs="req"), n("req~teil2~1", "Teil 2"),
+    )
+    a = aenderungen.vergleiche(alt, neu, "baseline/1.0", "HEAD")
+    e = aenderungen.Eintrag
+    assert (a.von, a.bis, a.unveraendert) == ("baseline/1.0", "HEAD", 2)
+    assert a.neu == [e("req~dazu", "Dazu", revision_neu="1"), e("req~zu", "Zu", revision_neu="1", kunde=("K-3",))]
+    assert a.geaendert == [e("req~anders", "Anders neu", "1", "2", ("K-4",), ("K-2",))]
+    assert a.entfallen == [e("req~aus", "Aus", "1"), e("req~weg", "Weg", "2", kunde=("K-1",))]
+    assert a.text_geaendert == [
+        e("req~bezug", "Bezug", "1", "1", ("K-5",), nur_zuordnung=True), e("req~grund", "Grund", "1", "1", gruende=("zwei",)),
+        e("req~ober", "Ober", "1", "1", teile_neu=("req~dazu",)), e("req~ober2", "Ober 2", "1", "1", teile_weg=("req~teil2",)),
+        e("req~teil2", "Teil 2", "1", "1", nur_zuordnung=True),
+    ]
+
+    def fassungen(liste: list[aenderungen.Eintrag]) -> list[tuple]:
+        return [tuple(x and x.kennungen[0] for x in (y.fassung_alt, y.fassung_neu)) for y in liste]
+
+    assert fassungen(a.neu) == [(None, None)] * 2 and fassungen(a.geaendert) == [("req~anders~1", "req~anders~2")]
+    assert fassungen(a.entfallen) == [("req~aus~1", None), ("req~weg~2", None)]
+    assert fassungen(a.text_geaendert) == [(f"req~{n}~1",) * 2 for n in ("bezug", "grund", "ober", "ober2", "teil2")]
+
+
+# [utest~test_oberanforderung_mit_neuem_teil_und_neuer_zuordnung~1->req~ABN-0015~1, req~TEI-0008~1]
+def test_oberanforderung_mit_neuem_teil_und_neuer_zuordnung():
+    """Ein neuer Teil kann die Bedeutung ändern: Dann ist es keine bloße andere Zuordnung mehr."""
+    n = anforderung_neu
+    alt = lies(n("req~o~1", "O", needs="req"))
+    neu = lies(n("req~o~1", "O", needs="req", kundenkennung="K-1"), n("req~t~1", "T", teil_von="req~o~1"))
+    [x] = aenderungen.vergleiche(alt, neu, "a", "b").text_geaendert
+    assert x == aenderungen.Eintrag("req~o", "O", "1", "1", ("K-1",), teile_neu=("req~t",)) and x.ohne_grund
 
 
 def test_bloecke_ohne_eindeutige_kennung_werden_uebergangen():
@@ -148,8 +206,46 @@ def test_umgezogener_spezifikationsordner(git_repo):
     assert a.leer and a.unveraendert == 1
 
 
-def test_unbekannter_stand(git_repo):
-    git_repo.schreibe("README.md", "x")
+# [utest~test_ordner_der_spezifikationen_eines_stands~1->req~ABN-0003~2]
+@pytest.mark.parametrize(
+    "konfig, ordner",
+    [
+        ("", "openspec/specs"), ("[trace]\n", "openspec/specs"), ("kaputt", "openspec/specs"), ("trace = 1\n", "openspec/specs"),
+        ('[trace]\nspezifikationen = "anforderungen"\n', "anforderungen"),
+    ],
+)
+def test_ordner_der_spezifikationen_eines_stands(konfig, ordner):
+    assert staende.ordner_aus(konfig) == ordner
+
+
+# [itest~test_stand_aus_mehreren_dateien~1->req~ABN-0003~2]
+@pytest.mark.parametrize("ordner", ["openspec/specs", "-specs", "anf/"])
+def test_stand_aus_mehreren_dateien(git_repo, ordner):
+    git_repo.schreibe("nachweis.toml", f'[trace]\nspezifikationen = "{ordner}"\n')
+    for name in "ab":
+        git_repo.schreibe(f"{ordner}/{name}/spec.md", spec_md(anforderung_md(f"req~{name}~1", name)))
+        git_repo.schreibe(f"{ordner}/{name}/design.md", spec_md(anforderung_md(f"req~{name}~2", name)))
     git_repo.commit()
-    with pytest.raises(staende.StandFehler, match="baseline/9.9"):
-        staende.lies_stand(stand.git_lauf(git_repo.wurzel), "baseline/9.9")
+    git = stand.git_lauf(git_repo.wurzel)
+    assert [(a.kennungen, a.datei.as_posix()) for a in staende.lies_stand(git, "HEAD")] == [
+        ((f"req~{n}~1",), f"{ordner.strip('/')}/{n}/spec.md") for n in "ab"
+    ]
+    for unbekannt in ("baseline/9.9", "--alles"):
+        with pytest.raises(staende.StandFehler) as fehler:
+            staende.lies_stand(git, unbekannt)
+        assert str(fehler.value) == f"Stand {unbekannt} gibt es im Repository nicht"
+
+
+# [utest~test_unlesbarer_stand_im_wortlaut~1->req~ABN-0003~2]
+@pytest.mark.parametrize(
+    "scheitert, text",
+    [("ls-tree", "Spezifikationen im Stand HEAD nicht lesbar: defekt"), ("show", "openspec/specs/x/spec.md im Stand HEAD nicht lesbar: defekt")],
+)
+def test_unlesbarer_stand_im_wortlaut(scheitert, text):
+    def git(args):
+        code = int(args[0] == scheitert)
+        return subprocess.CompletedProcess(args, code, "openspec/specs/x/spec.md\n" if args[0] == "ls-tree" else "", "defekt\n")
+
+    with pytest.raises(staende.StandFehler) as fehler:
+        staende.lies_stand(git, "HEAD")
+    assert str(fehler.value) == text

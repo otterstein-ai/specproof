@@ -20,9 +20,11 @@ Gilt für Menschen und KI-Assistenten (Claude Code, Codex, Copilot, …). Einen 
 - Vor jedem PR grün: `pytest`, `python -m nachweis pruefen`, `python -m nachweis validiere`.
   (`validiere` ruft OpenSpec streng auf und übergeht nur die SHALL/MUST-Warnung bei `SHOULD` und `MAY`.)
 - OpenSpec immer mit fester Version und `DO_NOT_TRACK=1` aufrufen.
-- Der eigene Mutationslauf ist seit dem 22.12.2026 ausgesetzt: Den Vermerk `nachweise/mutation.json` erst wieder
-  erneuern, wenn die nicht erkannten Mutanten danach ausgewertet werden und daraus eine Aktion folgt (#24). Das
-  gilt auch, wo eine `tasks.md` das Erneuern noch verlangt. „Veraltet“ in der Matrix ist bis dahin kein Hindernis.
+- Mutationslauf (README, Entwicklung) nur, wenn die Funde danach ausgewertet werden (#24): Im Code, der über
+  Ergebnisse entscheidet, bekommt jeder einen Test, eine Vereinfachung oder einen Grund in
+  `tests/mutanten/geklaert.toml`, ein echter Fehler ein eigenes Ticket. Erst danach den Vermerk
+  `nachweise/mutation.json` erneuern. Das gilt auch, wo eine `tasks.md` das Erneuern verlangt; „veraltet“ in der
+  Matrix ist kein Hindernis.
 
 ## Grenzen
 

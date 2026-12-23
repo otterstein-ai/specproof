@@ -30,8 +30,8 @@ OpenSpec immer mit fester Version und `DO_NOT_TRACK=1`.
 
 ## Sammeldateien (nur am Ende anhängen)
 - `CHANGELOG.md` – nur im PR einer neuen Version; Datum ist der Tag des Release.
-- `nachweise/mutation.json` – zurzeit in keinem PR: Der Mutationslauf ist bis #24 ausgesetzt
-  ([AGENTS.md](../AGENTS.md), Arbeitsweise). Danach wieder nur im PR einer neuen Version, als letzter Commit.
+- `nachweise/mutation.json` – nur als letzter Commit im PR einer neuen Version oder einer Auswertung der Mutanten
+  ([AGENTS.md](../AGENTS.md), Arbeitsweise).
 
 ## Entscheidungen
 - `docs/adr/NNNN-<thema>.md`. Nummern werden im Voraus vergeben, sobald mehr als ein offenes Ticket ein ADR anlegt.
@@ -46,8 +46,9 @@ OpenSpec immer mit fester Version und `DO_NOT_TRACK=1`.
   nur eine Reihenfolge im Text.
 
 ## Bekannte Zustandskonflikte
-- Mutationslauf (`mutmut run`): nie zwei gleichzeitig. Er schreibt `mutants/` im Wurzelordner, braucht rund
-  26 Minuten und viel Arbeitsspeicher (gemessen am 14.12.2026: `--max-children 12`, 7 von 32 GB frei).
+- Mutationslauf (`mutmut run`): nie zwei gleichzeitig. Er schreibt `mutants/` im Wurzelordner, dauert mehrere
+  Stunden und braucht viel Arbeitsspeicher. Nur mit der Zeitgrenze je Test aus der README (Entwicklung) starten: Ohne sie
+  füllten Endlosschleifen am 23.12.2026 zweimal die 32 GB.
 
 ## Was nur ein Mensch tut
 Nachweis- und Freigabedatensätze (`nachweise/*.toml` außer `mutation.json`, `freigaben/**`), Merge, Tag und

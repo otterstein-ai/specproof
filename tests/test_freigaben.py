@@ -23,13 +23,20 @@ def datensatz(ordner: Path, baseline="baseline/1.0", commit=COMMIT[:12], dokumen
     return freigaben.lies_datei(datei)
 
 
+def freigabe_toml(ordner: Path, **angaben: str) -> Path:
+    """Ein Freigabedatensatz, die genannten Angaben im TOML-Wortlaut ersetzt."""
+    werte = {
+        "baseline": '"baseline/1.0"', "commit": f'"{COMMIT}"', "datum": "2026-12-10", "freigegeben_von": '"M. Muster"',
+        "dokument": '"freigabe.pdf"', **angaben,
+    }
+    datei = ordner / "f.toml"
+    datei.write_text("".join(f"{k} = {v}\n" for k, v in werte.items()), encoding="utf-8")
+    return datei
+
+
 def test_beispieldatensatz_ist_gueltig():
-    f = freigaben.lies_datei(BEISPIEL)
-    assert (f.baseline, f.commit, f.datum, f.dokument) == (
-        "baseline/1.0",
-        "a3f9c2e81b07",
-        "2026-12-10",
-        "baseline-1.0-unterschrieben.pdf",
+    assert freigaben.lies_datei(BEISPIEL) == freigaben.Freigabe(
+        BEISPIEL, "baseline/1.0", "a3f9c2e81b07", "2026-12-10", "M. Muster, Muster GmbH", "baseline-1.0-unterschrieben.pdf"
     )
 
 
@@ -43,9 +50,28 @@ def test_fehlende_freigabeangabe_nennt_datei_und_angabe(tmp_path, angabe):
     assert "unvollstaendig.toml" in str(fehler.value) and f"„{angabe}“" in str(fehler.value)
 
 
-def test_ungueltiger_commit_wird_abgelehnt(tmp_path):
-    with pytest.raises(freigaben.FreigabeFehler, match="commit"):
-        datensatz(tmp_path / "freigaben", commit="abc")
+# [utest~test_ungueltige_freigabeangabe_im_wortlaut~1->req~ABN-0002~1]
+@pytest.mark.parametrize(
+    "angaben, text",
+    [
+        ({"commit": '"abc"'}, "„commit“ muss eine Commit-Kennung mit mindestens 7 Zeichen sein: 'abc'"),
+        ({"baseline": '"v1.0"'}, "„baseline“ muss mit baseline/ beginnen: 'v1.0'"),
+        ({"datum": '"10.12.2026"'}, "„datum“ ist kein Datum (JJJJ-MM-TT): '10.12.2026'"),
+        ({"datum": "2026-13-01"}, "kein gültiges TOML: "),
+        ({"dokument": '" "'}, "Pflichtangabe „dokument“ fehlt"),
+    ],
+)
+def test_ungueltige_freigabeangabe_im_wortlaut(tmp_path, angaben, text):
+    with pytest.raises(freigaben.FreigabeFehler) as fehler:
+        freigaben.lies_datei(freigabe_toml(tmp_path, **angaben))
+    assert str(fehler.value).startswith(f"{tmp_path / 'f.toml'}: {text}") and (text.endswith(": ") or str(fehler.value).endswith(text))
+
+
+# [utest~test_schreibweisen_des_datums~1->req~ABN-0002~1]
+@pytest.mark.parametrize("datum", ["2026-12-10", "2026-12-10T08:30:00", '" 2026-12-10 "', '"20261210"'])
+def test_schreibweisen_des_datums(tmp_path, datum):
+    f = freigaben.lies_datei(freigabe_toml(tmp_path, datum=datum, commit='" A3F9C2E "', freigegeben_von='" M. Muster "'))
+    assert (f.datum, f.commit, f.freigegeben_von) == ("2026-12-10", "a3f9c2e", "M. Muster")
 
 
 # [utest~test_tag_ohne_freigabedatensatz~1->req~ABN-0002~1]
@@ -79,6 +105,36 @@ def test_belegte_baseline_ohne_befund(tmp_path):
 def test_datensatz_ohne_tag_ist_kein_befund(tmp_path):
     # Zwischen Ablage der Unterschrift und dem Setzen des Tags ist das der normale Zustand.
     assert freigaben.pruefe([], [datensatz(tmp_path / "freigaben")]) == []
+
+
+# [utest~test_mehrere_baselines_mit_befunden~1->req~ABN-0002~1]
+def test_mehrere_baselines_mit_befunden(tmp_path):
+    """Jede Baseline wird geprüft, auch nach einer ohne Datensatz; alle Meldungen im Wortlaut."""
+    eins, zwei = datensatz(tmp_path / "a"), datensatz(tmp_path / "b", commit="0" * 12)
+    b = freigaben.Baseline
+    ohne = "hat keinen Freigabedatensatz – ein Tag ohne Freigabe ist keine Baseline"
+    assert freigaben.pruefe([b("baseline/3.0", COMMIT), b("baseline/1.0", COMMIT), b("baseline/2.0", COMMIT)], [eins, zwei]) == [
+        f"Baseline-Tag baseline/3.0 {ohne}",
+        "Baseline baseline/1.0 hat mehrere Freigabedatensätze: a/baseline-1.0.toml, b/baseline-1.0.toml",
+        "b/baseline-1.0.toml: Tag baseline/1.0 zeigt auf Commit a3f9c2e81b07, freigegeben wurde Commit 000000000000",
+        f"Baseline-Tag baseline/2.0 {ohne}",
+    ]
+
+
+# [itest~test_reihenfolge_der_baselines~1->req~ABN-0002~1]
+def test_reihenfolge_der_baselines(git_repo, monkeypatch):
+    """Die jüngste zuerst, gleich wie sie heißt; ein Tag, das nur „baseline“ heißt, zählt nicht."""
+    git_repo.schreibe("a.txt", "a")
+    commit = git_repo.commit()
+    git_repo.tag("baseline")
+    assert freigaben.baselines(stand.git_lauf(git_repo.wurzel)) == []
+    git_repo.git("tag", "-d", "baseline")
+    for tag, uhrzeit in [("baseline/2.0", "08"), ("baseline/1.0", "10"), ("baseline/3.0", "09")]:
+        monkeypatch.setenv("GIT_COMMITTER_DATE", f"2026-12-10T{uhrzeit}:00:00+0100")
+        git_repo.tag(tag)
+    assert freigaben.baselines(stand.git_lauf(git_repo.wurzel)) == [
+        freigaben.Baseline(f"baseline/{n}", commit) for n in ("1.0", "3.0", "2.0")
+    ]
 
 
 def test_ohne_git_keine_baselines():

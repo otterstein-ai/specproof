@@ -84,10 +84,21 @@ def test_legende_ohne_eintrag(tmp_path):
     assert str(befund) == f"{datei.as_posix()}:1: Abschnitt [kuerzel] hat keinen Eintrag"
 
 
+# [utest~test_kuerzel_ohne_tabelle~1->req~KET-0010~1]
 def test_kuerzel_ohne_tabelle(tmp_path):
     leg, datei = legende('kuerzel = "SEC"\n', tmp_path)
+    assert leg == kuerzel.Legende((), tabelle=False)
     (befund,) = kuerzel.pruefe_legende(leg, datei)
-    assert "kein Abschnitt [kuerzel]" in str(befund)
+    assert str(befund) == f"{datei.as_posix()}:1: „kuerzel“ ist kein Abschnitt [kuerzel] mit Einträgen"
+
+
+# [utest~test_eintrag_ohne_eigene_zeile~1->req~KET-0010~1]
+@pytest.mark.parametrize("danach", ["", '\n[projekt]\nSEC = "anderes"\n'])
+def test_eintrag_ohne_eigene_zeile(tmp_path, danach):
+    """Ein Eintrag in anderer Schreibweise hat keine erkennbare Zeile; der Befund nennt dann die des Abschnitts."""
+    leg, datei = legende(f'# Bereiche\n[kuerzel]\nSEC.name = "Security"\n{danach}', tmp_path)
+    (befund,) = kuerzel.pruefe_legende(leg, datei)
+    assert str(befund) == f"{datei.as_posix()}:2: Kürzel „SEC“ in [kuerzel] nennt keinen Bereich"
 
 
 def test_befund_zur_legende_in_der_pruefung(tmp_path):
@@ -138,6 +149,19 @@ def test_nummer_null(tmp_path):
     wurzel = projekt(tmp_path, LEGENDE, anforderung_neu("req~SEC-0000~1", "A"))
     (befund,) = befunde(wurzel)
     assert befund.endswith("Kennung req~SEC-0000~1: die Nummer beginnt bei 0001")
+
+
+# [utest~test_jede_kennung_wird_geprueft~1->req~KET-0011~1]
+def test_jede_kennung_wird_geprueft():
+    block = anforderung_neu("req~SEC-0001~1", "A").replace("`req~SEC-0001~1`", "`req~SEC-0001~1`\n\n`req~alarm~1`")
+    anforderungen = kennungen.lies_anforderungen(spec_md(block), Path("spec.md"))
+    ohne_bereich, mit_bereich = kuerzel.Legende((("SEC", ""),)), kuerzel.Legende((("SEC", "Security"),))
+    (befund,) = kuerzel.pruefe_kurznamen(anforderungen, mit_bereich)
+    assert befund.text == "Kennung req~alarm~1 hat nicht das Format <KÜRZEL>-<NNNN> der Legende, etwa req~SEC-0001~1"
+    assert [b.text for b in kuerzel.pruefe_kurznamen(anforderungen, ohne_bereich)] == [
+        "Kennung req~SEC-0001~1: Kürzel SEC steht nicht in der Legende (keine gültigen)",
+        "Kennung req~alarm~1 hat nicht das Format <KÜRZEL>-<NNNN> der Legende, etwa req~FNC-0001~1",
+    ]
 
 
 # [utest~test_ohne_legende_kein_formatbefund~1->req~KET-0011~1]
@@ -200,6 +224,18 @@ def test_naechste_kennung_ohne_legende(tmp_path, capsys):
     assert "keinen Abschnitt [kuerzel]" in fehler
 
 
+# [utest~test_nennungen_an_jedem_ort_zaehlen~1->req~KET-0012~1]
+def test_nennungen_an_jedem_ort_zaehlen(tmp_path):
+    """Ein fehlender Ordner und eine Datei mit fremdem Zeichensatz verdecken keine Nennung."""
+    (tmp_path / "alt.md").write_bytes("Größe req~SEC-0004~1\n".encode("latin-1"))
+    legende = kuerzel.Legende((("SEC", "Security"),))
+    assert kuerzel.naechste("SEC", legende, [tmp_path / "fehlt", tmp_path]) == "req~SEC-0005~1"
+    with pytest.raises(kuerzel.KuerzelFehler) as fehler:
+        kuerzel.naechste("SEC", kuerzel.Legende(()), [tmp_path])
+    assert str(fehler.value) == "Kürzel SEC steht nicht in der Legende (keine gültigen)"
+
+
+# [utest~test_keine_freie_nummer_mehr~1->req~KET-0012~1]
 def test_keine_freie_nummer_mehr(tmp_path, capsys):
     wurzel = projekt(tmp_path, LEGENDE, anforderung_neu("req~SEC-9999~1", "A"))
     rueckgabe, _, fehler = kennung(wurzel, "SEC", capsys=capsys)

@@ -47,7 +47,7 @@ def test_pytest_varianten_das_schlechteste_zaehlt(tmp_path):
 
 # [utest~test_parametrisierter_googletest_zaehlt_als_ein_test~1->req~MAT-0008~1]
 def test_parametrisierter_googletest_zaehlt_als_ein_test(tmp_path):
-    xml = suite(fall("Inst/FooTest", "DoesBlah/0"), fall("Inst/FooTest", "DoesBlah/kalt"))
+    xml = suite(fall("Inst/FooTest", "DoesBlah/0"), fall("Inst/FooTest", "DoesBlah/kalt/1"))
     ergebnisse = junit.lies([schreibe(tmp_path, xml)])
     assert len(ergebnisse) == 1
     assert ergebnisse.finde("DoesBlah").status == junit.BESTANDEN
@@ -69,7 +69,8 @@ def test_typisierter_googletest_ist_nicht_mehrdeutig(tmp_path):
 
 @pytest.mark.parametrize(
     "gruppe, erwartet",
-    [("Inst/FooTest", "FooTest"), ("FooTest/0", "FooTest"), ("Prefix/FooTest/0", "FooTest"), ("tests.test_a", "tests.test_a")],
+    [("Inst/FooTest", "FooTest"), ("FooTest/0", "FooTest"), ("Prefix/FooTest/0", "FooTest"), ("tests.test_a", "tests.test_a"), ("", ""),
+     (" 0/1 ", "0/1")],
 )
 def test_basisgruppe(gruppe, erwartet):
     assert junit.basisgruppe(gruppe) == erwartet
@@ -120,6 +121,33 @@ def test_mehrere_dateien(tmp_path):
     ergebnisse = junit.lies([a, b])
     assert ergebnisse.finde("test_eins").status == junit.BESTANDEN
     assert ergebnisse.finde("test_zwei").status == junit.FEHLGESCHLAGEN
+
+
+# [utest~test_faelle_ohne_angaben_und_ohne_datum~1->req~MAT-0007~1]
+def test_faelle_ohne_angaben_und_ohne_datum(tmp_path):
+    leer = junit.lies([schreibe(tmp_path, suite("<testcase/>"))])
+    assert list(leer) == [junit.TestErgebnis("", junit.BESTANDEN, "", "")] and leer.uebergangen == 0
+    assert junit.Testergebnisse().uebergangen == 0
+
+
+# [utest~test_arbeitskopie_mit_umgekehrtem_schraegstrich~1->req~MAT-0014~1]
+def test_arbeitskopie_mit_umgekehrtem_schraegstrich(tmp_path):
+    kopie = ".stryker-tmp\\sandbox-1\\test\\a.test.js"
+    xml = suite(fall(kopie, "meldet"), fall(kopie, "schweigt"), fall("test/a.test.js", "meldet"))
+    ergebnisse = junit.lies([schreibe(tmp_path, xml)])
+    assert (len(ergebnisse), ergebnisse.uebergangen) == (1, 2)
+
+
+# [utest~test_reihenfolge_der_varianten~1->req~MAT-0008~1]
+def test_reihenfolge_der_varianten():
+    """Das schlechteste Ergebnis zählt, wo es auch steht; bei gleichem Ergebnis bleibt das zuerst gelesene."""
+    def e(status: str, datum: str) -> junit.TestErgebnis:
+        return junit.TestErgebnis("t", status, datum, "g")
+
+    rot, gruen, spaeter = e(junit.FEHLGESCHLAGEN, "2026-01-01"), e(junit.BESTANDEN, "2026-01-02"), e(junit.BESTANDEN, "2026-01-03")
+    assert list(junit.Testergebnisse([rot, gruen])) == [rot]
+    assert list(junit.Testergebnisse([gruen, spaeter])) == [gruen]
+    assert list(junit.Testergebnisse([gruen, rot, spaeter])) == [rot]
 
 
 def test_unlesbare_datei(tmp_path):
