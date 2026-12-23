@@ -178,6 +178,22 @@ def test_freigabedokument_nennt_aenderungen_seit_der_baseline(git_repo, tmp_path
     assert ohne is not None and ohne.von == "baseline/1.0"
 
 
+# [itest~test_vergleich_mit_dem_tag_statt_dem_branch~1->req~ABN-0003~2]
+def test_vergleich_mit_dem_tag_statt_dem_branch(git_repo, tmp_path):
+    """Ein Branch auf dem heutigen Stand heißt wie die Baseline: Verglichen wird mit dem freigegebenen Tag."""
+    git_repo.schreibe("openspec/specs/x/spec.md", spec_md(anforderung_md("req~a~1", "A")))
+    git_repo.commit()
+    freigegeben(git_repo)
+    git_repo.schreibe("openspec/specs/x/spec.md", spec_md(anforderung_md("req~a~2", "A", "Das System SHALL mehr tun.")))
+    git_repo.commit()
+    git_repo.git("branch", "baseline/1.0")
+    git = stand.git_lauf(git_repo.wurzel)
+    _, _, a = generator.freigabe(git_repo.wurzel, git, "baseline/1.1", tmp_path / "aus")
+    assert a is not None and a.von == "baseline/1.0"
+    assert [(x.kennung, x.revision_alt, x.revision_neu) for x in a.geaendert] == [("req~a", "1", "2")]
+    assert stand.ermittle(git).baseline == "baseline/1.0"
+
+
 # [itest~test_vergleich_laesst_arbeitsverzeichnis_unberuehrt~1->req~ABN-0003~2]
 def test_vergleich_laesst_arbeitsverzeichnis_unberuehrt(git_repo, tmp_path):
     datei = git_repo.schreibe("openspec/specs/x/spec.md", spec_md(anforderung_md("req~a~1", "A")))

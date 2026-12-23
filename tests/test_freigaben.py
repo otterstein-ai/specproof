@@ -160,6 +160,24 @@ def test_baseline_pruefung_mit_echtem_git(git_repo):
     assert befunde == ["Baseline-Tag baseline/0.9 hat keinen Freigabedatensatz – ein Tag ohne Freigabe ist keine Baseline"]
 
 
+# [itest~test_branch_heisst_wie_die_baseline~1->req~ABN-0002~1]
+def test_branch_heisst_wie_die_baseline(git_repo):
+    """Der Tag zählt trotzdem, mit seinem Commit und nicht dem des Branches."""
+    git_repo.schreibe("a.txt", "a")
+    commit = git_repo.commit()
+    git_repo.tag("baseline/1.0")
+    git_repo.tag("baseline/0.9", annotiert=False)
+    git_repo.schreibe("a.txt", "b")
+    git_repo.commit()
+    for name in ("baseline/1.0", "baseline/0.9"):
+        git_repo.git("branch", name)
+    alle = freigaben.baselines(stand.git_lauf(git_repo.wurzel))
+    assert {b.name: b.commit for b in alle} == {"baseline/1.0": commit, "baseline/0.9": commit}
+    datensatz(git_repo.wurzel / "freigaben", "baseline/1.0", commit[:10])
+    befunde = freigaben.pruefe(alle, freigaben.lies(git_repo.wurzel / "freigaben"))
+    assert befunde == ["Baseline-Tag baseline/0.9 hat keinen Freigabedatensatz – ein Tag ohne Freigabe ist keine Baseline"]
+
+
 # [itest~test_pruefung_meldet_unbelegte_baseline~1->req~ABN-0002~1]
 def test_pruefung_meldet_unbelegte_baseline(git_repo):
     git_repo.schreibe("openspec/specs/x/spec.md", spec_md(anforderung_md("req~a~1", "A", needs="impl")))

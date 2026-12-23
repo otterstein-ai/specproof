@@ -94,7 +94,8 @@ def baselines(git: GitLauf) -> list[Baseline]:
         [
             "for-each-ref",
             "--sort=-creatordate",
-            "--format=%(refname:short)%09%(objectname)%09%(*objectname)",
+            # Nicht :short: Heißt ein Branch genauso, schreibt Git dort „tags/baseline/1.0“.
+            "--format=%(refname:strip=2)%09%(objectname)%09%(*objectname)",
             "refs/tags/baseline",
         ]
     )
