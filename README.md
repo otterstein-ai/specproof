@@ -324,18 +324,27 @@ git diff tests/referenz/                   # lesen: Steht dort nur, was sich än
 
 Der Unterschied gehört in denselben Pull Request.
 
-Das Repository führt einen eigenen Mutationsvermerk (`nachweise/mutation.json`). Der Lauf dafür ist zurzeit
-ausgesetzt, bis die nicht erkannten Mutanten ausgewertet werden und daraus eine Aktion folgt
-([#24](https://github.com/otterstein-ai/specproof/issues/24)). Bis dahin zeigt die Matrix geänderte Stellen als
-„veraltet“. So wird der Vermerk erneuert:
+**Mutationslauf.** Er ändert den Code an vielen Stellen und zeigt, welche Änderung (welchen Mutanten) kein Test bemerkt:
 
 ```bash
-NACHWEIS_CACHE="$PWD/.cache" mutmut run    # rund 26 Minuten (gemessen am 14.12.2026); ohne die Variable laden die Tests in mutants/ OpenFastTrace neu
-python -m nachweis mutation                # schreibt den Vermerk
+export NACHWEIS_CACHE="$PWD/.cache"        # sonst laden die Tests in mutants/ OpenFastTrace neu
+export PYTHONWARNDEFAULTENCODING=1         # erkennt fehlende Zeichensatzangaben
+export PYTEST_ADDOPTS="-o faulthandler_timeout=30 -o faulthandler_exit_on_timeout=true"   # beendet Endlosschleifen
+mutmut run --max-children 8                # mehrere Stunden; nach einem Abbruch setzt er fort
+python tests/mutanten/offen.py             # was weder ein Test erkennt noch die Liste begründet
+python -m nachweis mutation                # schreibt den Vermerk nachweise/mutation.json
 ```
 
-Unter Windows `mutmut run` aufrufen, nicht `python -m mutmut run`. Die Einstellungen stehen unter
-`[tool.mutmut]` in `pyproject.toml`.
+Jeder Fund führt zu einer von vier Folgen: Fehlt ein Test, wird er geschrieben. Ist der Code überflüssig, wird er
+einfacher. Bewirkt die Änderung nichts, steht sie mit Grund in `tests/mutanten/geklaert.toml`. Ein echter Fehler wird ein
+eigenes Ticket. Im Code, der über Ergebnisse entscheidet (Liste `entscheidend` in dieser Datei), bleibt kein Fund ohne
+Folge; eine Prozentzahl ist kein Ziel. Solange der Ordner `mutants/` liegen bleibt, prüft `mutmut run` nur, was geänderter
+Code und geänderte Testdateien betreffen; nach Änderungen an Hilfsfunktionen und Testdaten den Ordner vorher löschen. Unter
+Windows `mutmut run` aufrufen, nicht `python -m mutmut run`. Die Einstellungen stehen unter `[tool.mutmut]` in
+`pyproject.toml`.
+
+Ohne die Zeitgrenze je Test legt eine Endlosschleife viele Minuten lang Speicher an: gemessen gut 4 GB je Minute und
+Schleife, mehrere laufen gleichzeitig. Der langsamste Test braucht rund 6 Sekunden.
 
 Änderungen folgen demselben Ablauf wie in jedem Projekt: Vorschlag unter `openspec/changes/`, freigegeben
 als Pull Request, dann Umsetzung mit Tests und Archivierung im selben Pull Request. Regeln für Beiträge,
