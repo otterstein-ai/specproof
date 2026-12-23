@@ -34,7 +34,7 @@ def test_neu_geaendert_entfallen():
     assert a.text_geaendert == [] and a.unveraendert == 1
 
 
-# [utest~test_umformulierung_ohne_revisionssprung~1->req~ABN-0004~3]
+# [utest~test_umformulierung_ohne_revisionssprung~1->req~ABN-0004~4]
 def test_umformulierung_ohne_revisionssprung():
     neu = lies(
         anforderung_md("req~a~1", "A", "Das System SHALL etwas Bestimmtes tun."),
@@ -46,7 +46,7 @@ def test_umformulierung_ohne_revisionssprung():
     assert a.geaendert == [] and a.unveraendert == 2
 
 
-# [utest~test_geaenderte_nachweisart_ohne_revisionssprung~1->req~ABN-0004~3]
+# [utest~test_geaenderte_nachweisart_ohne_revisionssprung~1->req~ABN-0004~4]
 def test_geaenderte_nachweisart_ohne_revisionssprung():
     neu = lies(
         anforderung_md("req~a~1", "A", needs="impl, utest, meas"),
@@ -56,7 +56,7 @@ def test_geaenderte_nachweisart_ohne_revisionssprung():
     assert [x.kennung for x in aenderungen.vergleiche(ALT, neu, "v", "b").text_geaendert] == ["req~a"]
 
 
-# [utest~test_nur_leerraum_ist_keine_aenderung~1->req~ABN-0004~3]
+# [utest~test_nur_leerraum_ist_keine_aenderung~1->req~ABN-0004~4]
 def test_nur_leerraum_ist_keine_aenderung():
     neu = lies(
         anforderung_md("req~a~1", "A", "Das System\nSHALL    etwas tun."),
@@ -67,7 +67,7 @@ def test_nur_leerraum_ist_keine_aenderung():
     assert a.leer and a.unveraendert == 3
 
 
-# [utest~test_verglichener_inhalt~1->req~ABN-0004~3]
+# [utest~test_verglichener_inhalt~1->req~ABN-0004~4]
 def test_verglichener_inhalt():
     [a] = lies(anforderung_neu(
         "req~a~1", "Titel", aussage="Änderungsgrund: neu\n\nEine\n  Aussage.", kundenkennung="LH-1", teil_von="req~o~1"

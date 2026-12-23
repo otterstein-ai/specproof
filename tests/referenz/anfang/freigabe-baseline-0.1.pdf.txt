@@ -22,18 +22,19 @@ Creator: nachweis 0.0.0
 Linie #d0d7de 0.5: ab 199.0 646.7, bis 199.0 695.7
 Linie #d0d7de 0.5: ab 396.3 646.7, bis 396.3 695.7
 57.0 620.7  normal 9.0 #000000 „Dieses Dokument führt die eine Anforderung des Stands 111111111111 im Wortlaut auf. Maßgeblich ist“
-57.0 608.7  normal 9.0 #000000 „der Text im Repository zu diesem Commit.“
-57.0 581.2  fett 12.5 #000000 „Anforderungen je Fähigkeit“
-60.0 562.6  fett 7.5 #57606a „Fähigkeit“
-468.2 562.6  fett 7.5 #57606a „Anforderungen“
-60.0 547.4  normal 8.0 #000000 „schalter“
-468.2 547.4  normal 8.0 #000000 „1“
-60.0 532.2  fett 8.0 #000000 „Gesamt“
-468.2 532.2  fett 8.0 #000000 „1“
-Linie #d0d7de 0.4: ab 57.0 558.0, bis 550.3 558.0
-Linie #d0d7de 0.4: ab 57.0 542.8, bis 550.3 542.8
-Linie #d0d7de 0.4: ab 57.0 527.6, bis 550.3 527.6
-Linie #57606a 0.9: ab 57.0 558.0, bis 550.3 558.0
+57.0 608.7  normal 9.0 #000000 „der Wortlaut in diesem Dokument; der Commit nennt den Stand im Repository, aus dem es erzeugt“
+57.0 596.7  normal 9.0 #000000 „wurde.“
+57.0 569.2  fett 12.5 #000000 „Anforderungen je Fähigkeit“
+60.0 550.6  fett 7.5 #57606a „Fähigkeit“
+468.2 550.6  fett 7.5 #57606a „Anforderungen“
+60.0 535.4  normal 8.0 #000000 „schalter“
+468.2 535.4  normal 8.0 #000000 „1“
+60.0 520.2  fett 8.0 #000000 „Gesamt“
+468.2 520.2  fett 8.0 #000000 „1“
+Linie #d0d7de 0.4: ab 57.0 546.0, bis 550.3 546.0
+Linie #d0d7de 0.4: ab 57.0 530.8, bis 550.3 530.8
+Linie #d0d7de 0.4: ab 57.0 515.6, bis 550.3 515.6
+Linie #57606a 0.9: ab 57.0 546.0, bis 550.3 546.0
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  normal 7.5 #57606a „Commit 111111111111“
 494.8 29.8  normal 7.5 #57606a „Seite 1 von 3“

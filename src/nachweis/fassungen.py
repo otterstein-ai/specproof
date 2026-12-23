@@ -10,14 +10,17 @@ from collections import Counter
 from dataclasses import dataclass
 
 from . import kennungen, unterschiede
+from .kennungen import BILDSTELLE
 from .satz import ENTFERNT, IN_WORTEN, NEU, fliesstext, nachweisarten_in_worten
 
 Schritte = tuple[tuple[str, str], ...]  # (Schlüsselwort, Text)
 
 
-def ohne_markdown(text: str) -> str:
+# [impl->req~ABN-0022~1]
+def ohne_markdown(text: str, bildstelle: str = "Bild: ") -> str:
+    """Lesbarer Text; an der Stelle eines Bilds steht „Bild: “ und seine Beschreibung."""
     text = re.sub(r"^#{1,6}\s+", "", text, flags=re.MULTILINE)
-    return text.replace("**", "").replace("`", "")
+    return text.replace("**", "").replace("`", "").replace(BILDSTELLE, bildstelle)
 
 
 @dataclass(frozen=True)
@@ -31,12 +34,13 @@ class Fassung:
     szenarien: tuple[tuple[str, Schritte], ...]
 
 
-def fassung(a: kennungen.Anforderung) -> Fassung:
+def fassung(a: kennungen.Anforderung, bildstelle: str = "Bild: ") -> Fassung:
+    """Mit ``BILDSTELLE`` bleibt in der Aussage kenntlich, wo ein Bild hingehört (``satz.wortlaut_in_worten``)."""
     t = a.teile
     return Fassung(
         titel=ohne_markdown(a.titel),
         wort=IN_WORTEN[a.stufe],
-        aussage=fliesstext(ohne_markdown(t.aussage)),
+        aussage=fliesstext(ohne_markdown(t.aussage, bildstelle)),
         nachweis=nachweisarten_in_worten(t.needs),
         szenarien=tuple((ohne_markdown(s.titel), tuple((w, ohne_markdown(x)) for w, x in s.schritte)) for s in t.szenarien),
     )

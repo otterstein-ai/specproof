@@ -30,44 +30,45 @@ Linie #cf222e 4.0: ab 51.0 585.2, bis 51.0 644.7
 Linie #d0d7de 0.5: ab 199.0 516.3, bis 199.0 565.3
 Linie #d0d7de 0.5: ab 396.3 516.3, bis 396.3 565.3
 57.0 490.3  normal 9.0 #000000 „Dieses Dokument führt alle 13 Anforderungen des Stands 444444444444 im Wortlaut auf. Maßgeblich ist“
-57.0 478.3  normal 9.0 #000000 „der Text im Repository zu diesem Commit.“
-57.0 450.8  fett 12.5 #000000 „Anforderungen je Bereich“
-60.0 432.2  fett 7.5 #57606a „Bereich“
-468.2 432.2  fett 7.5 #57606a „Anforderungen“
-60.0 417.0  normal 8.0 #000000 „SAF Safety“
-468.2 417.0  normal 8.0 #000000 „1“
-60.0 401.8  normal 8.0 #000000 „FNC Funktion“
-468.2 401.8  normal 8.0 #000000 „1“
-60.0 386.6  normal 8.0 #000000 „REG Normen und Recht“
-468.2 386.6  normal 8.0 #000000 „1“
-60.0 371.4  normal 8.0 #000000 „PFM Leistung“
-468.2 371.4  normal 8.0 #000000 „1“
-60.0 356.2  normal 8.0 #000000 „INF Schnittstellen“
-468.2 356.2  normal 8.0 #000000 „1“
-60.0 341.0  normal 8.0 #000000 „USE Bedienbarkeit“
-468.2 341.0  normal 8.0 #000000 „4“
-60.0 325.8  normal 8.0 #000000 „SEC Security“
-468.2 325.8  normal 8.0 #000000 „2“
-60.0 310.6  normal 8.0 #000000 „REL Zuverlässigkeit“
-468.2 310.6  normal 8.0 #000000 „1“
-60.0 295.4  normal 8.0 #000000 „MNT Wartbarkeit“
-468.2 295.4  normal 8.0 #000000 „1“
-60.0 280.2  fett 8.0 #000000 „Gesamt“
-468.2 280.2  fett 8.0 #000000 „13“
-Linie #d0d7de 0.4: ab 57.0 427.6, bis 550.3 427.6
-Linie #d0d7de 0.4: ab 57.0 412.4, bis 550.3 412.4
-Linie #d0d7de 0.4: ab 57.0 397.2, bis 550.3 397.2
-Linie #d0d7de 0.4: ab 57.0 382.0, bis 550.3 382.0
-Linie #d0d7de 0.4: ab 57.0 366.8, bis 550.3 366.8
-Linie #d0d7de 0.4: ab 57.0 351.6, bis 550.3 351.6
-Linie #d0d7de 0.4: ab 57.0 336.4, bis 550.3 336.4
-Linie #d0d7de 0.4: ab 57.0 321.2, bis 550.3 321.2
-Linie #d0d7de 0.4: ab 57.0 306.0, bis 550.3 306.0
-Linie #d0d7de 0.4: ab 57.0 290.8, bis 550.3 290.8
-Linie #d0d7de 0.4: ab 57.0 275.6, bis 550.3 275.6
-Linie #57606a 0.9: ab 57.0 427.6, bis 550.3 427.6
-57.0 265.1  normal 7.5 #57606a „Gegenüber baseline/1.0: 1 neu, 1 geändert, 1 entfallen, 5 Text geändert bei gleicher Revision, 6 unverändert.“
-57.0 252.6  normal 7.5 #57606a „2 offene Klärungen. 1 Annahme gilt mit dieser Freigabe als bestätigt.“
+57.0 478.3  normal 9.0 #000000 „der Wortlaut in diesem Dokument; der Commit nennt den Stand im Repository, aus dem es erzeugt“
+57.0 466.3  normal 9.0 #000000 „wurde.“
+57.0 438.8  fett 12.5 #000000 „Anforderungen je Bereich“
+60.0 420.2  fett 7.5 #57606a „Bereich“
+468.2 420.2  fett 7.5 #57606a „Anforderungen“
+60.0 405.0  normal 8.0 #000000 „SAF Safety“
+468.2 405.0  normal 8.0 #000000 „1“
+60.0 389.8  normal 8.0 #000000 „FNC Funktion“
+468.2 389.8  normal 8.0 #000000 „1“
+60.0 374.6  normal 8.0 #000000 „REG Normen und Recht“
+468.2 374.6  normal 8.0 #000000 „1“
+60.0 359.4  normal 8.0 #000000 „PFM Leistung“
+468.2 359.4  normal 8.0 #000000 „1“
+60.0 344.2  normal 8.0 #000000 „INF Schnittstellen“
+468.2 344.2  normal 8.0 #000000 „1“
+60.0 329.0  normal 8.0 #000000 „USE Bedienbarkeit“
+468.2 329.0  normal 8.0 #000000 „4“
+60.0 313.8  normal 8.0 #000000 „SEC Security“
+468.2 313.8  normal 8.0 #000000 „2“
+60.0 298.6  normal 8.0 #000000 „REL Zuverlässigkeit“
+468.2 298.6  normal 8.0 #000000 „1“
+60.0 283.4  normal 8.0 #000000 „MNT Wartbarkeit“
+468.2 283.4  normal 8.0 #000000 „1“
+60.0 268.2  fett 8.0 #000000 „Gesamt“
+468.2 268.2  fett 8.0 #000000 „13“
+Linie #d0d7de 0.4: ab 57.0 415.6, bis 550.3 415.6
+Linie #d0d7de 0.4: ab 57.0 400.4, bis 550.3 400.4
+Linie #d0d7de 0.4: ab 57.0 385.2, bis 550.3 385.2
+Linie #d0d7de 0.4: ab 57.0 370.0, bis 550.3 370.0
+Linie #d0d7de 0.4: ab 57.0 354.8, bis 550.3 354.8
+Linie #d0d7de 0.4: ab 57.0 339.6, bis 550.3 339.6
+Linie #d0d7de 0.4: ab 57.0 324.4, bis 550.3 324.4
+Linie #d0d7de 0.4: ab 57.0 309.2, bis 550.3 309.2
+Linie #d0d7de 0.4: ab 57.0 294.0, bis 550.3 294.0
+Linie #d0d7de 0.4: ab 57.0 278.8, bis 550.3 278.8
+Linie #d0d7de 0.4: ab 57.0 263.6, bis 550.3 263.6
+Linie #57606a 0.9: ab 57.0 415.6, bis 550.3 415.6
+57.0 253.1  normal 7.5 #57606a „Gegenüber baseline/1.0: 1 neu, 1 geändert, 1 entfallen, 5 Text geändert bei gleicher Revision, 6 unverändert.“
+57.0 240.6  normal 7.5 #57606a „2 offene Klärungen. 1 Annahme gilt mit dieser Freigabe als bestätigt.“
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
 255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
 Bild 900 × 300 (07b3b5385c9f): 51.0 745.5 bis 187.1 790.9

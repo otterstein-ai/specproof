@@ -14,14 +14,14 @@ Feldzeilen vor dem ersten Szenario (ab 1.1.0):
 - ``Teil von: `req~kurzname~1` `` – optional: die Oberanforderung einer Teilanforderung (ab 1.9.0).
 - ``Änderungsgrund: …`` – optional, auch mehrfach: warum sie geändert wurde, freier Text bis zur nächsten Leerzeile oder
   Feldzeile (ab 1.10.0). Er ändert die Bedeutung nicht, eine Kennung darin ist nicht die eigene.
-Alle übrigen Zeilen vor dem ersten Szenario sind die Aussage.
+Alle übrigen Zeilen vor dem ersten Szenario sind die Aussage. Ein Bild darin (ab 1.14.0) steht in einer eigenen Zeile.
 """
 
 from __future__ import annotations
 
 import re
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 KENNUNG = re.compile(r"`([a-z][a-z0-9]*)~([A-Za-z0-9][A-Za-z0-9_.-]*)~(\d+)`")
@@ -52,6 +52,17 @@ FELDER = (
 NEEDS_TEILE = "req"  # Nachweisart einer Oberanforderung: belegt durch ihre Teilanforderungen
 SCHLUESSELWORT = re.compile(r"\b(MUST|SHALL|SHOULD|MAY|REQUIRED|RECOMMENDED|OPTIONAL)\b")
 CODE_SPANNE = re.compile(r"`[^`]*`")
+# Dasselbe über eine beliebige Zahl von Backticks: ``Text mit ` darin`` ist ein Stück Code.
+CODE = re.compile(r"(?<!`)(`+)(?!`).+?(?<!`)\1(?!`)")
+# Ein Bild in Markdown, ``![Beschreibung](Pfad)``. Ein Pfad mit Leerzeichen steht dort in spitzen Klammern oder mit %20.
+BILD = re.compile(
+    r"(?<!\\)!\[(?P<beschreibung>(?:[^\[\]]|\[[^\[\]]*\])*)\]"
+    r"\(\s*(?:<(?P<geklammert>[^<>]*)>|(?P<pfad>(?:[^\s()]|\([^\s()]*\))*))(?:\s+(?:\"[^\"]*\"|'[^']*'))?\s*\)"
+)
+BILDANFANG = re.compile(r"(?<![\w\\])!\[")  # soll ein Bild sein, etwa ``![Startbild][start]``; „Achtung![1]“ ist keins
+# Steht in der Aussage an der Stelle eines Bilds, dahinter die Beschreibung, davor und danach eine Leerzeile. Ein Zeichen
+# aus dem privaten Bereich von Unicode wie die Marken in ``satz``: Es durchläuft jeden Baustein unverändert.
+BILDSTELLE = "\ue004"
 SZENARIO = re.compile(r"^####\s+(?:Scenario:\s*)?(.*\S)")
 SCHRITT = re.compile(r"^[-*]\s+(?:\*\*|__)?(GIVEN|WHEN|THEN|AND)(?:\*\*|__)?:?(?:\*\*|__)?\s*(.*)$", re.IGNORECASE)
 
@@ -84,6 +95,28 @@ class _Grundfeld:
 
 
 @dataclass(frozen=True)
+class Bild:
+    beschreibung: str
+    pfad: str  # wie angegeben: ab dem Ordner der Spezifikation
+
+
+def bilder_in(zeile: str) -> tuple[Bild | None, tuple[str, ...]]:
+    """(das Bild, wenn die Zeile nur aus ihm besteht; jedes andere Bild darin, wie es dasteht). Was in Backticks steht,
+    ist Text."""
+    if "![" not in zeile:
+        return None, ()
+    sichtbar = CODE.sub(lambda t: "x" * len(t.group()), zeile)
+    treffer = list(BILD.finditer(sichtbar))
+    if len(treffer) == 1 and treffer[0].group() == sichtbar.strip():
+        von, bis = treffer[0].span("beschreibung")
+        return Bild(zeile[von:bis].strip(), treffer[0]["geklammert"] or treffer[0]["pfad"] or ""), ()
+    andere = [zeile[t.start():t.end()] for t in treffer]
+    if BILDANFANG.search(BILD.sub("", sichtbar)):
+        andere.append(zeile.strip())
+    return None, tuple(andere)
+
+
+@dataclass(frozen=True)
 class Szenario:
     titel: str
     schritte: tuple[tuple[str, str], ...]  # (Schlüsselwort in Großbuchstaben oder leer, Text)
@@ -99,9 +132,11 @@ class Teile:
     teil_von: tuple[str, ...]  # Werte aller Zeilen ``Teil von:``
     aenderungsgrund: tuple[str, ...]  # Text je Feld ``Änderungsgrund:``, ein leerer eingeschlossen
     needs: tuple[str, ...]
-    aussage: str
+    aussage: str  # an der Stelle eines Bilds ``BILDSTELLE`` und die Beschreibung als eigener Absatz
     pruefbar: str  # Aussage ohne Codeblöcke und ohne Text in Backticks: hier darf kein Schlüsselwort stehen
     szenarien: tuple[Szenario, ...]
+    bilder: tuple[Bild, ...] = ()  # in der Reihenfolge der Stellen in der Aussage
+    bilder_woanders: tuple[str, ...] = ()  # wie geschrieben: im Satz, in einem Szenario oder in einer Feldzeile
 
 
 # [impl->req~KET-0007~2]
@@ -109,6 +144,7 @@ class Teile:
 # [impl->req~KUN-0001~1]
 # [impl->req~TEI-0001~1]
 # [impl->req~ABN-0014~1]
+# [impl->req~ABN-0022~1]
 def zerlege(text: str) -> Teile:
     verbindlichkeit: list[str] = []
     sichtbarkeit: list[str] = []
@@ -119,6 +155,8 @@ def zerlege(text: str) -> Teile:
     aussage: list[str] = []
     pruefbar: list[str] = []
     szenarien: list[tuple[str, list[tuple[str, str]]]] = []
+    bilder: list[Bild] = []
+    woanders: list[str] = []
     im_codeblock = False
     grundfeld = _Grundfeld()
     for zeile in text.splitlines():
@@ -132,7 +170,15 @@ def zerlege(text: str) -> Teile:
             else:
                 aussage.append(zeile)
             continue
+        bild, andere = bilder_in(zeile)
         treffer = SZENARIO.match(zeile)
+        grund = None if treffer or szenarien else grundfeld.lies(zeile)
+        if bild is not None and not szenarien and grund is None:
+            bilder.append(bild)
+            aussage += ["", BILDSTELLE + bild.beschreibung, ""]
+            pruefbar.append(CODE_SPANNE.sub("", bild.beschreibung))
+            continue
+        woanders += andere if bild is None else [zeile.strip()]
         if treffer:
             szenarien.append((treffer.group(1), []))
             continue
@@ -144,7 +190,6 @@ def zerlege(text: str) -> Teile:
                 else:
                     szenarien[-1][1].append(("", zeile.strip()))
             continue
-        grund = grundfeld.lies(zeile)
         if grund is not None:
             beginnt, stueck = grund
             if beginnt:
@@ -182,10 +227,12 @@ def zerlege(text: str) -> Teile:
         aussage=re.sub(r"\n{3,}", "\n\n", "\n".join(aussage).strip("\n")),
         pruefbar="\n".join(pruefbar),
         szenarien=tuple(Szenario(titel, tuple(schritte)) for titel, schritte in szenarien),
+        bilder=tuple(bilder),
+        bilder_woanders=tuple(woanders),
     )
 
 
-# [impl->req~ABN-0004~3]
+# [impl->req~ABN-0004~4]
 def ohne_felder(text: str, weg: tuple[re.Pattern[str], ...] = ()) -> str:
     """Der Block ohne die Felder ``Änderungsgrund:`` und ohne die Feldzeilen, auf die ein Muster aus ``weg`` passt."""
     bleibt: list[str] = []
@@ -214,6 +261,9 @@ class Anforderung:
     zeilen_teil_von: tuple[int, ...] = ()  # Zeilennummern der Zeilen ``Teil von:``
     zeilen_covers: tuple[int, ...] = ()  # Zeilennummern von Zeilen ``Covers:``, die hier nicht hingehören
     zeilen_grund: tuple[tuple[int, ...], ...] = ()  # je Feld ``Änderungsgrund:`` die Nummern seiner Zeilen
+    # Git-Objektkennung je Bild aus ``teile.bilder``, leer ohne Datei. Sie kommen aus dem Stand, nicht aus dem Text
+    # (``bilder.im_arbeitsverzeichnis``, ``staende.lies_stand``).
+    bildkennungen: tuple[str, ...] = field(default=(), compare=False)
 
     @property
     def faehigkeit(self) -> str:

@@ -10,8 +10,8 @@ from pathlib import Path
 from typing import Callable
 
 from . import (
-    __version__, aenderungen, ausgabe, dokumente, freigaben, gestaltung, historie, junit, kennungen, klaerungen, kuerzel,
-    kundendokument, manuell, matrix, mutation, oft, pdf, pruefung, pruefzeugnis, staende, stand,
+    __version__, aenderungen, ausgabe, bilder, dokumente, freigaben, gestaltung, historie, junit, kennungen, klaerungen,
+    kuerzel, kundendokument, manuell, matrix, mutation, oft, pdf, pruefung, pruefzeugnis, staende, stand,
 )
 
 
@@ -276,20 +276,29 @@ def freigabe(
     mit gültigem Freigabedatensatz. Die Stände vergleicht es ohne Checkout."""
     konfig = pruefung.lies_konfiguration(wurzel)
     anforderungen = kennungen.sammle(wurzel / konfig.spezifikationen)
+    anforderungen = bilder.im_arbeitsverzeichnis(anforderungen, wurzel, git)
     s = stand.ermittle(git, baseline)
     vorige = next((b for b in gueltige_baselines(wurzel, git) if b.name != baseline), None)
     aend = None
+    frueher: list[kennungen.Anforderung] = []
     if vorige is not None:
-        aend = aenderungen.vergleiche(staende.lies_stand(git, vorige.name), anforderungen, vorige.name, s.commit)
+        frueher = staende.lies_stand(git, vorige.name)
+        aend = aenderungen.vergleiche(frueher, anforderungen, vorige.name, s.commit)
     name = "freigabe-" + baseline.replace("/", "-") + ".pdf"
     form = gestaltung_der_dokumente(wurzel, konfig, melde)
     bereiche = konfig.legende.bereiche if konfig.legende is not None else None
     dokument, _ = lies_kundendokument(wurzel, konfig)  # eine fehlerhafte Liste meldet die Kommandozeile
     abdeckung = kundendokument.abdeckung_der_freigabe(dokument, anforderungen) if dokument is not None else None
     teil, _ = klaerungen_der_freigabe(wurzel, git, baseline, konfig, anforderungen)  # Befunde meldet die Kommandozeile
+    bestand = dokumente.Bilder({k: bilder.lies(x) for k, x in bilder.inhalte(wurzel, anforderungen, frueher).items()})
+    for a in anforderungen:
+        for abbildung in bestand.von(a):
+            if abbildung.bild is None:
+                melde(f"{a.bezeichnung}: {abbildung.hinweis} – den Grund nennt python -m nachweis pruefen")
     datei = dokumente.schreibe_freigabe(
         anforderungen, s, baseline, konfig.projekt, ordner / name, aend, form, bereiche, abdeckung, teil,
         bezugstitel(wurzel, konfig, anforderungen) if teil is not None else None,
+        bestand,
     )
     return datei, s, aend
 

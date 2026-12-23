@@ -198,9 +198,9 @@ def _freigabe(argumente: argparse.Namespace) -> int:
     if aend is not None:
         print(f"Änderungen gegenüber {aend.von}: {dokumente.aenderungen_text(aend)}")
         for x in aend.text_geaendert:
-            zerlegung = dokumente.zerlegung_text(x)
+            genauer = [dokumente.zerlegung_text(x), *(f"{dokumente.BILD_GEAENDERT}: „{b}“" for b in x.geaenderte_bilder)]
             print(f"  ! {x.kennung}~{x.revision_neu}: Text geändert bei gleicher Revision – Bedeutung prüfen"
-                  + (f" ({zerlegung})" if zerlegung else ""))
+                  + "".join(f" ({g})" for g in genauer if g))
     else:
         print("Erste Baseline: keine frühere Baseline mit gültigem Freigabedatensatz")
     if fehlerhaft:

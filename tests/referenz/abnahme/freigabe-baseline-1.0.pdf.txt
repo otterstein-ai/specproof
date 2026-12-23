@@ -22,43 +22,44 @@ Creator: nachweis 0.0.0
 Linie #d0d7de 0.5: ab 199.0 591.7, bis 199.0 644.7
 Linie #d0d7de 0.5: ab 396.3 591.7, bis 396.3 644.7
 57.0 565.7  normal 9.0 #000000 „Dieses Dokument führt alle 13 Anforderungen des Stands 222222222222 im Wortlaut auf. Maßgeblich ist“
-57.0 553.7  normal 9.0 #000000 „der Text im Repository zu diesem Commit.“
-57.0 526.2  fett 12.5 #000000 „Anforderungen je Bereich“
-60.0 507.6  fett 7.5 #57606a „Bereich“
-468.2 507.6  fett 7.5 #57606a „Anforderungen“
-60.0 492.4  normal 8.0 #000000 „SAF Safety“
-468.2 492.4  normal 8.0 #000000 „1“
-60.0 477.2  normal 8.0 #000000 „FNC Funktion“
-468.2 477.2  normal 8.0 #000000 „1“
-60.0 462.0  normal 8.0 #000000 „REG Normen und Recht“
-468.2 462.0  normal 8.0 #000000 „1“
-60.0 446.8  normal 8.0 #000000 „PFM Leistung“
-468.2 446.8  normal 8.0 #000000 „1“
-60.0 431.6  normal 8.0 #000000 „USE Bedienbarkeit“
-468.2 431.6  normal 8.0 #000000 „5“
-60.0 416.4  normal 8.0 #000000 „INF Schnittstellen“
-468.2 416.4  normal 8.0 #000000 „1“
-60.0 401.2  normal 8.0 #000000 „SEC Security“
-468.2 401.2  normal 8.0 #000000 „1“
-60.0 386.0  normal 8.0 #000000 „REL Zuverlässigkeit“
-468.2 386.0  normal 8.0 #000000 „1“
-60.0 370.8  normal 8.0 #000000 „MNT Wartbarkeit“
-468.2 370.8  normal 8.0 #000000 „1“
-60.0 355.6  fett 8.0 #000000 „Gesamt“
-468.2 355.6  fett 8.0 #000000 „13“
-Linie #d0d7de 0.4: ab 57.0 503.0, bis 550.3 503.0
-Linie #d0d7de 0.4: ab 57.0 487.8, bis 550.3 487.8
-Linie #d0d7de 0.4: ab 57.0 472.6, bis 550.3 472.6
-Linie #d0d7de 0.4: ab 57.0 457.4, bis 550.3 457.4
-Linie #d0d7de 0.4: ab 57.0 442.2, bis 550.3 442.2
-Linie #d0d7de 0.4: ab 57.0 427.0, bis 550.3 427.0
-Linie #d0d7de 0.4: ab 57.0 411.8, bis 550.3 411.8
-Linie #d0d7de 0.4: ab 57.0 396.6, bis 550.3 396.6
-Linie #d0d7de 0.4: ab 57.0 381.4, bis 550.3 381.4
-Linie #d0d7de 0.4: ab 57.0 366.2, bis 550.3 366.2
-Linie #d0d7de 0.4: ab 57.0 351.0, bis 550.3 351.0
-Linie #57606a 0.9: ab 57.0 503.0, bis 550.3 503.0
-57.0 340.5  normal 7.5 #57606a „1 offene Klärung, davon 1 vor dieser Freigabe fällig. 1 Annahme gilt mit dieser Freigabe als bestätigt.“
+57.0 553.7  normal 9.0 #000000 „der Wortlaut in diesem Dokument; der Commit nennt den Stand im Repository, aus dem es erzeugt“
+57.0 541.7  normal 9.0 #000000 „wurde.“
+57.0 514.2  fett 12.5 #000000 „Anforderungen je Bereich“
+60.0 495.6  fett 7.5 #57606a „Bereich“
+468.2 495.6  fett 7.5 #57606a „Anforderungen“
+60.0 480.4  normal 8.0 #000000 „SAF Safety“
+468.2 480.4  normal 8.0 #000000 „1“
+60.0 465.2  normal 8.0 #000000 „FNC Funktion“
+468.2 465.2  normal 8.0 #000000 „1“
+60.0 450.0  normal 8.0 #000000 „REG Normen und Recht“
+468.2 450.0  normal 8.0 #000000 „1“
+60.0 434.8  normal 8.0 #000000 „PFM Leistung“
+468.2 434.8  normal 8.0 #000000 „1“
+60.0 419.6  normal 8.0 #000000 „USE Bedienbarkeit“
+468.2 419.6  normal 8.0 #000000 „5“
+60.0 404.4  normal 8.0 #000000 „INF Schnittstellen“
+468.2 404.4  normal 8.0 #000000 „1“
+60.0 389.2  normal 8.0 #000000 „SEC Security“
+468.2 389.2  normal 8.0 #000000 „1“
+60.0 374.0  normal 8.0 #000000 „REL Zuverlässigkeit“
+468.2 374.0  normal 8.0 #000000 „1“
+60.0 358.8  normal 8.0 #000000 „MNT Wartbarkeit“
+468.2 358.8  normal 8.0 #000000 „1“
+60.0 343.6  fett 8.0 #000000 „Gesamt“
+468.2 343.6  fett 8.0 #000000 „13“
+Linie #d0d7de 0.4: ab 57.0 491.0, bis 550.3 491.0
+Linie #d0d7de 0.4: ab 57.0 475.8, bis 550.3 475.8
+Linie #d0d7de 0.4: ab 57.0 460.6, bis 550.3 460.6
+Linie #d0d7de 0.4: ab 57.0 445.4, bis 550.3 445.4
+Linie #d0d7de 0.4: ab 57.0 430.2, bis 550.3 430.2
+Linie #d0d7de 0.4: ab 57.0 415.0, bis 550.3 415.0
+Linie #d0d7de 0.4: ab 57.0 399.8, bis 550.3 399.8
+Linie #d0d7de 0.4: ab 57.0 384.6, bis 550.3 384.6
+Linie #d0d7de 0.4: ab 57.0 369.4, bis 550.3 369.4
+Linie #d0d7de 0.4: ab 57.0 354.2, bis 550.3 354.2
+Linie #d0d7de 0.4: ab 57.0 339.0, bis 550.3 339.0
+Linie #57606a 0.9: ab 57.0 491.0, bis 550.3 491.0
+57.0 328.5  normal 7.5 #57606a „1 offene Klärung, davon 1 vor dieser Freigabe fällig. 1 Annahme gilt mit dieser Freigabe als bestätigt.“
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
 255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
 Bild 900 × 300 (07b3b5385c9f): 51.0 745.5 bis 187.1 790.9
