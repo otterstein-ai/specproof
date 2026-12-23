@@ -92,6 +92,10 @@ def mutant(zeile: int = 1, status: str = "Survived", **angaben) -> dict:
         ({"schemaVersion": "1", "files": {"a.c": {"mutants": [7]}}}, "Mutant ? in a.c: Ort oder Status fehlt"),
         ({"schemaVersion": "1", "files": {"a.c": {"mutants": [{"status": "Killed"}]}}}, "Mutant ? in a.c: Ort oder Status fehlt"),
         ({"schemaVersion": "1", "files": {"a.c": {"mutants": [mutant(status="Neu")]}}}, "Mutant 1 in a.c: unbekannter Status Neu"),
+        *(({"schemaVersion": "1", "files": {"a.c": eintrag}}, "Bericht nicht lesbar: Der Eintrag zu a.c hat nicht den erwarteten Aufbau")
+          for eintrag in (None, 7, [], "x", {"mutants": None}, {"mutants": 7}, {"mutants": {}})),
+        *(({"schemaVersion": "1", "files": {"a.c": {"mutants": [{**mutant(), "location": ort}]}}}, "Mutant 1 in a.c: Ort oder Status fehlt")
+          for ort in (None, 7, {"start": None}, {"start": [1]})),
     ],
 )
 def test_unbrauchbare_berichte_im_wortlaut(tmp_path, bericht, text):
@@ -128,12 +132,14 @@ def test_tests_im_bericht(tmp_path):
     lege_an(tmp_path, "a.c")
     b = lies(tmp_path, {
         "schemaVersion": "1", "config": {"disableBail": True},
-        "testFiles": {"t\\a.test.js": {"tests": [{"id": 1, "name": "meldet"}, {"id": "2"}]}, "leer.js": {}, "kaputt.js": None},
+        "testFiles": {"t\\a.test.js": {"tests": [{"id": 1, "name": "meldet"}, {"id": "2"}]}, "leer.js": {}, "kaputt.js": None,
+                      "ohne.js": {"tests": None}, "fremd.js": {"tests": [7, {"id": 3, "name": "danach"}]}},
         "files": {"a.c": {"mutants": [mutant(status="Killed", killedBy=["1", 2, "9"], coveredBy=[1]), mutant(killedBy="1")]}},
     })
     assert b.testgenau
     assert list(b.tests) == [
         junit.TestErgebnis("meldet", junit.BESTANDEN, "", "a.test.js"), junit.TestErgebnis("", junit.BESTANDEN, "", "a.test.js"),
+        junit.TestErgebnis("danach", junit.BESTANDEN, "", "fremd.js"),
     ]
     assert [(m.erkannt_von, m.erreicht_von) for m in b.mutanten] == [
         ((("a.test.js", "meldet"), ("a.test.js", "")), (("a.test.js", "meldet"),)), (None, ()),

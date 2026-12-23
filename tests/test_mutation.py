@@ -654,6 +654,22 @@ def test_ausgabe_des_befehls_gekuerzt(tmp_path, monkeypatch, capsys):
     assert "    … und 2 weitere nicht erkannt, vollständig in nachweise/mutation.json" in ausgabe
 
 
+# [utest~test_fehlerhafter_dateieintrag_ist_eingabefehler~1->req~MUT-0002~1]
+@pytest.mark.parametrize("eintrag", [None, 5, []])
+def test_fehlerhafter_dateieintrag_ist_eingabefehler(tmp_path, monkeypatch, capsys, eintrag):
+    from nachweis import __main__ as befehl
+
+    bericht = stryker()
+    projekt_mit_quellen(tmp_path, bericht)
+    bericht["files"]["src/klima.js"] = eintrag
+    (tmp_path / "bericht.json").write_text(json.dumps(bericht), encoding="utf-8")
+    monkeypatch.setattr(befehl, "_oft_lauf", lambda wurzel: lambda args: subprocess.CompletedProcess(args, 0, "", ""))
+    assert befehl.main(["mutation", "--wurzel", str(tmp_path), "--bericht", str(tmp_path / "bericht.json")]) == 2
+    fehler = capsys.readouterr().err
+    assert "bericht.json: Bericht nicht lesbar: Der Eintrag zu src/klima.js" in fehler and "Traceback" not in fehler
+    assert not (tmp_path / "nachweise").exists()
+
+
 # [utest~test_ohne_ergebnisse_ist_eingabefehler~1->req~MUT-0002~1]
 def test_ohne_ergebnisse_ist_eingabefehler(tmp_path, capsys):
     from nachweis import __main__ as befehl

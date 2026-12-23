@@ -176,6 +176,11 @@ def _kurz(text: str) -> str:
     return text if len(text) <= BESCHREIBUNG_MAX else text[: BESCHREIBUNG_MAX - 1] + "…"
 
 
+def _objekt(wert: object) -> dict:
+    """Der Wert, wenn er ein JSON-Objekt ist, sonst ein leeres."""
+    return wert if isinstance(wert, dict) else {}
+
+
 # [impl->req~MUT-0001~1]
 # [impl->req~MUT-0002~1]
 # [impl->req~MUT-0005~1]
@@ -185,14 +190,14 @@ def lies_bericht(datei: Path, dateien: Dateien) -> Bericht:
         daten = json.loads(datei.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as fehler:
         raise MutationFehler(f"{datei}: Bericht nicht lesbar: {fehler}") from None
-    if not isinstance(daten, dict) or not isinstance(daten.get("files"), dict):
+    if not isinstance(_objekt(daten).get("files"), dict):
         raise MutationFehler(f"{datei}: kein Bericht im Format mutation-testing-report-schema (files fehlt)")
     version = str(daten.get("schemaVersion", ""))
     if version.split(".")[0] != "1":
         raise MutationFehler(f"{datei}: Schemaversion {version or '(keine)'} – unterstützt ist Hauptversion 1")
-    rahmen = daten.get("framework") if isinstance(daten.get("framework"), dict) else {}
+    rahmen = _objekt(daten.get("framework"))
     werkzeug = " ".join(str(rahmen.get(k, "")) for k in ("name", "version")).strip() or "unbekanntes Werkzeug"
-    einstellungen = daten.get("config") if isinstance(daten.get("config"), dict) else {}
+    einstellungen = _objekt(daten.get("config"))
     testdateien = daten.get("testFiles") if isinstance(daten.get("testFiles"), dict) else None
     testgenau = testdateien is not None and einstellungen.get("disableBail") is True
     wurzel_im_bericht = str(daten.get("projectRoot") or "")
@@ -200,7 +205,10 @@ def lies_bericht(datei: Path, dateien: Dateien) -> Bericht:
     tests: dict[str, Test] = {}
     faelle: list[junit.TestErgebnis] = []
     for pfad, inhalt in (testdateien or {}).items():
-        for t in inhalt.get("tests", []) if isinstance(inhalt, dict) else []:
+        genannt = _objekt(inhalt).get("tests")
+        for t in genannt if isinstance(genannt, list) else []:
+            if not isinstance(t, dict):
+                continue
             fall = junit.TestErgebnis(
                 name=junit.basisname(str(t.get("name", ""))), status=junit.BESTANDEN, datum="",
                 gruppe=junit.basisgruppe(pfad.replace("\\", "/")),
@@ -210,10 +218,12 @@ def lies_bericht(datei: Path, dateien: Dateien) -> Bericht:
 
     bericht = Bericht(str(datei), werkzeug, testgenau, tests=junit.Testergebnisse(faelle))
     for pfad, eintrag in daten["files"].items():
-        mutanten = eintrag.get("mutants", []) if isinstance(eintrag, dict) else []
+        mutanten = eintrag.get("mutants", []) if isinstance(eintrag, dict) else None
+        if not isinstance(mutanten, list):
+            raise MutationFehler(f"{datei}: Bericht nicht lesbar: Der Eintrag zu {pfad} hat nicht den erwarteten Aufbau")
         for m in mutanten:
-            kennung = m.get("id", "?") if isinstance(m, dict) else "?"
-            start = ((m.get("location") or {}).get("start") or {}) if isinstance(m, dict) else {}
+            kennung = _objekt(m).get("id", "?")
+            start = _objekt(_objekt(_objekt(m).get("location")).get("start"))
             if not isinstance(start.get("line"), int) or not m.get("status"):
                 raise MutationFehler(f"{datei}: Mutant {kennung} in {pfad}: Ort oder Status fehlt")
             if m["status"] == PENDING:
