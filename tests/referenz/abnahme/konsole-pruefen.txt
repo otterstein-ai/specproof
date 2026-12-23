@@ -1,0 +1,17 @@
+$ python -m nachweis pruefen
+OpenFastTrace 4.12.1 · 13 Anforderungen
+
+not ok [ in:  0 /  0   | out:  0 /  0   ] req~PFM-0001~1 (-meas)
+  Verbindlichkeit: SHOULD
+  Das Gerät läuft mit einer Knopfzelle CR2032 mindestens ein Jahr lang.
+not ok [ in:  0 /  0   | out:  0 /  0   ] req~USE-0001~1 (-impl, -utest)
+  Verbindlichkeit: MAY
+  Auf Wunsch zeigt das Gerät die Temperatur in Grad Fahrenheit an.
+not ok - 29 total, 2 direct, 0 transitive defects
+
+Hinweis: Klärungsliste: 1 offener Punkt mit verstrichener Frist – K-001 verstrichen: baseline/1.0 ist schon freigegeben (Muster GmbH).
+
+Hinweis: Klärungsliste: Annahme K-002 ist mit der Freigabe von baseline/1.0 bestätigt – Status auf geklärt setzen, Antwort „bestätigt mit der Freigabe von baseline/1.0“
+
+Nachweiskette in Ordnung.
+== Rückgabewert 0

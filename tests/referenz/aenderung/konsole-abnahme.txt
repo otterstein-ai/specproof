@@ -1,0 +1,15 @@
+$ python -m nachweis abnahme
+Abnahmeprotokoll · Baseline baseline/1.0 · Commit 444444444444
+7 erfüllt, 2 nicht erfüllt, 3 nicht geprüft, 1 begründet nicht umgesetzt, 0 optional (von 13)
+ENTWURF – nicht abnahmefähig:
+  - Das Arbeitsverzeichnis enthält nicht committete Änderungen: notizen.txt. Abhilfe: committen oder, wenn es Erzeugnisse des Testlaufs sind, in die .gitignore aufnehmen.
+Kundendokument „Lastenheft Muster GmbH, Fassung 1“, nicht aufgegriffen (offen):
+  - LH-1.2 (Messgenauigkeit)
+  Klärungsliste: 3 offene Klärungen im Abnahmeprotokoll, ohne Einfluss auf das Urteil: K-001, K-002, K-006
+
+<Projekt>/ausgabe/pruefzeugnis.pdf
+<Projekt>/ausgabe/pruefzeugnis.json
+<Projekt>/ausgabe/abnahmeprotokoll.pdf
+<Projekt>/ausgabe/nachweismatrix.pdf
+<Projekt>/ausgabe/nachweismatrix.csv
+== Rückgabewert 0

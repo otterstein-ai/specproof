@@ -1,0 +1,172 @@
+Title: Abnahmeprotokoll Temperaturlogger (Beispiel)
+Author: nachweis
+Subject: Commit 222222222222
+Creator: nachweis 0.0.0
+
+== Seite 1 von 2, 595.3 × 841.9
+57.0 714.5  fett 8.0 #57606a „ABNAHMEPROTOKOLL“
+57.0 685.5  fett 24.0 #000000 „Temperaturlogger (Beispiel)“
+57.0 667.5  normal 10.0 #57606a „Auftraggeber Muster GmbH · Auftragnehmer Beispiel Entwicklung“
+Fläche #eef8f0: Rechteck 51.0 639.0 bis 544.3 590.5
+Fläche #eef8f0: Rechteck 51.0 590.5 bis 544.3 531.0
+Fläche #1a7f37: Kreis 59.0 602.5 bis 84.5 628.0
+Linie #ffffff 3.8: ab 65.7 615.2, bis 70.2 610.4, bis 78.2 619.8
+101.5 616.0  fett 15.0 #000000 „Alle 13 Anforderungen abgeschlossen“
+101.5 602.0  normal 8.5 #000000 „11 erfüllt · 1 begründet nicht umgesetzt · 1 optional“
+Fläche #1a7f37: Kreis 59.0 548.5 bis 84.5 574.0
+Linie #ffffff 3.8: ab 65.7 561.2, bis 70.2 556.4, bis 78.2 565.8
+101.5 567.5  fett 15.0 #000000 „Abnahmefähiger Stand“
+101.5 553.5  normal 8.5 #000000 „Die Baseline baseline/1.0 ist vom Auftraggeber freigegeben, und der geprüfte Stand ist vollständig“
+101.5 542.5  normal 8.5 #000000 „committet.“
+Linie #ffffff 1.5: ab 51.0 590.5, bis 544.3 590.5
+Linie #1a7f37 4.0: ab 51.0 590.5, bis 51.0 639.0
+Linie #1a7f37 4.0: ab 51.0 531.0, bis 51.0 590.5
+51.0 503.1  fett 8.0 #57606a „SOLL“
+51.0 488.6  fett 10.5 #000000 „Baseline baseline/1.0“
+51.0 476.6  normal 7.5 #57606a „vom Auftraggeber freigegebener“
+51.0 467.1  normal 7.5 #57606a „Stand der Anforderungen“
+207.0 503.1  fett 8.0 #57606a „IST“
+207.0 488.6  fett 10.5 #000000 „v1.0.0“
+207.0 475.1  fett 10.5 #000000 „Commit 222222222222“
+207.0 463.1  normal 7.5 #57606a „geprüfter Stand von Software, Tests und“
+207.0 453.6  normal 7.5 #57606a „Nachweisen“
+404.3 503.1  fett 8.0 #57606a „GEPRÜFT AM“
+404.3 488.6  fett 10.5 #000000 „07.12.2026, 09:30 Uhr“
+404.3 476.6  normal 7.5 #57606a „Zeitzone UTC+1 · erzeugt mit“
+404.3 467.1  normal 7.5 #57606a „nachweis 0.0.0“
+Linie #d0d7de 0.5: ab 199.0 448.6, bis 199.0 511.1
+Linie #d0d7de 0.5: ab 396.3 448.6, bis 396.3 511.1
+57.0 407.1  fett 12.5 #000000 „Ergebnis je Anforderung (13 Anforderungen)“
+Fläche #f6f8fa: Rechteck 51.0 398.6 bis 544.3 339.6
+58.0 372.6  fett 20.0 #000000 „11“
+Fläche #1a7f37: Kreis 58.0 357.4 bis 66.5 365.9
+Linie #ffffff 1.3: ab 60.2 361.6, bis 61.8 360.0, bis 64.4 363.2
+71.1 358.6  normal 8.0 #000000 „erfüllt“
+156.7 372.6  fett 20.0 #d0d7de „0“
+Fläche #cf222e: Kreis 156.7 357.4 bis 165.2 365.9
+Linie #ffffff 1.3: ab 159.2 359.9, bis 162.6 363.3
+Linie #ffffff 1.3: ab 159.2 363.3, bis 162.6 359.9
+169.7 358.6  normal 8.0 #000000 „nicht erfüllt“
+255.3 372.6  fett 20.0 #d0d7de „0“
+Linie #9a6700 1.2: Kreis 256.0 358.1 bis 263.1 365.2
+268.4 358.6  normal 8.0 #000000 „nicht geprüft“
+354.0 372.6  fett 20.0 #000000 „1“
+Fläche #54627a: Kreis 354.0 352.4 bis 362.5 360.9
+Linie #ffffff 1.3: ab 356.3 356.6, bis 360.1 356.6
+367.0 358.6  normal 8.0 #000000 „begründet nicht“
+367.0 348.6  normal 8.0 #000000 „umgesetzt“
+452.6 372.6  fett 20.0 #000000 „1“
+Linie #8c959f 1.2 gestrichelt 1.5 1.3: Kreis 453.3 358.1 bis 460.4 365.2
+465.6 358.6  normal 8.0 #000000 „optional“
+Linie #ffffff 2.0: ab 149.7 339.6, bis 149.7 398.6
+Linie #ffffff 2.0: ab 248.3 339.6, bis 248.3 398.6
+Linie #ffffff 2.0: ab 347.0 339.6, bis 347.0 398.6
+Linie #ffffff 2.0: ab 445.6 339.6, bis 445.6 398.6
+57.0 329.1  normal 7.5 #57606a „Grundlage ist die Nachweismatrix aus demselben Lauf (v1.0.0 · Commit 222222222222, 07.12.2026, 09:30 Uhr).“
+57.0 302.6  fett 12.5 #000000 „Offene Punkte aus der Nachweismatrix“
+57.0 285.1  normal 9.0 #000000 „Keine – jede Anforderung ist erfüllt, begründet nicht umgesetzt oder optional.“
+57.0 268.1  fett 10.0 #000000 „Offene Klärungen (ohne Einfluss auf das Urteil)“
+60.0 253.0  fett 7.5 #57606a „Nr“
+102.5 253.0  fett 7.5 #57606a „Art“
+156.4 253.0  fett 7.5 #57606a „Punkt“
+405.9 253.0  fett 7.5 #57606a „Zuständig“
+490.9 253.0  fett 7.5 #57606a „Frist“
+60.0 232.8  fett 8.0 #000000 „K-001“
+102.5 232.8  normal 8.0 #000000 „Frage“
+156.4 237.8  normal 8.0 #000000 „Soll der Alarm nach dem Quittieren erneut auslösen,“
+156.4 227.8  normal 8.0 #000000 „solange die Temperatur über 28 °C bleibt?“
+405.9 232.8  normal 8.0 #000000 „Muster GmbH“
+490.9 232.8  normal 8.0 #000000 „baseline/1.0“
+60.0 207.6  fett 8.0 #000000 „K-002“
+102.5 207.6  normal 8.0 #000000 „Annahme“
+156.4 212.6  normal 8.0 #000000 „Die Messgenauigkeit gilt zwischen 0 und 40 °C; außerhalb“
+156.4 202.6  normal 8.0 #000000 „ist keine verlangt.“
+405.9 207.6  normal 8.0 #000000 „Muster GmbH“
+490.9 207.6  normal 8.0 #000000 „–“
+Linie #d0d7de 0.4: ab 57.0 248.4, bis 550.3 248.4
+Linie #d0d7de 0.4: ab 57.0 223.2, bis 550.3 223.2
+Linie #d0d7de 0.4: ab 57.0 198.0, bis 550.3 198.0
+Linie #57606a 0.9: ab 57.0 248.4, bis 550.3 248.4
+57.0 173.5  fett 12.5 #000000 „Begründete Abweichungen“
+57.0 155.0  fett 10.0 #000000 „PFM-0001 Rev. 1 – Ein Jahr mit einer Knopfzelle“
+57.0 141.0  normal 9.0 #000000 „Der Sensor braucht im Messbetrieb im Mittel 45 µA. Eine CR2032 (225 mAh) reicht damit für etwa sieben“
+57.0 129.0  normal 9.0 #000000 „Monate, nicht für ein Jahr; ein sparsamerer Sensor mit gleicher Genauigkeit ist nicht lieferbar.“
+57.0 118.5  normal 7.5 #57606a „Analyse an-01-knopfzelle.toml · M. Muster · 2026-12-04“
+57.0 105.0  normal 7.5 #57606a „1 optionale Anforderung nicht umgesetzt.“
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+Bild 900 × 300 (07b3b5385c9f): 51.0 745.5 bis 187.1 790.9
+51.0 736.4  normal 6.5 #8c959f „AUFTRAGGEBER“
+Bild 900 × 300 (15fdf4a4bf76): 408.2 745.5 bis 544.3 790.9
+485.3 736.4  normal 6.5 #8c959f „AUFTRAGNEHMER“
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222“
+494.8 29.8  normal 7.5 #57606a „Seite 1 von 2“
+
+== Seite 2 von 2, 595.3 × 841.9
+57.0 772.4  fett 12.5 #000000 „Weitere Mängel“
+60.0 753.8  fett 7.5 #57606a „Nr.“
+94.0 753.8  fett 7.5 #57606a „Beschreibung“
+343.5 753.8  fett 7.5 #57606a „Einstufung“
+439.9 753.8  fett 7.5 #57606a „Frist zur Nachbesserung“
+60.0 738.6  normal 8.0 #000000 „1“
+Linie #24292f 0.7: Rechteck 343.5 737.0 bis 352.6 746.1
+360.5 738.6  normal 8.0 #000000 „wesentlich“
+Linie #24292f 0.7: Rechteck 343.5 725.0 bis 352.6 734.1
+360.5 726.6  normal 8.0 #000000 „unwesentlich“
+60.0 693.2  normal 8.0 #000000 „2“
+Linie #24292f 0.7: Rechteck 343.5 691.7 bis 352.6 700.7
+360.5 693.2  normal 8.0 #000000 „wesentlich“
+Linie #24292f 0.7: Rechteck 343.5 679.7 bis 352.6 688.7
+360.5 681.2  normal 8.0 #000000 „unwesentlich“
+60.0 647.9  normal 8.0 #000000 „3“
+Linie #24292f 0.7: Rechteck 343.5 646.3 bis 352.6 655.4
+360.5 647.9  normal 8.0 #000000 „wesentlich“
+Linie #24292f 0.7: Rechteck 343.5 634.3 bis 352.6 643.4
+360.5 635.9  normal 8.0 #000000 „unwesentlich“
+60.0 602.5  normal 8.0 #000000 „4“
+Linie #24292f 0.7: Rechteck 343.5 601.0 bis 352.6 610.0
+360.5 602.5  normal 8.0 #000000 „wesentlich“
+Linie #24292f 0.7: Rechteck 343.5 589.0 bis 352.6 598.0
+360.5 590.5  normal 8.0 #000000 „unwesentlich“
+60.0 557.1  normal 8.0 #000000 „5“
+Linie #24292f 0.7: Rechteck 343.5 555.6 bis 352.6 564.7
+360.5 557.1  normal 8.0 #000000 „wesentlich“
+Linie #24292f 0.7: Rechteck 343.5 543.6 bis 352.6 552.7
+360.5 545.1  normal 8.0 #000000 „unwesentlich“
+Linie #d0d7de 0.4: ab 57.0 749.2, bis 550.3 749.2
+Linie #d0d7de 0.4: ab 57.0 703.8, bis 550.3 703.8
+Linie #d0d7de 0.4: ab 57.0 658.5, bis 550.3 658.5
+Linie #d0d7de 0.4: ab 57.0 613.1, bis 550.3 613.1
+Linie #d0d7de 0.4: ab 57.0 567.7, bis 550.3 567.7
+Linie #d0d7de 0.4: ab 57.0 522.4, bis 550.3 522.4
+Linie #57606a 0.9: ab 57.0 749.2, bis 550.3 749.2
+57.0 497.9  fett 12.5 #000000 „Abnahmeerklärung“
+Linie #24292f 0.7: Rechteck 57.0 478.9 bis 66.1 487.9
+74.0 480.4  normal 9.0 #000000 „Abnahme erteilt.“
+Linie #24292f 0.7: Rechteck 57.0 462.9 bis 66.1 471.9
+74.0 464.4  normal 9.0 #000000 „Abnahme erteilt; die aufgeführten Mängel werden nachgebessert.“
+Linie #24292f 0.7: Rechteck 57.0 446.9 bis 66.1 455.9
+74.0 448.4  normal 9.0 #000000 „Abnahme verweigert wegen der aufgeführten wesentlichen Mängel.“
+57.0 408.7  fett 10.0 #000000 „Auftraggeber“
+57.0 358.4  normal 7.5 #57606a „Ort, Datum“
+57.0 309.0  normal 7.5 #57606a „Name in Druckbuchstaben“
+57.0 259.7  normal 7.5 #57606a „Unterschrift“
+Linie #57606a 0.7: ab 57.0 365.9, bis 275.3 365.9
+Linie #57606a 0.7: ab 57.0 316.5, bis 275.3 316.5
+Linie #57606a 0.7: ab 57.0 267.2, bis 275.3 267.2
+303.6 408.7  fett 10.0 #000000 „Auftragnehmer“
+303.6 358.4  normal 7.5 #57606a „Ort, Datum“
+303.6 309.0  normal 7.5 #57606a „Name in Druckbuchstaben“
+303.6 259.7  normal 7.5 #57606a „Unterschrift“
+Linie #57606a 0.7: ab 303.6 365.9, bis 521.9 365.9
+Linie #57606a 0.7: ab 303.6 316.5, bis 521.9 316.5
+Linie #57606a 0.7: ab 303.6 267.2, bis 521.9 267.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Abnahmeprotokoll Temperaturlogger (Beispiel)“
+447.4 810.7  fett 7.5 #57606a „abnahmefähiger Stand“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222“
+494.8 29.8  normal 7.5 #57606a „Seite 2 von 2“

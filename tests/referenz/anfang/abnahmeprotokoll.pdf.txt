@@ -1,0 +1,146 @@
+Title: Abnahmeprotokoll Schalter
+Author: nachweis
+Subject: Commit 111111111111
+Creator: nachweis 0.0.0
+
+== Seite 1 von 2, 595.3 × 841.9
+57.0 765.5  fett 8.0 #57606a „ABNAHMEPROTOKOLL“
+57.0 736.5  fett 24.0 #000000 „Schalter“
+57.0 718.5  normal 10.0 #57606a „Auftraggeber und Auftragnehmer: Muster GmbH“
+Fläche #eef8f0: Rechteck 51.0 690.0 bis 544.3 641.5
+Fläche #fff1f0: Rechteck 51.0 641.5 bis 544.3 593.0
+Fläche #1a7f37: Kreis 59.0 653.5 bis 84.5 679.0
+Linie #ffffff 3.8: ab 65.7 666.3, bis 70.2 661.4, bis 78.2 670.9
+101.5 667.0  fett 15.0 #000000 „Alle 1 Anforderungen abgeschlossen“
+101.5 653.0  normal 8.5 #000000 „1 erfüllt“
+Fläche #cf222e: Kreis 59.0 605.0 bis 84.5 630.5
+Linie #ffffff 3.8: ab 66.7 612.7, bis 76.9 622.9
+Linie #ffffff 3.8: ab 66.7 622.9, bis 76.9 612.7
+101.5 618.5  fett 15.0 #000000 „Entwurf – nicht abnahmefähig“
+101.5 604.5  normal 8.5 #000000 „Es gibt keine Baseline: Der Anforderungsstand ist nicht vom Auftraggeber freigegeben.“
+Linie #ffffff 1.5: ab 51.0 641.5, bis 544.3 641.5
+Linie #1a7f37 4.0: ab 51.0 641.5, bis 51.0 690.0
+Linie #cf222e 4.0: ab 51.0 593.0, bis 51.0 641.5
+51.0 565.2  fett 8.0 #57606a „SOLL“
+51.0 550.7  fett 10.5 #000000 „keine Baseline“
+51.0 538.7  normal 7.5 #57606a „vom Auftraggeber freigegebener“
+51.0 529.2  normal 7.5 #57606a „Stand der Anforderungen“
+207.0 565.2  fett 8.0 #57606a „IST“
+207.0 550.7  fett 10.5 #000000 „Commit 111111111111“
+207.0 538.7  normal 7.5 #57606a „geprüfter Stand von Software, Tests und“
+207.0 529.2  normal 7.5 #57606a „Nachweisen; ohne Tag“
+404.3 565.2  fett 8.0 #57606a „GEPRÜFT AM“
+404.3 550.7  fett 10.5 #000000 „07.12.2026, 09:30 Uhr“
+404.3 538.7  normal 7.5 #57606a „Zeitzone UTC+1 · erzeugt mit“
+404.3 529.2  normal 7.5 #57606a „nachweis 0.0.0“
+Linie #d0d7de 0.5: ab 199.0 524.2, bis 199.0 573.2
+Linie #d0d7de 0.5: ab 396.3 524.2, bis 396.3 573.2
+57.0 482.7  fett 12.5 #000000 „Ergebnis je Anforderung (1 Anforderung)“
+Fläche #f6f8fa: Rechteck 51.0 474.2 bis 544.3 415.2
+58.0 448.2  fett 20.0 #000000 „1“
+Fläche #1a7f37: Kreis 58.0 432.9 bis 66.5 441.4
+Linie #ffffff 1.3: ab 60.2 437.2, bis 61.8 435.5, bis 64.4 438.7
+71.1 434.2  normal 8.0 #000000 „erfüllt“
+156.7 448.2  fett 20.0 #d0d7de „0“
+Fläche #cf222e: Kreis 156.7 432.9 bis 165.2 441.4
+Linie #ffffff 1.3: ab 159.2 435.5, bis 162.6 438.9
+Linie #ffffff 1.3: ab 159.2 438.9, bis 162.6 435.5
+169.7 434.2  normal 8.0 #000000 „nicht erfüllt“
+255.3 448.2  fett 20.0 #d0d7de „0“
+Linie #9a6700 1.2: Kreis 256.0 433.6 bis 263.1 440.7
+268.4 434.2  normal 8.0 #000000 „nicht geprüft“
+354.0 448.2  fett 20.0 #d0d7de „0“
+Fläche #54627a: Kreis 354.0 427.9 bis 362.5 436.4
+Linie #ffffff 1.3: ab 356.3 432.2, bis 360.1 432.2
+367.0 434.2  normal 8.0 #000000 „begründet nicht“
+367.0 424.2  normal 8.0 #000000 „umgesetzt“
+452.6 448.2  fett 20.0 #d0d7de „0“
+Linie #8c959f 1.2 gestrichelt 1.5 1.3: Kreis 453.3 433.6 bis 460.4 440.7
+465.6 434.2  normal 8.0 #000000 „optional“
+Linie #ffffff 2.0: ab 149.7 415.2, bis 149.7 474.2
+Linie #ffffff 2.0: ab 248.3 415.2, bis 248.3 474.2
+Linie #ffffff 2.0: ab 347.0 415.2, bis 347.0 474.2
+Linie #ffffff 2.0: ab 445.6 415.2, bis 445.6 474.2
+57.0 404.7  normal 7.5 #57606a „Grundlage ist die Nachweismatrix aus demselben Lauf (Commit 111111111111, 07.12.2026, 09:30 Uhr).“
+57.0 378.2  fett 12.5 #000000 „Offene Punkte aus der Nachweismatrix“
+57.0 360.7  normal 9.0 #000000 „Keine – die Anforderung ist erfüllt.“
+57.0 333.2  fett 12.5 #000000 „Begründete Abweichungen“
+57.0 315.7  normal 9.0 #000000 „Keine.“
+57.0 288.2  fett 12.5 #000000 „Weitere Mängel“
+60.0 269.6  fett 7.5 #57606a „Nr.“
+94.0 269.6  fett 7.5 #57606a „Beschreibung“
+343.5 269.6  fett 7.5 #57606a „Einstufung“
+439.9 269.6  fett 7.5 #57606a „Frist zur Nachbesserung“
+60.0 254.4  normal 8.0 #000000 „1“
+Linie #24292f 0.7: Rechteck 343.5 252.8 bis 352.6 261.9
+360.5 254.4  normal 8.0 #000000 „wesentlich“
+Linie #24292f 0.7: Rechteck 343.5 240.8 bis 352.6 249.9
+360.5 242.4  normal 8.0 #000000 „unwesentlich“
+60.0 209.0  normal 8.0 #000000 „2“
+Linie #24292f 0.7: Rechteck 343.5 207.5 bis 352.6 216.5
+360.5 209.0  normal 8.0 #000000 „wesentlich“
+Linie #24292f 0.7: Rechteck 343.5 195.5 bis 352.6 204.5
+360.5 197.0  normal 8.0 #000000 „unwesentlich“
+60.0 163.7  normal 8.0 #000000 „3“
+Linie #24292f 0.7: Rechteck 343.5 162.1 bis 352.6 171.2
+360.5 163.7  normal 8.0 #000000 „wesentlich“
+Linie #24292f 0.7: Rechteck 343.5 150.1 bis 352.6 159.2
+360.5 151.7  normal 8.0 #000000 „unwesentlich“
+60.0 118.3  normal 8.0 #000000 „4“
+Linie #24292f 0.7: Rechteck 343.5 116.8 bis 352.6 125.8
+360.5 118.3  normal 8.0 #000000 „wesentlich“
+Linie #24292f 0.7: Rechteck 343.5 104.8 bis 352.6 113.8
+360.5 106.3  normal 8.0 #000000 „unwesentlich“
+Linie #d0d7de 0.4: ab 57.0 265.0, bis 550.3 265.0
+Linie #d0d7de 0.4: ab 57.0 219.6, bis 550.3 219.6
+Linie #d0d7de 0.4: ab 57.0 174.3, bis 550.3 174.3
+Linie #d0d7de 0.4: ab 57.0 128.9, bis 550.3 128.9
+Linie #d0d7de 0.4: ab 57.0 83.5, bis 550.3 83.5
+Linie #57606a 0.9: ab 57.0 265.0, bis 550.3 265.0
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 111111111111“
+494.8 29.8  normal 7.5 #57606a „Seite 1 von 2“
+
+== Seite 2 von 2, 595.3 × 841.9
+60.0 774.8  fett 7.5 #57606a „Nr.“
+94.0 774.8  fett 7.5 #57606a „Beschreibung“
+343.5 774.8  fett 7.5 #57606a „Einstufung“
+439.9 774.8  fett 7.5 #57606a „Frist zur Nachbesserung“
+60.0 759.6  normal 8.0 #000000 „5“
+Linie #24292f 0.7: Rechteck 343.5 758.0 bis 352.6 767.1
+360.5 759.6  normal 8.0 #000000 „wesentlich“
+Linie #24292f 0.7: Rechteck 343.5 746.0 bis 352.6 755.1
+360.5 747.6  normal 8.0 #000000 „unwesentlich“
+Linie #d0d7de 0.4: ab 57.0 770.2, bis 550.3 770.2
+Linie #d0d7de 0.4: ab 57.0 770.2, bis 550.3 770.2
+Linie #d0d7de 0.4: ab 57.0 724.8, bis 550.3 724.8
+Linie #57606a 0.9: ab 57.0 770.2, bis 550.3 770.2
+57.0 700.3  fett 12.5 #000000 „Abnahmeerklärung“
+Linie #24292f 0.7: Rechteck 57.0 681.3 bis 66.1 690.3
+74.0 682.8  normal 9.0 #000000 „Abnahme erteilt.“
+Linie #24292f 0.7: Rechteck 57.0 665.3 bis 66.1 674.3
+74.0 666.8  normal 9.0 #000000 „Abnahme erteilt; die aufgeführten Mängel werden nachgebessert.“
+Linie #24292f 0.7: Rechteck 57.0 649.3 bis 66.1 658.3
+74.0 650.8  normal 9.0 #000000 „Abnahme verweigert wegen der aufgeführten wesentlichen Mängel.“
+57.0 611.1  fett 10.0 #000000 „Auftraggeber“
+57.0 560.8  normal 7.5 #57606a „Ort, Datum“
+57.0 511.4  normal 7.5 #57606a „Name in Druckbuchstaben“
+57.0 462.1  normal 7.5 #57606a „Unterschrift“
+Linie #57606a 0.7: ab 57.0 568.3, bis 275.3 568.3
+Linie #57606a 0.7: ab 57.0 518.9, bis 275.3 518.9
+Linie #57606a 0.7: ab 57.0 469.6, bis 275.3 469.6
+303.6 611.1  fett 10.0 #000000 „Auftragnehmer“
+303.6 560.8  normal 7.5 #57606a „Ort, Datum“
+303.6 511.4  normal 7.5 #57606a „Name in Druckbuchstaben“
+303.6 462.1  normal 7.5 #57606a „Unterschrift“
+Linie #57606a 0.7: ab 303.6 568.3, bis 521.9 568.3
+Linie #57606a 0.7: ab 303.6 518.9, bis 521.9 518.9
+Linie #57606a 0.7: ab 303.6 469.6, bis 521.9 469.6
+51.0 810.7  fett 7.5 #57606a „Abnahmeprotokoll Schalter“
+408.9 810.7  fett 7.5 #cf222e „ENTWURF – nicht abnahmefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 111111111111“
+494.8 29.8  normal 7.5 #57606a „Seite 2 von 2“

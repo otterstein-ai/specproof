@@ -1,0 +1,4 @@
+$ python -m nachweis klaerungen
+Klärungsliste mit 1 Befund(en) – keine PDF erzeugt:
+  - <Projekt>/klaerungen.md:3: Tabelle ohne Spalte „Zuständig“ und „Status“ – erwartet sind die Spalten Nr, Art, Punkt, Zuständig und Status
+== Rückgabewert 1

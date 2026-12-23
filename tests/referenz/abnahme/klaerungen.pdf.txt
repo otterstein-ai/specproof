@@ -1,0 +1,79 @@
+Title: Offene Klärungen Temperaturlogger (Beispiel)
+Author: nachweis
+Subject: Commit 222222222222
+Creator: nachweis 0.0.0
+
+== Seite 1 von 1, 595.3 × 841.9
+57.0 714.5  fett 8.0 #57606a „OFFENE KLÄRUNGEN“
+57.0 685.5  fett 24.0 #000000 „Temperaturlogger (Beispiel)“
+57.0 667.5  normal 10.0 #57606a „Auftraggeber Muster GmbH · Auftragnehmer Beispiel Entwicklung“
+51.0 636.7  fett 8.0 #57606a „BASELINE“
+51.0 622.2  fett 10.5 #000000 „Baseline baseline/1.0“
+51.0 610.2  normal 7.5 #57606a „jüngste Baseline dieses Stands“
+207.0 636.7  fett 8.0 #57606a „STAND“
+207.0 622.2  fett 10.5 #000000 „v1.0.0“
+207.0 608.7  fett 10.5 #000000 „Commit 222222222222“
+207.0 596.7  normal 7.5 #57606a „Stand der Klärungsliste im Repository“
+404.3 636.7  fett 8.0 #57606a „ERSTELLT AM“
+404.3 622.2  fett 10.5 #000000 „07.12.2026, 09:30 Uhr“
+404.3 610.2  normal 7.5 #57606a „Zeitzone UTC+1 · erzeugt mit“
+404.3 600.7  normal 7.5 #57606a „nachweis 0.0.0“
+Linie #d0d7de 0.5: ab 199.0 591.7, bis 199.0 644.7
+Linie #d0d7de 0.5: ab 396.3 591.7, bis 396.3 644.7
+57.0 565.7  normal 9.0 #000000 „2 offene Punkte, davon 1 mit verstrichener Frist. Bitte antworten, bestätigen oder liefern, wie es die“
+57.0 553.7  normal 9.0 #000000 „Überschrift jeder Gruppe sagt.“
+57.0 526.2  fett 12.5 #000000 „Übersicht“
+60.0 507.6  fett 7.5 #57606a „Zuständig“
+383.2 507.6  fett 7.5 #57606a „Offen“
+454.0 507.6  fett 7.5 #57606a „Frist verstrichen“
+60.0 492.4  normal 8.0 #000000 „Muster GmbH“
+383.2 492.4  normal 8.0 #000000 „2“
+454.0 492.4  normal 8.0 #000000 „1“
+Linie #d0d7de 0.4: ab 57.0 503.0, bis 550.3 503.0
+Linie #d0d7de 0.4: ab 57.0 487.8, bis 550.3 487.8
+Linie #57606a 0.9: ab 57.0 503.0, bis 550.3 503.0
+57.0 451.9  fett 12.5 #000000 „Muster GmbH“
+57.0 435.9  normal 7.5 #57606a „2 offene Punkte“
+57.0 419.9  fett 10.0 #000000 „Fragen – bitte beantworten“
+60.0 404.8  fett 7.5 #57606a „Nr“
+111.0 404.8  fett 7.5 #57606a „Punkt“
+309.5 404.8  fett 7.5 #57606a „Bezug“
+456.9 404.8  fett 7.5 #57606a „Frist“
+60.0 379.6  fett 8.0 #000000 „K-001“
+111.0 389.6  normal 8.0 #000000 „Soll der Alarm nach dem Quittieren erneut“
+111.0 379.6  normal 8.0 #000000 „auslösen, solange die Temperatur über 28 °C“
+111.0 369.6  normal 8.0 #000000 „bleibt?“
+309.5 389.6  normal 8.0 #000000 „SAF-0001 Alarm bei“
+309.5 379.6  normal 8.0 #000000 „Übertemperatur“
+309.5 369.6  normal 8.0 #000000 „LH-1.1 Temperaturalarm“
+Fläche #cf222e: Kreis 456.9 378.4 bis 465.4 386.9
+Linie #ffffff 1.3: ab 459.4 380.9, bis 462.8 384.3
+Linie #ffffff 1.3: ab 459.4 384.3, bis 462.8 380.9
+469.9 384.6  normal 8.0 #000000 „baseline/1.0“
+469.9 374.6  normal 8.0 #000000 „verstrichen“
+Linie #d0d7de 0.4: ab 57.0 400.2, bis 550.3 400.2
+Linie #d0d7de 0.4: ab 57.0 365.0, bis 550.3 365.0
+Linie #57606a 0.9: ab 57.0 400.2, bis 550.3 400.2
+57.0 351.0  fett 10.0 #000000 „Annahmen – bitte bestätigen oder berichtigen“
+60.0 335.9  fett 7.5 #57606a „Nr“
+111.0 335.9  fett 7.5 #57606a „Punkt“
+309.5 335.9  fett 7.5 #57606a „Bezug“
+456.9 335.9  fett 7.5 #57606a „Frist“
+60.0 315.7  fett 8.0 #000000 „K-002“
+111.0 320.7  normal 8.0 #000000 „Die Messgenauigkeit gilt zwischen 0 und 40 °C;“
+111.0 310.7  normal 8.0 #000000 „außerhalb ist keine verlangt.“
+309.5 320.7  normal 8.0 #000000 „FNC-0001 Messgenauigkeit“
+309.5 310.7  normal 8.0 #000000 „LH-1.2 Messgenauigkeit“
+456.9 315.7  normal 8.0 #000000 „–“
+Linie #d0d7de 0.4: ab 57.0 331.3, bis 550.3 331.3
+Linie #d0d7de 0.4: ab 57.0 306.1, bis 550.3 306.1
+Linie #57606a 0.9: ab 57.0 331.3, bis 550.3 331.3
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+Bild 900 × 300 (07b3b5385c9f): 51.0 745.5 bis 187.1 790.9
+51.0 736.4  normal 6.5 #8c959f „AUFTRAGGEBER“
+Bild 900 × 300 (15fdf4a4bf76): 408.2 745.5 bis 544.3 790.9
+485.3 736.4  normal 6.5 #8c959f „AUFTRAGNEHMER“
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222“
+494.8 29.8  normal 7.5 #57606a „Seite 1 von 1“

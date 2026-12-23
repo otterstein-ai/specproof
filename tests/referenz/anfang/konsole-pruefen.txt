@@ -1,0 +1,10 @@
+$ python -m nachweis pruefen
+OpenFastTrace 4.12.1 · 1 Anforderung
+
+ok - 3 total
+
+3 Befund(e):
+  - <Projekt>/klaerungen.md:3: Tabelle ohne Spalte „Zuständig“ und „Status“ – erwartet sind die Spalten Nr, Art, Punkt, Zuständig und Status
+  - <Projekt>/nachweis.toml:16: „logo_auftraggeber“: Logo „logo-fehlt.png“ nicht gefunden
+  - <Projekt>/nachweis.toml:19: „einzelheiten“ muss true oder false sein, ist 'ja'
+== Rückgabewert 1

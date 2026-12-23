@@ -1,0 +1,58 @@
+$ python -m nachweis historie
+Änderungsprotokoll · Commit 222222222222 · main · 13 Anforderungen
+
+FNC-0001  Messgenauigkeit  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+INF-0001  Sensormodul  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+MNT-0001  Grenzwert an einer Stelle  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+PFM-0001  Ein Jahr mit einer Knopfzelle  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+REG-0001  Typenschild  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+REL-0001  Messwerte von 30 Tagen  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+SAF-0001  Alarm bei Übertemperatur  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+SEC-0001  Keine Messwerte an fremde Geräte  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+USE-0001  Anzeige in Fahrenheit  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+USE-0002  Statusleuchte  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+USE-0003  Grün im Normalbetrieb  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+USE-0004  Rot bei Alarm  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+USE-0005  Kein Blenden im Dunkeln  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+<Projekt>/ausgabe/aenderungsprotokoll.pdf
+<Projekt>/ausgabe/aenderungsprotokoll.csv
+== Rückgabewert 0

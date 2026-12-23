@@ -1,0 +1,352 @@
+mit BOM, Zeilenende CRLF
+Kennung;Datum;Art;Revision vorher;Revision nachher;Titel;Wer;Übernommen von;Commit;PR;Baseline;Änderungsvorschlag;Wortlaut vorher;Wortlaut nachher
+FNC-0001;2026-12-05T10:00:00+01:00;neu;;1;Messgenauigkeit;Test;;111111111111;;;ohne Änderungsvorschlag;;"Messgenauigkeit
+req~FNC-0001~1
+
+Verbindlichkeit: MUST
+
+Kundenkennung: LH-1.2
+
+Das Gerät misst die Temperatur im Bereich 0 °C bis 40 °C auf ±0,5 K genau.
+
+Needs: meas
+
+Scenario: Vergleich mit einem Referenzthermometer
+- WHEN das Gerät neben einem kalibrierten Referenzthermometer misst
+- THEN weicht sein Messwert höchstens 0,5 K vom Referenzwert ab"
+FNC-0001;2026-12-05;freigegeben;;1;Messgenauigkeit;M. Muster, Muster GmbH;;111111111111;;baseline/1.0;;;
+FNC-0001;2026-12-05T10:00:00+01:00;Feldzeile;1;1;Messgenauigkeit;Test, E. Entwicklung;Test;444444444444;7;;ohne Änderungsvorschlag;"Messgenauigkeit
+req~FNC-0001~1
+
+Verbindlichkeit: MUST
+
+Kundenkennung: LH-1.2
+
+Das Gerät misst die Temperatur im Bereich 0 °C bis 40 °C auf ±0,5 K genau.
+
+Needs: meas
+
+Scenario: Vergleich mit einem Referenzthermometer
+- WHEN das Gerät neben einem kalibrierten Referenzthermometer misst
+- THEN weicht sein Messwert höchstens 0,5 K vom Referenzwert ab";"Messgenauigkeit
+req~FNC-0001~1
+
+Verbindlichkeit: MUST
+
+Kundenkennung: LH-1
+
+Das Gerät misst die Temperatur im Bereich 0 °C bis 40 °C auf ±0,5 K genau.
+
+Needs: meas
+
+Scenario: Vergleich mit einem Referenzthermometer
+- WHEN das Gerät neben einem kalibrierten Referenzthermometer misst
+- THEN weicht sein Messwert höchstens 0,5 K vom Referenzwert ab"
+INF-0001;2026-12-05T10:00:00+01:00;neu;;1;Sensormodul;Test;;111111111111;;;ohne Änderungsvorschlag;;"Sensormodul
+req~INF-0001~1
+
+Verbindlichkeit: MUST
+
+Das Sensormodul ist in der Version der Stückliste eingebunden, und sein Prüfzeugnis ist abnahmefähig, ohne
+offene Anforderung.
+
+Needs: insp
+
+Scenario: Prüfzeugnis sichten
+- WHEN ein Prüfer das Prüfzeugnis des Sensormoduls in der Version der Stückliste mit python -m nachweis sichte prüft
+- THEN passt die Prüfsumme und stimmt mit der Stückliste überein, und das Prüfzeugnis nennt den Stand abnahmefähig, ohne offene Anforderung"
+INF-0001;2026-12-05;freigegeben;;1;Sensormodul;M. Muster, Muster GmbH;;111111111111;;baseline/1.0;;;
+INF-0001;2026-12-05T10:00:00+01:00;Feldzeile;1;1;Sensormodul;Test, E. Entwicklung;Test;444444444444;7;;ohne Änderungsvorschlag;"Sensormodul
+req~INF-0001~1
+
+Verbindlichkeit: MUST
+
+Das Sensormodul ist in der Version der Stückliste eingebunden, und sein Prüfzeugnis ist abnahmefähig, ohne
+offene Anforderung.
+
+Needs: insp
+
+Scenario: Prüfzeugnis sichten
+- WHEN ein Prüfer das Prüfzeugnis des Sensormoduls in der Version der Stückliste mit python -m nachweis sichte prüft
+- THEN passt die Prüfsumme und stimmt mit der Stückliste überein, und das Prüfzeugnis nennt den Stand abnahmefähig, ohne offene Anforderung";"Sensormodul
+req~INF-0001~1
+
+Verbindlichkeit: MUST
+
+Sichtbarkeit: intern
+
+Das Sensormodul ist in der Version der Stückliste eingebunden, und sein Prüfzeugnis ist abnahmefähig, ohne
+offene Anforderung.
+
+Needs: insp
+
+Scenario: Prüfzeugnis sichten
+- WHEN ein Prüfer das Prüfzeugnis des Sensormoduls in der Version der Stückliste mit python -m nachweis sichte prüft
+- THEN passt die Prüfsumme und stimmt mit der Stückliste überein, und das Prüfzeugnis nennt den Stand abnahmefähig, ohne offene Anforderung"
+MNT-0001;2026-12-05T10:00:00+01:00;neu;;1;Grenzwert an einer Stelle;Test;;111111111111;;;ohne Änderungsvorschlag;;"Grenzwert an einer Stelle
+req~MNT-0001~1
+
+Verbindlichkeit: MUST
+
+Sichtbarkeit: intern
+
+Der Grenzwert des Alarms steht im Code an genau einer Stelle.
+
+Needs: insp
+
+Scenario: Durchsicht
+- WHEN ein Entwickler den Code nach dem Grenzwert durchsucht
+- THEN findet er genau eine Festlegung"
+MNT-0001;2026-12-05;freigegeben;;1;Grenzwert an einer Stelle;M. Muster, Muster GmbH;;111111111111;;baseline/1.0;;;
+PFM-0001;2026-12-05T10:00:00+01:00;neu;;1;Ein Jahr mit einer Knopfzelle;Test;;111111111111;;;ohne Änderungsvorschlag;;"Ein Jahr mit einer Knopfzelle
+req~PFM-0001~1
+
+Verbindlichkeit: SHOULD
+
+Das Gerät läuft mit einer Knopfzelle CR2032 mindestens ein Jahr lang.
+
+Needs: meas
+
+Scenario: Dauerbetrieb
+- WHEN das Gerät mit einer neuen CR2032 jede Minute misst
+- THEN arbeitet es nach einem Jahr noch"
+PFM-0001;2026-12-05;freigegeben;;1;Ein Jahr mit einer Knopfzelle;M. Muster, Muster GmbH;;111111111111;;baseline/1.0;;;
+REG-0001;2026-12-05T10:00:00+01:00;neu;;1;Typenschild;Test;;111111111111;;;ohne Änderungsvorschlag;;"Typenschild
+req~REG-0001~1
+
+Verbindlichkeit: MUST
+
+Das Gerät trägt ein dauerhaft angebrachtes Typenschild mit Hersteller, Typ und Seriennummer.
+
+Needs: insp
+
+Scenario: Sichtprüfung
+- WHEN ein Prüfer das Gerät von außen ansieht
+- THEN sind Hersteller, Typ und Seriennummer lesbar"
+REG-0001;2026-12-05;freigegeben;;1;Typenschild;M. Muster, Muster GmbH;;111111111111;;baseline/1.0;;;
+REG-0001;2026-12-05T10:00:00+01:00;Text;1;1;Typenschild;Test, E. Entwicklung;Test;444444444444;7;;ohne Änderungsvorschlag;"Typenschild
+req~REG-0001~1
+
+Verbindlichkeit: MUST
+
+Das Gerät trägt ein dauerhaft angebrachtes Typenschild mit Hersteller, Typ und Seriennummer.
+
+Needs: insp
+
+Scenario: Sichtprüfung
+- WHEN ein Prüfer das Gerät von außen ansieht
+- THEN sind Hersteller, Typ und Seriennummer lesbar";"Typenschild
+req~REG-0001~1
+
+Verbindlichkeit: MUST
+
+Das Gerät trägt ein fest angebrachtes Typenschild mit Hersteller, Typ und Seriennummer.
+
+Needs: insp
+
+Scenario: Sichtprüfung
+- WHEN ein Prüfer das Gerät von außen ansieht
+- THEN sind Hersteller, Typ und Seriennummer lesbar"
+REL-0001;2026-12-05T10:00:00+01:00;neu;;1;Messwerte von 30 Tagen;Test;;111111111111;;;ohne Änderungsvorschlag;;"Messwerte von 30 Tagen
+req~REL-0001~1
+
+Verbindlichkeit: MUST
+
+Der Speicher fasst die Messwerte von 30 Tagen bei einer Messung je Minute.
+
+Needs: anal
+
+Scenario: Speicherbedarf
+- WHEN das Gerät 30 Tage lang jede Minute misst
+- THEN ist kein Messwert überschrieben"
+REL-0001;2026-12-05;freigegeben;;1;Messwerte von 30 Tagen;M. Muster, Muster GmbH;;111111111111;;baseline/1.0;;;
+SAF-0001;2026-12-05T10:00:00+01:00;neu;;1;Alarm bei Übertemperatur;Test;;111111111111;;;ohne Änderungsvorschlag;;"Alarm bei Übertemperatur
+req~SAF-0001~1
+
+Verbindlichkeit: MUST
+
+Kundenkennung: LH-1.1
+
+Wenn die gemessene Temperatur 28 °C überschreitet, löst das Gerät einen Alarm aus.
+
+Needs: impl, utest
+
+Scenario: Über der Grenze
+- WHEN die gemessene Temperatur 28,5 °C beträgt
+- THEN ist der Alarm aktiv
+
+Scenario: Genau an der Grenze
+- WHEN die gemessene Temperatur 28,0 °C beträgt
+- THEN ist der Alarm nicht aktiv"
+SAF-0001;2026-12-05;freigegeben;;1;Alarm bei Übertemperatur;M. Muster, Muster GmbH;;111111111111;;baseline/1.0;;;
+SAF-0001;2026-12-05T10:00:00+01:00;Revision;1;2;Alarm bei Übertemperatur;Test, E. Entwicklung;Test;444444444444;7;;2026-12-14-hoehere-grenze;"Alarm bei Übertemperatur
+req~SAF-0001~1
+
+Verbindlichkeit: MUST
+
+Kundenkennung: LH-1.1
+
+Wenn die gemessene Temperatur 28 °C überschreitet, löst das Gerät einen Alarm aus.
+
+Needs: impl, utest
+
+Scenario: Über der Grenze
+- WHEN die gemessene Temperatur 28,5 °C beträgt
+- THEN ist der Alarm aktiv
+
+Scenario: Genau an der Grenze
+- WHEN die gemessene Temperatur 28,0 °C beträgt
+- THEN ist der Alarm nicht aktiv";"Alarm bei Übertemperatur
+req~SAF-0001~2
+
+Änderungsgrund: Im Sommer zu viele Alarme, siehe K-001.
+
+Verbindlichkeit: MUST
+
+Kundenkennung: LH-1.1
+
+Wenn die gemessene Temperatur 30 °C überschreitet, löst das Gerät sofort einen Alarm aus.
+
+Needs: impl, utest
+
+Scenario: Über der Grenze
+- WHEN die gemessene Temperatur 28,5 °C beträgt
+- THEN ist der Alarm aktiv
+
+Scenario: Genau an der Grenze
+- WHEN die gemessene Temperatur 28,0 °C beträgt
+- THEN ist der Alarm nicht aktiv"
+SEC-0001;2026-12-05T10:00:00+01:00;neu;;1;Keine Messwerte an fremde Geräte;Test;;111111111111;;;ohne Änderungsvorschlag;;"Keine Messwerte an fremde Geräte
+req~SEC-0001~1
+
+Verbindlichkeit: MUST
+
+Das Gerät sendet Messwerte nur an ein gekoppeltes Gerät.
+
+Needs: impl, negtest
+
+Scenario: Fremdes Gerät fragt an
+- WHEN ein nicht gekoppeltes Gerät Messwerte anfordert
+- THEN erhält es keine"
+SEC-0001;2026-12-05;freigegeben;;1;Keine Messwerte an fremde Geräte;M. Muster, Muster GmbH;;111111111111;;baseline/1.0;;;
+SEC-0002;2026-12-05T10:00:00+01:00;neu;;1;Kopplung nur mit Bestätigung;Test, E. Entwicklung;Test;444444444444;7;;2026-12-14-hoehere-grenze;;"Kopplung nur mit Bestätigung
+req~SEC-0002~1
+
+Verbindlichkeit: MUST
+
+Das Gerät koppelt sich mit einem anderen Gerät erst, wenn der Nutzer das bestätigt:
+
+- am Gerät mit der Taste oder
+- in der App → „Koppeln“.
+
+Needs: impl, negtest
+
+Scenario: Ohne Bestätigung
+- WHEN ein fremdes Gerät die Kopplung anfragt und niemand sie bestätigt
+- THEN bleibt es ungekoppelt"
+USE-0001;2026-12-05T10:00:00+01:00;neu;;1;Anzeige in Fahrenheit;Test;;111111111111;;;ohne Änderungsvorschlag;;"Anzeige in Fahrenheit
+req~USE-0001~1
+
+Verbindlichkeit: MAY
+
+Auf Wunsch zeigt das Gerät die Temperatur in Grad Fahrenheit an.
+
+Needs: impl, utest
+
+Scenario: Umschalten
+- WHEN der Nutzer die Einheit auf Fahrenheit umstellt
+- THEN zeigt das Gerät 20 °C als 68 °F an"
+USE-0001;2026-12-05;freigegeben;;1;Anzeige in Fahrenheit;M. Muster, Muster GmbH;;111111111111;;baseline/1.0;;;
+USE-0001;2026-12-05T10:00:00+01:00;entfallen;1;;Anzeige in Fahrenheit;Test, E. Entwicklung;Test;444444444444;7;;2026-12-14-hoehere-grenze;"Anzeige in Fahrenheit
+req~USE-0001~1
+
+Verbindlichkeit: MAY
+
+Auf Wunsch zeigt das Gerät die Temperatur in Grad Fahrenheit an.
+
+Needs: impl, utest
+
+Scenario: Umschalten
+- WHEN der Nutzer die Einheit auf Fahrenheit umstellt
+- THEN zeigt das Gerät 20 °C als 68 °F an";
+USE-0002;2026-12-05T10:00:00+01:00;neu;;1;Statusleuchte;Test;;111111111111;;;ohne Änderungsvorschlag;;"Statusleuchte
+req~USE-0002~1
+
+Verbindlichkeit: MUST
+
+Eine Statusleuchte zeigt den Zustand des Geräts in zwei Farben.
+
+Needs: req
+
+Scenario: Zwei Zustände
+- WHEN das Gerät misst
+- THEN leuchtet die Statusleuchte in genau einer der beiden Farben"
+USE-0002;2026-12-05;freigegeben;;1;Statusleuchte;M. Muster, Muster GmbH;;111111111111;;baseline/1.0;;;
+USE-0003;2026-12-05T10:00:00+01:00;neu;;1;Grün im Normalbetrieb;Test;;111111111111;;;ohne Änderungsvorschlag;;"Grün im Normalbetrieb
+req~USE-0003~1
+
+Verbindlichkeit: MUST
+
+Teil von: req~USE-0002~1
+
+Ohne Alarm leuchtet die Statusleuchte grün.
+
+Needs: impl, utest
+
+Scenario: Unter der Grenze
+- WHEN die gemessene Temperatur 20 °C beträgt
+- THEN leuchtet die Statusleuchte grün"
+USE-0003;2026-12-05;freigegeben;;1;Grün im Normalbetrieb;M. Muster, Muster GmbH;;111111111111;;baseline/1.0;;;
+USE-0004;2026-12-05T10:00:00+01:00;neu;;1;Rot bei Alarm;Test;;111111111111;;;ohne Änderungsvorschlag;;"Rot bei Alarm
+req~USE-0004~1
+
+Verbindlichkeit: MUST
+
+Teil von: req~USE-0002~1
+
+Bei Alarm leuchtet die Statusleuchte rot.
+
+Needs: impl, itest
+
+Scenario: Vom Sensor bis zur Leuchte
+- WHEN der Sensor 28,5 °C liefert und das Gerät einen Messzyklus durchläuft
+- THEN leuchtet die Statusleuchte rot"
+USE-0004;2026-12-05;freigegeben;;1;Rot bei Alarm;M. Muster, Muster GmbH;;111111111111;;baseline/1.0;;;
+USE-0005;2026-12-05T10:00:00+01:00;neu;;1;Kein Blenden im Dunkeln;Test;;111111111111;;;ohne Änderungsvorschlag;;"Kein Blenden im Dunkeln
+req~USE-0005~1
+
+Verbindlichkeit: SHOULD
+
+Die Statusleuchte blendet im abgedunkelten Raum nicht.
+
+Needs: demo
+
+Scenario: Gerät am Nachttisch
+- WHEN das Gerät im abgedunkelten Raum einen Meter neben dem Betrachter steht
+- THEN empfindet er die Statusleuchte nicht als störend"
+USE-0005;2026-12-05;freigegeben;;1;Kein Blenden im Dunkeln;M. Muster, Muster GmbH;;111111111111;;baseline/1.0;;;
+USE-0005;2026-12-05T10:00:00+01:00;Feldzeile;1;1;Kein Blenden im Dunkeln;Test, E. Entwicklung;Test;444444444444;7;;ohne Änderungsvorschlag;"Kein Blenden im Dunkeln
+req~USE-0005~1
+
+Verbindlichkeit: SHOULD
+
+Die Statusleuchte blendet im abgedunkelten Raum nicht.
+
+Needs: demo
+
+Scenario: Gerät am Nachttisch
+- WHEN das Gerät im abgedunkelten Raum einen Meter neben dem Betrachter steht
+- THEN empfindet er die Statusleuchte nicht als störend";"Kein Blenden im Dunkeln
+req~USE-0005~1
+
+Verbindlichkeit: SHOULD
+
+Teil von: req~USE-0002~1
+
+Die Statusleuchte blendet im abgedunkelten Raum nicht.
+
+Needs: demo
+
+Scenario: Gerät am Nachttisch
+- WHEN das Gerät im abgedunkelten Raum einen Meter neben dem Betrachter steht
+- THEN empfindet er die Statusleuchte nicht als störend"

@@ -1,0 +1,8 @@
+$ python -m nachweis freigabe --baseline baseline/1.0
+Freigabedokument · baseline/1.0 · Commit 222222222222
+Erste Baseline: keine frühere Baseline mit gültigem Freigabedatensatz
+Klärungen: 1 offene Klärung, davon 1 vor dieser Freigabe fällig. 1 Annahme gilt mit dieser Freigabe als bestätigt.
+  ! K-001 fällig mit dieser Freigabe: Soll der Alarm nach dem Quittieren erneut auslösen, solange die Temperatur über 28 °C bleibt? (Muster GmbH)
+
+<Projekt>/ausgabe/freigabe-baseline-1.0.pdf
+== Rückgabewert 0

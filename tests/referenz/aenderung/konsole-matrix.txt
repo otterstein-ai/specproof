@@ -1,0 +1,16 @@
+$ python -m nachweis matrix --streng
+Nachweismatrix · Baseline baseline/1.0 · Commit 444444444444 · ENTWURF
+  Das Arbeitsverzeichnis enthält nicht committete Änderungen: notizen.txt. Abhilfe: committen oder, wenn es Erzeugnisse des Testlaufs sind, in die .gitignore aufnehmen.
+7 erfüllt, 2 nicht erfüllt, 3 nicht geprüft, 1 begründet nicht umgesetzt, 0 optional (von 13)
+  - req~SAF-0001~2: nicht geprüft
+  - req~PFM-0001~1: begründet nicht umgesetzt
+  - req~USE-0002~1: nicht erfüllt (siehe Teile USE-0003, USE-0004, USE-0005)
+  - req~USE-0003~1: nicht erfüllt
+  - req~USE-0004~1: nicht geprüft
+  - req~SEC-0002~1: nicht geprüft
+Kundendokument „Lastenheft Muster GmbH, Fassung 1“, nicht aufgegriffen (offen):
+  - LH-1.2 (Messgenauigkeit)
+
+<Projekt>/ausgabe/nachweismatrix.pdf
+<Projekt>/ausgabe/nachweismatrix.csv
+== Rückgabewert 1

@@ -1,0 +1,9 @@
+$ python -m nachweis klaerungen
+Offene Klärungen · Commit 222222222222 · 2 offen
+
+Muster GmbH (2)
+  - K-001 Frage: Soll der Alarm nach dem Quittieren erneut auslösen, solange die Temperatur über 28 °C bleibt? · Frist baseline/1.0 verstrichen
+  - K-002 Annahme: Die Messgenauigkeit gilt zwischen 0 und 40 °C; außerhalb ist keine verlangt.
+
+<Projekt>/ausgabe/klaerungen.pdf
+== Rückgabewert 0

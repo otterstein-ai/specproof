@@ -1,0 +1,16 @@
+$ python -m nachweis abnahme
+Abnahmeprotokoll · Baseline keine Baseline · Commit 111111111111
+1 erfüllt, 0 nicht erfüllt, 0 nicht geprüft, 0 begründet nicht umgesetzt, 0 optional (von 1)
+ENTWURF – nicht abnahmefähig:
+  - Es gibt keine Baseline: Der Anforderungsstand ist nicht vom Auftraggeber freigegeben.
+  Hinweis: 1 Testergebnis(se) aus Arbeitskopien von Mutationswerkzeugen (.stryker-tmp/, mutants/, mutants.) übergangen
+  Klärungsliste: Klärungsliste fehlerhaft – die Dokumente zeigen keine Klärungen; die Befunde nennt python -m nachweis pruefen
+  Gestaltung der Dokumente: „logo_auftraggeber“: Logo „logo-fehlt.png“ nicht gefunden – die Dokumente entstehen ohne diese Angabe
+  Gestaltung der Dokumente: „einzelheiten“ muss true oder false sein, ist 'ja' – die Dokumente entstehen ohne diese Angabe
+
+<Projekt>/ausgabe/pruefzeugnis.pdf
+<Projekt>/ausgabe/pruefzeugnis.json
+<Projekt>/ausgabe/abnahmeprotokoll.pdf
+<Projekt>/ausgabe/nachweismatrix.pdf
+<Projekt>/ausgabe/nachweismatrix.csv
+== Rückgabewert 0

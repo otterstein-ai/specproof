@@ -1,0 +1,77 @@
+$ python -m nachweis historie
+Änderungsprotokoll · Commit 444444444444 · main · 14 Anforderungen · ENTWURF
+  Das Arbeitsverzeichnis enthält nicht committete Änderungen: notizen.txt. Abhilfe: committen oder, wenn es Erzeugnisse des Testlaufs sind, in die .gitignore aufnehmen.
+
+FNC-0001  Messgenauigkeit  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+  05.12.2026  444444444444  #7 (hoehere-grenze)  Feldzeile geändert  Test, E. Entwicklung (übernommen: Test)  ohne Änderungsvorschlag
+      Kundenkennung: LH-1.2 → LH-1
+
+INF-0001  Sensormodul  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+  05.12.2026  444444444444  #7 (hoehere-grenze)  Feldzeile geändert  Test, E. Entwicklung (übernommen: Test)  ohne Änderungsvorschlag
+      Sichtbarkeit: – → intern
+
+MNT-0001  Grenzwert an einer Stelle  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+PFM-0001  Ein Jahr mit einer Knopfzelle  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+REG-0001  Typenschild  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+  05.12.2026  444444444444  #7 (hoehere-grenze)  Text geändert, Revision gleich  Test, E. Entwicklung (übernommen: Test)  ohne Änderungsvorschlag
+      Aussage: Das Gerät trägt ein [-dauerhaft-]{+fest+} angebrachtes Typenschild mit Hersteller, Typ und Seriennummer.
+
+REL-0001  Messwerte von 30 Tagen  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+SAF-0001  Alarm bei Übertemperatur  (Revision 2)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+  05.12.2026  444444444444  #7 (hoehere-grenze)  Revision 1 → 2  Test, E. Entwicklung (übernommen: Test)  hoehere-grenze (14.12.2026)
+      Warum: Im Sommer löst der Alarm in Lagerräumen zu früh aus.
+      Änderungsgrund: – → Im Sommer zu viele Alarme, siehe K-001.
+      Aussage: Wenn die gemessene Temperatur [-28 °C-]{+30 °C+} überschreitet, löst das Gerät {+sofort+} einen Alarm aus.
+
+SEC-0001  Keine Messwerte an fremde Geräte  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+SEC-0002  Kopplung nur mit Bestätigung  (Revision 1)
+  05.12.2026  444444444444  #7 (hoehere-grenze)  neu, Revision 1  Test, E. Entwicklung (übernommen: Test)  hoehere-grenze (14.12.2026)
+      Warum: Im Sommer löst der Alarm in Lagerräumen zu früh aus.
+
+USE-0001  Anzeige in Fahrenheit  (entfallen)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+  05.12.2026  444444444444  #7 (hoehere-grenze)  entfallen  Test, E. Entwicklung (übernommen: Test)  hoehere-grenze (14.12.2026)
+      Warum: Im Sommer löst der Alarm in Lagerräumen zu früh aus.
+
+USE-0002  Statusleuchte  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+USE-0003  Grün im Normalbetrieb  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+USE-0004  Rot bei Alarm  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+
+USE-0005  Kein Blenden im Dunkeln  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+  freigegeben in baseline/1.0 am 05.12.2026 von M. Muster, Muster GmbH, Revision 1
+  05.12.2026  444444444444  #7 (hoehere-grenze)  Feldzeile geändert  Test, E. Entwicklung (übernommen: Test)  ohne Änderungsvorschlag
+      Teil von: – → req~USE-0002~1
+
+<Projekt>/ausgabe/aenderungsprotokoll.pdf
+<Projekt>/ausgabe/aenderungsprotokoll.csv
+== Rückgabewert 0

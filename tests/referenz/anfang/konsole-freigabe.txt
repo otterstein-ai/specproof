@@ -1,0 +1,9 @@
+$ python -m nachweis freigabe --baseline baseline/0.1
+Freigabedokument · baseline/0.1 · Commit 111111111111
+Erste Baseline: keine frühere Baseline mit gültigem Freigabedatensatz
+  Hinweis: Klärungsliste fehlerhaft – die Dokumente zeigen keine Klärungen; die Befunde nennt python -m nachweis pruefen
+  Gestaltung der Dokumente: „logo_auftraggeber“: Logo „logo-fehlt.png“ nicht gefunden – die Dokumente entstehen ohne diese Angabe
+  Gestaltung der Dokumente: „einzelheiten“ muss true oder false sein, ist 'ja' – die Dokumente entstehen ohne diese Angabe
+
+<Projekt>/ausgabe/freigabe-baseline-0.1.pdf
+== Rückgabewert 0

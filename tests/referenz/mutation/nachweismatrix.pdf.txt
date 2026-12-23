@@ -1,0 +1,527 @@
+Title: Nachweismatrix Temperaturlogger Temperaturlogger (Beispiel)
+Author: nachweis
+Subject: Commit 333333333333
+Creator: nachweis 0.0.0
+
+== Seite 1 von 5, 841.9 × 595.3
+57.0 467.9  fett 8.0 #57606a „NACHWEISMATRIX TEMPERATURLOGGER“
+57.0 438.9  fett 24.0 #000000 „Temperaturlogger (Beispiel)“
+57.0 420.9  normal 10.0 #57606a „Auftraggeber Muster GmbH · Auftragnehmer Beispiel Entwicklung“
+Fläche #fff1f0: Rechteck 51.0 403.7 bis 790.9 344.2
+Fläche #cf222e: Kreis 59.0 361.7 bis 84.5 387.2
+Linie #ffffff 3.8: ab 66.7 369.4, bis 76.9 379.6
+Linie #ffffff 3.8: ab 66.7 379.6, bis 76.9 369.4
+101.5 380.7  fett 15.0 #000000 „Entwurf – nicht abnahmefähig“
+101.5 366.7  normal 8.5 #000000 „Das Arbeitsverzeichnis enthält nicht committete Änderungen: nachweis/nachweise/mutation.json. Abhilfe: committen oder, wenn es Erzeugnisse des Testlaufs“
+101.5 355.7  normal 8.5 #000000 „sind, in die .gitignore aufnehmen.“
+Linie #cf222e 4.0: ab 51.0 344.2, bis 51.0 403.7
+51.0 322.0  fett 8.0 #57606a „SOLL“
+51.0 307.5  fett 10.5 #000000 „Baseline baseline/1.0“
+51.0 295.5  normal 7.5 #57606a „vom Auftraggeber freigegebener Stand der“
+51.0 286.0  normal 7.5 #57606a „Anforderungen“
+281.0 322.0  fett 8.0 #57606a „IST“
+281.0 307.5  fett 10.5 #000000 „Commit 333333333333“
+281.0 295.5  normal 7.5 #57606a „geprüfter Stand von Software, Tests und Nachweisen; ohne Tag“
+576.9 322.0  fett 8.0 #57606a „GEPRÜFT AM“
+576.9 307.5  fett 10.5 #000000 „07.12.2026, 09:30 Uhr“
+576.9 295.5  normal 7.5 #57606a „Zeitzone UTC+1 · erzeugt mit nachweis 0.0.0“
+Linie #d0d7de 0.5: ab 273.0 281.0, bis 273.0 330.0
+Linie #d0d7de 0.5: ab 568.9 281.0, bis 568.9 330.0
+57.0 245.2  fett 12.5 #000000 „13 Anforderungen je Ergebnis“
+Fläche #f6f8fa: Rechteck 51.0 236.7 bis 790.9 187.7
+58.0 210.7  fett 20.0 #000000 „11“
+Fläche #1a7f37: Kreis 58.0 195.5 bis 66.5 204.0
+Linie #ffffff 1.3: ab 60.2 199.7, bis 61.8 198.1, bis 64.4 201.2
+71.1 196.7  normal 8.0 #000000 „erfüllt“
+206.0 210.7  fett 20.0 #d0d7de „0“
+Fläche #cf222e: Kreis 206.0 195.5 bis 214.5 204.0
+Linie #ffffff 1.3: ab 208.5 198.0, bis 211.9 201.4
+Linie #ffffff 1.3: ab 208.5 201.4, bis 211.9 198.0
+219.0 196.7  normal 8.0 #000000 „nicht erfüllt“
+354.0 210.7  fett 20.0 #d0d7de „0“
+Linie #9a6700 1.2: Kreis 354.6 196.1 bis 361.8 203.3
+367.0 196.7  normal 8.0 #000000 „nicht geprüft“
+501.9 210.7  fett 20.0 #000000 „1“
+Fläche #54627a: Kreis 501.9 195.5 bis 510.4 204.0
+Linie #ffffff 1.3: ab 504.3 199.7, bis 508.1 199.7
+515.0 196.7  normal 8.0 #000000 „begründet nicht umgesetzt“
+649.9 210.7  fett 20.0 #000000 „1“
+Linie #8c959f 1.2 gestrichelt 1.5 1.3: Kreis 650.6 196.1 bis 657.7 203.3
+662.9 196.7  normal 8.0 #000000 „optional“
+Linie #ffffff 2.0: ab 199.0 187.7, bis 199.0 236.7
+Linie #ffffff 2.0: ab 347.0 187.7, bis 347.0 236.7
+Linie #ffffff 2.0: ab 494.9 187.7, bis 494.9 236.7
+Linie #ffffff 2.0: ab 642.9 187.7, bis 642.9 236.7
+394.9 576.9  normal 7.0 #57606a „Beispielprojekt“
+379.1 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+Bild 900 × 300 (07b3b5385c9f): 51.0 498.9 bis 187.1 544.3
+51.0 489.8  normal 6.5 #8c959f „AUFTRAGGEBER“
+Bild 900 × 300 (15fdf4a4bf76): 654.8 498.9 bis 790.9 544.3
+731.9 489.8  normal 6.5 #8c959f „AUFTRAGNEHMER“
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 790.9 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 333333333333“
+741.4 29.8  normal 7.5 #57606a „Seite 1 von 5“
+
+== Seite 2 von 5, 841.9 × 595.3
+57.0 525.8  fett 12.5 #000000 „Anforderungen“
+Fläche #e6eaef: Rechteck 57.0 497.1 bis 796.9 480.1
+Fläche #e6eaef: Rechteck 57.0 258.9 bis 796.9 241.9
+Fläche #e6eaef: Rechteck 57.0 188.7 bis 796.9 171.7
+59.0 504.9  fett 6.0 #57606a „Kennung“
+154.8 504.9  fett 6.0 #57606a „Titel“
+234.1 504.9  fett 6.0 #57606a „Methode“
+300.7 504.9  fett 6.0 #57606a „Beleg“
+392.1 508.7  fett 6.0 #57606a „Geprüfte“
+392.1 501.2  fett 6.0 #57606a „Version“
+444.5 504.9  fett 6.0 #57606a „Datum“
+487.1 504.9  fett 6.0 #57606a „Ergebnis“
+552.3 508.7  fett 6.0 #57606a „Verbind-“
+552.3 501.2  fett 6.0 #57606a „lichkeit“
+600.4 504.9  fett 6.0 #57606a „Verlauf“
+657.1 504.9  fett 6.0 #57606a „Mutation“
+736.5 504.9  fett 6.0 #57606a „Kundenkennung“
+59.0 486.1  fett 8.5 #57606a „SAF“ + fett 8.5 #000000 „ “ + fett 8.5 #000000 „ “ + fett 8.5 #000000 „Safety“
+714.7 487.6  normal 7.0 #57606a „1 von 1 abgeschlossen“
+59.0 471.0  normal 6.5 #57606a „1“ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „SAF-0001 Rev. 1“
+154.8 471.0  normal 6.5 #000000 „Alarm bei“
+154.8 463.0  normal 6.5 #000000 „Übertemperatur“
+234.1 471.0  normal 6.5 #000000 „Test“
+300.7 471.0  normal 6.5 #000000 „Test:“
+300.7 463.0  normal 6.5 #000000 „test_alarm_ueber_28_grad“
+300.7 455.0  normal 6.5 #000000 „– bestanden“
+300.7 447.0  normal 6.5 #000000 „Test: test_kein_alarm_gen“
+300.7 439.0  normal 6.5 #000000 „au_bei_28_grad –“
+300.7 431.0  normal 6.5 #000000 „bestanden“
+392.1 471.0  normal 6.5 #000000 „33333333333“
+392.1 463.0  normal 6.5 #000000 „3“
+444.5 471.0  normal 6.5 #000000 „2026-12-05“
+Fläche #1a7f37: Kreis 487.1 470.1 bis 493.9 476.9
+Linie #ffffff 1.0: ab 488.8 473.5, bis 490.0 472.2, bis 492.2 474.7
+498.4 471.0  normal 6.5 #000000 „erfüllt“
+552.3 471.0  normal 6.5 #000000 „MUST“
+657.1 471.0  normal 6.5 #57606a „1 von 8 erkannt“
+657.1 463.0  normal 6.5 #57606a „(gesamte Testsuite,“
+657.1 455.0  normal 6.5 #57606a „Lauf vom 2026-12-07)“
+657.1 447.0  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 439.0  normal 6.5 #57606a „peraturlogger.py:11“
+657.1 431.0  normal 6.5 #57606a „Probe: return 2 – von“
+657.1 423.0  normal 6.5 #57606a „keinem Test erreicht“
+657.1 415.0  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 407.0  normal 6.5 #57606a „peraturlogger.py:11“
+657.1 399.0  normal 6.5 #57606a „Probe: return 3 –“
+657.1 391.0  normal 6.5 #57606a „überlebt“
+657.1 383.0  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 375.0  normal 6.5 #57606a „peraturlogger.py:11“
+657.1 367.0  normal 6.5 #57606a „Probe: return 4 –“
+657.1 359.0  normal 6.5 #57606a „überlebt“
+657.1 351.0  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 343.0  normal 6.5 #57606a „peraturlogger.py:11“
+657.1 335.0  normal 6.5 #57606a „Probe: return 5 –“
+657.1 327.0  normal 6.5 #57606a „überlebt“
+657.1 319.0  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 311.0  normal 6.5 #57606a „peraturlogger.py:11“
+657.1 303.0  normal 6.5 #57606a „Probe: return 6 –“
+657.1 295.0  normal 6.5 #57606a „überlebt“
+657.1 287.0  normal 6.5 #57606a „… und 2 weitere nicht“
+657.1 279.0  normal 6.5 #57606a „erkannt, vollständig in “
+657.1 271.0  normal 6.5 #57606a „nachweis/nachweise/m“
+657.1 263.0  normal 6.5 #57606a „utation.json“
+736.5 471.0  normal 6.5 #000000 „LH-1.1“
+59.0 247.9  fett 8.5 #57606a „FNC“ + fett 8.5 #000000 „ “ + fett 8.5 #000000 „ “ + fett 8.5 #000000 „Funktion“
+714.7 249.4  normal 7.0 #57606a „1 von 1 abgeschlossen“
+59.0 232.8  normal 6.5 #57606a „1“ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „FNC-0001 Rev. 1“
+154.8 232.8  normal 6.5 #000000 „Messgenauigkeit“
+234.1 232.8  normal 6.5 #000000 „Messung“
+300.7 232.8  normal 6.5 #000000 „Messung: mp-01-messgen“
+300.7 224.8  normal 6.5 #000000 „auigkeit.toml – bestanden“
+300.7 216.8  normal 6.5 #000000 „(M. Muster)“
+392.1 232.8  normal 6.5 #000000 „Muster 1, SN“
+392.1 224.8  normal 6.5 #000000 „0001“
+444.5 232.8  normal 6.5 #000000 „2026-12-03“
+Fläche #1a7f37: Kreis 487.1 231.9 bis 493.9 238.7
+Linie #ffffff 1.0: ab 488.8 235.3, bis 490.0 234.0, bis 492.2 236.5
+498.4 232.8  normal 6.5 #000000 „erfüllt“
+552.3 232.8  normal 6.5 #000000 „MUST“
+600.4 232.8  normal 6.5 #57606a „Messung: mp-0“
+600.4 224.8  normal 6.5 #57606a „1-messgenauig“
+600.4 216.8  normal 6.5 #57606a „keit-vor-abgleic“
+600.4 208.8  normal 6.5 #57606a „h.toml vom“
+600.4 200.8  normal 6.5 #57606a „2026-12-02 –“
+600.4 192.8  normal 6.5 #57606a „nicht bestanden“
+736.5 232.8  normal 6.5 #000000 „LH-1.2“
+59.0 177.7  fett 8.5 #57606a „REG“ + fett 8.5 #000000 „ “ + fett 8.5 #000000 „ “ + fett 8.5 #000000 „Normen und Recht“
+714.7 179.2  normal 7.0 #57606a „1 von 1 abgeschlossen“
+59.0 162.6  normal 6.5 #57606a „1“ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „REG-0001 Rev. 1“
+154.8 162.6  normal 6.5 #000000 „Typenschild“
+234.1 162.6  normal 6.5 #000000 „Inspektion“
+300.7 162.6  normal 6.5 #000000 „Inspektion:“
+300.7 154.6  normal 6.5 #000000 „in-01-typenschild.toml –“
+300.7 146.6  normal 6.5 #000000 „bestanden (M. Muster)“
+392.1 162.6  normal 6.5 #000000 „Muster 1, SN“
+392.1 154.6  normal 6.5 #000000 „0001“
+444.5 162.6  normal 6.5 #000000 „2026-12-03“
+Fläche #1a7f37: Kreis 487.1 161.7 bis 493.9 168.5
+Linie #ffffff 1.0: ab 488.8 165.1, bis 490.0 163.8, bis 492.2 166.3
+498.4 162.6  normal 6.5 #000000 „erfüllt“
+552.3 162.6  normal 6.5 #000000 „MUST“
+Linie #d0d7de 0.4: ab 57.0 497.1, bis 796.9 497.1
+Linie #d0d7de 0.4: ab 57.0 480.1, bis 796.9 480.1
+Linie #d0d7de 0.4: ab 57.0 258.9, bis 796.9 258.9
+Linie #d0d7de 0.4: ab 57.0 241.9, bis 796.9 241.9
+Linie #d0d7de 0.4: ab 57.0 188.7, bis 796.9 188.7
+Linie #d0d7de 0.4: ab 57.0 171.7, bis 796.9 171.7
+Linie #d0d7de 0.4: ab 57.0 142.5, bis 796.9 142.5
+Linie #57606a 0.9: ab 57.0 497.1, bis 796.9 497.1
+Linie #57606a 0.9: ab 57.0 497.1, bis 796.9 497.1
+Linie #57606a 0.9: ab 57.0 258.9, bis 796.9 258.9
+Linie #57606a 0.9: ab 57.0 188.7, bis 796.9 188.7
+Linie #57606a 0.9: ab 57.0 142.5, bis 796.9 142.5
+394.9 576.9  normal 7.0 #57606a „Beispielprojekt“
+379.1 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 564.1  fett 7.5 #57606a „Nachweismatrix Temperaturlogger Temperaturlogger (Beispiel)“
+655.6 564.1  fett 7.5 #cf222e „ENTWURF – nicht abnahmefähig“
+Linie #d0d7de 0.5: ab 51.0 559.8, bis 790.9 559.8
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 790.9 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 333333333333“
+741.4 29.8  normal 7.5 #57606a „Seite 2 von 5“
+
+== Seite 3 von 5, 841.9 × 595.3
+Fläche #e6eaef: Rechteck 57.0 518.1 bis 796.9 501.1
+Fläche #e6eaef: Rechteck 57.0 399.9 bis 796.9 382.9
+59.0 525.9  fett 6.0 #57606a „Kennung“
+154.8 525.9  fett 6.0 #57606a „Titel“
+234.1 525.9  fett 6.0 #57606a „Methode“
+300.7 525.9  fett 6.0 #57606a „Beleg“
+392.1 529.7  fett 6.0 #57606a „Geprüfte“
+392.1 522.2  fett 6.0 #57606a „Version“
+444.5 525.9  fett 6.0 #57606a „Datum“
+487.1 525.9  fett 6.0 #57606a „Ergebnis“
+552.3 529.7  fett 6.0 #57606a „Verbind-“
+552.3 522.2  fett 6.0 #57606a „lichkeit“
+600.4 525.9  fett 6.0 #57606a „Verlauf“
+657.1 525.9  fett 6.0 #57606a „Mutation“
+736.5 525.9  fett 6.0 #57606a „Kundenkennung“
+59.0 507.1  fett 8.5 #57606a „PFM“ + fett 8.5 #000000 „ “ + fett 8.5 #000000 „ “ + fett 8.5 #000000 „Leistung“
+714.7 508.6  normal 7.0 #57606a „1 von 1 abgeschlossen“
+59.0 492.0  normal 6.5 #57606a „1“ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „PFM-0001 Rev. 1“
+154.8 492.0  normal 6.5 #000000 „Ein Jahr mit einer“
+154.8 484.0  normal 6.5 #000000 „Knopfzelle“
+234.1 492.0  normal 6.5 #000000 „Messung“
+300.7 492.0  normal 6.5 #000000 „Analyse:“
+300.7 484.0  normal 6.5 #000000 „an-01-knopfzelle.toml –“
+300.7 476.0  normal 6.5 #000000 „nicht umsetzbar (M.“
+300.7 468.0  normal 6.5 #000000 „Muster): Der Sensor“
+300.7 460.0  normal 6.5 #000000 „braucht im Messbetrieb im“
+300.7 452.0  normal 6.5 #000000 „Mittel 45 µA. Eine CR2032“
+300.7 444.0  normal 6.5 #000000 „(225 mAh) reicht damit für“
+300.7 436.0  normal 6.5 #000000 „etwa sieben Monate, nicht“
+300.7 428.0  normal 6.5 #000000 „für ein Jahr; ein“
+300.7 420.0  normal 6.5 #000000 „sparsamerer Sensor mit“
+300.7 412.0  normal 6.5 #000000 „gleicher Genauigkeit ist“
+300.7 404.0  normal 6.5 #000000 „nicht lieferbar.“
+392.1 492.0  normal 6.5 #000000 „Muster 1, SN“
+392.1 484.0  normal 6.5 #000000 „0001“
+444.5 492.0  normal 6.5 #000000 „2026-12-04“
+Fläche #54627a: Kreis 487.1 483.1 bis 493.9 489.9
+Linie #ffffff 1.0: ab 488.9 486.5, bis 492.0 486.5
+498.4 492.0  normal 6.5 #000000 „begründet“
+498.4 484.0  normal 6.5 #000000 „nicht“
+498.4 476.0  normal 6.5 #000000 „umgesetzt“
+552.3 492.0  normal 6.5 #000000 „SHOULD“
+59.0 388.9  fett 8.5 #57606a „USE“ + fett 8.5 #000000 „ “ + fett 8.5 #000000 „ “ + fett 8.5 #000000 „Bedienbarkeit“
+714.7 390.4  normal 7.0 #57606a „5 von 5 abgeschlossen“
+59.0 373.8  normal 6.5 #57606a „1“ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „USE-0001 Rev. 1“
+154.8 373.8  normal 6.5 #000000 „Anzeige in Fahrenheit“
+234.1 373.8  normal 6.5 #000000 „Test“
+Linie #8c959f 1.0 gestrichelt 1.2 1.0: Kreis 487.6 373.4 bis 493.3 379.1
+498.4 373.8  normal 6.5 #000000 „optional“
+552.3 373.8  normal 6.5 #000000 „MAY“
+59.0 360.6  normal 6.5 #57606a „2“ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „USE-0002 Rev. 1“
+154.8 360.6  normal 6.5 #000000 „Statusleuchte“
+234.1 360.6  normal 6.5 #000000 „Teilanforderungen“
+300.7 360.6  normal 6.5 #000000 „siehe Teile USE-0003,“
+300.7 352.6  normal 6.5 #000000 „USE-0004“
+Fläche #1a7f37: Kreis 487.1 359.7 bis 493.9 366.5
+Linie #ffffff 1.0: ab 488.8 363.1, bis 490.0 361.8, bis 492.2 364.3
+498.4 360.6  normal 6.5 #000000 „erfüllt“
+552.3 360.6  normal 6.5 #000000 „MUST“
+70.4 339.4  normal 6.5 #57606a „2.1“ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „USE-0003 Rev. 1“
+154.8 339.4  normal 6.5 #000000 „Grün im Normalbetrieb“
+234.1 339.4  normal 6.5 #000000 „Test“
+300.7 339.4  normal 6.5 #000000 „Test:“
+300.7 331.4  normal 6.5 #000000 „test_gruen_ohne_alarm –“
+300.7 323.4  normal 6.5 #000000 „bestanden“
+392.1 339.4  normal 6.5 #000000 „33333333333“
+392.1 331.4  normal 6.5 #000000 „3“
+444.5 339.4  normal 6.5 #000000 „2026-12-05“
+Fläche #1a7f37: Kreis 487.1 338.5 bis 493.9 345.3
+Linie #ffffff 1.0: ab 488.8 341.9, bis 490.0 340.6, bis 492.2 343.1
+498.4 339.4  normal 6.5 #000000 „erfüllt“
+552.3 339.4  normal 6.5 #000000 „MUST“
+657.1 339.4  normal 6.5 #57606a „1 von 8 erkannt“
+657.1 331.4  normal 6.5 #57606a „(gesamte Testsuite,“
+657.1 323.4  normal 6.5 #57606a „Lauf vom 2026-12-07)“
+657.1 315.4  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 307.4  normal 6.5 #57606a „peraturlogger.py:17“
+657.1 299.4  normal 6.5 #57606a „Probe: return 2 – von“
+657.1 291.4  normal 6.5 #57606a „keinem Test erreicht“
+657.1 283.4  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 275.4  normal 6.5 #57606a „peraturlogger.py:17“
+657.1 267.4  normal 6.5 #57606a „Probe: return 3 –“
+657.1 259.4  normal 6.5 #57606a „überlebt“
+657.1 251.4  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 243.4  normal 6.5 #57606a „peraturlogger.py:17“
+657.1 235.4  normal 6.5 #57606a „Probe: return 4 –“
+657.1 227.4  normal 6.5 #57606a „überlebt“
+657.1 219.4  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 211.4  normal 6.5 #57606a „peraturlogger.py:17“
+657.1 203.4  normal 6.5 #57606a „Probe: return 5 –“
+657.1 195.4  normal 6.5 #57606a „überlebt“
+657.1 187.4  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 179.4  normal 6.5 #57606a „peraturlogger.py:17“
+657.1 171.4  normal 6.5 #57606a „Probe: return 6 –“
+657.1 163.4  normal 6.5 #57606a „überlebt“
+657.1 155.4  normal 6.5 #57606a „… und 2 weitere nicht“
+657.1 147.4  normal 6.5 #57606a „erkannt, vollständig in “
+657.1 139.4  normal 6.5 #57606a „nachweis/nachweise/m“
+657.1 131.4  normal 6.5 #57606a „utation.json“
+Linie #d0d7de 0.4: ab 57.0 518.1, bis 796.9 518.1
+Linie #d0d7de 0.4: ab 57.0 518.1, bis 796.9 518.1
+Linie #d0d7de 0.4: ab 57.0 501.1, bis 796.9 501.1
+Linie #d0d7de 0.4: ab 57.0 399.9, bis 796.9 399.9
+Linie #d0d7de 0.4: ab 57.0 382.9, bis 796.9 382.9
+Linie #d0d7de 0.4: ab 57.0 369.7, bis 796.9 369.7
+Linie #d0d7de 0.4: ab 57.0 348.5, bis 796.9 348.5
+Linie #d0d7de 0.4: ab 57.0 127.3, bis 796.9 127.3
+Linie #57606a 0.9: ab 57.0 518.1, bis 796.9 518.1
+Linie #57606a 0.9: ab 57.0 518.1, bis 796.9 518.1
+Linie #57606a 0.9: ab 57.0 399.9, bis 796.9 399.9
+394.9 576.9  normal 7.0 #57606a „Beispielprojekt“
+379.1 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 564.1  fett 7.5 #57606a „Nachweismatrix Temperaturlogger Temperaturlogger (Beispiel)“
+655.6 564.1  fett 7.5 #cf222e „ENTWURF – nicht abnahmefähig“
+Linie #d0d7de 0.5: ab 51.0 559.8, bis 790.9 559.8
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 790.9 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 333333333333“
+741.4 29.8  normal 7.5 #57606a „Seite 3 von 5“
+
+== Seite 4 von 5, 841.9 × 595.3
+Fläche #e6eaef: Rechteck 57.0 267.7 bis 796.9 250.7
+59.0 525.9  fett 6.0 #57606a „Kennung“
+154.8 525.9  fett 6.0 #57606a „Titel“
+234.1 525.9  fett 6.0 #57606a „Methode“
+300.7 525.9  fett 6.0 #57606a „Beleg“
+392.1 529.7  fett 6.0 #57606a „Geprüfte“
+392.1 522.2  fett 6.0 #57606a „Version“
+444.5 525.9  fett 6.0 #57606a „Datum“
+487.1 525.9  fett 6.0 #57606a „Ergebnis“
+552.3 529.7  fett 6.0 #57606a „Verbind-“
+552.3 522.2  fett 6.0 #57606a „lichkeit“
+600.4 525.9  fett 6.0 #57606a „Verlauf“
+657.1 525.9  fett 6.0 #57606a „Mutation“
+736.5 525.9  fett 6.0 #57606a „Kundenkennung“
+70.4 509.0  normal 6.5 #57606a „2.2“ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „USE-0004 Rev. 1“
+154.8 509.0  normal 6.5 #000000 „Rot bei Alarm“
+234.1 509.0  normal 6.5 #000000 „Integrationstest“
+300.7 509.0  normal 6.5 #000000 „Integrationstest: test_rot_“
+300.7 501.0  normal 6.5 #000000 „vom_sensor_bis_zur_leuch“
+300.7 493.0  normal 6.5 #000000 „te – bestanden“
+392.1 509.0  normal 6.5 #000000 „33333333333“
+392.1 501.0  normal 6.5 #000000 „3“
+444.5 509.0  normal 6.5 #000000 „2026-12-05“
+Fläche #1a7f37: Kreis 487.1 508.1 bis 493.9 514.9
+Linie #ffffff 1.0: ab 488.8 511.5, bis 490.0 510.2, bis 492.2 512.7
+498.4 509.0  normal 6.5 #000000 „erfüllt“
+552.3 509.0  normal 6.5 #000000 „MUST“
+657.1 509.0  normal 6.5 #57606a „1 von 8 erkannt“
+657.1 501.0  normal 6.5 #57606a „(gesamte Testsuite,“
+657.1 493.0  normal 6.5 #57606a „Lauf vom 2026-12-07)“
+657.1 485.0  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 477.0  normal 6.5 #57606a „peraturlogger.py:17“
+657.1 469.0  normal 6.5 #57606a „Probe: return 2 – von“
+657.1 461.0  normal 6.5 #57606a „keinem Test erreicht“
+657.1 453.0  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 445.0  normal 6.5 #57606a „peraturlogger.py:17“
+657.1 437.0  normal 6.5 #57606a „Probe: return 3 –“
+657.1 429.0  normal 6.5 #57606a „überlebt“
+657.1 421.0  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 413.0  normal 6.5 #57606a „peraturlogger.py:17“
+657.1 405.0  normal 6.5 #57606a „Probe: return 4 –“
+657.1 397.0  normal 6.5 #57606a „überlebt“
+657.1 389.0  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 381.0  normal 6.5 #57606a „peraturlogger.py:17“
+657.1 373.0  normal 6.5 #57606a „Probe: return 5 –“
+657.1 365.0  normal 6.5 #57606a „überlebt“
+657.1 357.0  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 349.0  normal 6.5 #57606a „peraturlogger.py:17“
+657.1 341.0  normal 6.5 #57606a „Probe: return 6 –“
+657.1 333.0  normal 6.5 #57606a „überlebt“
+657.1 325.0  normal 6.5 #57606a „… und 2 weitere nicht“
+657.1 317.0  normal 6.5 #57606a „erkannt, vollständig in “
+657.1 309.0  normal 6.5 #57606a „nachweis/nachweise/m“
+657.1 301.0  normal 6.5 #57606a „utation.json“
+59.0 287.8  normal 6.5 #57606a „3“ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „USE-0005 Rev. 1“
+154.8 287.8  normal 6.5 #000000 „Kein Blenden im“
+154.8 279.8  normal 6.5 #000000 „Dunkeln“
+234.1 287.8  normal 6.5 #000000 „Demonstration“
+300.7 287.8  normal 6.5 #000000 „Demonstration:“
+300.7 279.8  normal 6.5 #000000 „de-01-blenden.toml –“
+300.7 271.8  normal 6.5 #000000 „bestanden (M. Muster)“
+392.1 287.8  normal 6.5 #000000 „Muster 1, SN“
+392.1 279.8  normal 6.5 #000000 „0001“
+444.5 287.8  normal 6.5 #000000 „2026-12-04“
+Fläche #1a7f37: Kreis 487.1 286.9 bis 493.9 293.7
+Linie #ffffff 1.0: ab 488.8 290.3, bis 490.0 289.0, bis 492.2 291.5
+498.4 287.8  normal 6.5 #000000 „erfüllt“
+552.3 287.8  normal 6.5 #000000 „SHOULD“
+59.0 256.7  fett 8.5 #57606a „INF“ + fett 8.5 #000000 „ “ + fett 8.5 #000000 „ “ + fett 8.5 #000000 „Schnittstellen“
+714.7 258.2  normal 7.0 #57606a „1 von 1 abgeschlossen“
+59.0 241.6  normal 6.5 #57606a „1“ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „INF-0001 Rev. 1“
+154.8 241.6  normal 6.5 #000000 „Sensormodul“
+234.1 241.6  normal 6.5 #000000 „Inspektion“
+300.7 241.6  normal 6.5 #000000 „Inspektion:“
+300.7 233.6  normal 6.5 #000000 „in-02-sensormodul.toml –“
+300.7 225.6  normal 6.5 #000000 „bestanden (M. Muster)“
+392.1 241.6  normal 6.5 #000000 „sensormodul“
+392.1 233.6  normal 6.5 #000000 „2.1.0“
+444.5 241.6  normal 6.5 #000000 „2026-12-14“
+Fläche #1a7f37: Kreis 487.1 240.7 bis 493.9 247.5
+Linie #ffffff 1.0: ab 488.8 244.1, bis 490.0 242.8, bis 492.2 245.3
+498.4 241.6  normal 6.5 #000000 „erfüllt“
+552.3 241.6  normal 6.5 #000000 „MUST“
+Linie #d0d7de 0.4: ab 57.0 518.1, bis 796.9 518.1
+Linie #d0d7de 0.4: ab 57.0 518.1, bis 796.9 518.1
+Linie #d0d7de 0.4: ab 57.0 296.9, bis 796.9 296.9
+Linie #d0d7de 0.4: ab 57.0 267.7, bis 796.9 267.7
+Linie #d0d7de 0.4: ab 57.0 250.7, bis 796.9 250.7
+Linie #d0d7de 0.4: ab 57.0 221.5, bis 796.9 221.5
+Linie #57606a 0.9: ab 57.0 518.1, bis 796.9 518.1
+Linie #57606a 0.9: ab 57.0 267.7, bis 796.9 267.7
+Linie #57606a 0.9: ab 57.0 221.5, bis 796.9 221.5
+394.9 576.9  normal 7.0 #57606a „Beispielprojekt“
+379.1 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 564.1  fett 7.5 #57606a „Nachweismatrix Temperaturlogger Temperaturlogger (Beispiel)“
+655.6 564.1  fett 7.5 #cf222e „ENTWURF – nicht abnahmefähig“
+Linie #d0d7de 0.5: ab 51.0 559.8, bis 790.9 559.8
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 790.9 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 333333333333“
+741.4 29.8  normal 7.5 #57606a „Seite 4 von 5“
+
+== Seite 5 von 5, 841.9 × 595.3
+Fläche #e6eaef: Rechteck 57.0 518.1 bis 796.9 501.1
+Fläche #e6eaef: Rechteck 57.0 279.9 bis 796.9 262.9
+Fläche #e6eaef: Rechteck 57.0 233.7 bis 796.9 216.7
+59.0 525.9  fett 6.0 #57606a „Kennung“
+154.8 525.9  fett 6.0 #57606a „Titel“
+234.1 525.9  fett 6.0 #57606a „Methode“
+300.7 525.9  fett 6.0 #57606a „Beleg“
+392.1 529.7  fett 6.0 #57606a „Geprüfte“
+392.1 522.2  fett 6.0 #57606a „Version“
+444.5 525.9  fett 6.0 #57606a „Datum“
+487.1 525.9  fett 6.0 #57606a „Ergebnis“
+552.3 529.7  fett 6.0 #57606a „Verbind-“
+552.3 522.2  fett 6.0 #57606a „lichkeit“
+600.4 525.9  fett 6.0 #57606a „Verlauf“
+657.1 525.9  fett 6.0 #57606a „Mutation“
+736.5 525.9  fett 6.0 #57606a „Kundenkennung“
+59.0 507.1  fett 8.5 #57606a „SEC“ + fett 8.5 #000000 „ “ + fett 8.5 #000000 „ “ + fett 8.5 #000000 „Security“
+714.7 508.6  normal 7.0 #57606a „1 von 1 abgeschlossen“
+59.0 492.0  normal 6.5 #57606a „1“ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „SEC-0001 Rev. 1“
+154.8 492.0  normal 6.5 #000000 „Keine Messwerte an“
+154.8 484.0  normal 6.5 #000000 „fremde Geräte“
+234.1 492.0  normal 6.5 #000000 „Negativtest“
+300.7 492.0  normal 6.5 #000000 „Negativtest: test_fremdes“
+300.7 484.0  normal 6.5 #000000 „_geraet_erhaelt_nichts –“
+300.7 476.0  normal 6.5 #000000 „bestanden“
+392.1 492.0  normal 6.5 #000000 „33333333333“
+392.1 484.0  normal 6.5 #000000 „3“
+444.5 492.0  normal 6.5 #000000 „2026-12-05“
+Fläche #1a7f37: Kreis 487.1 491.1 bis 493.9 497.9
+Linie #ffffff 1.0: ab 488.8 494.5, bis 490.0 493.2, bis 492.2 495.7
+498.4 492.0  normal 6.5 #000000 „erfüllt“
+552.3 492.0  normal 6.5 #000000 „MUST“
+657.1 492.0  normal 6.5 #57606a „1 von 8 erkannt“
+657.1 484.0  normal 6.5 #57606a „(gesamte Testsuite,“
+657.1 476.0  normal 6.5 #57606a „Lauf vom 2026-12-07)“
+657.1 468.0  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 460.0  normal 6.5 #57606a „peraturlogger.py:28“
+657.1 452.0  normal 6.5 #57606a „Probe: return 2 – von“
+657.1 444.0  normal 6.5 #57606a „keinem Test erreicht“
+657.1 436.0  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 428.0  normal 6.5 #57606a „peraturlogger.py:28“
+657.1 420.0  normal 6.5 #57606a „Probe: return 3 –“
+657.1 412.0  normal 6.5 #57606a „überlebt“
+657.1 404.0  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 396.0  normal 6.5 #57606a „peraturlogger.py:28“
+657.1 388.0  normal 6.5 #57606a „Probe: return 4 –“
+657.1 380.0  normal 6.5 #57606a „überlebt“
+657.1 372.0  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 364.0  normal 6.5 #57606a „peraturlogger.py:28“
+657.1 356.0  normal 6.5 #57606a „Probe: return 5 –“
+657.1 348.0  normal 6.5 #57606a „überlebt“
+657.1 340.0  normal 6.5 #57606a „nicht erkannt: src/tem“
+657.1 332.0  normal 6.5 #57606a „peraturlogger.py:28“
+657.1 324.0  normal 6.5 #57606a „Probe: return 6 –“
+657.1 316.0  normal 6.5 #57606a „überlebt“
+657.1 308.0  normal 6.5 #57606a „… und 2 weitere nicht“
+657.1 300.0  normal 6.5 #57606a „erkannt, vollständig in “
+657.1 292.0  normal 6.5 #57606a „nachweis/nachweise/m“
+657.1 284.0  normal 6.5 #57606a „utation.json“
+59.0 268.9  fett 8.5 #57606a „REL“ + fett 8.5 #000000 „ “ + fett 8.5 #000000 „ “ + fett 8.5 #000000 „Zuverlässigkeit“
+714.7 270.4  normal 7.0 #57606a „1 von 1 abgeschlossen“
+59.0 253.8  normal 6.5 #57606a „1“ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „REL-0001 Rev. 1“
+154.8 253.8  normal 6.5 #000000 „Messwerte von 30“
+154.8 245.8  normal 6.5 #000000 „Tagen“
+234.1 253.8  normal 6.5 #000000 „Analyse“
+300.7 253.8  normal 6.5 #000000 „Analyse:“
+300.7 245.8  normal 6.5 #000000 „an-02-speicher.toml –“
+300.7 237.8  normal 6.5 #000000 „bestanden (M. Muster)“
+392.1 253.8  normal 6.5 #000000 „Muster 1, SN“
+392.1 245.8  normal 6.5 #000000 „0001“
+444.5 253.8  normal 6.5 #000000 „2026-12-04“
+Fläche #1a7f37: Kreis 487.1 252.9 bis 493.9 259.7
+Linie #ffffff 1.0: ab 488.8 256.3, bis 490.0 255.0, bis 492.2 257.5
+498.4 253.8  normal 6.5 #000000 „erfüllt“
+552.3 253.8  normal 6.5 #000000 „MUST“
+59.0 222.7  fett 8.5 #57606a „MNT“ + fett 8.5 #000000 „ “ + fett 8.5 #000000 „ “ + fett 8.5 #000000 „Wartbarkeit“
+714.7 224.2  normal 7.0 #57606a „1 von 1 abgeschlossen“
+59.0 207.6  normal 6.5 #57606a „1“ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „ “ + fett 6.5 #000000 „MNT-0001 Rev. 1“
+154.8 207.6  normal 6.5 #000000 „Grenzwert an einer“
+154.8 199.6  normal 6.5 #000000 „Stelle“
+234.1 207.6  normal 6.5 #000000 „Inspektion“
+300.7 207.6  normal 6.5 #000000 „Inspektion:“
+300.7 199.6  normal 6.5 #000000 „in-03-grenzwert.toml –“
+300.7 191.6  normal 6.5 #000000 „bestanden (M. Muster)“
+392.1 207.6  normal 6.5 #000000 „Muster 1, SN“
+392.1 199.6  normal 6.5 #000000 „0001“
+444.5 207.6  normal 6.5 #000000 „2026-12-04“
+Fläche #1a7f37: Kreis 487.1 206.7 bis 493.9 213.5
+Linie #ffffff 1.0: ab 488.8 210.1, bis 490.0 208.8, bis 492.2 211.3
+498.4 207.6  normal 6.5 #000000 „erfüllt“
+552.3 207.6  normal 6.5 #000000 „MUST“
+Linie #d0d7de 0.4: ab 57.0 518.1, bis 796.9 518.1
+Linie #d0d7de 0.4: ab 57.0 518.1, bis 796.9 518.1
+Linie #d0d7de 0.4: ab 57.0 501.1, bis 796.9 501.1
+Linie #d0d7de 0.4: ab 57.0 279.9, bis 796.9 279.9
+Linie #d0d7de 0.4: ab 57.0 262.9, bis 796.9 262.9
+Linie #d0d7de 0.4: ab 57.0 233.7, bis 796.9 233.7
+Linie #d0d7de 0.4: ab 57.0 216.7, bis 796.9 216.7
+Linie #d0d7de 0.4: ab 57.0 187.5, bis 796.9 187.5
+Linie #57606a 0.9: ab 57.0 518.1, bis 796.9 518.1
+Linie #57606a 0.9: ab 57.0 518.1, bis 796.9 518.1
+Linie #57606a 0.9: ab 57.0 279.9, bis 796.9 279.9
+Linie #57606a 0.9: ab 57.0 233.7, bis 796.9 233.7
+57.0 171.4  normal 7.5 #57606a „Dieselben Zeilen stehen zum Filtern und Sortieren in nachweismatrix.csv.“
+394.9 576.9  normal 7.0 #57606a „Beispielprojekt“
+379.1 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 564.1  fett 7.5 #57606a „Nachweismatrix Temperaturlogger Temperaturlogger (Beispiel)“
+655.6 564.1  fett 7.5 #cf222e „ENTWURF – nicht abnahmefähig“
+Linie #d0d7de 0.5: ab 51.0 559.8, bis 790.9 559.8
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 790.9 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 333333333333“
+741.4 29.8  normal 7.5 #57606a „Seite 5 von 5“

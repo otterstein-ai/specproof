@@ -312,6 +312,18 @@ python -m nachweis pruefen
 python -m nachweis validiere
 ```
 
+**Referenztests.** `tests/test_referenz.py` erzeugt jedes Dokument und die Ausgabe der Befehle aus dem Beispielprojekt und
+vergleicht sie mit den geprüften Vorlagen unter `tests/referenz/`: Text, Stelle, Schrift, Farbe, Linien und Flächen. So
+fällt jede Änderung an einem Dokument auf, auch eine ungewollte. Nicht dabei sind `ci` und `validiere`, weil sie OpenSpec aus
+dem Netz laden. Ist die Änderung gewollt, auch durch eine Änderung am Beispielprojekt, die Vorlagen neu schreiben:
+
+```bash
+python -m pytest tests/test_referenz.py --referenz-neu
+git diff tests/referenz/                   # lesen: Steht dort nur, was sich ändern sollte?
+```
+
+Der Unterschied gehört in denselben Pull Request.
+
 Das Repository führt einen eigenen Mutationsvermerk (`nachweise/mutation.json`). Der Lauf dafür ist zurzeit
 ausgesetzt, bis die nicht erkannten Mutanten ausgewertet werden und daraus eine Aktion folgt
 ([#24](https://github.com/otterstein-ai/specproof/issues/24)). Bis dahin zeigt die Matrix geänderte Stellen als

@@ -1,0 +1,4 @@
+$ python -m nachweis umziehen --ordner belege
+Nichts zu verschieben: Alles, was umziehen kann, liegt schon am Ziel. Es hat sich nichts geändert.
+  bleibt:     ../docs/konventionen.md (nicht innerhalb des Projektordners)
+== Rückgabewert 0

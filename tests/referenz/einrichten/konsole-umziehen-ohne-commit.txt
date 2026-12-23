@@ -1,0 +1,4 @@
+$ python -m nachweis umziehen --ordner belege
+== Fehlerausgabe
+Kein Umzug: Es gibt nicht committete Änderungen: belege/freigaben/baseline-1.0-unterschrieben.pdf, belege/freigaben/baseline-1.0.toml, belege/klaerungen.md, belege/kundendokument/lastenheft.csv, belege/kundendokument/nicht-uebernommen.csv, belege/logos/beispiel-entwicklung.png, belege/logos/muster-gmbh.png, belege/nachweise/an-01-knopfzelle.toml, belege/nachweise/an-02-speicher.toml, belege/nachweise/de-01-blenden.toml und 8 weitere. Bitte erst committen oder beiseitelegen; der Umzug soll eine eigene Änderung sein.
+== Rückgabewert 1
