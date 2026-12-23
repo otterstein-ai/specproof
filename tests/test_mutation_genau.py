@@ -328,10 +328,12 @@ def test_umfang_python_im_einzelnen():
         ("#define A \\", 1, (1, 1)),
         ("#define A 1 \\  \n + 2\nint x;\n", 1, (1, 2)),
         ("int MAX() {\n  int X = 3;\n}\n", 1, (1, 3)),
+        ("struct X { X *n;\n  int a;\n};\nint y;\n", 1, (1, 3)),
         ('char *s = "";\nint y;\n', 1, (1, 1)),
         ('char *s = "x";\nint y = "z";\n', 1, (1, 1)),
         ('char *s = "offen', 1, (1, 1)),  # ein einzelnes Anführungszeichen ist keine Zeichenkette
         ("int x = 1'000;\nint y;\n", 1, (1, 1)),
+        ("int x = 1'000;\nint y = 2'000;\nint z;\n", 1, (1, 1)),  # nie über das Zeilenende hinweg
         ("int f() {\n  return 1'000;\n}\nint y;\n", 1, (1, 3)),
         ('char *s = "eins \\\n } zwei";\nint y;\n', 1, (1, 2)),
         ('char *s() {\n  return "\\"}";\n}\n', 1, (1, 3)),
