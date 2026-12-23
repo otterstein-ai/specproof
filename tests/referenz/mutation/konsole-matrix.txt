@@ -1,0 +1,10 @@
+$ python -m nachweis matrix
+Nachweismatrix · Baseline baseline/1.0 · Commit 333333333333 · ENTWURF
+  Das Arbeitsverzeichnis enthält nicht committete Änderungen: nachweis/nachweise/mutation.json. Abhilfe: committen oder, wenn es Erzeugnisse des Testlaufs sind, in die .gitignore aufnehmen.
+11 erfüllt, 0 nicht erfüllt, 0 nicht geprüft, 1 begründet nicht umgesetzt, 1 optional (von 13)
+  - req~PFM-0001~1: begründet nicht umgesetzt
+  - req~USE-0001~1: optional
+
+<Projekt>/ausgabe/nachweismatrix.pdf
+<Projekt>/ausgabe/nachweismatrix.csv
+== Rückgabewert 0

@@ -1,0 +1,13 @@
+$ python -m nachweis freigabe --baseline baseline/1.1
+Freigabedokument · baseline/1.1 · Commit 444444444444 · ENTWURF
+  Das Arbeitsverzeichnis enthält nicht committete Änderungen: notizen.txt. Abhilfe: committen oder, wenn es Erzeugnisse des Testlaufs sind, in die .gitignore aufnehmen.
+Änderungen gegenüber baseline/1.0: 1 neu, 1 geändert, 1 entfallen, 5 Text geändert bei gleicher Revision, 6 unverändert
+  ! req~FNC-0001~1: Text geändert bei gleicher Revision – Bedeutung prüfen
+  ! req~INF-0001~1: Text geändert bei gleicher Revision – Bedeutung prüfen
+  ! req~REG-0001~1: Text geändert bei gleicher Revision – Bedeutung prüfen
+  ! req~USE-0002~1: Text geändert bei gleicher Revision – Bedeutung prüfen (Teile hinzugekommen: USE-0005)
+  ! req~USE-0005~1: Text geändert bei gleicher Revision – Bedeutung prüfen
+Klärungen: 2 offene Klärungen. 1 Annahme gilt mit dieser Freigabe als bestätigt.
+
+<Projekt>/ausgabe/freigabe-baseline-1.1.pdf
+== Rückgabewert 0

@@ -1,0 +1,41 @@
+$ python -m nachweis pruefen
+OpenFastTrace 4.12.1 · 13 Anforderungen
+
+not ok [ in:  0 /  0   | out:  0 /  2 ✘ ] impl~SAF-0001-2228267210~0 ()
+  [orphaned         ] → req~SAF-0001~1
+  [outdated         ] → req~SAF-0001~2
+not ok [ in:  0 /  0   | out:  0 /  0   ] req~PFM-0001~1 (-meas)
+  Verbindlichkeit: SHOULD
+  Das Gerät läuft mit einer Knopfzelle CR2032 mindestens ein Jahr lang.
+not ok [ in:  0 /  3 ✘ | out:  0 /  0   ] req~SAF-0001~2 (-impl, -utest)
+  Verbindlichkeit: MUST
+  Kundenkennung: LH-1.1
+  Wenn die gemessene Temperatur 30 °C überschreitet, löst das Gerät sofort einen Alarm aus.
+  [outdated coverage] ← impl~SAF-0001-2228267210~0
+  [outdated coverage] ← utest~test_alarm_ueber_28_grad~1
+  [outdated coverage] ← utest~test_kein_alarm_genau_bei_28_grad~1
+not ok [ in:  0 /  0   | out:  0 /  0   ] req~SEC-0002~1 (-impl, -negtest)
+  Verbindlichkeit: MUST
+  Das Gerät koppelt sich mit einem anderen Gerät erst, wenn der Nutzer das bestätigt:
+  - am Gerät mit der Taste oder
+  - in der App → „Koppeln“.
+not ok [ in:  0 /  0   | out:  0 /  2 ✘ ] utest~test_alarm_ueber_28_grad~1 ()
+  [orphaned         ] → req~SAF-0001~1
+  [outdated         ] → req~SAF-0001~2
+not ok [ in:  0 /  0   | out:  0 /  2 ✘ ] utest~test_kein_alarm_genau_bei_28_grad~1 ()
+  [orphaned         ] → req~SAF-0001~1
+  [outdated         ] → req~SAF-0001~2
+not ok - 29 total, 6 direct, 0 transitive defects
+
+Hinweis: 3 Anforderungen seit baseline/1.0 geändert, ohne neuen Änderungsgrund: INF-0001, REG-0001, USE-0002 – das Freigabedokument zeigt dort „kein Grund angegeben“
+
+Hinweis: Kundendokument „Lastenheft Muster GmbH, Fassung 1“: 1 Kennung von keiner Anforderung aufgegriffen – LH-1.2 (Messgenauigkeit). Bis zur Abnahme aufgreifen oder in der Liste mit Grund als entfallen markieren.
+
+Hinweis: Klärungsliste: 2 offene Punkte mit verstrichener Frist – K-001 verstrichen: baseline/1.0 ist schon freigegeben (Muster GmbH); K-006 überfällig seit 15.01.2027 (Beispiel Entwicklung).
+
+Hinweis: Klärungsliste: Annahme K-002 ist mit der Freigabe von baseline/1.0 bestätigt – Status auf geklärt setzen, Antwort „bestätigt mit der Freigabe von baseline/1.0“
+
+2 Befund(e):
+  - <Projekt>/openspec/specs/temperaturlogger/spec.md:33: Anforderung FNC-0001~1: Kundenkennung LH-1 entfällt laut Kundendokument „Lastenheft Muster GmbH, Fassung 1“ (Grund: Kapitelüberschrift ohne eigene Anforderung) – Zeile Kundenkennung oder Liste anpassen
+  - OpenFastTrace meldet Lücken in der Nachweiskette (Bericht siehe oben)
+== Rückgabewert 1

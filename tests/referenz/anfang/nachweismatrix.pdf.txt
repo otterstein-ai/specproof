@@ -1,0 +1,93 @@
+Title: Nachweismatrix Schalter
+Author: nachweis
+Subject: Commit 111111111111
+Creator: nachweis 0.0.0
+
+== Seite 1 von 1, 841.9 × 595.3
+57.0 518.9  fett 8.0 #57606a „NACHWEISMATRIX“
+57.0 489.9  fett 24.0 #000000 „Schalter“
+57.0 471.9  normal 10.0 #57606a „Auftraggeber und Auftragnehmer: Muster GmbH“
+Fläche #fff1f0: Rechteck 51.0 454.7 bis 790.9 406.2
+Fläche #cf222e: Kreis 59.0 418.2 bis 84.5 443.7
+Linie #ffffff 3.8: ab 66.7 425.9, bis 76.9 436.1
+Linie #ffffff 3.8: ab 66.7 436.1, bis 76.9 425.9
+101.5 431.7  fett 15.0 #000000 „Entwurf – nicht abnahmefähig“
+101.5 417.7  normal 8.5 #000000 „Es gibt keine Baseline: Der Anforderungsstand ist nicht vom Auftraggeber freigegeben.“
+Linie #cf222e 4.0: ab 51.0 406.2, bis 51.0 454.7
+51.0 384.1  fett 8.0 #57606a „SOLL“
+51.0 369.6  fett 10.5 #000000 „keine Baseline“
+51.0 357.6  normal 7.5 #57606a „vom Auftraggeber freigegebener Stand der“
+51.0 348.1  normal 7.5 #57606a „Anforderungen“
+281.0 384.1  fett 8.0 #57606a „IST“
+281.0 369.6  fett 10.5 #000000 „Commit 111111111111“
+281.0 357.6  normal 7.5 #57606a „geprüfter Stand von Software, Tests und Nachweisen; ohne Tag“
+576.9 384.1  fett 8.0 #57606a „GEPRÜFT AM“
+576.9 369.6  fett 10.5 #000000 „07.12.2026, 09:30 Uhr“
+576.9 357.6  normal 7.5 #57606a „Zeitzone UTC+1 · erzeugt mit nachweis 0.0.0“
+Linie #d0d7de 0.5: ab 273.0 343.1, bis 273.0 392.1
+Linie #d0d7de 0.5: ab 568.9 343.1, bis 568.9 392.1
+57.0 307.2  fett 12.5 #000000 „1 Anforderung je Ergebnis“
+Fläche #f6f8fa: Rechteck 51.0 298.7 bis 790.9 249.7
+58.0 272.7  fett 20.0 #000000 „1“
+Fläche #1a7f37: Kreis 58.0 257.5 bis 66.5 266.0
+Linie #ffffff 1.3: ab 60.2 261.7, bis 61.8 260.1, bis 64.4 263.3
+71.1 258.7  normal 8.0 #000000 „erfüllt“
+206.0 272.7  fett 20.0 #d0d7de „0“
+Fläche #cf222e: Kreis 206.0 257.5 bis 214.5 266.0
+Linie #ffffff 1.3: ab 208.5 260.0, bis 211.9 263.4
+Linie #ffffff 1.3: ab 208.5 263.4, bis 211.9 260.0
+219.0 258.7  normal 8.0 #000000 „nicht erfüllt“
+354.0 272.7  fett 20.0 #d0d7de „0“
+Linie #9a6700 1.2: Kreis 354.6 258.2 bis 361.8 265.3
+367.0 258.7  normal 8.0 #000000 „nicht geprüft“
+501.9 272.7  fett 20.0 #d0d7de „0“
+Fläche #54627a: Kreis 501.9 257.5 bis 510.4 266.0
+Linie #ffffff 1.3: ab 504.3 261.7, bis 508.1 261.7
+515.0 258.7  normal 8.0 #000000 „begründet nicht umgesetzt“
+649.9 272.7  fett 20.0 #d0d7de „0“
+Linie #8c959f 1.2 gestrichelt 1.5 1.3: Kreis 650.6 258.2 bis 657.7 265.3
+662.9 258.7  normal 8.0 #000000 „optional“
+Linie #ffffff 2.0: ab 199.0 249.7, bis 199.0 298.7
+Linie #ffffff 2.0: ab 347.0 249.7, bis 347.0 298.7
+Linie #ffffff 2.0: ab 494.9 249.7, bis 494.9 298.7
+Linie #ffffff 2.0: ab 642.9 249.7, bis 642.9 298.7
+57.0 225.2  fett 12.5 #000000 „Anforderungen“
+Fläche #e6eaef: Rechteck 57.0 196.5 bis 796.9 179.5
+59.0 204.4  fett 6.0 #57606a „Kennung“
+127.1 204.4  fett 6.0 #57606a „Titel“
+206.4 204.4  fett 6.0 #57606a „Methode“
+263.1 204.4  fett 6.0 #57606a „Beleg“
+454.5 208.1  fett 6.0 #57606a „Geprüfte“
+454.5 200.6  fett 6.0 #57606a „Version“
+506.9 204.4  fett 6.0 #57606a „Datum“
+549.4 204.4  fett 6.0 #57606a „Ergebnis“
+614.6 208.1  fett 6.0 #57606a „Verbind-“
+614.6 200.6  fett 6.0 #57606a „lichkeit“
+662.8 204.4  fett 6.0 #57606a „Verlauf“
+719.5 204.4  fett 6.0 #57606a „Mutation“
+59.0 185.5  fett 8.5 #000000 „schalter“
+714.7 187.0  normal 7.0 #57606a „1 von 1 abgeschlossen“
+59.0 170.4  fett 6.5 #000000 „FNC-0001 Rev. 1“
+127.1 170.4  normal 6.5 #000000 „Schalten“
+206.4 170.4  normal 6.5 #000000 „Test“
+263.1 170.4  normal 6.5 #000000 „Test: test_schaltet – bestanden“
+454.5 170.4  normal 6.5 #000000 „11111111111“
+454.5 162.4  normal 6.5 #000000 „1“
+506.9 170.4  normal 6.5 #000000 „2026-12-05“
+Fläche #1a7f37: Kreis 549.4 169.5 bis 556.2 176.3
+Linie #ffffff 1.0: ab 551.2 172.9, bis 552.4 171.6, bis 554.5 174.2
+560.8 170.4  normal 6.5 #000000 „erfüllt“
+614.6 170.4  normal 6.5 #000000 „MUST“
+Linie #d0d7de 0.4: ab 57.0 196.5, bis 796.9 196.5
+Linie #d0d7de 0.4: ab 57.0 179.5, bis 796.9 179.5
+Linie #d0d7de 0.4: ab 57.0 158.3, bis 796.9 158.3
+Linie #57606a 0.9: ab 57.0 196.5, bis 796.9 196.5
+Linie #57606a 0.9: ab 57.0 196.5, bis 796.9 196.5
+57.0 122.5  fett 12.5 #000000 „Hinweise“
+57.0 105.0  normal 10.0 #000000 „•“
+67.0 105.0  normal 9.0 #000000 „1 Testergebnis(se) aus Arbeitskopien von Mutationswerkzeugen (.stryker-tmp/, mutants/, mutants.) übergangen“
+57.0 84.0  normal 7.5 #57606a „Dieselben Zeilen stehen zum Filtern und Sortieren in nachweismatrix.csv.“
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 790.9 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 111111111111“
+741.4 29.8  normal 7.5 #57606a „Seite 1 von 1“

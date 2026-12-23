@@ -1,0 +1,33 @@
+$ python -m nachweis mutation --bericht ausgabe/mutationsbericht.json
+Mutationsvermerk · Commit 333333333333 · Probe 1.0
+  req~SAF-0001~1: 1 von 8 erkannt (gesamte Testsuite)
+    nicht erkannt: src/temperaturlogger.py:11 Probe: return 2 – von keinem Test erreicht
+    nicht erkannt: src/temperaturlogger.py:11 Probe: return 3 – überlebt
+    nicht erkannt: src/temperaturlogger.py:11 Probe: return 4 – überlebt
+    nicht erkannt: src/temperaturlogger.py:11 Probe: return 5 – überlebt
+    nicht erkannt: src/temperaturlogger.py:11 Probe: return 6 – überlebt
+    … und 2 weitere nicht erkannt, vollständig in nachweis/nachweise/mutation.json
+  req~SEC-0001~1: 1 von 8 erkannt (gesamte Testsuite)
+    nicht erkannt: src/temperaturlogger.py:28 Probe: return 2 – von keinem Test erreicht
+    nicht erkannt: src/temperaturlogger.py:28 Probe: return 3 – überlebt
+    nicht erkannt: src/temperaturlogger.py:28 Probe: return 4 – überlebt
+    nicht erkannt: src/temperaturlogger.py:28 Probe: return 5 – überlebt
+    nicht erkannt: src/temperaturlogger.py:28 Probe: return 6 – überlebt
+    … und 2 weitere nicht erkannt, vollständig in nachweis/nachweise/mutation.json
+  req~USE-0003~1: 1 von 8 erkannt (gesamte Testsuite)
+    nicht erkannt: src/temperaturlogger.py:17 Probe: return 2 – von keinem Test erreicht
+    nicht erkannt: src/temperaturlogger.py:17 Probe: return 3 – überlebt
+    nicht erkannt: src/temperaturlogger.py:17 Probe: return 4 – überlebt
+    nicht erkannt: src/temperaturlogger.py:17 Probe: return 5 – überlebt
+    nicht erkannt: src/temperaturlogger.py:17 Probe: return 6 – überlebt
+    … und 2 weitere nicht erkannt, vollständig in nachweis/nachweise/mutation.json
+  req~USE-0004~1: 1 von 8 erkannt (gesamte Testsuite)
+    nicht erkannt: src/temperaturlogger.py:17 Probe: return 2 – von keinem Test erreicht
+    nicht erkannt: src/temperaturlogger.py:17 Probe: return 3 – überlebt
+    nicht erkannt: src/temperaturlogger.py:17 Probe: return 4 – überlebt
+    nicht erkannt: src/temperaturlogger.py:17 Probe: return 5 – überlebt
+    nicht erkannt: src/temperaturlogger.py:17 Probe: return 6 – überlebt
+    … und 2 weitere nicht erkannt, vollständig in nachweis/nachweise/mutation.json
+
+<Projekt>/nachweis/nachweise/mutation.json
+== Rückgabewert 0

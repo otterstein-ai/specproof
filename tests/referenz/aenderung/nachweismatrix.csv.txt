@@ -1,0 +1,15 @@
+mit BOM, Zeilenende CRLF
+Kennung;Revision;Titel;Methode;Beleg;Geprüfte Version;Datum;Ergebnis;Verbindlichkeit;Verlauf;Mutation;Bereich;Kundenkennung;Teil von
+req~SAF-0001;2;Alarm bei Übertemperatur;Test;Test: test_alarm_ueber_28_grad – veraltet | Test: test_kein_alarm_genau_bei_28_grad – veraltet;;;nicht geprüft;MUST;;;Safety;LH-1.1;
+req~FNC-0001;1;Messgenauigkeit;Messung;Messung: mp-01-messgenauigkeit.toml – bestanden (M. Muster);Muster 1, SN 0001;2026-12-03;erfüllt;MUST;Messung: mp-01-messgenauigkeit-vor-abgleich.toml vom 2026-12-02 – nicht bestanden;;Funktion;LH-1;
+req~REG-0001;1;Typenschild;Inspektion;Inspektion: in-01-typenschild.toml – bestanden (M. Muster);Muster 1, SN 0001;2026-12-03;erfüllt;MUST;;;Normen und Recht;;
+req~PFM-0001;1;Ein Jahr mit einer Knopfzelle;Messung;"Analyse: an-01-knopfzelle.toml – nicht umsetzbar (M. Muster): Der Sensor braucht im Messbetrieb im Mittel 45 µA. Eine CR2032 (225 mAh) reicht damit für etwa sieben Monate, nicht für ein Jahr; ein sparsamerer Sensor mit gleicher Genauigkeit ist nicht lieferbar.";Muster 1, SN 0001;2026-12-04;begründet nicht umgesetzt;SHOULD;;;Leistung;;
+req~INF-0001;1;Sensormodul;Inspektion;Inspektion: in-02-sensormodul.toml – bestanden (M. Muster);sensormodul 2.1.0;2026-12-14;erfüllt;MUST;;;Schnittstellen;;
+req~USE-0002;1;Statusleuchte;Teilanforderungen;siehe Teile USE-0003, USE-0004, USE-0005;;;nicht erfüllt;MUST;;;Bedienbarkeit;;
+req~USE-0003;1;Grün im Normalbetrieb;Test;Test: test_gruen_ohne_alarm – nicht bestanden;444444444444;2026-12-05;nicht erfüllt;MUST;;;Bedienbarkeit;;req~USE-0002~1
+req~USE-0004;1;Rot bei Alarm;Integrationstest;Integrationstest: test_rot_vom_sensor_bis_zur_leuchte – übersprungen;444444444444;2026-12-05;nicht geprüft;MUST;;;Bedienbarkeit;;req~USE-0002~1
+req~USE-0005;1;Kein Blenden im Dunkeln;Demonstration;Demonstration: de-01-blenden.toml – bestanden (M. Muster);Muster 1, SN 0001;2026-12-04;erfüllt;SHOULD;;;Bedienbarkeit;;req~USE-0002~1
+req~SEC-0001;1;Keine Messwerte an fremde Geräte;Negativtest;Negativtest: test_fremdes_geraet_erhaelt_nichts – bestanden;444444444444;2026-12-05;erfüllt;MUST;;;Security;;
+req~REL-0001;1;Messwerte von 30 Tagen;Analyse;Analyse: an-02-speicher.toml – bestanden (M. Muster);Muster 1, SN 0001;2026-12-04;erfüllt;MUST;;;Zuverlässigkeit;;
+req~MNT-0001;1;Grenzwert an einer Stelle;Inspektion;Inspektion: in-03-grenzwert.toml – bestanden (M. Muster);Muster 1, SN 0001;2026-12-04;erfüllt;MUST;;;Wartbarkeit;;
+req~SEC-0002;1;Kopplung nur mit Bestätigung;Negativtest;;;;nicht geprüft;MUST;;;Security;;

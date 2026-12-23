@@ -1,0 +1,11 @@
+$ python -m nachweis historie
+Änderungsprotokoll · Commit 111111111111 · main · 1 Anforderung
+
+FNC-0001  Schalten  (Revision 1)
+  05.12.2026  111111111111  neu, Revision 1  Test  ohne Änderungsvorschlag
+
+Gestaltung der Dokumente: „logo_auftraggeber“: Logo „logo-fehlt.png“ nicht gefunden – die Dokumente entstehen ohne diese Angabe
+Gestaltung der Dokumente: „einzelheiten“ muss true oder false sein, ist 'ja' – die Dokumente entstehen ohne diese Angabe
+<Projekt>/ausgabe/aenderungsprotokoll.pdf
+<Projekt>/ausgabe/aenderungsprotokoll.csv
+== Rückgabewert 0

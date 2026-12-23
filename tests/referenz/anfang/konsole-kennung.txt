@@ -1,0 +1,4 @@
+$ python -m nachweis kennung SEC
+== Fehlerausgabe
+Fehler: nachweis.toml hat keinen Abschnitt [kuerzel] – ohne Legende gibt es keine Kürzel (Konventionen, Abschnitt 2)
+== Rückgabewert 2

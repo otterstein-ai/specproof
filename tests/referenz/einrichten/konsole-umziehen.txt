@@ -1,0 +1,22 @@
+$ python -m nachweis umziehen --ordner belege
+Umzug in <Projekt>
+  verschoben: nachweis/nachweise/ → belege/nachweise/
+  verschoben: nachweis/freigaben/ → belege/freigaben/
+  verschoben: nachweis/kundendokument/lastenheft.csv → belege/kundendokument/lastenheft.csv
+  verschoben: nachweis/kundendokument/nicht-uebernommen.csv → belege/kundendokument/nicht-uebernommen.csv
+  verschoben: nachweis/klaerungen.md → belege/klaerungen.md
+  verschoben: nachweis/logos/muster-gmbh.png → belege/logos/muster-gmbh.png
+  verschoben: nachweis/logos/beispiel-entwicklung.png → belege/logos/beispiel-entwicklung.png
+  geändert:   nachweis.toml
+  bleibt:     ../docs/konventionen.md (nicht innerhalb des Projektordners)
+
+Diese Stellen nennen noch einen alten Pfad; bitte ansehen und anpassen:
+  pyproject.toml:10: also_copy = ["bestandteile.toml", "nachweis/nachweise/"]
+  tests/test_bestandteile.py:31: assert inspektionen, "keine Inspektion zu req~INF-0001 unter nachweis/nachweise/"
+
+Nächste Schritte:
+  1. Änderung ansehen: git diff --cached
+  2. Prüfen: python -m nachweis pruefen
+  3. Committen und als Pull Request einreichen. Offene Branches am besten vorher zusammenführen: Legt einer noch
+     etwas am alten Ort ab, findet die Prüfung es nicht.
+== Rückgabewert 0

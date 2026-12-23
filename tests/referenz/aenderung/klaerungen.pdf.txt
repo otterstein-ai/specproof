@@ -1,0 +1,461 @@
+Title: Offene Klärungen Temperaturlogger (Beispiel)
+Author: nachweis
+Subject: Commit 444444444444
+Creator: nachweis 0.0.0
+
+== Seite 1 von 15, 595.3 × 841.9
+57.0 714.5  fett 8.0 #57606a „OFFENE KLÄRUNGEN“
+57.0 685.5  fett 24.0 #000000 „Temperaturlogger (Beispiel)“
+57.0 667.5  normal 10.0 #57606a „Auftraggeber Muster GmbH · Auftragnehmer Beispiel Entwicklung“
+51.0 636.7  fett 8.0 #57606a „BASELINE“
+51.0 622.2  fett 10.5 #000000 „Baseline baseline/1.0“
+51.0 610.2  normal 7.5 #57606a „jüngste Baseline dieses Stands“
+207.0 636.7  fett 8.0 #57606a „STAND“
+207.0 622.2  fett 10.5 #000000 „Commit 444444444444“
+207.0 610.2  normal 7.5 #57606a „Stand der Klärungsliste im Repository; ohne Tag“
+404.3 636.7  fett 8.0 #57606a „ERSTELLT AM“
+404.3 622.2  fett 10.5 #000000 „01.02.2027, 14:05 Uhr“
+404.3 610.2  normal 7.5 #57606a „Zeitzone UTC+1 · erzeugt mit“
+404.3 600.7  normal 7.5 #57606a „nachweis 0.0.0“
+Linie #d0d7de 0.5: ab 199.0 595.7, bis 199.0 644.7
+Linie #d0d7de 0.5: ab 396.3 595.7, bis 396.3 644.7
+57.0 569.7  normal 9.0 #000000 „3 offene Punkte, davon 2 mit verstrichener Frist. Bitte antworten, bestätigen oder liefern, wie es die“
+57.0 557.7  normal 9.0 #000000 „Überschrift jeder Gruppe sagt.“
+57.0 530.2  fett 12.5 #000000 „Übersicht“
+60.0 511.6  fett 7.5 #57606a „Zuständig“
+383.2 511.6  fett 7.5 #57606a „Offen“
+454.0 511.6  fett 7.5 #57606a „Frist verstrichen“
+60.0 496.4  normal 8.0 #000000 „Muster GmbH“
+383.2 496.4  normal 8.0 #000000 „2“
+454.0 496.4  normal 8.0 #000000 „1“
+60.0 481.2  normal 8.0 #000000 „Beispiel Entwicklung“
+383.2 481.2  normal 8.0 #000000 „1“
+454.0 481.2  normal 8.0 #000000 „1“
+Linie #d0d7de 0.4: ab 57.0 507.0, bis 550.3 507.0
+Linie #d0d7de 0.4: ab 57.0 491.8, bis 550.3 491.8
+Linie #d0d7de 0.4: ab 57.0 476.6, bis 550.3 476.6
+Linie #57606a 0.9: ab 57.0 507.0, bis 550.3 507.0
+57.0 440.7  fett 12.5 #000000 „Muster GmbH“
+57.0 424.7  normal 7.5 #57606a „2 offene Punkte“
+57.0 408.7  fett 10.0 #000000 „Fragen – bitte beantworten“
+60.0 393.6  fett 7.5 #57606a „Nr“
+111.0 393.6  fett 7.5 #57606a „Punkt“
+309.5 393.6  fett 7.5 #57606a „Bezug“
+456.9 393.6  fett 7.5 #57606a „Frist“
+60.0 368.4  fett 8.0 #000000 „K-001“
+111.0 378.4  normal 8.0 #000000 „Soll der Alarm nach dem Quittieren erneut“
+111.0 368.4  normal 8.0 #000000 „auslösen, solange die Temperatur über 28 °C“
+111.0 358.4  normal 8.0 #000000 „bleibt?“
+309.5 378.4  normal 8.0 #000000 „SAF-0001 Alarm bei“
+309.5 368.4  normal 8.0 #000000 „Übertemperatur“
+309.5 358.4  normal 8.0 #000000 „LH-1.1 Temperaturalarm“
+Fläche #cf222e: Kreis 456.9 367.2 bis 465.4 375.7
+Linie #ffffff 1.3: ab 459.4 369.7, bis 462.8 373.1
+Linie #ffffff 1.3: ab 459.4 373.1, bis 462.8 369.7
+469.9 373.4  normal 8.0 #000000 „baseline/1.0“
+469.9 363.4  normal 8.0 #000000 „verstrichen“
+Linie #d0d7de 0.4: ab 57.0 389.0, bis 550.3 389.0
+Linie #d0d7de 0.4: ab 57.0 353.8, bis 550.3 353.8
+Linie #57606a 0.9: ab 57.0 389.0, bis 550.3 389.0
+57.0 339.8  fett 10.0 #000000 „Annahmen – bitte bestätigen oder berichtigen“
+60.0 324.7  fett 7.5 #57606a „Nr“
+111.0 324.7  fett 7.5 #57606a „Punkt“
+309.5 324.7  fett 7.5 #57606a „Bezug“
+456.9 324.7  fett 7.5 #57606a „Frist“
+60.0 304.5  fett 8.0 #000000 „K-002“
+111.0 309.5  normal 8.0 #000000 „Die Messgenauigkeit gilt zwischen 0 und 40 °C;“
+111.0 299.5  normal 8.0 #000000 „außerhalb ist keine verlangt.“
+309.5 309.5  normal 8.0 #000000 „FNC-0001 Messgenauigkeit“
+309.5 299.5  normal 8.0 #000000 „LH-1.2 Messgenauigkeit“
+456.9 304.5  normal 8.0 #000000 „–“
+Linie #d0d7de 0.4: ab 57.0 320.1, bis 550.3 320.1
+Linie #d0d7de 0.4: ab 57.0 294.9, bis 550.3 294.9
+Linie #57606a 0.9: ab 57.0 320.1, bis 550.3 320.1
+57.0 259.1  fett 12.5 #000000 „Beispiel Entwicklung“
+57.0 243.1  normal 7.5 #57606a „1 offener Punkt“
+57.0 227.1  fett 10.0 #000000 „Fragen – bitte beantworten“
+54.0 212.0  fett 7.5 #57606a „Nr“
+105.0 212.0  fett 7.5 #57606a „Punkt“
+303.5 212.0  fett 7.5 #57606a „Bezug“
+450.9 212.0  fett 7.5 #57606a „Frist“
+105.0 196.8  normal 8.0 #000000 „Gilt die neue Grenze auch in Lagerraum 1? Gilt“
+105.0 186.8  normal 8.0 #000000 „die neue Grenze auch in Lagerraum 2? Gilt die“
+105.0 176.8  normal 8.0 #000000 „neue Grenze auch in Lagerraum 3? Gilt die“
+105.0 166.8  normal 8.0 #000000 „neue Grenze auch in Lagerraum 4? Gilt die“
+105.0 156.8  normal 8.0 #000000 „neue Grenze auch in Lagerraum 5? Gilt die“
+105.0 146.8  normal 8.0 #000000 „neue Grenze auch in Lagerraum 6? Gilt die“
+105.0 136.8  normal 8.0 #000000 „neue Grenze auch in Lagerraum 7? Gilt die“
+105.0 126.8  normal 8.0 #000000 „neue Grenze auch in Lagerraum 8? Gilt die“
+105.0 116.8  normal 8.0 #000000 „neue Grenze auch in Lagerraum 9? Gilt die“
+105.0 106.8  normal 8.0 #000000 „neue Grenze auch in Lagerraum 10? Gilt die“
+105.0 96.8  normal 8.0 #000000 „neue Grenze auch in Lagerraum 11? Gilt die“
+105.0 86.8  normal 8.0 #000000 „neue Grenze auch in Lagerraum 12? Gilt die“
+105.0 76.8  normal 8.0 #000000 „neue Grenze auch in Lagerraum 13? Gilt die“
+Linie #d0d7de 0.4: ab 51.0 207.4, bis 544.3 207.4
+Linie #d0d7de 0.4: ab 51.0 72.2, bis 544.3 72.2
+Linie #57606a 0.9: ab 51.0 207.4, bis 544.3 207.4
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+Bild 900 × 300 (07b3b5385c9f): 51.0 745.5 bis 187.1 790.9
+51.0 736.4  normal 6.5 #8c959f „AUFTRAGGEBER“
+Bild 900 × 300 (15fdf4a4bf76): 408.2 745.5 bis 544.3 790.9
+485.3 736.4  normal 6.5 #8c959f „AUFTRAGNEHMER“
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 1 von 15“
+
+== Seite 2 von 15, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+105.0 774.8  fett 7.5 #57606a „Punkt“
+303.5 774.8  fett 7.5 #57606a „Bezug“
+450.9 774.8  fett 7.5 #57606a „Frist“
+54.0 445.9  fett 8.0 #000000 „K-006“
+105.0 759.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 14? Gilt die“
+105.0 749.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 15? Gilt die“
+105.0 739.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 16? Gilt die“
+105.0 729.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 17? Gilt die“
+105.0 719.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 18? Gilt die“
+105.0 709.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 19? Gilt die“
+105.0 699.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 20? Gilt die“
+105.0 689.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 21? Gilt die“
+105.0 679.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 22? Gilt die“
+105.0 669.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 23? Gilt die“
+105.0 659.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 24? Gilt die“
+105.0 649.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 25? Gilt die“
+105.0 639.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 26? Gilt die“
+105.0 629.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 27? Gilt die“
+105.0 619.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 28? Gilt die“
+105.0 609.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 29? Gilt die“
+105.0 599.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 30? Gilt die“
+105.0 589.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 31? Gilt die“
+105.0 579.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 32? Gilt die“
+105.0 569.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 33? Gilt die“
+105.0 559.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 34? Gilt die“
+105.0 549.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 35? Gilt die“
+105.0 539.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 36? Gilt die“
+105.0 529.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 37? Gilt die“
+105.0 519.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 38? Gilt die“
+105.0 509.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 39? Gilt die“
+105.0 499.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 40? Gilt die“
+105.0 489.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 41? Gilt die“
+105.0 479.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 42? Gilt die“
+105.0 469.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 43? Gilt die“
+105.0 459.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 44? Gilt die“
+105.0 449.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 45? Gilt die“
+105.0 439.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 46? Gilt die“
+105.0 429.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 47? Gilt die“
+105.0 419.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 48? Gilt die“
+105.0 409.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 49? Gilt die“
+105.0 399.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 50? Gilt die“
+105.0 389.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 51? Gilt die“
+105.0 379.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 52? Gilt die“
+105.0 369.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 53? Gilt die“
+105.0 359.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 54? Gilt die“
+105.0 349.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 55? Gilt die“
+105.0 339.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 56? Gilt die“
+105.0 329.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 57? Gilt die“
+105.0 319.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 58? Gilt die“
+105.0 309.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 59? Gilt die“
+105.0 299.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 60? Gilt die“
+105.0 289.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 61? Gilt die“
+105.0 279.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 62? Gilt die“
+105.0 269.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 63? Gilt die“
+105.0 259.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 64? Gilt die“
+105.0 249.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 65? Gilt die“
+105.0 239.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 66? Gilt die“
+105.0 229.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 67? Gilt die“
+105.0 219.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 68? Gilt die“
+105.0 209.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 69? Gilt die“
+105.0 199.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 70? Gilt die“
+105.0 189.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 71? Gilt die“
+105.0 179.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 72? Gilt die“
+105.0 169.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 73? Gilt die“
+105.0 159.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 74? Gilt die“
+105.0 149.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 75? Gilt die“
+105.0 139.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 76? Gilt die“
+105.0 129.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 77? Gilt die“
+105.0 119.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 78? Gilt die“
+105.0 109.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 79? Gilt die“
+105.0 99.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 80? Gilt die“
+105.0 89.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 81? Gilt die“
+105.0 79.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 82? Gilt die“
+105.0 69.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 83? Gilt die“
+303.5 450.9  normal 8.0 #000000 „SAF-0001 Alarm bei“
+303.5 440.9  normal 8.0 #000000 „Übertemperatur“
+Fläche #cf222e: Kreis 450.9 444.7 bis 459.4 453.2
+Linie #ffffff 1.3: ab 453.4 447.2, bis 456.8 450.6
+Linie #ffffff 1.3: ab 453.4 450.6, bis 456.8 447.2
+463.9 450.9  normal 8.0 #000000 „15.01.2027“
+463.9 440.9  normal 8.0 #000000 „überfällig“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Offene Klärungen Temperaturlogger (Beispiel)“
+366.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht committete Änderungen“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 2 von 15“
+
+== Seite 3 von 15, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+105.0 774.8  fett 7.5 #57606a „Punkt“
+303.5 774.8  fett 7.5 #57606a „Bezug“
+450.9 774.8  fett 7.5 #57606a „Frist“
+105.0 759.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 84? Gilt die“
+105.0 749.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 85? Gilt die“
+105.0 739.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 86? Gilt die“
+105.0 729.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 87? Gilt die“
+105.0 719.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 88? Gilt die“
+105.0 709.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 89? Gilt die“
+105.0 699.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 90? Gilt die“
+105.0 689.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 91? Gilt die“
+105.0 679.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 92? Gilt die“
+105.0 669.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 93? Gilt die“
+105.0 659.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 94? Gilt die“
+105.0 649.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 95? Gilt die“
+105.0 639.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 96? Gilt die“
+105.0 629.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 97? Gilt die“
+105.0 619.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 98? Gilt die“
+105.0 609.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 99? Gilt die“
+105.0 599.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 100? Gilt die“
+105.0 589.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 101? Gilt die“
+105.0 579.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 102? Gilt die“
+105.0 569.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 103? Gilt die“
+105.0 559.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 104? Gilt die“
+105.0 549.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 105? Gilt die“
+105.0 539.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 106? Gilt die“
+105.0 529.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 107? Gilt die“
+105.0 519.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 108? Gilt die“
+105.0 509.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 109? Gilt die“
+105.0 499.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 110? Gilt die“
+105.0 489.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 111? Gilt die“
+105.0 479.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 112? Gilt die“
+105.0 469.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 113? Gilt die“
+105.0 459.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 114? Gilt die“
+105.0 449.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 115? Gilt die“
+105.0 439.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 116? Gilt die“
+105.0 429.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 117? Gilt die“
+105.0 419.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 118? Gilt die“
+105.0 409.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 119? Gilt die“
+105.0 399.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum 120?“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Offene Klärungen Temperaturlogger (Beispiel)“
+366.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht committete Änderungen“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 3 von 15“
+
+== Seite 4 von 15, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+105.0 774.8  fett 7.5 #57606a „Punkt“
+303.5 774.8  fett 7.5 #57606a „Bezug“
+450.9 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Offene Klärungen Temperaturlogger (Beispiel)“
+366.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht committete Änderungen“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 4 von 15“
+
+== Seite 5 von 15, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+105.0 774.8  fett 7.5 #57606a „Punkt“
+303.5 774.8  fett 7.5 #57606a „Bezug“
+450.9 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Offene Klärungen Temperaturlogger (Beispiel)“
+366.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht committete Änderungen“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 5 von 15“
+
+== Seite 6 von 15, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+105.0 774.8  fett 7.5 #57606a „Punkt“
+303.5 774.8  fett 7.5 #57606a „Bezug“
+450.9 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Offene Klärungen Temperaturlogger (Beispiel)“
+366.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht committete Änderungen“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 6 von 15“
+
+== Seite 7 von 15, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+105.0 774.8  fett 7.5 #57606a „Punkt“
+303.5 774.8  fett 7.5 #57606a „Bezug“
+450.9 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Offene Klärungen Temperaturlogger (Beispiel)“
+366.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht committete Änderungen“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 7 von 15“
+
+== Seite 8 von 15, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+105.0 774.8  fett 7.5 #57606a „Punkt“
+303.5 774.8  fett 7.5 #57606a „Bezug“
+450.9 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Offene Klärungen Temperaturlogger (Beispiel)“
+366.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht committete Änderungen“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 8 von 15“
+
+== Seite 9 von 15, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+105.0 774.8  fett 7.5 #57606a „Punkt“
+303.5 774.8  fett 7.5 #57606a „Bezug“
+450.9 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Offene Klärungen Temperaturlogger (Beispiel)“
+366.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht committete Änderungen“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 9 von 15“
+
+== Seite 10 von 15, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+105.0 774.8  fett 7.5 #57606a „Punkt“
+303.5 774.8  fett 7.5 #57606a „Bezug“
+450.9 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Offene Klärungen Temperaturlogger (Beispiel)“
+366.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht committete Änderungen“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 10 von 15“
+
+== Seite 11 von 15, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+105.0 774.8  fett 7.5 #57606a „Punkt“
+303.5 774.8  fett 7.5 #57606a „Bezug“
+450.9 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Offene Klärungen Temperaturlogger (Beispiel)“
+366.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht committete Änderungen“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 11 von 15“
+
+== Seite 12 von 15, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+105.0 774.8  fett 7.5 #57606a „Punkt“
+303.5 774.8  fett 7.5 #57606a „Bezug“
+450.9 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Offene Klärungen Temperaturlogger (Beispiel)“
+366.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht committete Änderungen“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 12 von 15“
+
+== Seite 13 von 15, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+105.0 774.8  fett 7.5 #57606a „Punkt“
+303.5 774.8  fett 7.5 #57606a „Bezug“
+450.9 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Offene Klärungen Temperaturlogger (Beispiel)“
+366.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht committete Änderungen“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 13 von 15“
+
+== Seite 14 von 15, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+105.0 774.8  fett 7.5 #57606a „Punkt“
+303.5 774.8  fett 7.5 #57606a „Bezug“
+450.9 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Offene Klärungen Temperaturlogger (Beispiel)“
+366.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht committete Änderungen“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 14 von 15“
+
+== Seite 15 von 15, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+105.0 774.8  fett 7.5 #57606a „Punkt“
+303.5 774.8  fett 7.5 #57606a „Bezug“
+450.9 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #d0d7de 0.4: ab 51.0 67.2, bis 544.3 67.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Offene Klärungen Temperaturlogger (Beispiel)“
+366.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht committete Änderungen“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 15 von 15“

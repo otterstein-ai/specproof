@@ -1,0 +1,18 @@
+$ python -m nachweis sichte ausgabe/pruefzeugnis.json
+Prüfzeugnis Temperaturlogger (Beispiel) · erzeugt mit nachweis 0.0.0 · Format 4
+Prüfsumme: passt (sha256:92a6a847f97a82f78dc1c138bf6f71800507b77afea232b086f515e4240d8b78)
+Stand: Baseline baseline/1.0 · Commit 444444444444 (kein Tag) · 2027-02-01T14:05:00+01:00
+Abnahmefähig: nein
+  - Das Arbeitsverzeichnis enthält nicht committete Änderungen: notizen.txt. Abhilfe: committen oder, wenn es Erzeugnisse des Testlaufs sind, in die .gitignore aufnehmen.
+Ergebnis: 7 erfüllt, 2 nicht erfüllt, 3 nicht geprüft, 1 begründet nicht umgesetzt, 0 optional (von 13)
+Offen:
+  req~SAF-0001~2  Alarm bei Übertemperatur: nicht geprüft
+  req~SEC-0002~1  Kopplung nur mit Bestätigung: nicht geprüft
+  req~USE-0002~1  Statusleuchte: nicht erfüllt
+  req~USE-0003~1  Grün im Normalbetrieb: nicht erfüllt (Teil von USE-0002)
+  req~USE-0004~1  Rot bei Alarm: nicht geprüft (Teil von USE-0002)
+  LH-1.2  Messgenauigkeit: nicht aufgegriffen (Kundendokument Lastenheft Muster GmbH, Fassung 1)
+Begründete Abweichungen:
+  req~PFM-0001~1  Der Sensor braucht im Messbetrieb im Mittel 45 µA. Eine CR2032 (225 mAh) reicht damit für etwa sieben Monate, nicht für ein Jahr; ein sparsamerer Sensor mit gleicher Genauigkeit ist nicht lieferbar. (Analyse, M. Muster, 2026-12-04)
+Hinweise: keine
+== Rückgabewert 0

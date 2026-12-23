@@ -1,0 +1,3 @@
+$ python -m nachweis kennung SEC
+req~SEC-0003~1
+== Rückgabewert 0

@@ -1,0 +1,21 @@
+$ python -m nachweis init
+Grundausstattung für nachweis 0.0.0 in <Projekt>
+  vorhanden, unverändert: nachweis.toml
+  vorhanden, unverändert: nachweis/konventionen.md
+  vorhanden, unverändert: nachweis/nachweise/README.md
+  vorhanden, unverändert: nachweis/freigaben/README.md
+  vorhanden, unverändert: openspec/config.yaml
+  vorhanden, unverändert: .gitignore
+  vorhanden, unverändert: AGENTS.md
+  vorhanden, unverändert: CLAUDE.md
+  vorhanden, unverändert: .claude/skills/nachweis/SKILL.md
+  vorhanden, unverändert: .agents/skills/nachweis/SKILL.md
+
+Nächste Schritte:
+  1. Angaben unter [projekt] in nachweis.toml ausfüllen.
+  2. OpenSpec einrichten, mit seinen Skills für den KI-Assistenten im Projekt (mit DO_NOT_TRACK=1, sonst sendet OpenSpec Nutzungsdaten):
+       npx --yes @fission-ai/openspec@2.3.0 init --tools claude --scope project
+     Ohne --language: Die Sprache steht schon in openspec/config.yaml, und mit --language bricht OpenSpec ab, wenn die Datei existiert. Statt claude geht jeder Assistent, den `openspec init --help` nennt.
+  3. Anforderungen über einen OpenSpec-Änderungsvorschlag anlegen (Regeln: nachweis/konventionen.md; Abläufe für KI-Assistenten: Skill nachweis).
+  Prüfen: python -m nachweis ci (braucht volle Git-Historie und Node.js).
+== Rückgabewert 0

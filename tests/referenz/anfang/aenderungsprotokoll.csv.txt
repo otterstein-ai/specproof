@@ -1,0 +1,14 @@
+mit BOM, Zeilenende CRLF
+Kennung;Datum;Art;Revision vorher;Revision nachher;Titel;Wer;Übernommen von;Commit;PR;Baseline;Änderungsvorschlag;Wortlaut vorher;Wortlaut nachher
+FNC-0001;2026-12-05T10:00:00+01:00;neu;;1;Schalten;Test;;111111111111;;;ohne Änderungsvorschlag;;"Schalten
+req~FNC-0001~1
+
+Verbindlichkeit: MUST
+
+Das System speichert den Wert.
+
+Needs: impl, utest
+
+Scenario: S
+- WHEN a
+- THEN b"

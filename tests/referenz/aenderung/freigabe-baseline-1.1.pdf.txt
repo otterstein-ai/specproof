@@ -1,0 +1,1837 @@
+Title: Freigabe des Anforderungsstands Temperaturlogger (Beispiel)
+Author: nachweis
+Subject: Commit 444444444444
+Creator: nachweis 0.0.0
+
+== Seite 1 von 60, 595.3 × 841.9
+57.0 714.5  fett 8.0 #57606a „FREIGABE DES ANFORDERUNGSSTANDS“
+57.0 685.5  fett 24.0 #000000 „Temperaturlogger (Beispiel)“
+57.0 667.5  normal 10.0 #57606a „Auftraggeber Muster GmbH · Auftragnehmer Beispiel Entwicklung“
+Fläche #fff1f0: Rechteck 51.0 644.7 bis 544.3 585.2
+Fläche #cf222e: Kreis 59.0 602.7 bis 84.5 628.2
+Linie #ffffff 3.8: ab 66.7 610.3, bis 76.9 620.5
+Linie #ffffff 3.8: ab 66.7 620.5, bis 76.9 610.3
+101.5 621.7  fett 15.0 #000000 „Entwurf – nicht freigabefähig“
+101.5 607.7  normal 8.5 #000000 „Das Arbeitsverzeichnis enthält nicht committete Änderungen: notizen.txt. Abhilfe: committen oder,“
+101.5 596.7  normal 8.5 #000000 „wenn es Erzeugnisse des Testlaufs sind, in die .gitignore aufnehmen.“
+Linie #cf222e 4.0: ab 51.0 585.2, bis 51.0 644.7
+51.0 557.3  fett 8.0 #57606a „ZUR FREIGABE“
+51.0 542.8  fett 10.5 #000000 „Baseline baseline/1.1“
+51.0 530.8  normal 7.5 #57606a „Baseline, die der Auftraggeber“
+51.0 521.3  normal 7.5 #57606a „freigeben soll“
+207.0 557.3  fett 8.0 #57606a „STAND“
+207.0 542.8  fett 10.5 #000000 „Commit 444444444444“
+207.0 530.8  normal 7.5 #57606a „Stand der Anforderungen im Repository; ohne“
+207.0 521.3  normal 7.5 #57606a „Tag“
+404.3 557.3  fett 8.0 #57606a „ERSTELLT AM“
+404.3 542.8  fett 10.5 #000000 „01.02.2027, 14:05 Uhr“
+404.3 530.8  normal 7.5 #57606a „Zeitzone UTC+1 · erzeugt mit“
+404.3 521.3  normal 7.5 #57606a „nachweis 0.0.0“
+Linie #d0d7de 0.5: ab 199.0 516.3, bis 199.0 565.3
+Linie #d0d7de 0.5: ab 396.3 516.3, bis 396.3 565.3
+57.0 490.3  normal 9.0 #000000 „Dieses Dokument führt alle 13 Anforderungen des Stands 444444444444 im Wortlaut auf. Maßgeblich ist“
+57.0 478.3  normal 9.0 #000000 „der Text im Repository zu diesem Commit.“
+57.0 450.8  fett 12.5 #000000 „Anforderungen je Bereich“
+60.0 432.2  fett 7.5 #57606a „Bereich“
+468.2 432.2  fett 7.5 #57606a „Anforderungen“
+60.0 417.0  normal 8.0 #000000 „SAF Safety“
+468.2 417.0  normal 8.0 #000000 „1“
+60.0 401.8  normal 8.0 #000000 „FNC Funktion“
+468.2 401.8  normal 8.0 #000000 „1“
+60.0 386.6  normal 8.0 #000000 „REG Normen und Recht“
+468.2 386.6  normal 8.0 #000000 „1“
+60.0 371.4  normal 8.0 #000000 „PFM Leistung“
+468.2 371.4  normal 8.0 #000000 „1“
+60.0 356.2  normal 8.0 #000000 „INF Schnittstellen“
+468.2 356.2  normal 8.0 #000000 „1“
+60.0 341.0  normal 8.0 #000000 „USE Bedienbarkeit“
+468.2 341.0  normal 8.0 #000000 „4“
+60.0 325.8  normal 8.0 #000000 „SEC Security“
+468.2 325.8  normal 8.0 #000000 „2“
+60.0 310.6  normal 8.0 #000000 „REL Zuverlässigkeit“
+468.2 310.6  normal 8.0 #000000 „1“
+60.0 295.4  normal 8.0 #000000 „MNT Wartbarkeit“
+468.2 295.4  normal 8.0 #000000 „1“
+60.0 280.2  fett 8.0 #000000 „Gesamt“
+468.2 280.2  fett 8.0 #000000 „13“
+Linie #d0d7de 0.4: ab 57.0 427.6, bis 550.3 427.6
+Linie #d0d7de 0.4: ab 57.0 412.4, bis 550.3 412.4
+Linie #d0d7de 0.4: ab 57.0 397.2, bis 550.3 397.2
+Linie #d0d7de 0.4: ab 57.0 382.0, bis 550.3 382.0
+Linie #d0d7de 0.4: ab 57.0 366.8, bis 550.3 366.8
+Linie #d0d7de 0.4: ab 57.0 351.6, bis 550.3 351.6
+Linie #d0d7de 0.4: ab 57.0 336.4, bis 550.3 336.4
+Linie #d0d7de 0.4: ab 57.0 321.2, bis 550.3 321.2
+Linie #d0d7de 0.4: ab 57.0 306.0, bis 550.3 306.0
+Linie #d0d7de 0.4: ab 57.0 290.8, bis 550.3 290.8
+Linie #d0d7de 0.4: ab 57.0 275.6, bis 550.3 275.6
+Linie #57606a 0.9: ab 57.0 427.6, bis 550.3 427.6
+57.0 265.1  normal 7.5 #57606a „Gegenüber baseline/1.0: 1 neu, 1 geändert, 1 entfallen, 5 Text geändert bei gleicher Revision, 6 unverändert.“
+57.0 252.6  normal 7.5 #57606a „2 offene Klärungen. 1 Annahme gilt mit dieser Freigabe als bestätigt.“
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+Bild 900 × 300 (07b3b5385c9f): 51.0 745.5 bis 187.1 790.9
+51.0 736.4  normal 6.5 #8c959f „AUFTRAGGEBER“
+Bild 900 × 300 (15fdf4a4bf76): 408.2 745.5 bis 544.3 790.9
+485.3 736.4  normal 6.5 #8c959f „AUFTRAGNEHMER“
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 1 von 60“
+
+== Seite 2 von 60, 595.3 × 841.9
+57.0 772.4  fett 12.5 #000000 „Änderungen gegenüber baseline/1.0“
+57.0 756.4  normal 7.5 #57606a „1 neu, 1 geändert, 1 entfallen, 5 Text geändert bei gleicher Revision, 6 unverändert.“
+57.0 740.4  fett 10.0 #000000 „Neu“
+60.0 725.3  fett 7.5 #57606a „Kennung“
+145.1 725.3  fett 7.5 #57606a „Revision“
+241.4 725.3  fett 7.5 #57606a „Titel“
+60.0 710.1  fett 8.0 #000000 „SEC-0002“
+145.1 710.1  normal 8.0 #000000 „Rev. 1“
+241.4 710.1  normal 8.0 #000000 „Kopplung nur mit Bestätigung“
+Linie #d0d7de 0.4: ab 57.0 720.7, bis 550.3 720.7
+Linie #d0d7de 0.4: ab 57.0 705.5, bis 550.3 705.5
+Linie #57606a 0.9: ab 57.0 720.7, bis 550.3 720.7
+57.0 685.5  fett 10.0 #000000 „Geändert“
+60.0 670.4  fett 7.5 #57606a „Kennung“
+145.1 670.4  fett 7.5 #57606a „Revision“
+241.4 670.4  fett 7.5 #57606a „Titel“
+60.0 655.2  fett 8.0 #000000 „SAF-0001“
+60.0 645.2  normal 7.0 #57606a „Kunde LH-1.1“
+145.1 650.2  normal 8.0 #000000 „Rev. 1 -“ + normal 8.0 #000000 „> Rev. 2“
+241.4 650.2  normal 8.0 #000000 „Alarm bei Übertemperatur“
+Linie #d0d7de 0.4: ab 57.0 665.8, bis 550.3 665.8
+Linie #d0d7de 0.4: ab 57.0 640.6, bis 550.3 640.6
+Linie #57606a 0.9: ab 57.0 665.8, bis 550.3 665.8
+Linie #cf222e 1.0: ab 167.7 630.9, bis 270.2 630.9
+Linie #1a7f37 1.0: ab 324.9 628.1, bis 401.2 628.1
+57.0 629.1  normal 7.5 #57606a „In der bisherigen Fassung ist “ + normal 7.5 #cf222e „Entferntes durchgestrichen“ + normal 7.5 #57606a „, in der neuen “ + normal 7.5 #1a7f37 „Neues unterstrichen“ + normal 7.5 #57606a „.“
+57.0 607.1  fett 10.0 #000000 „SAF-0001 Rev. 1 -“ + fett 10.0 #000000 „> Rev. 2 Alarm bei Übertemperatur“
+57.0 595.1  fett 9.0 #000000 „Änderungsgrund:“ + normal 9.0 #000000 „ Im Sommer zu viele Alarme, siehe K-001.“
+68.4 576.1  fett 8.0 #57606a „Bisher (baseline/1.0, Rev. 1)“
+68.4 563.1  fett 9.0 #000000 „Alarm bei Übertemperatur“
+Linie #cf222e 1.0: ab 256.8 553.3, bis 268.3 553.3
+68.4 551.1  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Wenn die gemessene Temperatur “ + normal 9.0 #cf222e „28“ + normal 9.0 #000000 „ °C überschreitet, löst das Gerät einen Alarm aus.“
+68.4 540.6  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Test“
+Fläche #f6f8fa: Rechteck 68.4 535.6 bis 550.3 519.2
+71.4 525.6  fett 8.0 #000000 „Szenario: Über der Grenze“
+71.4 509.7  fett 7.5 #57606a „WHEN“
+113.9 509.2  normal 8.0 #000000 „die gemessene Temperatur 28,5 °C beträgt“
+71.4 495.3  fett 7.5 #57606a „THEN“
+113.9 494.8  normal 8.0 #000000 „ist der Alarm aktiv“
+Linie #d0d7de 0.4: ab 68.4 519.2, bis 550.3 519.2
+Linie #d0d7de 0.4: ab 68.4 504.8, bis 550.3 504.8
+Linie #d0d7de 0.4: ab 68.4 490.4, bis 550.3 490.4
+Fläche #f6f8fa: Rechteck 68.4 487.4 bis 550.3 471.0
+71.4 477.4  fett 8.0 #000000 „Szenario: Genau an der Grenze“
+71.4 461.5  fett 7.5 #57606a „WHEN“
+113.9 461.0  normal 8.0 #000000 „die gemessene Temperatur 28,0 °C beträgt“
+71.4 447.1  fett 7.5 #57606a „THEN“
+113.9 446.6  normal 8.0 #000000 „ist der Alarm nicht aktiv“
+Linie #d0d7de 0.4: ab 68.4 471.0, bis 550.3 471.0
+Linie #d0d7de 0.4: ab 68.4 456.6, bis 550.3 456.6
+Linie #d0d7de 0.4: ab 68.4 442.2, bis 550.3 442.2
+68.4 426.2  fett 8.0 #57606a „Neu (Rev. 2)“
+68.4 413.2  fett 9.0 #000000 „Alarm bei Übertemperatur“
+Linie #1a7f37 1.0: ab 256.8 400.0, bis 268.3 400.0
+Linie #1a7f37 1.0: ab 416.8 400.0, bis 442.9 400.0
+68.4 401.2  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Wenn die gemessene Temperatur “ + normal 9.0 #1a7f37 „30“ + normal 9.0 #000000 „ °C überschreitet, löst das Gerät “ + normal 9.0 #1a7f37 „sofort“ + normal 9.0 #000000 „ einen Alarm aus.“
+68.4 390.7  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Test“
+Fläche #f6f8fa: Rechteck 68.4 385.7 bis 550.3 369.3
+71.4 375.7  fett 8.0 #000000 „Szenario: Über der Grenze“
+71.4 359.8  fett 7.5 #57606a „WHEN“
+113.9 359.3  normal 8.0 #000000 „die gemessene Temperatur 28,5 °C beträgt“
+71.4 345.4  fett 7.5 #57606a „THEN“
+113.9 344.9  normal 8.0 #000000 „ist der Alarm aktiv“
+Linie #d0d7de 0.4: ab 68.4 369.3, bis 550.3 369.3
+Linie #d0d7de 0.4: ab 68.4 354.9, bis 550.3 354.9
+Linie #d0d7de 0.4: ab 68.4 340.5, bis 550.3 340.5
+Fläche #f6f8fa: Rechteck 68.4 337.5 bis 550.3 321.1
+71.4 327.5  fett 8.0 #000000 „Szenario: Genau an der Grenze“
+71.4 311.6  fett 7.5 #57606a „WHEN“
+113.9 311.1  normal 8.0 #000000 „die gemessene Temperatur 28,0 °C beträgt“
+71.4 297.2  fett 7.5 #57606a „THEN“
+113.9 296.7  normal 8.0 #000000 „ist der Alarm nicht aktiv“
+Linie #d0d7de 0.4: ab 68.4 321.1, bis 550.3 321.1
+Linie #d0d7de 0.4: ab 68.4 306.7, bis 550.3 306.7
+Linie #d0d7de 0.4: ab 68.4 292.3, bis 550.3 292.3
+57.0 272.3  fett 10.0 #000000 „Entfallen“
+60.0 257.2  fett 7.5 #57606a „Kennung“
+145.1 257.2  fett 7.5 #57606a „Revision“
+241.4 257.2  fett 7.5 #57606a „Titel“
+60.0 242.0  fett 8.0 #000000 „USE-0001“
+145.1 242.0  normal 8.0 #000000 „Rev. 1“
+241.4 242.0  normal 8.0 #000000 „Anzeige in Fahrenheit“
+Linie #d0d7de 0.4: ab 57.0 252.6, bis 550.3 252.6
+Linie #d0d7de 0.4: ab 57.0 237.4, bis 550.3 237.4
+Linie #57606a 0.9: ab 57.0 252.6, bis 550.3 252.6
+57.0 217.4  fett 10.0 #000000 „USE-0001 Rev. 1 Anzeige in Fahrenheit“
+68.4 198.4  fett 8.0 #57606a „Bisher (baseline/1.0, Rev. 1)“
+68.4 185.4  fett 9.0 #000000 „Anzeige in Fahrenheit“
+68.4 173.4  fett 9.0 #000000 „Darf:“ + normal 9.0 #000000 „ Auf Wunsch zeigt das Gerät die Temperatur in Grad Fahrenheit an.“
+68.4 162.9  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Test“
+Fläche #f6f8fa: Rechteck 68.4 157.9 bis 550.3 141.5
+71.4 147.9  fett 8.0 #000000 „Szenario: Umschalten“
+71.4 132.0  fett 7.5 #57606a „WHEN“
+113.9 131.5  normal 8.0 #000000 „der Nutzer die Einheit auf Fahrenheit umstellt“
+71.4 117.6  fett 7.5 #57606a „THEN“
+113.9 117.1  normal 8.0 #000000 „zeigt das Gerät 20 °C als 68 °F an“
+Linie #d0d7de 0.4: ab 68.4 141.5, bis 550.3 141.5
+Linie #d0d7de 0.4: ab 68.4 127.1, bis 550.3 127.1
+Linie #d0d7de 0.4: ab 68.4 112.7, bis 550.3 112.7
+57.0 92.7  fett 10.0 #000000 „Text geändert, Revision gleich“
+57.0 80.2  normal 7.5 #57606a „Der Text oder die Zerlegung in Teile hat sich geändert, die Revision nicht. Das ist bei einer reinen Umformulierung erlaubt –“
+57.0 70.7  normal 7.5 #57606a „bitte prüfen, ob die Bedeutung gleich geblieben ist.“
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 2 von 60“
+
+== Seite 3 von 60, 595.3 × 841.9
+60.0 774.8  fett 7.5 #57606a „Kennung“
+145.1 774.8  fett 7.5 #57606a „Revision“
+241.4 774.8  fett 7.5 #57606a „Titel“
+60.0 759.6  fett 8.0 #000000 „FNC-0001“
+60.0 749.6  normal 7.0 #57606a „Kunde LH-1.2 -“ + normal 7.0 #57606a „> LH-1“
+145.1 754.6  normal 8.0 #000000 „Rev. 1“
+241.4 754.6  normal 8.0 #000000 „Messgenauigkeit“
+60.0 734.4  fett 8.0 #000000 „INF-0001“
+145.1 734.4  normal 8.0 #000000 „Rev. 1“
+241.4 734.4  normal 8.0 #000000 „Sensormodul“
+60.0 719.2  fett 8.0 #000000 „REG-0001“
+145.1 719.2  normal 8.0 #000000 „Rev. 1“
+241.4 719.2  normal 8.0 #000000 „Typenschild“
+60.0 699.2  fett 8.0 #000000 „USE-0002“
+145.1 699.2  normal 8.0 #000000 „Rev. 1“
+241.4 704.0  normal 8.0 #000000 „Statusleuchte“
+241.4 694.5  normal 7.5 #57606a „Teile hinzugekommen: USE-0005“
+60.0 679.3  fett 8.0 #000000 „USE-0005“
+145.1 679.3  normal 8.0 #000000 „Rev. 1“
+241.4 679.3  normal 8.0 #000000 „Kein Blenden im Dunkeln“
+Linie #d0d7de 0.4: ab 57.0 770.2, bis 550.3 770.2
+Linie #d0d7de 0.4: ab 57.0 745.0, bis 550.3 745.0
+Linie #d0d7de 0.4: ab 57.0 729.8, bis 550.3 729.8
+Linie #d0d7de 0.4: ab 57.0 714.6, bis 550.3 714.6
+Linie #d0d7de 0.4: ab 57.0 689.9, bis 550.3 689.9
+Linie #d0d7de 0.4: ab 57.0 674.7, bis 550.3 674.7
+Linie #57606a 0.9: ab 57.0 770.2, bis 550.3 770.2
+57.0 654.7  fett 10.0 #000000 „FNC-0001 Rev. 1 Messgenauigkeit“
+57.0 642.7  normal 9.0 #000000 „Kundenkennung LH-1.2 -“ + normal 9.0 #000000 „> LH-1“
+57.0 619.7  fett 10.0 #000000 „INF-0001 Rev. 1 Sensormodul“
+57.0 607.7  fett 9.0 #000000 „Änderungsgrund:“ + normal 9.0 #000000 „ kein Grund angegeben“
+57.0 595.7  normal 9.0 #000000 „Sichtbarkeit für den Auftraggeber -“ + normal 9.0 #000000 „> intern“
+57.0 585.2  normal 7.5 #57606a „Wortlaut gleich.“
+68.4 567.2  fett 8.0 #57606a „Bisher (baseline/1.0, Rev. 1)“
+68.4 554.2  fett 9.0 #000000 „Sensormodul“
+68.4 542.2  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Das Sensormodul ist in der Version der Stückliste eingebunden, und sein Prüfzeugnis ist“
+68.4 530.2  normal 9.0 #000000 „abnahmefähig, ohne offene Anforderung.“
+68.4 519.7  normal 7.5 #57606a „Nachweis: Inspektion“
+Fläche #f6f8fa: Rechteck 68.4 514.7 bis 550.3 498.3
+71.4 504.7  fett 8.0 #000000 „Szenario: Prüfzeugnis sichten“
+71.4 488.8  fett 7.5 #57606a „WHEN“
+113.9 488.3  normal 8.0 #000000 „ein Prüfer das Prüfzeugnis des Sensormoduls in der Version der Stückliste mit python -m nachweis sichte“
+113.9 478.3  normal 8.0 #000000 „prüft“
+71.4 464.4  fett 7.5 #57606a „THEN“
+113.9 463.9  normal 8.0 #000000 „passt die Prüfsumme und stimmt mit der Stückliste überein, und das Prüfzeugnis nennt den Stand“
+113.9 453.9  normal 8.0 #000000 „abnahmefähig, ohne offene Anforderung“
+Linie #d0d7de 0.4: ab 68.4 498.3, bis 550.3 498.3
+Linie #d0d7de 0.4: ab 68.4 473.9, bis 550.3 473.9
+Linie #d0d7de 0.4: ab 68.4 449.5, bis 550.3 449.5
+68.4 433.5  fett 8.0 #57606a „Neu (Rev. 1)“
+68.4 420.5  fett 9.0 #000000 „Sensormodul“
+68.4 408.5  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Das Sensormodul ist in der Version der Stückliste eingebunden, und sein Prüfzeugnis ist“
+68.4 396.5  normal 9.0 #000000 „abnahmefähig, ohne offene Anforderung.“
+68.4 386.0  normal 7.5 #57606a „Nachweis: Inspektion“
+Fläche #f6f8fa: Rechteck 68.4 381.0 bis 550.3 364.6
+71.4 371.0  fett 8.0 #000000 „Szenario: Prüfzeugnis sichten“
+71.4 355.1  fett 7.5 #57606a „WHEN“
+113.9 354.6  normal 8.0 #000000 „ein Prüfer das Prüfzeugnis des Sensormoduls in der Version der Stückliste mit python -m nachweis sichte“
+113.9 344.6  normal 8.0 #000000 „prüft“
+71.4 330.7  fett 7.5 #57606a „THEN“
+113.9 330.2  normal 8.0 #000000 „passt die Prüfsumme und stimmt mit der Stückliste überein, und das Prüfzeugnis nennt den Stand“
+113.9 320.2  normal 8.0 #000000 „abnahmefähig, ohne offene Anforderung“
+Linie #d0d7de 0.4: ab 68.4 364.6, bis 550.3 364.6
+Linie #d0d7de 0.4: ab 68.4 340.2, bis 550.3 340.2
+Linie #d0d7de 0.4: ab 68.4 315.8, bis 550.3 315.8
+57.0 295.8  fett 10.0 #000000 „REG-0001 Rev. 1 Typenschild“
+57.0 283.8  fett 9.0 #000000 „Änderungsgrund:“ + normal 9.0 #000000 „ kein Grund angegeben“
+68.4 264.8  fett 8.0 #57606a „Bisher (baseline/1.0, Rev. 1)“
+68.4 251.8  fett 9.0 #000000 „Typenschild“
+Linie #cf222e 1.0: ab 190.5 242.0, bis 234.5 242.0
+68.4 239.8  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Das Gerät trägt ein “ + normal 9.0 #cf222e „dauerhaft“ + normal 9.0 #000000 „ angebrachtes Typenschild mit Hersteller, Typ und Seriennummer.“
+68.4 229.3  normal 7.5 #57606a „Nachweis: Inspektion“
+Fläche #f6f8fa: Rechteck 68.4 224.3 bis 550.3 207.9
+71.4 214.3  fett 8.0 #000000 „Szenario: Sichtprüfung“
+71.4 198.4  fett 7.5 #57606a „WHEN“
+113.9 197.9  normal 8.0 #000000 „ein Prüfer das Gerät von außen ansieht“
+71.4 184.0  fett 7.5 #57606a „THEN“
+113.9 183.5  normal 8.0 #000000 „sind Hersteller, Typ und Seriennummer lesbar“
+Linie #d0d7de 0.4: ab 68.4 207.9, bis 550.3 207.9
+Linie #d0d7de 0.4: ab 68.4 193.5, bis 550.3 193.5
+Linie #d0d7de 0.4: ab 68.4 179.1, bis 550.3 179.1
+68.4 163.1  fett 8.0 #57606a „Neu (Rev. 1)“
+68.4 150.1  fett 9.0 #000000 „Typenschild“
+Linie #1a7f37 1.0: ab 190.5 136.9, bis 207.4 136.9
+68.4 138.1  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Das Gerät trägt ein “ + normal 9.0 #1a7f37 „fest“ + normal 9.0 #000000 „ angebrachtes Typenschild mit Hersteller, Typ und Seriennummer.“
+68.4 127.6  normal 7.5 #57606a „Nachweis: Inspektion“
+Fläche #f6f8fa: Rechteck 68.4 122.6 bis 550.3 106.2
+71.4 112.6  fett 8.0 #000000 „Szenario: Sichtprüfung“
+71.4 96.7  fett 7.5 #57606a „WHEN“
+113.9 96.2  normal 8.0 #000000 „ein Prüfer das Gerät von außen ansieht“
+71.4 82.3  fett 7.5 #57606a „THEN“
+113.9 81.8  normal 8.0 #000000 „sind Hersteller, Typ und Seriennummer lesbar“
+Linie #d0d7de 0.4: ab 68.4 106.2, bis 550.3 106.2
+Linie #d0d7de 0.4: ab 68.4 91.8, bis 550.3 91.8
+Linie #d0d7de 0.4: ab 68.4 77.4, bis 550.3 77.4
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 3 von 60“
+
+== Seite 4 von 60, 595.3 × 841.9
+57.0 764.9  fett 10.0 #000000 „USE-0002 Rev. 1 Statusleuchte“
+57.0 752.9  fett 9.0 #000000 „Änderungsgrund:“ + normal 9.0 #000000 „ kein Grund angegeben“
+57.0 740.9  normal 9.0 #000000 „Teile hinzugekommen: USE-0005“
+57.0 730.4  normal 7.5 #57606a „Wortlaut gleich.“
+68.4 712.4  fett 8.0 #57606a „Bisher (baseline/1.0, Rev. 1)“
+68.4 699.4  fett 9.0 #000000 „Statusleuchte“
+68.4 687.4  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Eine Statusleuchte zeigt den Zustand des Geräts in zwei Farben.“
+68.4 676.9  normal 7.5 #57606a „Nachweis: Teilanforderungen“
+Fläche #f6f8fa: Rechteck 68.4 671.9 bis 550.3 655.5
+71.4 661.9  fett 8.0 #000000 „Szenario: Zwei Zustände“
+71.4 646.0  fett 7.5 #57606a „WHEN“
+113.9 645.5  normal 8.0 #000000 „das Gerät misst“
+71.4 631.6  fett 7.5 #57606a „THEN“
+113.9 631.1  normal 8.0 #000000 „leuchtet die Statusleuchte in genau einer der beiden Farben“
+Linie #d0d7de 0.4: ab 68.4 655.5, bis 550.3 655.5
+Linie #d0d7de 0.4: ab 68.4 641.1, bis 550.3 641.1
+Linie #d0d7de 0.4: ab 68.4 626.7, bis 550.3 626.7
+68.4 610.7  fett 8.0 #57606a „Neu (Rev. 1)“
+68.4 597.7  fett 9.0 #000000 „Statusleuchte“
+68.4 585.7  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Eine Statusleuchte zeigt den Zustand des Geräts in zwei Farben.“
+68.4 575.2  normal 7.5 #57606a „Nachweis: Teilanforderungen“
+Fläche #f6f8fa: Rechteck 68.4 570.2 bis 550.3 553.8
+71.4 560.2  fett 8.0 #000000 „Szenario: Zwei Zustände“
+71.4 544.3  fett 7.5 #57606a „WHEN“
+113.9 543.8  normal 8.0 #000000 „das Gerät misst“
+71.4 529.9  fett 7.5 #57606a „THEN“
+113.9 529.4  normal 8.0 #000000 „leuchtet die Statusleuchte in genau einer der beiden Farben“
+Linie #d0d7de 0.4: ab 68.4 553.8, bis 550.3 553.8
+Linie #d0d7de 0.4: ab 68.4 539.4, bis 550.3 539.4
+Linie #d0d7de 0.4: ab 68.4 525.0, bis 550.3 525.0
+57.0 505.0  fett 10.0 #000000 „USE-0005 Rev. 1 Kein Blenden im Dunkeln“
+57.0 493.0  normal 9.0 #000000 „Teil von keiner -“ + normal 9.0 #000000 „> USE-0002 Rev. 1“
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 4 von 60“
+
+== Seite 5 von 60, 595.3 × 841.9
+57.0 772.4  fett 12.5 #000000 „Kundendokument: Lastenheft Muster GmbH, Fassung 1“
+57.0 756.4  normal 7.5 #57606a „3 Kennungen: 1 aufgegriffen, 1 entfallen, 1 nicht aufgegriffen. Mit der Freigabe bestätigt der Auftraggeber die Zuordnung und“
+57.0 746.9  normal 7.5 #57606a „die entfallenen Kennungen; die nicht aufgegriffenen bleiben bis zur Abnahme offene Punkte.“
+60.0 731.8  fett 7.5 #57606a „Kennung“
+145.1 731.8  fett 7.5 #57606a „Titel“
+439.9 731.8  fett 7.5 #57606a „Anforderungen“
+60.0 716.6  fett 8.0 #000000 „LH-1.1“
+145.1 716.6  normal 8.0 #000000 „Temperaturalarm“
+439.9 716.6  normal 8.0 #000000 „SAF-0001 Rev. 2“
+Linie #d0d7de 0.4: ab 57.0 727.2, bis 550.3 727.2
+Linie #d0d7de 0.4: ab 57.0 712.0, bis 550.3 712.0
+Linie #57606a 0.9: ab 57.0 727.2, bis 550.3 727.2
+57.0 698.0  fett 10.0 #000000 „Entfällt“
+60.0 682.9  fett 7.5 #57606a „Kennung“
+145.1 682.9  fett 7.5 #57606a „Titel“
+315.1 682.9  fett 7.5 #57606a „Grund“
+60.0 667.7  fett 8.0 #000000 „LH-1“
+145.1 667.7  normal 8.0 #000000 „Allgemeines“
+315.1 667.7  normal 8.0 #000000 „Kapitelüberschrift ohne eigene Anforderung“
+Linie #d0d7de 0.4: ab 57.0 678.3, bis 550.3 678.3
+Linie #d0d7de 0.4: ab 57.0 663.1, bis 550.3 663.1
+Linie #57606a 0.9: ab 57.0 678.3, bis 550.3 678.3
+57.0 649.1  fett 10.0 #000000 „Nicht aufgegriffen“
+60.0 634.0  fett 7.5 #57606a „Kennung“
+145.1 634.0  fett 7.5 #57606a „Titel“
+60.0 618.8  fett 8.0 #000000 „LH-1.2“
+145.1 618.8  normal 8.0 #000000 „Messgenauigkeit“
+Linie #d0d7de 0.4: ab 57.0 629.4, bis 550.3 629.4
+Linie #d0d7de 0.4: ab 57.0 614.2, bis 550.3 614.2
+Linie #57606a 0.9: ab 57.0 629.4, bis 550.3 629.4
+57.0 600.2  fett 10.0 #000000 „Bewusst nicht übernommen“
+57.0 587.7  normal 7.5 #57606a „Diese Vorgaben des Kundendokuments sind bewusst keine Anforderung dieses Stands; mit der Freigabe bestätigt der“
+57.0 578.2  normal 7.5 #57606a „Auftraggeber das.“
+60.0 563.1  fett 7.5 #57606a „Kennung“
+145.1 563.1  fett 7.5 #57606a „Vorgabe“
+383.2 563.1  fett 7.5 #57606a „Grund“
+60.0 542.9  fett 8.0 #000000 „LH-1.1“
+145.1 542.9  normal 8.0 #000000 „Akustischer Alarm zusätzlich zur Anzeige“
+383.2 547.9  normal 8.0 #000000 „vom Auftraggeber einer späteren Phase“
+383.2 537.9  normal 8.0 #000000 „zugeordnet“
+Linie #d0d7de 0.4: ab 57.0 558.5, bis 550.3 558.5
+Linie #d0d7de 0.4: ab 57.0 533.3, bis 550.3 533.3
+Linie #57606a 0.9: ab 57.0 558.5, bis 550.3 558.5
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 5 von 60“
+
+== Seite 6 von 60, 595.3 × 841.9
+57.0 772.4  fett 12.5 #000000 „Klärungen“
+57.0 756.4  normal 7.5 #57606a „2 offene Klärungen. 1 Annahme gilt mit dieser Freigabe als bestätigt. Offene Punkte hindern die Freigabe nicht: Der“
+57.0 746.9  normal 7.5 #57606a „Auftraggeber gibt in Kenntnis dieser Punkte frei.“
+57.0 727.9  fett 10.0 #000000 „Mit dieser Freigabe bestätigte Annahmen“
+57.0 717.4  normal 7.5 #57606a „Mit seiner Unterschrift bestätigt der Auftraggeber diese Annahmen.“
+60.0 703.3  fett 7.5 #57606a „Nr“
+102.5 703.3  fett 7.5 #57606a „Annahme“
+369.0 703.3  fett 7.5 #57606a „Zuständig“
+445.5 703.3  fett 7.5 #57606a „Bezug“
+60.0 678.1  fett 8.0 #000000 „K-002“
+102.5 683.1  normal 8.0 #000000 „Die Messgenauigkeit gilt zwischen 0 und 40 °C; außerhalb ist“
+102.5 673.1  normal 8.0 #000000 „keine verlangt.“
+369.0 678.1  normal 8.0 #000000 „Muster GmbH“
+445.5 688.1  normal 8.0 #000000 „FNC-0001“
+445.5 678.1  normal 8.0 #000000 „Messgenauigkeit“
+445.5 668.1  normal 8.0 #000000 „LH-1.2 Messgenauigkeit“
+Linie #d0d7de 0.4: ab 57.0 698.7, bis 550.3 698.7
+Linie #d0d7de 0.4: ab 57.0 663.5, bis 550.3 663.5
+Linie #57606a 0.9: ab 57.0 698.7, bis 550.3 698.7
+57.0 649.5  fett 10.0 #000000 „Weitere offene Punkte“
+60.0 634.4  fett 7.5 #57606a „Nr“
+102.5 634.4  fett 7.5 #57606a „Art“
+156.4 634.4  fett 7.5 #57606a „Punkt“
+312.3 634.4  fett 7.5 #57606a „Zuständig“
+388.8 634.4  fett 7.5 #57606a „Bezug“
+496.6 634.4  fett 7.5 #57606a „Frist“
+60.0 609.2  fett 8.0 #000000 „K-001“
+102.5 609.2  normal 8.0 #000000 „Frage“
+156.4 619.2  normal 8.0 #000000 „Soll der Alarm nach dem Quittieren“
+156.4 609.2  normal 8.0 #000000 „erneut auslösen, solange die“
+156.4 599.2  normal 8.0 #000000 „Temperatur über 28 °C bleibt?“
+312.3 609.2  normal 8.0 #000000 „Muster GmbH“
+388.8 619.2  normal 8.0 #000000 „SAF-0001 Alarm bei“
+388.8 609.2  normal 8.0 #000000 „Übertemperatur“
+388.8 599.2  normal 8.0 #000000 „LH-1.1 Temperaturalarm“
+496.6 609.2  normal 8.0 #000000 „baseline/1.0“
+Linie #d0d7de 0.4: ab 57.0 629.8, bis 550.3 629.8
+Linie #d0d7de 0.4: ab 57.0 594.6, bis 550.3 594.6
+Linie #57606a 0.9: ab 57.0 629.8, bis 550.3 629.8
+54.0 584.5  fett 7.5 #57606a „Nr“
+96.5 584.5  fett 7.5 #57606a „Art“
+150.4 584.5  fett 7.5 #57606a „Punkt“
+306.3 584.5  fett 7.5 #57606a „Zuständig“
+382.8 584.5  fett 7.5 #57606a „Bezug“
+490.6 584.5  fett 7.5 #57606a „Frist“
+150.4 569.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+150.4 559.3  normal 8.0 #000000 „Lagerraum 1? Gilt die neue Grenze“
+150.4 549.3  normal 8.0 #000000 „auch in Lagerraum 2? Gilt die neue“
+150.4 539.3  normal 8.0 #000000 „Grenze auch in Lagerraum 3? Gilt die“
+150.4 529.3  normal 8.0 #000000 „neue Grenze auch in Lagerraum 4?“
+150.4 519.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+150.4 509.3  normal 8.0 #000000 „Lagerraum 5? Gilt die neue Grenze“
+150.4 499.3  normal 8.0 #000000 „auch in Lagerraum 6? Gilt die neue“
+150.4 489.3  normal 8.0 #000000 „Grenze auch in Lagerraum 7? Gilt die“
+150.4 479.3  normal 8.0 #000000 „neue Grenze auch in Lagerraum 8?“
+150.4 469.3  normal 8.0 #000000 „Gilt die neue Grenze auch in“
+150.4 459.3  normal 8.0 #000000 „Lagerraum 9? Gilt die neue Grenze“
+150.4 449.3  normal 8.0 #000000 „auch in Lagerraum 10? Gilt die neue“
+150.4 439.3  normal 8.0 #000000 „Grenze auch in Lagerraum 11? Gilt“
+150.4 429.3  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 419.3  normal 8.0 #000000 „12? Gilt die neue Grenze auch in“
+150.4 409.3  normal 8.0 #000000 „Lagerraum 13? Gilt die neue Grenze“
+150.4 399.3  normal 8.0 #000000 „auch in Lagerraum 14? Gilt die neue“
+150.4 389.3  normal 8.0 #000000 „Grenze auch in Lagerraum 15? Gilt“
+150.4 379.3  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 369.3  normal 8.0 #000000 „16? Gilt die neue Grenze auch in“
+150.4 359.3  normal 8.0 #000000 „Lagerraum 17? Gilt die neue Grenze“
+150.4 349.3  normal 8.0 #000000 „auch in Lagerraum 18? Gilt die neue“
+150.4 339.3  normal 8.0 #000000 „Grenze auch in Lagerraum 19? Gilt“
+150.4 329.3  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 319.3  normal 8.0 #000000 „20? Gilt die neue Grenze auch in“
+150.4 309.3  normal 8.0 #000000 „Lagerraum 21? Gilt die neue Grenze“
+150.4 299.3  normal 8.0 #000000 „auch in Lagerraum 22? Gilt die neue“
+150.4 289.3  normal 8.0 #000000 „Grenze auch in Lagerraum 23? Gilt“
+150.4 279.3  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 269.3  normal 8.0 #000000 „24? Gilt die neue Grenze auch in“
+150.4 259.3  normal 8.0 #000000 „Lagerraum 25? Gilt die neue Grenze“
+150.4 249.3  normal 8.0 #000000 „auch in Lagerraum 26? Gilt die neue“
+150.4 239.3  normal 8.0 #000000 „Grenze auch in Lagerraum 27? Gilt“
+150.4 229.3  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 219.3  normal 8.0 #000000 „28? Gilt die neue Grenze auch in“
+150.4 209.3  normal 8.0 #000000 „Lagerraum 29? Gilt die neue Grenze“
+150.4 199.3  normal 8.0 #000000 „auch in Lagerraum 30? Gilt die neue“
+150.4 189.3  normal 8.0 #000000 „Grenze auch in Lagerraum 31? Gilt“
+150.4 179.3  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 169.3  normal 8.0 #000000 „32? Gilt die neue Grenze auch in“
+150.4 159.3  normal 8.0 #000000 „Lagerraum 33? Gilt die neue Grenze“
+150.4 149.3  normal 8.0 #000000 „auch in Lagerraum 34? Gilt die neue“
+150.4 139.3  normal 8.0 #000000 „Grenze auch in Lagerraum 35? Gilt“
+150.4 129.3  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 119.3  normal 8.0 #000000 „36? Gilt die neue Grenze auch in“
+150.4 109.3  normal 8.0 #000000 „Lagerraum 37? Gilt die neue Grenze“
+150.4 99.3  normal 8.0 #000000 „auch in Lagerraum 38? Gilt die neue“
+150.4 89.3  normal 8.0 #000000 „Grenze auch in Lagerraum 39? Gilt“
+150.4 79.3  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 69.3  normal 8.0 #000000 „40? Gilt die neue Grenze auch in“
+Linie #d0d7de 0.4: ab 51.0 579.9, bis 544.3 579.9
+Linie #d0d7de 0.4: ab 51.0 579.9, bis 544.3 579.9
+Linie #57606a 0.9: ab 51.0 579.9, bis 544.3 579.9
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 6 von 60“
+
+== Seite 7 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+54.0 540.9  fett 8.0 #000000 „K-006“
+96.5 540.9  normal 8.0 #000000 „Frage“
+150.4 759.6  normal 8.0 #000000 „Lagerraum 41? Gilt die neue Grenze“
+150.4 749.6  normal 8.0 #000000 „auch in Lagerraum 42? Gilt die neue“
+150.4 739.6  normal 8.0 #000000 „Grenze auch in Lagerraum 43? Gilt“
+150.4 729.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 719.6  normal 8.0 #000000 „44? Gilt die neue Grenze auch in“
+150.4 709.6  normal 8.0 #000000 „Lagerraum 45? Gilt die neue Grenze“
+150.4 699.6  normal 8.0 #000000 „auch in Lagerraum 46? Gilt die neue“
+150.4 689.6  normal 8.0 #000000 „Grenze auch in Lagerraum 47? Gilt“
+150.4 679.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 669.6  normal 8.0 #000000 „48? Gilt die neue Grenze auch in“
+150.4 659.6  normal 8.0 #000000 „Lagerraum 49? Gilt die neue Grenze“
+150.4 649.6  normal 8.0 #000000 „auch in Lagerraum 50? Gilt die neue“
+150.4 639.6  normal 8.0 #000000 „Grenze auch in Lagerraum 51? Gilt“
+150.4 629.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 619.6  normal 8.0 #000000 „52? Gilt die neue Grenze auch in“
+150.4 609.6  normal 8.0 #000000 „Lagerraum 53? Gilt die neue Grenze“
+150.4 599.6  normal 8.0 #000000 „auch in Lagerraum 54? Gilt die neue“
+150.4 589.6  normal 8.0 #000000 „Grenze auch in Lagerraum 55? Gilt“
+150.4 579.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 569.6  normal 8.0 #000000 „56? Gilt die neue Grenze auch in“
+150.4 559.6  normal 8.0 #000000 „Lagerraum 57? Gilt die neue Grenze“
+150.4 549.6  normal 8.0 #000000 „auch in Lagerraum 58? Gilt die neue“
+150.4 539.6  normal 8.0 #000000 „Grenze auch in Lagerraum 59? Gilt“
+150.4 529.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 519.6  normal 8.0 #000000 „60? Gilt die neue Grenze auch in“
+150.4 509.6  normal 8.0 #000000 „Lagerraum 61? Gilt die neue Grenze“
+150.4 499.6  normal 8.0 #000000 „auch in Lagerraum 62? Gilt die neue“
+150.4 489.6  normal 8.0 #000000 „Grenze auch in Lagerraum 63? Gilt“
+150.4 479.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 469.6  normal 8.0 #000000 „64? Gilt die neue Grenze auch in“
+150.4 459.6  normal 8.0 #000000 „Lagerraum 65? Gilt die neue Grenze“
+150.4 449.6  normal 8.0 #000000 „auch in Lagerraum 66? Gilt die neue“
+150.4 439.6  normal 8.0 #000000 „Grenze auch in Lagerraum 67? Gilt“
+150.4 429.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 419.6  normal 8.0 #000000 „68? Gilt die neue Grenze auch in“
+150.4 409.6  normal 8.0 #000000 „Lagerraum 69? Gilt die neue Grenze“
+150.4 399.6  normal 8.0 #000000 „auch in Lagerraum 70? Gilt die neue“
+150.4 389.6  normal 8.0 #000000 „Grenze auch in Lagerraum 71? Gilt“
+150.4 379.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 369.6  normal 8.0 #000000 „72? Gilt die neue Grenze auch in“
+150.4 359.6  normal 8.0 #000000 „Lagerraum 73? Gilt die neue Grenze“
+150.4 349.6  normal 8.0 #000000 „auch in Lagerraum 74? Gilt die neue“
+150.4 339.6  normal 8.0 #000000 „Grenze auch in Lagerraum 75? Gilt“
+150.4 329.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 319.6  normal 8.0 #000000 „76? Gilt die neue Grenze auch in“
+150.4 309.6  normal 8.0 #000000 „Lagerraum 77? Gilt die neue Grenze“
+150.4 299.6  normal 8.0 #000000 „auch in Lagerraum 78? Gilt die neue“
+150.4 289.6  normal 8.0 #000000 „Grenze auch in Lagerraum 79? Gilt“
+150.4 279.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 269.6  normal 8.0 #000000 „80? Gilt die neue Grenze auch in“
+150.4 259.6  normal 8.0 #000000 „Lagerraum 81? Gilt die neue Grenze“
+150.4 249.6  normal 8.0 #000000 „auch in Lagerraum 82? Gilt die neue“
+150.4 239.6  normal 8.0 #000000 „Grenze auch in Lagerraum 83? Gilt“
+150.4 229.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 219.6  normal 8.0 #000000 „84? Gilt die neue Grenze auch in“
+150.4 209.6  normal 8.0 #000000 „Lagerraum 85? Gilt die neue Grenze“
+150.4 199.6  normal 8.0 #000000 „auch in Lagerraum 86? Gilt die neue“
+150.4 189.6  normal 8.0 #000000 „Grenze auch in Lagerraum 87? Gilt“
+150.4 179.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 169.6  normal 8.0 #000000 „88? Gilt die neue Grenze auch in“
+150.4 159.6  normal 8.0 #000000 „Lagerraum 89? Gilt die neue Grenze“
+150.4 149.6  normal 8.0 #000000 „auch in Lagerraum 90? Gilt die neue“
+150.4 139.6  normal 8.0 #000000 „Grenze auch in Lagerraum 91? Gilt“
+150.4 129.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 119.6  normal 8.0 #000000 „92? Gilt die neue Grenze auch in“
+150.4 109.6  normal 8.0 #000000 „Lagerraum 93? Gilt die neue Grenze“
+150.4 99.6  normal 8.0 #000000 „auch in Lagerraum 94? Gilt die neue“
+150.4 89.6  normal 8.0 #000000 „Grenze auch in Lagerraum 95? Gilt“
+150.4 79.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 69.6  normal 8.0 #000000 „96? Gilt die neue Grenze auch in“
+306.3 545.9  normal 8.0 #000000 „Beispiel“
+306.3 535.9  normal 8.0 #000000 „Entwicklung“
+382.8 545.9  normal 8.0 #000000 „SAF-0001 Alarm bei“
+382.8 535.9  normal 8.0 #000000 „Übertemperatur“
+490.6 540.9  normal 8.0 #000000 „15.01.2027“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 7 von 60“
+
+== Seite 8 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+150.4 759.6  normal 8.0 #000000 „Lagerraum 97? Gilt die neue Grenze“
+150.4 749.6  normal 8.0 #000000 „auch in Lagerraum 98? Gilt die neue“
+150.4 739.6  normal 8.0 #000000 „Grenze auch in Lagerraum 99? Gilt“
+150.4 729.6  normal 8.0 #000000 „die neue Grenze auch in Lagerraum“
+150.4 719.6  normal 8.0 #000000 „100? Gilt die neue Grenze auch in“
+150.4 709.6  normal 8.0 #000000 „Lagerraum 101? Gilt die neue Grenze“
+150.4 699.6  normal 8.0 #000000 „auch in Lagerraum 102? Gilt die“
+150.4 689.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum“
+150.4 679.6  normal 8.0 #000000 „103? Gilt die neue Grenze auch in“
+150.4 669.6  normal 8.0 #000000 „Lagerraum 104? Gilt die neue Grenze“
+150.4 659.6  normal 8.0 #000000 „auch in Lagerraum 105? Gilt die“
+150.4 649.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum“
+150.4 639.6  normal 8.0 #000000 „106? Gilt die neue Grenze auch in“
+150.4 629.6  normal 8.0 #000000 „Lagerraum 107? Gilt die neue Grenze“
+150.4 619.6  normal 8.0 #000000 „auch in Lagerraum 108? Gilt die“
+150.4 609.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum“
+150.4 599.6  normal 8.0 #000000 „109? Gilt die neue Grenze auch in“
+150.4 589.6  normal 8.0 #000000 „Lagerraum 110? Gilt die neue Grenze“
+150.4 579.6  normal 8.0 #000000 „auch in Lagerraum 111? Gilt die“
+150.4 569.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum“
+150.4 559.6  normal 8.0 #000000 „112? Gilt die neue Grenze auch in“
+150.4 549.6  normal 8.0 #000000 „Lagerraum 113? Gilt die neue Grenze“
+150.4 539.6  normal 8.0 #000000 „auch in Lagerraum 114? Gilt die“
+150.4 529.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum“
+150.4 519.6  normal 8.0 #000000 „115? Gilt die neue Grenze auch in“
+150.4 509.6  normal 8.0 #000000 „Lagerraum 116? Gilt die neue Grenze“
+150.4 499.6  normal 8.0 #000000 „auch in Lagerraum 117? Gilt die“
+150.4 489.6  normal 8.0 #000000 „neue Grenze auch in Lagerraum“
+150.4 479.6  normal 8.0 #000000 „118? Gilt die neue Grenze auch in“
+150.4 469.6  normal 8.0 #000000 „Lagerraum 119? Gilt die neue Grenze“
+150.4 459.6  normal 8.0 #000000 „auch in Lagerraum 120?“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 8 von 60“
+
+== Seite 9 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 9 von 60“
+
+== Seite 10 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 10 von 60“
+
+== Seite 11 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 11 von 60“
+
+== Seite 12 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 12 von 60“
+
+== Seite 13 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 13 von 60“
+
+== Seite 14 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 14 von 60“
+
+== Seite 15 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 15 von 60“
+
+== Seite 16 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 16 von 60“
+
+== Seite 17 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 17 von 60“
+
+== Seite 18 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 18 von 60“
+
+== Seite 19 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 19 von 60“
+
+== Seite 20 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 20 von 60“
+
+== Seite 21 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 21 von 60“
+
+== Seite 22 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 22 von 60“
+
+== Seite 23 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 23 von 60“
+
+== Seite 24 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 24 von 60“
+
+== Seite 25 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 25 von 60“
+
+== Seite 26 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 26 von 60“
+
+== Seite 27 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 27 von 60“
+
+== Seite 28 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 28 von 60“
+
+== Seite 29 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 29 von 60“
+
+== Seite 30 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 30 von 60“
+
+== Seite 31 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 31 von 60“
+
+== Seite 32 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 32 von 60“
+
+== Seite 33 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 33 von 60“
+
+== Seite 34 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 34 von 60“
+
+== Seite 35 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 35 von 60“
+
+== Seite 36 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 36 von 60“
+
+== Seite 37 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 37 von 60“
+
+== Seite 38 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 38 von 60“
+
+== Seite 39 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 39 von 60“
+
+== Seite 40 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 40 von 60“
+
+== Seite 41 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 41 von 60“
+
+== Seite 42 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 42 von 60“
+
+== Seite 43 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 43 von 60“
+
+== Seite 44 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 44 von 60“
+
+== Seite 45 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 45 von 60“
+
+== Seite 46 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 46 von 60“
+
+== Seite 47 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 47 von 60“
+
+== Seite 48 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 48 von 60“
+
+== Seite 49 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 49 von 60“
+
+== Seite 50 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 50 von 60“
+
+== Seite 51 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 51 von 60“
+
+== Seite 52 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 52 von 60“
+
+== Seite 53 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 53 von 60“
+
+== Seite 54 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 54 von 60“
+
+== Seite 55 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 55 von 60“
+
+== Seite 56 von 60, 595.3 × 841.9
+54.0 774.8  fett 7.5 #57606a „Nr“
+96.5 774.8  fett 7.5 #57606a „Art“
+150.4 774.8  fett 7.5 #57606a „Punkt“
+306.3 774.8  fett 7.5 #57606a „Zuständig“
+382.8 774.8  fett 7.5 #57606a „Bezug“
+490.6 774.8  fett 7.5 #57606a „Frist“
+Linie #d0d7de 0.4: ab 51.0 770.2, bis 544.3 770.2
+Linie #d0d7de 0.4: ab 51.0 64.4, bis 544.3 64.4
+Linie #57606a 0.9: ab 51.0 770.2, bis 544.3 770.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 56 von 60“
+
+== Seite 57 von 60, 595.3 × 841.9
+Fläche #e6eaef: Rechteck 51.0 784.9 bis 544.3 761.9
+55.0 769.4  fett 10.5 #57606a „SAF“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Safety“
+482.6 771.9  normal 8.0 #57606a „1 Anforderung“
+Linie #24292f 1.6: ab 51.0 784.9, bis 544.3 784.9
+57.0 740.5  fett 10.0 #000000 „1 SAF-0001 Rev. 2 Alarm bei Übertemperatur“
+57.0 730.0  normal 7.5 #57606a „Kunde LH-1.1 · Bereich Safety · Verbindlichkeit MUST“
+57.0 715.0  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Wenn die gemessene Temperatur 30 °C überschreitet, löst das Gerät sofort einen Alarm aus.“
+57.0 704.5  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Test“
+Fläche #f6f8fa: Rechteck 57.0 699.5 bis 550.3 683.1
+60.0 689.5  fett 8.0 #000000 „Szenario: Über der Grenze“
+60.0 673.6  fett 7.5 #57606a „WHEN“
+102.5 673.1  normal 8.0 #000000 „die gemessene Temperatur 28,5 °C beträgt“
+60.0 659.2  fett 7.5 #57606a „THEN“
+102.5 658.7  normal 8.0 #000000 „ist der Alarm aktiv“
+Linie #d0d7de 0.4: ab 57.0 683.1, bis 550.3 683.1
+Linie #d0d7de 0.4: ab 57.0 668.7, bis 550.3 668.7
+Linie #d0d7de 0.4: ab 57.0 654.3, bis 550.3 654.3
+Fläche #f6f8fa: Rechteck 57.0 651.3 bis 550.3 634.9
+60.0 641.3  fett 8.0 #000000 „Szenario: Genau an der Grenze“
+60.0 625.4  fett 7.5 #57606a „WHEN“
+102.5 624.9  normal 8.0 #000000 „die gemessene Temperatur 28,0 °C beträgt“
+60.0 611.0  fett 7.5 #57606a „THEN“
+102.5 610.5  normal 8.0 #000000 „ist der Alarm nicht aktiv“
+Linie #d0d7de 0.4: ab 57.0 634.9, bis 550.3 634.9
+Linie #d0d7de 0.4: ab 57.0 620.5, bis 550.3 620.5
+Linie #d0d7de 0.4: ab 57.0 606.1, bis 550.3 606.1
+Fläche #e6eaef: Rechteck 51.0 584.8 bis 544.3 561.8
+55.0 569.3  fett 10.5 #57606a „FNC“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Funktion“
+482.6 571.8  normal 8.0 #57606a „1 Anforderung“
+Linie #24292f 1.6: ab 51.0 584.8, bis 544.3 584.8
+57.0 540.5  fett 10.0 #000000 „1 FNC-0001 Rev. 1 Messgenauigkeit“
+57.0 530.0  normal 7.5 #57606a „Kunde LH-1 · Bereich Funktion · Verbindlichkeit MUST“
+57.0 515.0  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Das Gerät misst die Temperatur im Bereich 0 °C bis 40 °C auf ±0,5 K genau.“
+57.0 504.5  normal 7.5 #57606a „Nachweis: Messung“
+Fläche #f6f8fa: Rechteck 57.0 499.5 bis 550.3 483.1
+60.0 489.5  fett 8.0 #000000 „Szenario: Vergleich mit einem Referenzthermometer“
+60.0 473.6  fett 7.5 #57606a „WHEN“
+102.5 473.1  normal 8.0 #000000 „das Gerät neben einem kalibrierten Referenzthermometer misst“
+60.0 459.2  fett 7.5 #57606a „THEN“
+102.5 458.7  normal 8.0 #000000 „weicht sein Messwert höchstens 0,5 K vom Referenzwert ab“
+Linie #d0d7de 0.4: ab 57.0 483.1, bis 550.3 483.1
+Linie #d0d7de 0.4: ab 57.0 468.7, bis 550.3 468.7
+Linie #d0d7de 0.4: ab 57.0 454.3, bis 550.3 454.3
+Fläche #e6eaef: Rechteck 51.0 432.9 bis 544.3 409.9
+55.0 417.4  fett 10.5 #57606a „REG“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Normen und Recht“
+482.6 419.9  normal 8.0 #57606a „1 Anforderung“
+Linie #24292f 1.6: ab 51.0 432.9, bis 544.3 432.9
+57.0 388.6  fett 10.0 #000000 „1 REG-0001 Rev. 1 Typenschild“
+57.0 378.1  normal 7.5 #57606a „Bereich Normen und Recht · Verbindlichkeit MUST“
+57.0 363.1  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Das Gerät trägt ein fest angebrachtes Typenschild mit Hersteller, Typ und Seriennummer.“
+57.0 352.6  normal 7.5 #57606a „Nachweis: Inspektion“
+Fläche #f6f8fa: Rechteck 57.0 347.6 bis 550.3 331.2
+60.0 337.6  fett 8.0 #000000 „Szenario: Sichtprüfung“
+60.0 321.7  fett 7.5 #57606a „WHEN“
+102.5 321.2  normal 8.0 #000000 „ein Prüfer das Gerät von außen ansieht“
+60.0 307.3  fett 7.5 #57606a „THEN“
+102.5 306.8  normal 8.0 #000000 „sind Hersteller, Typ und Seriennummer lesbar“
+Linie #d0d7de 0.4: ab 57.0 331.2, bis 550.3 331.2
+Linie #d0d7de 0.4: ab 57.0 316.8, bis 550.3 316.8
+Linie #d0d7de 0.4: ab 57.0 302.4, bis 550.3 302.4
+Fläche #e6eaef: Rechteck 51.0 281.0 bis 544.3 258.0
+55.0 265.5  fett 10.5 #57606a „PFM“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Leistung“
+482.6 268.0  normal 8.0 #57606a „1 Anforderung“
+Linie #24292f 1.6: ab 51.0 281.0, bis 544.3 281.0
+57.0 236.7  fett 10.0 #000000 „1 PFM-0001 Rev. 1 Ein Jahr mit einer Knopfzelle“
+57.0 226.2  normal 7.5 #57606a „Bereich Leistung · Verbindlichkeit SHOULD“
+57.0 211.2  fett 9.0 #000000 „Soll:“ + normal 9.0 #000000 „ Das Gerät läuft mit einer Knopfzelle CR2032 mindestens ein Jahr lang.“
+57.0 200.7  normal 7.5 #57606a „Nachweis: Messung“
+Fläche #f6f8fa: Rechteck 57.0 195.7 bis 550.3 179.3
+60.0 185.7  fett 8.0 #000000 „Szenario: Dauerbetrieb“
+60.0 169.8  fett 7.5 #57606a „WHEN“
+102.5 169.3  normal 8.0 #000000 „das Gerät mit einer neuen CR2032 jede Minute misst“
+60.0 155.4  fett 7.5 #57606a „THEN“
+102.5 154.9  normal 8.0 #000000 „arbeitet es nach einem Jahr noch“
+Linie #d0d7de 0.4: ab 57.0 179.3, bis 550.3 179.3
+Linie #d0d7de 0.4: ab 57.0 164.9, bis 550.3 164.9
+Linie #d0d7de 0.4: ab 57.0 150.5, bis 550.3 150.5
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 57 von 60“
+
+== Seite 58 von 60, 595.3 × 841.9
+Fläche #e6eaef: Rechteck 51.0 773.5 bis 544.3 750.5
+55.0 758.0  fett 10.5 #57606a „INF“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Schnittstellen“
+482.6 760.5  normal 8.0 #57606a „1 Anforderung“
+Linie #24292f 1.6: ab 51.0 773.5, bis 544.3 773.5
+57.0 729.2  fett 10.0 #000000 „1 INF-0001 Rev. 1 Sensormodul“
+57.0 718.7  normal 7.5 #57606a „Bereich Schnittstellen · Verbindlichkeit MUST · intern“
+57.0 703.7  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Das Sensormodul ist in der Version der Stückliste eingebunden, und sein Prüfzeugnis ist“
+57.0 691.7  normal 9.0 #000000 „abnahmefähig, ohne offene Anforderung.“
+57.0 681.2  normal 7.5 #57606a „Nachweis: Inspektion“
+Fläche #f6f8fa: Rechteck 57.0 676.2 bis 550.3 659.8
+60.0 666.2  fett 8.0 #000000 „Szenario: Prüfzeugnis sichten“
+60.0 650.3  fett 7.5 #57606a „WHEN“
+102.5 649.8  normal 8.0 #000000 „ein Prüfer das Prüfzeugnis des Sensormoduls in der Version der Stückliste mit python -m nachweis sichte prüft“
+60.0 635.9  fett 7.5 #57606a „THEN“
+102.5 635.4  normal 8.0 #000000 „passt die Prüfsumme und stimmt mit der Stückliste überein, und das Prüfzeugnis nennt den Stand“
+102.5 625.4  normal 8.0 #000000 „abnahmefähig, ohne offene Anforderung“
+Linie #d0d7de 0.4: ab 57.0 659.8, bis 550.3 659.8
+Linie #d0d7de 0.4: ab 57.0 645.4, bis 550.3 645.4
+Linie #d0d7de 0.4: ab 57.0 621.0, bis 550.3 621.0
+Fläche #e6eaef: Rechteck 51.0 599.7 bis 544.3 576.7
+55.0 584.2  fett 10.5 #57606a „USE“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Bedienbarkeit“
+472.6 586.7  normal 8.0 #57606a „4 Anforderungen“
+Linie #24292f 1.6: ab 51.0 599.7, bis 544.3 599.7
+57.0 555.3  fett 10.0 #000000 „1 USE-0002 Rev. 1 Statusleuchte“
+57.0 544.8  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit MUST · Teile USE-0003, USE-0004, USE-0005“
+57.0 529.8  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Eine Statusleuchte zeigt den Zustand des Geräts in zwei Farben.“
+57.0 519.3  normal 7.5 #57606a „Nachweis: Teilanforderungen“
+Fläche #f6f8fa: Rechteck 57.0 514.3 bis 550.3 497.9
+60.0 504.3  fett 8.0 #000000 „Szenario: Zwei Zustände“
+60.0 488.4  fett 7.5 #57606a „WHEN“
+102.5 487.9  normal 8.0 #000000 „das Gerät misst“
+60.0 474.0  fett 7.5 #57606a „THEN“
+102.5 473.5  normal 8.0 #000000 „leuchtet die Statusleuchte in genau einer der beiden Farben“
+Linie #d0d7de 0.4: ab 57.0 497.9, bis 550.3 497.9
+Linie #d0d7de 0.4: ab 57.0 483.5, bis 550.3 483.5
+Linie #d0d7de 0.4: ab 57.0 469.1, bis 550.3 469.1
+68.4 449.1  fett 10.0 #000000 „1.1 USE-0003 Rev. 1 Grün im Normalbetrieb“
+68.4 438.6  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit MUST · Teil von USE-0002“
+68.4 423.6  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Ohne Alarm leuchtet die Statusleuchte grün.“
+68.4 413.1  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Test“
+Fläche #f6f8fa: Rechteck 68.4 408.1 bis 550.3 391.7
+71.4 398.1  fett 8.0 #000000 „Szenario: Unter der Grenze“
+71.4 382.2  fett 7.5 #57606a „WHEN“
+113.9 381.7  normal 8.0 #000000 „die gemessene Temperatur 20 °C beträgt“
+71.4 367.8  fett 7.5 #57606a „THEN“
+113.9 367.3  normal 8.0 #000000 „leuchtet die Statusleuchte grün“
+Linie #d0d7de 0.4: ab 68.4 391.7, bis 550.3 391.7
+Linie #d0d7de 0.4: ab 68.4 377.3, bis 550.3 377.3
+Linie #d0d7de 0.4: ab 68.4 362.9, bis 550.3 362.9
+68.4 342.9  fett 10.0 #000000 „1.2 USE-0004 Rev. 1 Rot bei Alarm“
+68.4 332.4  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit MUST · Teil von USE-0002“
+68.4 317.4  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Bei Alarm leuchtet die Statusleuchte rot.“
+68.4 306.9  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Integrationstest“
+Fläche #f6f8fa: Rechteck 68.4 301.9 bis 550.3 285.5
+71.4 291.9  fett 8.0 #000000 „Szenario: Vom Sensor bis zur Leuchte“
+71.4 276.0  fett 7.5 #57606a „WHEN“
+113.9 275.5  normal 8.0 #000000 „der Sensor 28,5 °C liefert und das Gerät einen Messzyklus durchläuft“
+71.4 261.6  fett 7.5 #57606a „THEN“
+113.9 261.1  normal 8.0 #000000 „leuchtet die Statusleuchte rot“
+Linie #d0d7de 0.4: ab 68.4 285.5, bis 550.3 285.5
+Linie #d0d7de 0.4: ab 68.4 271.1, bis 550.3 271.1
+Linie #d0d7de 0.4: ab 68.4 256.7, bis 550.3 256.7
+68.4 236.7  fett 10.0 #000000 „1.3 USE-0005 Rev. 1 Kein Blenden im Dunkeln“
+68.4 226.2  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit SHOULD · Teil von USE-0002“
+68.4 211.2  fett 9.0 #000000 „Soll:“ + normal 9.0 #000000 „ Die Statusleuchte blendet im abgedunkelten Raum nicht.“
+68.4 200.7  normal 7.5 #57606a „Nachweis: Demonstration“
+Fläche #f6f8fa: Rechteck 68.4 195.7 bis 550.3 179.3
+71.4 185.7  fett 8.0 #000000 „Szenario: Gerät am Nachttisch“
+71.4 169.8  fett 7.5 #57606a „WHEN“
+113.9 169.3  normal 8.0 #000000 „das Gerät im abgedunkelten Raum einen Meter neben dem Betrachter steht“
+71.4 155.4  fett 7.5 #57606a „THEN“
+113.9 154.9  normal 8.0 #000000 „empfindet er die Statusleuchte nicht als störend“
+Linie #d0d7de 0.4: ab 68.4 179.3, bis 550.3 179.3
+Linie #d0d7de 0.4: ab 68.4 164.9, bis 550.3 164.9
+Linie #d0d7de 0.4: ab 68.4 150.5, bis 550.3 150.5
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 58 von 60“
+
+== Seite 59 von 60, 595.3 × 841.9
+Fläche #e6eaef: Rechteck 51.0 773.5 bis 544.3 750.5
+55.0 758.0  fett 10.5 #57606a „SEC“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Security“
+472.6 760.5  normal 8.0 #57606a „2 Anforderungen“
+Linie #24292f 1.6: ab 51.0 773.5, bis 544.3 773.5
+57.0 729.2  fett 10.0 #000000 „1 SEC-0001 Rev. 1 Keine Messwerte an fremde Geräte“
+57.0 718.7  normal 7.5 #57606a „Bereich Security · Verbindlichkeit MUST“
+57.0 703.7  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Das Gerät sendet Messwerte nur an ein gekoppeltes Gerät.“
+57.0 693.2  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Negativtest“
+Fläche #f6f8fa: Rechteck 57.0 688.2 bis 550.3 671.8
+60.0 678.2  fett 8.0 #000000 „Szenario: Fremdes Gerät fragt an“
+60.0 662.3  fett 7.5 #57606a „WHEN“
+102.5 661.8  normal 8.0 #000000 „ein nicht gekoppeltes Gerät Messwerte anfordert“
+60.0 647.9  fett 7.5 #57606a „THEN“
+102.5 647.4  normal 8.0 #000000 „erhält es keine“
+Linie #d0d7de 0.4: ab 57.0 671.8, bis 550.3 671.8
+Linie #d0d7de 0.4: ab 57.0 657.4, bis 550.3 657.4
+Linie #d0d7de 0.4: ab 57.0 643.0, bis 550.3 643.0
+57.0 623.0  fett 10.0 #000000 „2 SEC-0002 Rev. 1 Kopplung nur mit Bestätigung“
+57.0 612.5  normal 7.5 #57606a „Bereich Security · Verbindlichkeit MUST“
+57.0 597.5  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Das Gerät koppelt sich mit einem anderen Gerät erst, wenn der Nutzer das bestätigt:“
+57.0 585.5  normal 9.0 #000000 „- am Gerät mit der Taste oder“
+57.0 573.5  normal 9.0 #000000 „- in der App -“ + normal 9.0 #000000 „> „Koppeln“.“
+57.0 563.0  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Negativtest“
+Fläche #f6f8fa: Rechteck 57.0 558.0 bis 550.3 541.6
+60.0 548.0  fett 8.0 #000000 „Szenario: Ohne Bestätigung“
+60.0 532.1  fett 7.5 #57606a „WHEN“
+102.5 531.6  normal 8.0 #000000 „ein fremdes Gerät die Kopplung anfragt und niemand sie bestätigt“
+60.0 517.7  fett 7.5 #57606a „THEN“
+102.5 517.2  normal 8.0 #000000 „bleibt es ungekoppelt“
+Linie #d0d7de 0.4: ab 57.0 541.6, bis 550.3 541.6
+Linie #d0d7de 0.4: ab 57.0 527.2, bis 550.3 527.2
+Linie #d0d7de 0.4: ab 57.0 512.8, bis 550.3 512.8
+Fläche #e6eaef: Rechteck 51.0 491.5 bis 544.3 468.5
+55.0 476.0  fett 10.5 #57606a „REL“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Zuverlässigkeit“
+482.6 478.5  normal 8.0 #57606a „1 Anforderung“
+Linie #24292f 1.6: ab 51.0 491.5, bis 544.3 491.5
+57.0 447.1  fett 10.0 #000000 „1 REL-0001 Rev. 1 Messwerte von 30 Tagen“
+57.0 436.6  normal 7.5 #57606a „Bereich Zuverlässigkeit · Verbindlichkeit MUST“
+57.0 421.6  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Der Speicher fasst die Messwerte von 30 Tagen bei einer Messung je Minute.“
+57.0 411.1  normal 7.5 #57606a „Nachweis: Analyse“
+Fläche #f6f8fa: Rechteck 57.0 406.1 bis 550.3 389.7
+60.0 396.1  fett 8.0 #000000 „Szenario: Speicherbedarf“
+60.0 380.2  fett 7.5 #57606a „WHEN“
+102.5 379.7  normal 8.0 #000000 „das Gerät 30 Tage lang jede Minute misst“
+60.0 365.8  fett 7.5 #57606a „THEN“
+102.5 365.3  normal 8.0 #000000 „ist kein Messwert überschrieben“
+Linie #d0d7de 0.4: ab 57.0 389.7, bis 550.3 389.7
+Linie #d0d7de 0.4: ab 57.0 375.3, bis 550.3 375.3
+Linie #d0d7de 0.4: ab 57.0 360.9, bis 550.3 360.9
+Fläche #e6eaef: Rechteck 51.0 339.6 bis 544.3 316.6
+55.0 324.1  fett 10.5 #57606a „MNT“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Wartbarkeit“
+482.6 326.6  normal 8.0 #57606a „1 Anforderung“
+Linie #24292f 1.6: ab 51.0 339.6, bis 544.3 339.6
+57.0 295.2  fett 10.0 #000000 „1 MNT-0001 Rev. 1 Grenzwert an einer Stelle“
+57.0 284.7  normal 7.5 #57606a „Bereich Wartbarkeit · Verbindlichkeit MUST · intern“
+57.0 269.7  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Der Grenzwert des Alarms steht im Code an genau einer Stelle.“
+57.0 259.2  normal 7.5 #57606a „Nachweis: Inspektion“
+Fläche #f6f8fa: Rechteck 57.0 254.2 bis 550.3 237.8
+60.0 244.2  fett 8.0 #000000 „Szenario: Durchsicht“
+60.0 228.3  fett 7.5 #57606a „WHEN“
+102.5 227.8  normal 8.0 #000000 „ein Entwickler den Code nach dem Grenzwert durchsucht“
+60.0 213.9  fett 7.5 #57606a „THEN“
+102.5 213.4  normal 8.0 #000000 „findet er genau eine Festlegung“
+Linie #d0d7de 0.4: ab 57.0 237.8, bis 550.3 237.8
+Linie #d0d7de 0.4: ab 57.0 223.4, bis 550.3 223.4
+Linie #d0d7de 0.4: ab 57.0 209.0, bis 550.3 209.0
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 59 von 60“
+
+== Seite 60 von 60, 595.3 × 841.9
+57.0 772.4  fett 12.5 #000000 „Freigabe“
+57.0 754.9  normal 9.0 #000000 „Der Auftraggeber gibt den oben aufgeführten Anforderungsstand (13 Anforderungen, Commit“
+57.0 742.9  normal 9.0 #000000 „444444444444) als Baseline baseline/1.1 frei.“
+57.0 701.5  fett 10.0 #000000 „Auftraggeber“
+57.0 651.2  normal 7.5 #57606a „Ort, Datum“
+57.0 601.8  normal 7.5 #57606a „Name in Druckbuchstaben“
+57.0 552.5  normal 7.5 #57606a „Unterschrift“
+Linie #57606a 0.7: ab 57.0 658.7, bis 521.9 658.7
+Linie #57606a 0.7: ab 57.0 609.3, bis 521.9 609.3
+Linie #57606a 0.7: ab 57.0 560.0, bis 521.9 560.0
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 60 von 60“
