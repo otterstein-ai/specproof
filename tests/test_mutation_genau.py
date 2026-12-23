@@ -48,10 +48,12 @@ def test_arbeitskopien_in_jeder_tiefe(tmp_path):
         ("/ci/b//regler.c", "", "b/regler.c"),
         ("/ci/x/a/regler.c", "/andere/b", "x/a/regler.c"),
         ("b\\regler.c", "", "b/regler.c"),
+        ("a/regler.c", "/", "a/regler.c"),
+        ("regler.c", "b/MAX", "b/MAX/regler.c"),
     ],
 )
 def test_pfade_aus_berichten(tmp_path, pfad, wurzel_im_bericht, erwartet):
-    lege_an(tmp_path, "a/regler.c", "b/regler.c", "x/a/regler.c")
+    lege_an(tmp_path, "a/regler.c", "b/regler.c", "x/a/regler.c", "b/MAX/regler.c")
     assert mutation.ordne_pfad(pfad, mutation.Dateien(tmp_path), wurzel_im_bericht) == erwartet
 
 
@@ -293,6 +295,7 @@ def test_umfang_python_im_einzelnen():
     assert mutation.umfang("def a():\r\n    pass\r\ndef b():\r    pass\r", ".py", 3) == (3, 4), "alle Zeilenenden zählen gleich"
     assert mutation.umfang("x = 1\n", ".py", 2) is None, "danach beginnt nichts mehr"
     assert mutation.umfang("if x: y = 1\nz = 2\n", ".py", 1) == (1, 1)
+    assert mutation.umfang("if x: y = 1\nelse: y = 2\n", ".py", 1) == (1, 2), "der längste Block ab dieser Zeile"
     assert mutation.umfang("for x in y: a(\n 1)\n", ".py", 1) == (1, 2)
 
 

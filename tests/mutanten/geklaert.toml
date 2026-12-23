@@ -1,0 +1,303 @@
+# Mutanten, die kein Test erkennt und auch keiner erkennen soll: Die Änderung bewirkt nichts (#24).
+# Alles andere bekommt einen Test, oder der Code wird einfacher. Ein echter Fehler wird ein Ticket.
+#
+# Jeder Eintrag nennt den Text vorher und nachher, so wie Python ihn setzt (einfache Anführungszeichen), und den Grund.
+# Ohne datei und funktion gilt er überall. tests/mutanten/offen.py zeigt, was hier noch fehlt.
+
+# Code, der über Ergebnisse entscheidet: Hier bleibt kein Fund ohne Test oder Grund.
+entscheidend = [
+    "ablauf", "aenderungen", "freigaben", "junit", "kennungen", "klaerungen", "kuerzel", "kundendokument", "manuell",
+    "matrix", "mutation", "pruefung", "pruefzeugnis", "staende", "stand",
+]
+
+# ---------------------------------------------------------------- überall
+
+[[stelle]]
+alt = "'utf-8'"
+neu = "'UTF-8'"
+grund = "Python unterscheidet bei Zeichensätzen nicht zwischen Groß- und Kleinschreibung."
+
+[[stelle]]
+alt = "'utf-8-sig'"
+neu = "'UTF-8-SIG'"
+grund = "wie utf-8"
+
+[[stelle]]
+alt = "'latin-1'"
+neu = "'LATIN-1'"
+grund = "wie utf-8"
+
+[[stelle]]
+alt = "'git'"
+neu = "'GIT'"
+grund = "Windows unterscheidet bei Programmnamen nicht zwischen Groß- und Kleinschreibung; unter Linux startete nichts."
+
+[[stelle]]
+alt = "'*.toml'"
+neu = "'*.TOML'"
+grund = "Windows unterscheidet bei Dateinamen nicht zwischen Groß- und Kleinschreibung; unter Linux fände es keine Datei."
+
+[[stelle]]
+alt = "'*.md'"
+neu = "'*.MD'"
+grund = "wie *.toml"
+
+[[stelle]]
+alt = "'spec.md'"
+neu = "'SPEC.MD'"
+grund = "wie *.toml"
+
+[[stelle]]
+alt = "'changes'"
+neu = "'CHANGES'"
+grund = "wie *.toml"
+
+[[stelle]]
+alt = "'*.py.meta'"
+neu = "'*.PY.META'"
+grund = "wie *.toml"
+
+[[stelle]]
+alt = "'openspec'"
+neu = "'OPENSPEC'"
+grund = "wie *.toml"
+
+[[stelle]]
+alt = "'specs'"
+neu = "'SPECS'"
+grund = "wie *.toml"
+
+# ---------------------------------------------------------------- einzelne Stellen
+
+[[stelle]]
+datei = "ablauf.py"
+funktion = "_anforderungen_des_eintrags"
+alt = "encoding='utf-8'), datei)"
+neu = "encoding='utf-8'), None)"
+grund = "Der Aufrufer nimmt nur Titel und Verbindlichkeit; die Datei nennt der Befund von OpenSpec."
+
+[[stelle]]
+datei = "aenderungen.py"
+funktion = "_verglichen"
+alt = "inhalt(alt, False)"
+neu = "inhalt(alt, None)"
+grund = "Ein Schalter, der nur auf wahr oder falsch geprüft wird."
+
+[[stelle]]
+datei = "aenderungen.py"
+funktion = "_verglichen"
+alt = "inhalt(neu, False)"
+neu = "inhalt(neu, None)"
+grund = "Ein Schalter, der nur auf wahr oder falsch geprüft wird."
+
+[[stelle]]
+datei = "kennungen.py"
+funktion = "_Grundfeld.__init__"
+alt = "self._offen = False"
+neu = "self._offen = None"
+grund = "Ein Schalter, der nur auf wahr oder falsch geprüft wird."
+
+[[stelle]]
+datei = "kennungen.py"
+funktion = "_Grundfeld.schliesse"
+alt = "self._offen = False"
+neu = "self._offen = None"
+grund = "Ein Schalter, der nur auf wahr oder falsch geprüft wird."
+
+[[stelle]]
+datei = "kennungen.py"
+funktion = "zerlege"
+alt = "im_codeblock = False"
+neu = "im_codeblock = None"
+grund = "Ein Schalter, der nur auf wahr oder falsch geprüft wird."
+
+[[stelle]]
+datei = "kennungen.py"
+funktion = "ohne_felder"
+alt = "im_codeblock = im_szenario = False"
+neu = "im_codeblock = im_szenario = None"
+grund = "Ein Schalter, der nur auf wahr oder falsch geprüft wird."
+
+[[stelle]]
+datei = "kennungen.py"
+funktion = "lies_anforderungen"
+alt = "im_codeblock = False"
+neu = "im_codeblock = None"
+grund = "Ein Schalter, der nur auf wahr oder falsch geprüft wird."
+
+[[stelle]]
+datei = "klaerungen.py"
+funktion = "_natuerlich"
+alt = "(1, t.casefold())"
+neu = "(2, t.casefold())"
+grund = "Die Zahl ordnet nur Text hinter Ziffern (0); 1 und 2 ordnen gleich."
+
+[[stelle]]
+datei = "klaerungen.py"
+funktion = "_fristschluessel"
+alt = "(0, f.datum.isoformat())"
+neu = "(1, f.datum.isoformat())"
+grund = "Die nächste Gruppe hat auch die 1, beginnt aber mit „baseline/“; ein Datum steht als Ziffernfolge ohnehin davor."
+
+[[stelle]]
+datei = "klaerungen.py"
+funktion = "_fristschluessel"
+alt = "(3, '')"
+neu = "(4, '')"
+grund = "Die letzte Gruppe; 3 und 4 ordnen gleich."
+
+[[stelle]]
+datei = "klaerungen.py"
+funktion = "_fristschluessel"
+alt = "(3, '')"
+neu = "(3, 'XXXX')"
+grund = "Alle Einträge dieser Gruppe tragen denselben Text."
+
+[[stelle]]
+datei = "klaerungen.py"
+funktion = "dateiname"
+alt = ".strip('-')"
+neu = ".strip('XX-XX')"
+grund = "Der Name ist an dieser Stelle klein geschrieben und enthält kein X."
+
+[[stelle]]
+datei = "kundendokument.py"
+funktion = "lies_csv"
+alt = "newline=''"
+neu = "newline=None"
+grund = "Zeilenwechsel in einer Zelle werden danach ohnehin zu einem Leerzeichen."
+
+[[stelle]]
+datei = "kundendokument.py"
+funktion = "ergebnis"
+alt = "else -1"
+neu = "else -2"
+grund = "Der Rang liegt so oder so unter dem kleinsten echten Rang 0."
+
+[[stelle]]
+datei = "matrix.py"
+funktion = "erzeuge"
+alt = "ergebnis=NICHT_GEPRUEFT"
+neu = "ergebnis=None"
+grund = "Ein Platzhalter, den _mit_teilen für jede Zeile ersetzt."
+
+[[stelle]]
+datei = "pruefung.py"
+funktion = "pruefe_projekt"
+alt = "veraltete_anweisungen(wurzel, konfig.pfade)"
+neu = "veraltete_anweisungen(wurzel, None)"
+grund = "Ohne Angabe liest die Funktion dieselben Pfade selbst aus nachweis.toml."
+
+[[stelle]]
+datei = "pruefung.py"
+funktion = "pruefe_projekt"
+alt = "veraltete_anweisungen(wurzel, konfig.pfade)"
+neu = "veraltete_anweisungen(wurzel)"
+grund = "Ohne Angabe liest die Funktion dieselben Pfade selbst aus nachweis.toml."
+
+[[stelle]]
+datei = "pruefung.py"
+funktion = "pruefe_projekt"
+alt = "dokument = None"
+neu = "dokument = ''"
+grund = "Ohne Abschnitt [kundendokument] sieht niemand den Wert an."
+
+[[stelle]]
+datei = "pruefung.py"
+funktion = "hinweis_ohne_grund"
+alt = "baseline.name, '')"
+neu = "None, '')"
+grund = "Der Name steht nur im Ergebnis des Vergleichs, und der Hinweis nimmt ihn direkt von der Baseline."
+
+[[stelle]]
+datei = "pruefung.py"
+funktion = "hinweis_ohne_grund"
+alt = "baseline.name, '')"
+neu = "baseline.name, None)"
+grund = "wie der Name der Baseline: Der Hinweis nennt den neuen Stand nicht."
+
+[[stelle]]
+datei = "pruefung.py"
+funktion = "hinweis_ohne_grund"
+alt = "baseline.name, '')"
+neu = "baseline.name, 'XXXX')"
+grund = "wie der Name der Baseline: Der Hinweis nennt den neuen Stand nicht."
+
+[[stelle]]
+datei = "pruefung.py"
+funktion = "ausnahmen"
+alt = "arten[kennung] = None"
+neu = "arten[kennung] = ''"
+grund = "Der vorläufige Wert gegen einen Kreis wird nur auf wahr oder falsch geprüft."
+
+[[stelle]]
+datei = "pruefzeugnis.py"
+funktion = "pruefsumme"
+alt = "ensure_ascii=False"
+neu = "ensure_ascii=None"
+grund = "Ein Schalter, der nur auf wahr oder falsch geprüft wird."
+
+[[stelle]]
+datei = "pruefzeugnis.py"
+funktion = "schreibe"
+alt = "ensure_ascii=False"
+neu = "ensure_ascii=None"
+grund = "Ein Schalter, der nur auf wahr oder falsch geprüft wird."
+
+[[stelle]]
+datei = "mutation.py"
+funktion = "_aenderung"
+alt = 'autojunk=False'
+neu = 'autojunk=None'
+grund = "Ein Schalter, der nur auf wahr oder falsch geprüft wird."
+
+[[stelle]]
+datei = "mutation.py"
+funktion = "_umfang_klammern"
+alt = "letztes = ''"
+neu = 'letztes = None'
+grund = "Der Wert wird nur mit „)“ verglichen."
+
+[[stelle]]
+datei = "mutation.py"
+funktion = "_umfang_klammern"
+alt = "letztes = ''"
+neu = "letztes = 'XXXX'"
+grund = "Der Wert wird nur mit „)“ verglichen."
+
+[[stelle]]
+datei = "mutation.py"
+funktion = "_umfang_klammern"
+alt = 'letztes = c'
+neu = 'letztes = None'
+grund = "An dieser Stelle ist c ein Anführungszeichen; der Wert wird nur mit „)“ verglichen."
+
+[[stelle]]
+datei = "mutation.py"
+funktion = "schreibe_vermerk"
+alt = 'ensure_ascii=False'
+neu = 'ensure_ascii=None'
+grund = "Ein Schalter, der nur auf wahr oder falsch geprüft wird."
+
+# ---------------------------------------------------------------- echte Fehler mit Ticket: Der Eintrag entfällt mit der Korrektur
+
+[[stelle]]
+datei = "mutation.py"
+funktion = "lies_bericht"
+alt = 'if isinstance(eintrag, dict) else []'
+neu = 'if isinstance(eintrag, dict) or True else []'
+grund = "#45: Ein fehlerhafter Dateieintrag bricht so oder so mit einem Python-Fehler ab."
+
+[[stelle]]
+datei = "mutation.py"
+funktion = "_umfang_klammern"
+alt = "text[j] == '\\n' and c != '`'"
+neu = "text[j] == 'XX\\nXX' and c != '`'"
+grund = "#44: einzelnes Anführungszeichen"
+
+[[stelle]]
+datei = "mutation.py"
+funktion = "_umfang_klammern"
+alt = 'break'
+neu = 'return'
+grund = "#44: einzelnes Anführungszeichen"

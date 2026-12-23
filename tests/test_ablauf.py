@@ -1,3 +1,4 @@
+import io
 import json
 import os
 import subprocess
@@ -43,6 +44,33 @@ def test_ausnahme_wird_rueckgabewert_2():
 
     code = ablauf.fuehre_aus([ablauf.Schritt("Prüfung", kaputt), schritt("Abnahme", 0, gelaufen)], (oft.OftFehler,))
     assert code == 2 and gelaufen == ["Abnahme"]
+
+
+# [utest~test_ausgabe_des_ablaufs_im_wortlaut~1->req~EIN-0002~2]
+def test_ausgabe_des_ablaufs_im_wortlaut(monkeypatch):
+    """Die Überschrift ist geschrieben, bevor der Schritt läuft: Seine Programme schreiben am Puffer vorbei."""
+    class Ausgabe(io.StringIO):
+        geschrieben = ""
+
+        def flush(self) -> None:
+            self.geschrieben = self.getvalue()
+
+    ausgabe = Ausgabe()
+    monkeypatch.setattr(sys, "stdout", ausgabe)
+    vor_dem_schritt: list[str] = []
+
+    def kaputt() -> int:
+        vor_dem_schritt.append(ausgabe.geschrieben)
+        raise oft.OftFehler("kein Ergebnis")
+
+    ergebnisse: list[tuple[str, int]] = []
+    assert ablauf.fuehre_aus([ablauf.Schritt("Prüfung", kaputt), schritt("Abnahme", 0, [])], (oft.OftFehler,), ergebnisse) == 2
+    assert vor_dem_schritt == ["\n== Prüfung ==\n"] and ergebnisse == [("Prüfung", 2), ("Abnahme", 0)]
+    assert ausgabe.getvalue() == (
+        "\n== Prüfung ==\nFehler: kein Ergebnis\n\n== Abnahme ==\n\n== Zusammenfassung ==\n"
+        "  Prüfung: fehlgeschlagen (Rückgabewert 2)\n  Abnahme: in Ordnung\n"
+    )
+    assert ablauf.fuehre_aus([]) == 0
 
 
 # [utest~test_openspec_mit_fester_version_ohne_nutzungsdaten~1->req~EIN-0002~2]
