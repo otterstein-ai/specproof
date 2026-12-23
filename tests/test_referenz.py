@@ -297,7 +297,9 @@ class Lauf:
     def _ohne_ordner(self, text: str) -> str:
         for ordner in (self.projekt.wurzel, self.projekt.wurzel.resolve()):
             text = text.replace(str(ordner), "<Projekt>").replace(ordner.as_posix(), "<Projekt>")
-        return re.sub(r"<Projekt>\S*", lambda t: t.group(0).replace("\\", "/"), text)
+        text = re.sub(r"<Projekt>\S*", lambda t: t.group(0).replace("\\", "/"), text)
+        # OpenFastTrace benennt Umsetzungsverweise mit einer Prüfzahl, die unter Windows anders ausfällt.
+        return re.sub(r"\b(impl~[A-Z]+-\d+-)\d+(~\d+)", r"\1<Zahl>\2", text)
 
     def datei(self, name: str) -> None:
         pfad = self.projekt.wurzel / "ausgabe" / name

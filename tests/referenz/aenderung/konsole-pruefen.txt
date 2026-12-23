@@ -1,7 +1,7 @@
 $ python -m nachweis pruefen
 OpenFastTrace 4.12.1 · 13 Anforderungen
 
-not ok [ in:  0 /  0   | out:  0 /  2 ✘ ] impl~SAF-0001-2228267210~0 ()
+not ok [ in:  0 /  0   | out:  0 /  2 ✘ ] impl~SAF-0001-<Zahl>~0 ()
   [orphaned         ] → req~SAF-0001~1
   [outdated         ] → req~SAF-0001~2
 not ok [ in:  0 /  0   | out:  0 /  0   ] req~PFM-0001~1 (-meas)
@@ -11,7 +11,7 @@ not ok [ in:  0 /  3 ✘ | out:  0 /  0   ] req~SAF-0001~2 (-impl, -utest)
   Verbindlichkeit: MUST
   Kundenkennung: LH-1.1
   Wenn die gemessene Temperatur 30 °C überschreitet, löst das Gerät sofort einen Alarm aus.
-  [outdated coverage] ← impl~SAF-0001-2228267210~0
+  [outdated coverage] ← impl~SAF-0001-<Zahl>~0
   [outdated coverage] ← utest~test_alarm_ueber_28_grad~1
   [outdated coverage] ← utest~test_kein_alarm_genau_bei_28_grad~1
 not ok [ in:  0 /  0   | out:  0 /  0   ] req~SEC-0002~1 (-impl, -negtest)
