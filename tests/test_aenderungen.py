@@ -222,6 +222,22 @@ def test_umgezogener_spezifikationsordner(git_repo):
     assert a.leer and a.unveraendert == 1
 
 
+# [utest~test_ordner_mit_umlaut_oder_leerzeichen~1->req~ABN-0003~2, req~ABN-0004~4]
+@pytest.mark.parametrize("ordner", ["gerät", "zwei worte", "größe & maße"])
+def test_ordner_mit_umlaut_oder_leerzeichen(git_repo, ordner):
+    """Git schreibt solche Pfade in einer Liste umschrieben und in Anführungszeichen, wenn man es nicht anders verlangt."""
+    datei = f"openspec/specs/{ordner}/spec.md"
+    a, c = anforderung_neu("req~a~1", "A"), anforderung_neu("req~c~1", "C")
+    git_repo.schreibe(datei, spec_md(a, anforderung_neu("req~b~1", "B"), c))
+    git_repo.commit()
+    git_repo.schreibe(datei, spec_md(a, anforderung_neu("req~b~2", "B", aussage="Das System speichert zwei Werte.")))
+    git = stand.git_lauf(git_repo.wurzel)
+    aktuell = kennungen.sammle(git_repo.wurzel / "openspec/specs")
+    v = aenderungen.vergleiche(staende.lies_stand(git, "HEAD"), aktuell, "HEAD", "")
+    assert ([x.kennung for x in v.geaendert], [x.kennung for x in v.entfallen]) == (["req~b"], ["req~c"])
+    assert v.neu == [] and v.unveraendert == 1
+
+
 # [utest~test_ordner_der_spezifikationen_eines_stands~1->req~ABN-0003~2]
 @pytest.mark.parametrize(
     "konfig, ordner",
@@ -260,7 +276,7 @@ def test_stand_aus_mehreren_dateien(git_repo, ordner):
 def test_unlesbarer_stand_im_wortlaut(scheitert, text):
     def git(args):
         code = int(args[0] == scheitert)
-        return subprocess.CompletedProcess(args, code, "openspec/specs/x/spec.md\n" if args[0] == "ls-tree" else "", "defekt\n")
+        return subprocess.CompletedProcess(args, code, "openspec/specs/x/spec.md\0" if args[0] == "ls-tree" else "", "defekt\n")
 
     with pytest.raises(staende.StandFehler) as fehler:
         staende.lies_stand(git, "HEAD")

@@ -50,10 +50,10 @@ def lies_stand(git: GitLauf, stand: str) -> list[kennungen.Anforderung]:
     if git(["rev-parse", "--verify", f"{stand}^{{commit}}"]).returncode != 0:
         raise StandFehler(f"Stand {stand} gibt es im Repository nicht")
     ordner = _spezifikationen(git, stand)
-    liste = git(["ls-tree", "-r", "--name-only", stand, "--", ordner])
+    liste = git(["ls-tree", "-r", "-z", "--name-only", stand, "--", ordner])  # -z: siehe _bildkennungen
     if liste.returncode != 0:
         raise StandFehler(f"Spezifikationen im Stand {stand} nicht lesbar: {liste.stderr.strip()}")
-    dateien = sorted(d for d in liste.stdout.splitlines() if PurePosixPath(d).name == "spec.md")
+    dateien = sorted(d for d in liste.stdout.split("\0") if PurePosixPath(d).name == "spec.md")
     anforderungen: list[kennungen.Anforderung] = []
     for datei in dateien:
         inhalt = git(["show", f"{stand}:{datei}"])

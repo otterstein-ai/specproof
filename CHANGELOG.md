@@ -21,6 +21,8 @@ Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX
   Update deshalb scheitern.** Die Konventionen beschreiben die Schreibweise (Abschnitt 2, „Bilder“).
 - **Beim Archivieren:** `openspec archive` übernimmt nur den Text. Bilder kommen von Hand mit; der Skill nennt den Schritt.
 - **Klärungen (#53):** „Widerspruch“ und Fristen wie „baseline/1.10“ brechen in den Tabellen nicht mehr mitten im Wort um.
+- **Ordner mit Umlaut (#56):** Hieß ein Ordner unter `openspec/specs/` etwa `gerät`, führte das Freigabedokument seine
+  unveränderten und geänderten Anforderungen als „neu“ auf, und entfallene fehlten. Jetzt stimmt der Vergleich.
 - Das Beispielprojekt zeigt ein Bild bei der Statusleuchte.
 
 ## 1.13.1 – 2026-12-23
