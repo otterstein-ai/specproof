@@ -23,11 +23,6 @@ neu = "'UTF-8-SIG'"
 grund = "wie utf-8"
 
 [[stelle]]
-alt = "'latin-1'"
-neu = "'LATIN-1'"
-grund = "wie utf-8"
-
-[[stelle]]
 alt = "'git'"
 neu = "'GIT'"
 grund = "Windows unterscheidet bei Programmnamen nicht zwischen Groß- und Kleinschreibung; unter Linux startete nichts."

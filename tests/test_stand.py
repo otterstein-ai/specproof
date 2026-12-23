@@ -1,6 +1,8 @@
 import datetime as dt
 import subprocess
 
+import pytest
+
 from nachweis import stand
 
 JETZT = dt.datetime(2026, 12, 4, 18, 0, tzinfo=dt.timezone(dt.timedelta(hours=1)))
@@ -28,7 +30,7 @@ def test_sauberer_stand_ohne_entwurf():
 
 # [utest~test_nicht_committete_aenderungen_machen_entwurf~1->req~MAT-0005~3]
 def test_nicht_committete_aenderungen_machen_entwurf():
-    assert stand.ermittle(falsches_git(status=" M src/x.py\n"), jetzt=JETZT).entwurf
+    assert stand.ermittle(falsches_git(status=" M src/x.py\0"), jetzt=JETZT).entwurf
 
 
 # [utest~test_ohne_git_ist_es_ein_entwurf~1->req~MAT-0005~3]
@@ -58,7 +60,7 @@ def test_gruende_fuer_den_entwurf_im_wortlaut():
 def test_git_aufrufe_fuer_den_stand():
     """Der Ersatz kennt nur genau die Aufrufe, deren Ausgabe ``ermittle`` auswertet."""
     antworten = {
-        ("rev-parse", "--short=12", "HEAD"): "abc123def456\n", ("status", "--porcelain"): "",
+        ("rev-parse", "--short=12", "HEAD"): "abc123def456\n", ("status", "--porcelain", "-z"): "",
         ("describe", "--tags", "--abbrev=0", "--match", "baseline/*"): "baseline/1.0\n", ("tag", "--points-at", "HEAD"): "v1\n",
     }
     s = stand.ermittle(lambda args: subprocess.CompletedProcess(args, 0, antworten[tuple(args)], ""), jetzt=JETZT)
@@ -105,14 +107,14 @@ def test_baseline_vorgegeben_oder_fehlend():
 
 # [utest~test_entwurf_nennt_liegengebliebene_dateien~1->req~ABN-0007~1]
 def test_entwurf_nennt_liegengebliebene_dateien():
-    s = stand.ermittle(falsches_git(status="?? __pycache__/\n"), jetzt=JETZT)
+    s = stand.ermittle(falsches_git(status="?? __pycache__/\0"), jetzt=JETZT)
     assert s.entwurf and s.aenderungen == ("__pycache__/",)
     assert "__pycache__/" in stand.entwurfsgrund(s) and ".gitignore" in stand.entwurfsgrund(s)
 
 
 # [utest~test_entwurf_nennt_zehn_pfade_und_zaehlt_den_rest~1->req~ABN-0007~1]
 def test_entwurf_nennt_zehn_pfade_und_zaehlt_den_rest():
-    status = "".join(f"?? datei-{n:02d}.txt\n" for n in range(24, 0, -1))
+    status = "".join(f"?? datei-{n:02d}.txt\0" for n in range(24, 0, -1))
     grund = stand.entwurfsgrund(stand.ermittle(falsches_git(status=status), jetzt=JETZT))
     assert "datei-01.txt" in grund and "datei-10.txt" in grund and "datei-11.txt" not in grund
     assert "und 14 weitere" in grund
@@ -126,10 +128,29 @@ def test_sauberer_stand_ohne_pfadliste():
 
 # [utest~test_umbenennung_und_sonderzeichen_im_pfad~1->req~ABN-0007~1]
 def test_umbenennung_und_sonderzeichen_im_pfad():
-    status = 'R  alt.py -> neu.py\n?? "\\303\\244nderung.txt"\n?? "mit Leer.txt"\n?? "x\\377.txt"\n?? "\\""\n'
-    assert stand.ermittle(falsches_git(status=status), jetzt=JETZT).aenderungen == (
-        '"', "mit Leer.txt", "neu.py", "x\ufffd.txt", "änderung.txt",
+    """Pfade stehen so da, wie sie heißen; bei einer Umbenennung oder Kopie zählt nur der neue Name."""
+    status = (
+        'R  neu.py\0alt.py\0 R auch neu.py\0auch alt.py\0C  kopie.py\0vorlage.py\0 C kopie2.py\0vorlage.py\0'
+        '?? änderung.txt\0?? mit Leer.txt\0?? "\0?? a -> b.txt\0?? RC.txt\0'
     )
+    assert stand.ermittle(falsches_git(status=status), jetzt=JETZT).aenderungen == (
+        '"', "RC.txt", "a -> b.txt", "auch neu.py", "kopie.py", "kopie2.py", "mit Leer.txt", "neu.py", "änderung.txt",
+    )
+
+
+# [utest~test_dateinamen_im_echten_repository~1->req~ABN-0007~1]
+@pytest.mark.parametrize("quotepath", ["true", "false"])
+def test_dateinamen_im_echten_repository(git_repo, quotepath):
+    git_repo.git("config", "core.quotepath", quotepath)
+    git_repo.schreibe("alt größe.txt", "Zeile\n" * 20)
+    git_repo.schreibe("ordner/a.txt", "a")
+    git_repo.commit()
+    git_repo.git("mv", "alt größe.txt", "neu größe.txt")
+    git_repo.schreibe("ordner/a.txt", "b")
+    git_repo.schreibe("größe neu.txt", "x")
+    git_repo.schreibe("übrig/x.txt", "x")
+    s = stand.ermittle(stand.git_lauf(git_repo.wurzel), jetzt=JETZT)
+    assert s.aenderungen == ("größe neu.txt", "neu größe.txt", "ordner/a.txt", "übrig/")
 
 
 # [utest~test_tags_am_commit_ohne_baselines~1->req~MAT-0005~3, req~PRZ-0001~5]
