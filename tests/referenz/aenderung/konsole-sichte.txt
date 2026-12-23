@@ -1,6 +1,6 @@
 $ python -m nachweis sichte ausgabe/pruefzeugnis.json
 Prüfzeugnis Temperaturlogger (Beispiel) · erzeugt mit nachweis 0.0.0 · Format 4
-Prüfsumme: passt (sha256:92a6a847f97a82f78dc1c138bf6f71800507b77afea232b086f515e4240d8b78)
+Prüfsumme: passt (sha256:9c552b5478797d1fa6fc5dac500eccd65811bee2cb2469b6e57aead7b5ef35ff)
 Stand: Baseline baseline/1.0 · Commit 444444444444 (kein Tag) · 2027-02-01T14:05:00+01:00
 Abnahmefähig: nein
   - Das Arbeitsverzeichnis enthält nicht committete Änderungen: notizen.txt. Abhilfe: committen oder, wenn es Erzeugnisse des Testlaufs sind, in die .gitignore aufnehmen.

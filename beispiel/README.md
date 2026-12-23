@@ -12,7 +12,7 @@ unter „Ausprobieren“. Ein Test im Repository des Werkzeugs prüft, dass nich
 | `req~PFM-0001` – ein Jahr mit CR2032 | `SHOULD` | Messung (`meas`) – stattdessen begründet: technisch nicht umsetzbar | `nachweis/nachweise/an-01-knopfzelle.toml` | begründete Abweichung |
 | `req~USE-0001` – Anzeige in °F | `MAY` | keiner, solange nicht umgesetzt | – | optionale Anforderung |
 | `req~INF-0001` – Sensormodul 2.1.0 | `MUST` | Inspektion (`insp`) seines Prüfzeugnisses | `bestandteile.toml`, `nachweis/nachweise/in-02-sensormodul.toml`, Bericht und PDF daneben | Bestandteil aus einem anderen Repository |
-| `req~USE-0002` – Statusleuchte | `MUST` | ihre Teilanforderungen (`req`) | bei den Teilen | Oberanforderung |
+| `req~USE-0002` – Statusleuchte | `MUST` | ihre Teilanforderungen (`req`) | bei den Teilen | Oberanforderung; Bild in der Aussage |
 | `req~USE-0003` – grün im Normalbetrieb | `MUST` | Umsetzung und automatischer Test (`impl, utest`) | wie `req~SAF-0001` | Teil von `req~USE-0002` |
 | `req~USE-0004` – rot bei Alarm | `MUST` | Umsetzung und Integrationstest (`impl, itest`) | wie `req~SAF-0001` | Teil von `req~USE-0002`; Test vom Sensor bis zur Leuchte |
 | `req~SEC-0001` – keine Messwerte an fremde Geräte | `MUST` | Umsetzung und Negativtest (`impl, negtest`) | wie `req~SAF-0001` | Verbot als Bedingung; der Test schlägt an, wenn der Schutz fehlt |
@@ -37,7 +37,7 @@ nachweis/
   kundendokument/      Listen zum Lastenheft des Auftraggebers
   klaerungen.md        Klärungsliste
   logos/               Logos der Dokumente
-openspec/              Anforderungen
+openspec/              Anforderungen, das Bild daneben unter specs/temperaturlogger/bilder/
 ausgabe/               erzeugte Dokumente, nicht eingecheckt
 ```
 
@@ -53,6 +53,11 @@ die Revision, und Negativtest und Vorführung gelten weiter.
 **Teilanforderungen.** Die Statusleuchte hat zwei Farben, und jede kann für sich stimmen oder nicht. Deshalb ist
 `req~USE-0002` in zwei Teile zerlegt; jeder nennt sie in der Zeile `Teil von:`. Sie selbst verlangt nur `req` und ist
 erfüllt, wenn ihre Teile es sind. Die Dokumente zeigen die Teile eingerückt darunter.
+
+**Bild.** Wo die Statusleuchte sitzt, zeigt ein Bild. Es steht in der Aussage von `req~USE-0002` in einer eigenen Zeile,
+`![Gerät von vorn: grün ohne Alarm, rot bei Alarm](bilder/statusleuchte.png)`, und die Datei liegt neben der Spezifikation.
+Das Freigabedokument zeigt es an dieser Stelle mit der Beschreibung darunter, das Prüfzeugnis nennt nur die Beschreibung.
+Was gilt, steht trotzdem im Satz: Das Bild erläutert ihn.
 
 **Nachbesserung.** Die erste Messung zu `req~FNC-0001` lag mit 0,8 K außerhalb der Grenzen. Ihr Protokoll
 `nachweis/nachweise/mp-01-messgenauigkeit-vor-abgleich.toml` bleibt liegen. Nach dem Abgleich kam ein neues mit jüngerem Datum
@@ -252,6 +257,8 @@ Jeder Versuch beginnt mit dem Stand aus Schritt 4 und endet mit `python -m pytes
 | Dazu unter `Verbindlichkeit: MUST` eine Leerzeile, die Zeile `Änderungsgrund: Das Gerät hängt jetzt in der Sonne, 28 °C sind dort normal.` und wieder eine Leerzeile einfügen | Das Freigabedokument nennt den Grund bei `req~SAF-0001`, und der Hinweis der Prüfung ist weg |
 | Diese Änderung einchecken und `python -m nachweis historie SAF-0001` aufrufen | Die Historie hat einen zweiten Eintrag „Revision 1 → 2“; „28 °C“ steht darin als entfernt, „30 °C“ als neu |
 | In der Spezifikation `req~USE-0001~1` in `req~USE-0009~1` umbenennen (nur zum Ausprobieren: Eine Kennung ändert sich sonst nie) und einchecken; dann eine Datei `umstellung.csv` mit den Zeilen `alt;neu` und `req~USE-0001;req~USE-0009` anlegen und in `nachweis.toml` `umstellungen = ["umstellung.csv"]` setzen | `python -m nachweis historie USE-0009` führt die Historie fort: „Kennung umgestellt: req~USE-0001 → req~USE-0009“. Ohne die Datei stünde `USE-0001` als entfallen und `USE-0009` als neu da |
+| Das Bild `openspec/specs/temperaturlogger/bilder/statusleuchte.png` mit `nachweis/logos/muster-gmbh.png` überschreiben, den Text nicht anfassen | `python -m nachweis freigabe --baseline baseline/1.1` führt `req~USE-0002` unter „Text geändert, Revision gleich“ und zeigt das bisherige Bild über dem neuen, mit dem Vermerk „Bild geändert“ |
+| Das Bild löschen | Die Prüfung meldet: „bilder/statusleuchte.png“ nicht gefunden |
 | In `statusleuchte` die Farbe `rot` durch `gelb` ersetzen | `req~USE-0004` ist „nicht erfüllt“ und mit ihr die Oberanforderung `req~USE-0002`; der andere Teil bleibt „erfüllt“ |
 | Bei der Statusleuchte die Kennung auf `req~USE-0002~2` erhöhen, die Teile nicht anpassen | Die Prüfung meldet beide Teile, bis jemand sie angesehen und ihre Zeile `Teil von:` angepasst hat |
 | Bei `req~SEC-0001` die Verbindlichkeit auf `MUST NOT` setzen | Die Prüfung meldet die frühere Schreibweise und nennt die neue: Seit 1.13.0 sagt ein Verbot, was gilt |

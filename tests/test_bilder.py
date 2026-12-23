@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from hilfen import anforderung_neu, bild, gezeichnet, pdf_seiten, pdf_text, spec_md
+from hilfen import anforderung_neu, bild, gezeichnet, kopiere_beispiel, pdf_seiten, pdf_text, spec_md
 from nachweis import bilder, dokumente, generator, kennungen, pruefung, pruefzeugnis, satz, staende, stand
 from nachweis.__main__ import main
 from test_aenderungen import freigegeben
@@ -357,6 +357,25 @@ def test_fehlendes_bild_ist_im_dokument_sichtbar(projekt, capsys):
     ausgabe = capsys.readouterr().out
     assert "„Startseite“ (USE-0001): Bild bilder/start.png nicht lesbar – den Grund nennt python -m nachweis pruefen" in ausgabe
     assert "Bild bilder/start.png nicht lesbar Startbild" in pdf_text(projekt.wurzel / "ausgabe/freigabe-baseline-1.0.pdf")
+
+
+# [utest~test_beispielprojekt_zeigt_ein_bild~1->req~ABN-0022~1, req~ABN-0023~1, req~KET-0014~1]
+def test_beispielprojekt_zeigt_ein_bild(git_repo):
+    """Auch die beiden Versuche mit dem Bild aus „Ausprobieren“."""
+    kopiere_beispiel(git_repo.wurzel)
+    datei = git_repo.wurzel / "openspec/specs/temperaturlogger/bilder/statusleuchte.png"
+    git_repo.commit()
+    beschreibung = "Gerät von vorn: grün ohne Alarm, rot bei Alarm"
+    funde = zeilen(freigabe(git_repo, "baseline/1.0"), "Gerät von")
+    assert [f[1] for f in funde if f[0] > 1] == ["Bild", beschreibung]  # auf Seite 1 stehen die Logos
+    assert befunde(git_repo) == []
+
+    freigegeben(git_repo, ordner="nachweis/freigaben")
+    datei.write_bytes((git_repo.wurzel / "nachweis/logos/muster-gmbh.png").read_bytes())
+    eintrag, = aenderungen_seit(git_repo).text_geaendert
+    assert eintrag.kennung == "req~USE-0002" and eintrag.geaenderte_bilder == (beschreibung,)
+    datei.unlink()
+    assert "„bilder/statusleuchte.png“ nicht gefunden" in befunde(git_repo)[0]
 
 
 # ------------------------------------------------------------------------------------------------ Vergleich

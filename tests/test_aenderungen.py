@@ -129,17 +129,17 @@ def test_bloecke_ohne_eindeutige_kennung_werden_uebergangen():
     assert aenderungen.vergleiche(ALT, neu, "v", "b").leer
 
 
-def freigegeben(git_repo, baseline: str = "baseline/1.0") -> None:
+def freigegeben(git_repo, baseline: str = "baseline/1.0", ordner: str = "freigaben") -> None:
     """Tag und gültiger Freigabedatensatz für den aktuellen Commit."""
     commit = git_repo.git("rev-parse", "--short=12", "HEAD").strip()
     git_repo.tag(baseline)
     name = baseline.replace("/", "-")
     git_repo.schreibe(
-        f"freigaben/{name}.toml",
+        f"{ordner}/{name}.toml",
         f'baseline = "{baseline}"\ncommit = "{commit}"\ndatum = 2026-12-10\n'
         f'freigegeben_von = "M. Muster"\ndokument = "{name}.pdf"\n',
     )
-    git_repo.schreibe(f"freigaben/{name}.pdf", "%PDF-1.4 Platzhalter")
+    git_repo.schreibe(f"{ordner}/{name}.pdf", "%PDF-1.4 Platzhalter")
 
 
 # [itest~test_freigabedokument_nennt_aenderungen_seit_der_baseline~1->req~ABN-0003~2]
