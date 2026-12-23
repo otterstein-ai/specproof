@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -48,6 +49,20 @@ def anforderung_neu(
 
 def spec_md(*bloecke: str, name: str = "x") -> str:
     return f"# {name} Specification\n\n## Purpose\nZweck.\n\n## Requirements\n\n" + "\n".join(bloecke)
+
+
+BEISPIEL = Path(__file__).resolve().parents[1] / "beispiel"
+TEXTDATEIEN = {".md", ".toml", ".csv", ".json", ".py", ".yaml", ""}
+
+
+def kopiere_beispiel(ziel: Path) -> None:
+    """Das Beispielprojekt ohne erzeugte Dateien, Texte mit LF. Bewusst ohne Git: In der Arbeitskopie von mutmut
+    (``mutants/``) ist nichts eingecheckt."""
+    fremd = shutil.ignore_patterns("__pycache__", ".pytest_cache", "ausgabe", "mutants", ".cache")
+    shutil.copytree(BEISPIEL, ziel, ignore=fremd, dirs_exist_ok=True)
+    for datei in ziel.rglob("*"):
+        if datei.is_file() and datei.suffix in TEXTDATEIEN and ".git" not in datei.relative_to(ziel).parts:
+            datei.write_bytes(datei.read_bytes().replace(b"\r\n", b"\n"))
 
 
 class GitRepo:

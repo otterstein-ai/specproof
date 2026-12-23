@@ -40,6 +40,64 @@ def test_ohne_git_ist_es_ein_entwurf():
     assert s.entwurf and s.commit == "unbekannt" and s.baseline == stand.KEINE_BASELINE and s.tags == ()
 
 
+# [utest~test_gruende_fuer_den_entwurf_im_wortlaut~1->req~ABN-0007~1]
+def test_gruende_fuer_den_entwurf_im_wortlaut():
+    def grund(*aenderungen: str, commit: str = "abc") -> str:
+        return stand.entwurfsgrund(stand.Stand("b", commit, "z", True, aenderungen))
+
+    assert grund(commit="unbekannt") == "Der Stand ist nicht bestimmbar: kein Commit oder kein lesbarer Git-Status."
+    assert grund() == "Das Arbeitsverzeichnis enthält nicht committete Änderungen."
+    abhilfe = "Abhilfe: committen oder, wenn es Erzeugnisse des Testlaufs sind, in die .gitignore aufnehmen."
+    elf = [str(n) for n in range(10, 21)]
+    zehn = f"Das Arbeitsverzeichnis enthält nicht committete Änderungen: {', '.join(elf[:10])}"
+    assert grund(*elf[:10]) == f"{zehn}. {abhilfe}"
+    assert grund(*elf) == f"{zehn} und 1 weitere. {abhilfe}"
+
+
+# [utest~test_git_aufrufe_fuer_den_stand~1->req~MAT-0005~3]
+def test_git_aufrufe_fuer_den_stand():
+    """Der Ersatz kennt nur genau die Aufrufe, deren Ausgabe ``ermittle`` auswertet."""
+    antworten = {
+        ("rev-parse", "--short=12", "HEAD"): "abc123def456\n", ("status", "--porcelain"): "",
+        ("describe", "--tags", "--abbrev=0", "--match", "baseline/*"): "baseline/1.0\n", ("tag", "--points-at", "HEAD"): "v1\n",
+    }
+    s = stand.ermittle(lambda args: subprocess.CompletedProcess(args, 0, antworten[tuple(args)], ""), jetzt=JETZT)
+    assert s == stand.Stand("baseline/1.0", "abc123def456", "2026-12-04T18:00:00+01:00", False, (), ("v1",))
+
+
+# [utest~test_repository_ohne_commit_ist_ein_entwurf~1->req~MAT-0005~3]
+def test_repository_ohne_commit_ist_ein_entwurf(git_repo):
+    s = stand.ermittle(stand.git_lauf(git_repo.wurzel), jetzt=JETZT)
+    assert s == stand.Stand("keine Baseline", "unbekannt", "2026-12-04T18:00:00+01:00", True)
+
+
+# [utest~test_git_ist_nicht_installiert~1->req~MAT-0005~3]
+def test_git_ist_nicht_installiert(tmp_path, monkeypatch):
+    def fehlt(*args, **kwargs):
+        raise FileNotFoundError
+
+    monkeypatch.setattr(stand.subprocess, "run", fehlt)
+    assert vars(stand.git_lauf(tmp_path)(["status"])) == vars(
+        subprocess.CompletedProcess(["git", "status"], 127, "", "git ist nicht installiert")
+    )
+
+
+# [utest~test_viele_objekte_in_einem_aufruf~1->req~MAT-0005~3]
+def test_viele_objekte_in_einem_aufruf(git_repo):
+    git_repo.schreibe("ordner/a.txt", "Größe\nzwei\n")
+    git_repo.schreibe("leer.txt", "")
+    git_repo.wurzel.joinpath("latin.txt").write_bytes(b"Gr\xf6\xdfe")
+    git_repo.commit()
+    a, latin, ordner, leer = git_repo.git(
+        "rev-parse", "HEAD:ordner/a.txt", "HEAD:latin.txt", "HEAD:ordner", "HEAD:leer.txt"
+    ).split()
+    assert stand.lies_objekte(git_repo.wurzel, ["0" * 40, a, a, ordner, latin, leer]) == {
+        a: "Größe\nzwei\n", latin: "Gr\ufffd\ufffde", leer: "",
+    }
+    assert stand.lies_objekte(git_repo.wurzel, []) == {}
+    assert stand.git_lauf(git_repo.wurzel)(["show", "HEAD:latin.txt"]).stdout == "Gr\ufffd\ufffde"
+
+
 def test_baseline_vorgegeben_oder_fehlend():
     assert stand.ermittle(falsches_git(), baseline="Lastenheft 2.1", jetzt=JETZT).baseline == "Lastenheft 2.1"
     assert stand.ermittle(falsches_git(tag=None), jetzt=JETZT).baseline == stand.KEINE_BASELINE
@@ -66,9 +124,12 @@ def test_sauberer_stand_ohne_pfadliste():
     assert not s.entwurf and s.aenderungen == ()
 
 
+# [utest~test_umbenennung_und_sonderzeichen_im_pfad~1->req~ABN-0007~1]
 def test_umbenennung_und_sonderzeichen_im_pfad():
-    status = 'R  alt.py -> neu.py\n?? "\303\244nderung.txt"\n'
-    assert stand.ermittle(falsches_git(status=status), jetzt=JETZT).aenderungen == ("neu.py", "änderung.txt")
+    status = 'R  alt.py -> neu.py\n?? "\\303\\244nderung.txt"\n?? "mit Leer.txt"\n?? "x\\377.txt"\n?? "\\""\n'
+    assert stand.ermittle(falsches_git(status=status), jetzt=JETZT).aenderungen == (
+        '"', "mit Leer.txt", "neu.py", "x\ufffd.txt", "änderung.txt",
+    )
 
 
 # [utest~test_tags_am_commit_ohne_baselines~1->req~MAT-0005~3, req~PRZ-0001~5]

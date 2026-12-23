@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from nachweis import junit, kennungen, manuell, matrix, oft
+from nachweis import junit, kennungen, kundendokument, manuell, matrix, oft
 from nachweis.stand import Stand
 
 STAND = Stand("baseline/1.0", "abc123", "2026-12-04T18:00:00+01:00", False)
@@ -158,6 +158,64 @@ def test_test_zur_alten_revision_ist_veraltet():
 def test_nicht_eingelesene_anforderung_ist_nicht_geprueft():
     m = matrix.erzeuge([anforderung("req~a~1")], [], {}, [], STAND)
     assert m.zeilen[0].ergebnis == matrix.NICHT_GEPRUEFT and "nicht eingelesen" in m.zeilen[0].hinweis
+
+
+# [utest~test_alle_angaben_einer_zeile~1->req~MAT-0001~1, req~MAT-0002~1, req~MAT-0007~1, req~MAT-0013~1]
+def test_alle_angaben_einer_zeile():
+    """Zwei Zeilen im Ganzen; ein Block ohne eindeutige Kennung davor fehlt, die folgenden nicht."""
+    text = "Verbindlichkeit: SHOULD\n\nSichtbarkeit: intern\n\nTeil von: `req~o~4`\n\nKundenkennung: K-1, K-2\n\nA."
+    zwei = kennungen.Anforderung(Path("spec.md"), 1, "Zwei", ("req~x~1", "req~y~1"), True)
+    a = kennungen.Anforderung(Path("spec.md"), 9, "Alarm", ("req~a~3",), True, text)
+    arten = ("impl", "utest", "meas", "eigene")
+    verweise = [abdeckung(n) for n in ("test_gut", "test_fehlt", "Init")] + [abdeckung("test_alt", False, "itest"), abdeckung("i", art="impl")]
+    tests = junit.Testergebnisse([ergebnis("test_gut", junit.BESTANDEN), ergebnis("test_alt", junit.BESTANDEN), *(
+        junit.TestErgebnis("Init", junit.BESTANDEN, "2026-12-04", g) for g in ("tests.a", "tests.b")
+    )])
+    protokolle = [
+        datensatz("req~a~3", "nicht bestanden", "2026-12-01", "mp-01.toml"), datensatz("req~a~3", datei="mp-02.toml"),
+        datensatz("req~a~2", datei="mp-00.toml"),
+    ]
+    m = matrix.erzeuge([zwei, a, anforderung("req~b~1", "B")], [element("req~a~3", arten, *verweise)], tests, protokolle, STAND)
+    b = matrix.Beleg
+    assert m == matrix.Matrix(STAND, [
+        matrix.Zeile(
+            "req~a", "3", "Alarm", ("Test", "Messung", "eigene"),
+            (
+                b("utest", "test_gut", matrix.B_BESTANDEN, "abc123", "2026-12-04"), b("utest", "test_fehlt", matrix.B_KEIN_ERGEBNIS),
+                b("utest", "Init (Gruppen: tests.a, tests.b)", matrix.B_MEHRDEUTIG), b("itest", "test_alt", matrix.B_VERALTET),
+                b("meas", "mp-02.toml", matrix.B_BESTANDEN, "v1.1", "2026-12-03", "M. Muster"),
+                b("meas", "mp-00.toml", matrix.B_VERALTET, "v1.1", "2026-12-03", "M. Muster"),
+            ),
+            matrix.NICHT_GEPRUEFT, "", "SHOULD",
+            (b("meas", "mp-01.toml", matrix.B_DURCHGEFALLEN, "v1.1", "2026-12-01", "M. Muster"),),
+            intern=True, kundenkennungen=("K-1", "K-2"), teil_von="req~o~4",
+        ),
+        matrix.Zeile("req~b", "1", "B", (), (), matrix.NICHT_GEPRUEFT, matrix.NICHT_EINGELESEN),
+    ])
+
+
+# [utest~test_wann_eine_anforderung_umgesetzt_ist~1->req~MAT-0010~2, req~MAT-0011~1]
+def test_wann_eine_anforderung_umgesetzt_ist():
+    def umgesetzt(*arten: str, nachweise=()) -> bool:
+        return matrix.ist_umgesetzt(element("req~a~1", (), *(abdeckung("x", False, a) for a in arten)), list(nachweise))
+
+    assert [umgesetzt(a) for a in ("impl", "utest", "itest", "negtest", "req")] == [True] * 4 + [False]
+    assert not umgesetzt() and umgesetzt("req", "utest")
+    assert not umgesetzt(nachweise=[BEGRUENDUNG]) and umgesetzt(nachweise=[BEGRUENDUNG, nachweis("req~a~1", "nicht bestanden")])
+    assert not matrix.ist_umgesetzt(None, []) and matrix.ist_umgesetzt(None, [nachweis("req~a~1")])
+
+
+# [utest~test_offene_kennungen_des_kundendokuments~1->req~KUN-0004~1]
+def test_offene_kennungen_des_kundendokuments():
+    datei = kundendokument.Kundendokument("Lastenheft", Path("lh.csv"), (kundendokument.Eintrag("1", "Farben", zeile=2),))
+    m = matrix.Matrix(STAND)
+    assert m.nicht_aufgegriffen() == [] and not m.nicht_abgeschlossen()
+    m.kundendokument = kundendokument.abdeckung(datei, [])
+    assert [x.eintrag.kennung for x in m.nicht_aufgegriffen()] == ["1"] and m.nicht_abgeschlossen()
+
+
+def test_teile_in_worten():
+    assert matrix.teile_text(["req~A-1", "req~A-2~3"]) == "Teile A-1, A-2" and matrix.teile_text(["req~A-1"]) == "Teil A-1"
 
 
 def test_nachweis_zu_unbekannter_anforderung_ist_hinweis():

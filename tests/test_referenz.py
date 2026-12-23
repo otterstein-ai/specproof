@@ -29,13 +29,11 @@ from types import SimpleNamespace
 import pytest
 
 from abbild import abbild
-from hilfen import GitRepo, anforderung_neu, spec_md
+from hilfen import BEISPIEL, GitRepo, anforderung_neu, kopiere_beispiel, spec_md
 from nachweis import __main__, generator, pruefung, stand
 
 REPO = Path(__file__).resolve().parents[1]
-BEISPIEL = REPO / "beispiel"
 REFERENZ = Path(__file__).resolve().parent / "referenz"
-TEXTDATEIEN = {".md", ".toml", ".csv", ".json", ".py", ".yaml", ""}
 MEZ = dt.timezone(dt.timedelta(hours=1))
 SPEZIFIKATION = "openspec/specs/temperaturlogger/spec.md"
 VERMERK = "nachweis/nachweise/mutation.json"
@@ -146,18 +144,10 @@ def _mutationsbericht(quelltext: str) -> dict:
     }
 
 
-def _kopiere_beispiel(ziel: Path) -> None:
-    """Ohne die Anleitung: Sie steht in keinem Dokument, und der Umzug nennt sonst jede ihrer Zeilen mit einem Pfad."""
-    fremd = shutil.ignore_patterns("README.md", "__pycache__", ".pytest_cache", "ausgabe", "mutants", ".cache")
-    shutil.copytree(BEISPIEL, ziel, ignore=fremd)
-    for datei in ziel.rglob("*"):
-        if datei.is_file() and datei.suffix in TEXTDATEIEN:
-            datei.write_bytes(datei.read_bytes().replace(b"\r\n", b"\n"))
-
-
 def _abnahmefaehig(ordner: Path) -> Projekt:
     ziel = ordner / "temperaturlogger"
-    _kopiere_beispiel(ziel)
+    kopiere_beispiel(ziel)
+    (ziel / "README.md").unlink()  # steht in keinem Dokument, und der Umzug nennt sonst jede ihrer Zeilen mit einem Pfad
     p = Projekt("abnahme", GitRepo(ziel), dt.datetime(2026, 12, 7, 9, 30, tzinfo=MEZ), _junit())
     freigegeben = p.commit("Anforderungen, Umsetzung und Nachweise")
     p.repo.schreibe("nachweis/freigaben/baseline-1.0-unterschrieben.pdf", "unterschrieben\n")

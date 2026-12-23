@@ -361,7 +361,8 @@ def test_ergebnis_ueber_mehrere_ebenen():
 def test_fehlerhafte_zerlegung_ist_nie_erfuellt():
     gruen = {"FNC-0011": GUT, "FNC-0012": GUT}
     assert ergebnisse((ober(revision=2), *DREI[1:]), gruen)["FNC-0010"].ergebnis == matrix.NICHT_GEPRUEFT  # alter Verweis
-    assert ergebnisse((ober(),), {})["FNC-0010"].ergebnis == matrix.NICHT_GEPRUEFT  # req ohne Teile
+    for allein, ausgang in ((ober(), {}), (ober(needs="req, utest"), {"FNC-0010": GUT})):  # req ohne Teile
+        assert ergebnisse((allein,), ausgang)["FNC-0010"].ergebnis == matrix.NICHT_GEPRUEFT
     kreis = (teil(11, "A", von="req~FNC-0012~1", needs="req"), teil(12, "B", von="req~FNC-0011~1", needs="req"))
     z = ergebnisse(kreis, {})
     assert len(z) == 2 and {x.ergebnis for x in z.values()} == {matrix.NICHT_GEPRUEFT}

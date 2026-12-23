@@ -49,6 +49,9 @@ nachweis = ["vorlagen/*.vorlage", "vorlagen/LICENSE"]
 testpaths = ["tests"]
 pythonpath = ["src"]
 addopts = "-q"
+# Liest oder schreibt unser Code Text ohne Angabe des Zeichensatzes, scheitert der Test: Unter Windows gälte sonst ein
+# anderer als unter Linux. Python meldet das nur mit PYTHONWARNDEFAULTENCODING=1 (in der CI und im Mutationslauf gesetzt).
+filterwarnings = ["error::EncodingWarning:nachweis"]
 
 [tool.mutmut]
 # Eigener Mutationsvermerk (docs/konventionen.md Abschnitt 9): mutiert wird nur der Produktivcode.

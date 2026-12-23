@@ -49,14 +49,17 @@ def test_ausnahme_wird_rueckgabewert_2():
 def test_openspec_mit_fester_version_ohne_nutzungsdaten(tmp_path):
     aufrufe = []
 
-    def lauf(befehl, cwd, env, **_):
-        aufrufe.append((befehl, cwd, env))
+    def lauf(befehl, cwd, env, **weitere):
+        aufrufe.append((befehl, cwd, env, weitere))
         return subprocess.CompletedProcess(befehl, 0, '{"items": []}', "")
 
-    assert ablauf.validiere_openspec(tmp_path, lauf, lambda name: "/usr/bin/npx") == 0
-    ((befehl, cwd, env),) = aufrufe
-    assert befehl[:3] == ["/usr/bin/npx", "--yes", f"@fission-ai/openspec@{ablauf.OPENSPEC_VERSION}"]
-    assert "--strict" in befehl and "--json" in befehl and cwd == tmp_path
+    assert ablauf.validiere_openspec(tmp_path, lauf, {"npx": "/usr/bin/npx"}.get) == 0
+    ((befehl, cwd, env, weitere),) = aufrufe
+    assert befehl == [
+        "/usr/bin/npx", "--yes", f"@fission-ai/openspec@{ablauf.OPENSPEC_VERSION}", "validate", "--all", "--strict", "--json",
+        "--no-interactive",
+    ]
+    assert cwd == tmp_path and weitere == {"capture_output": True, "text": True, "encoding": "utf-8"}
     assert env["DO_NOT_TRACK"] == "1" and env["OPENSPEC_TELEMETRY"] == "0"
 
 
@@ -302,6 +305,71 @@ def test_ausgabe_ohne_json_behaelt_den_rueckgabewert(tmp_path, capsys):
     assert validiere(tmp_path, "No items found to validate.", 1) == 1
     assert "No items found" in capsys.readouterr().out
     assert validiere(tmp_path, "", 0) == 0
+
+
+# [utest~test_ausgabe_der_validierung_im_wortlaut~1->req~EIN-0008~2]
+def test_ausgabe_der_validierung_im_wortlaut(tmp_path, capsys):
+    """Übergangenes und Echtes gemischt: Nach der übergangenen Warnung wird weiter gelesen, INFO zählt nicht."""
+    shall = 'Requirement "Messwertspeicher" should contain SHALL or MUST'
+    eintraege = [
+        {"id": "gut", "type": "spec"},
+        {"id": "x", "type": "spec", "valid": False, "issues": [
+            {"level": "INFO", "path": "a", "message": "nur zur Kenntnis"},
+            {"level": "WARNING", "path": "requirements[1]", "message": shall},
+            {"level": "WARNING", "path": "purpose", "message": "zu kurz"},
+            {"level": "ERROR", "path": "requirements[0]", "message": "kein Szenario"},
+            {"level": "ERROR"},
+        ]},
+        {"id": "y", "type": "change", "valid": False},
+        {"id": "z", "type": "change", "valid": False, "issues": [{"level": "INFO", "path": "a", "message": "b"}]},
+    ]
+
+    def lauf(befehl, **_):
+        return subprocess.CompletedProcess(befehl, 3, json.dumps({"items": eintraege}), " veraltetes Node \n")
+
+    assert ablauf.validiere_openspec(openspec_projekt(tmp_path), lauf, lambda name: "npx") == 3
+    assert capsys.readouterr().out == (
+        "veraltetes Node\n"
+        f"OpenSpec {ablauf.OPENSPEC_VERSION}: 4 Einträge geprüft.\n"
+        "Übergangen: 1 Warnung(en) „SHALL or MUST“ zu Anforderungen der Stufen SHOULD und MAY.\n"
+        "Befunde:\n"
+        "  WARNING [spec x] purpose: zu kurz\n"
+        "  ERROR [spec x] requirements[0]: kein Szenario\n"
+        "  ERROR [spec x] : \n"
+        "  [change y] ungültig ohne Befund\n"
+    )
+
+
+# [utest~test_rueckgabewert_der_validierung~1->req~EIN-0008~2]
+def test_rueckgabewert_der_validierung(tmp_path, capsys):
+    ohne_befund = json.dumps({"items": [{"id": "x", "type": "spec", "valid": True, "issues": []}]})
+    assert validiere(tmp_path, ohne_befund, 0) == 0
+    assert capsys.readouterr().out == f"OpenSpec {ablauf.OPENSPEC_VERSION}: 1 Einträge geprüft.\nIn Ordnung.\n"
+    assert validiere(tmp_path, ohne_befund, 1) == 1, "gescheitert ohne erkennbaren Befund"
+    assert "In Ordnung" not in capsys.readouterr().out
+    mit_befund = json.dumps({"items": [{"id": "x", "type": "spec", "issues": [{"level": "ERROR"}]}]})
+    assert validiere(tmp_path, mit_befund, 0) == 1, "ein Befund zählt auch bei Rückgabewert 0"
+
+
+# [utest~test_stufe_in_der_gemeldeten_datei_des_vorschlags~1->req~EIN-0008~2]
+def test_stufe_in_der_gemeldeten_datei_des_vorschlags(tmp_path):
+    """Ein Vorschlag ändert zwei Spezifikationen mit gleichem Titel. Nennt OpenSpec die Datei, zählt nur sie; sonst alle."""
+    wurzel = openspec_projekt(tmp_path)
+    ordner = wurzel / "openspec/changes/wunsch2/specs"
+    for name, stufe in (("y", "MUST"), ("ä", "MAY")):
+        (ordner / name).mkdir()
+        (ordner / name / "spec.md").write_text("## ADDED Requirements\n\n" + os_block("Fahrenheit", stufe), encoding="utf-8")
+
+    def urteil(pfad: str | None) -> int:
+        befund = {"level": "WARNING", "message": 'ADDED "Fahrenheit" should contain SHALL or MUST'}
+        befund |= {} if pfad is None else {"path": pfad}
+        return validiere(wurzel, json.dumps({"items": [{"id": "wunsch2", "type": "change", "valid": False, "issues": [befund]}]}))
+
+    assert [urteil("x/spec.md"), urteil("ä/spec.md"), urteil("y/spec.md")] == [0, 0, 1]
+    assert [urteil("fehlt/spec.md"), urteil("x"), urteil(None)] == [1, 1, 1], "ohne genaue Datei zählen alle gleichnamigen"
+    (ordner / "ä/spec.md").write_text("## ADDED Requirements\n\n" + os_block("Anderes", "MUST"), encoding="utf-8")
+    (ordner / "y/spec.md").unlink()
+    assert [urteil("fehlt/spec.md"), urteil(None)] == [0, 0]
 
 
 def test_validiere_auf_der_kommandozeile(tmp_path, monkeypatch):

@@ -8,6 +8,8 @@ import textwrap
 from dataclasses import replace
 from pathlib import Path
 
+import pytest
+
 from hilfen import anforderung_neu, pdf_seiten, spec_md
 from nachweis import __version__, dokumente, generator, kennungen, kundendokument, matrix, pruefzeugnis, stand
 from nachweis.__main__ import main
@@ -542,3 +544,119 @@ def test_feld_der_formatversion_3_fehlt(tmp_path, capsys):
     alt = {**ohne_dokument, "format": 2}
     alt["pruefsumme"] = pruefzeugnis.pruefsumme(alt)
     assert main(["sichte", str(schreibe_json(tmp_path / "format-2.json", alt))]) == 0
+
+
+# ---------------------------------------------------------------- Ganze Ergebnisse statt Stichproben (#24)
+
+
+def bericht_mit_interner_oberanforderung(interne: bool) -> dict:
+    """Eine interne Oberanforderung mit einem nicht internen Teil (ein Befund der Prüfung) und eine Kennung ohne Titel."""
+    beleg = matrix.Beleg("eigene", "x.toml", matrix.B_UNUMSETZBAR, "v1", "2026-12-04", "M. Muster", "zu teuer")
+    m = matrix.Matrix(
+        SAUBER,
+        [
+            matrix.Zeile("req~t", "2", "Teil", (), (beleg,), matrix.BEGRUENDET, stufe="SHOULD", bereich="Funktion",
+                         teil_von="req~o~1", kundenkennungen=("K-1",)),
+            matrix.Zeile("req~o", "1", "Ober", (), (), matrix.NICHT_GEPRUEFT, intern=True),
+        ],
+        hinweise=["Hinweis"],
+    )
+    dokument = kundendokument.Kundendokument("Lastenheft", Path("lh.csv"), (
+        kundendokument.Eintrag("K-1", "Farben", zeile=2), kundendokument.Eintrag("K-2", "", zeile=3),
+    ))
+    m.kundendokument = kundendokument.abdeckung(dokument, m.zeilen)
+    return pruefzeugnis.bericht(m, PROJEKT, [], "9.9", interne=interne)
+
+
+# [utest~test_bericht_im_ganzen~1->req~PRZ-0001~5, req~PRZ-0002~1, req~PRZ-0010~1, req~PRZ-0011~1, req~KUN-0006~1]
+def test_bericht_im_ganzen():
+    ohne_wortlaut = {"aussage": "", "nachweisarten": [], "szenarien": []}
+    beleg = {
+        "art": "eigene", "name": "x.toml", "ergebnis": "nicht umsetzbar", "version": "v1", "datum": "2026-12-04",
+        "pruefer": "M. Muster", "begruendung": "zu teuer",
+    }
+    ober = {
+        "kennung": "req~o", "revision": 1, "titel": "Ober", "bereich": "", "kundenkennungen": [], "teil_von": None,
+        "stufe": "MUST", "intern": True, **ohne_wortlaut, "ergebnis": "nicht geprüft", "belege": [],
+    }
+    teil = {
+        "kennung": "req~t", "revision": 2, "titel": "Teil", "bereich": "Funktion", "kundenkennungen": ["K-1"],
+        "teil_von": "req~o~1", "stufe": "SHOULD", "intern": False, **ohne_wortlaut, "ergebnis": "begründet nicht umgesetzt",
+        "belege": [beleg],
+    }
+    zahlen = {"erfuellt": 0, "nicht_erfuellt": 0, "begruendet": 1, "optional": 0}
+    erwartet = {
+        "format": 4,
+        "erzeugt_mit": "nachweis 9.9",
+        "projekt": {"name": "Temperaturlogger", "auftraggeber": "Muster GmbH", "auftragnehmer": ""},
+        "stand": {
+            "baseline": "baseline/1.0", "commit": "abc123def456", "tags": [], "zeitpunkt": "2026-12-14T10:00:00+01:00",
+            "entwurf": False, "vorbehalte": [],
+        },
+        "auszug": False,
+        "zusammenfassung": {"anzahl": 2, "nicht_geprueft": 1, **zahlen},
+        "anforderungen": [ober, teil],
+        "hinweise": ["Hinweis"],
+        "kundendokument": {"name": "Lastenheft", "kennungen": [
+            {"kennung": "K-1", "titel": "Farben", "entfaellt": "", "anforderungen": ["req~t~2"],
+             "ergebnis": "begründet nicht umgesetzt"},
+            {"kennung": "K-2", "titel": "", "entfaellt": "", "anforderungen": [], "ergebnis": "nicht aufgegriffen"},
+        ]},
+    }
+    assert bericht_mit_interner_oberanforderung(True) == {**erwartet, "pruefsumme": pruefzeugnis.pruefsumme(erwartet)}
+    # Der Auszug nennt die interne Oberanforderung nirgends, auch nicht am Teil.
+    erwartet |= {
+        "auszug": True, "zusammenfassung": {"anzahl": 1, "nicht_geprueft": 0, **zahlen}, "anforderungen": [{**teil, "teil_von": None}],
+    }
+    assert bericht_mit_interner_oberanforderung(False) == {**erwartet, "pruefsumme": pruefzeugnis.pruefsumme(erwartet)}
+
+
+# [utest~test_sichtung_im_ganzen~1->req~PRZ-0004~5, req~PRZ-0003~1, req~KUN-0004~1]
+def test_sichtung_im_ganzen():
+    daten = bericht_mit_interner_oberanforderung(True)
+    daten["stand"]["entwurf"] = True  # auch ohne Vorbehalt nicht abnahmefähig; die Prüfsumme passt damit nicht mehr
+    alt, neu = daten["pruefsumme"], pruefzeugnis.pruefsumme(daten)
+    assert pruefzeugnis.sichte(daten) == pruefzeugnis.Sichtung([
+        "Prüfzeugnis Temperaturlogger · erzeugt mit nachweis 9.9 · Format 4",
+        f"Prüfsumme: passt NICHT – im Bericht {alt}, berechnet {neu}",
+        "Stand: Baseline baseline/1.0 · Commit abc123def456 (kein Tag) · 2026-12-14T10:00:00+01:00",
+        "Abnahmefähig: nein",
+        "Ergebnis: 0 erfüllt, 0 nicht erfüllt, 1 nicht geprüft, 1 begründet nicht umgesetzt, 0 optional (von 2)",
+        "Offen:",
+        "  req~o~1  Ober: nicht geprüft (intern)",
+        "  K-2  (ohne Titel): nicht aufgegriffen (Kundendokument Lastenheft)",
+        "Begründete Abweichungen:",
+        "  req~t~2  zu teuer (eigene, M. Muster, 2026-12-04)",
+        "Hinweise:",
+        "  - Hinweis",
+    ], False)
+
+
+# [utest~test_unbrauchbarer_bericht_im_wortlaut~1->req~PRZ-0004~5]
+def test_unbrauchbarer_bericht_im_wortlaut(tmp_path):
+    datei = tmp_path / "tief" / "im" / "ordner" / "p.json"
+
+    def meldung(**angaben) -> str:
+        pruefzeugnis.schreibe({**bericht_mit_interner_oberanforderung(True), **angaben}, datei)
+        with pytest.raises(pruefzeugnis.PruefzeugnisFehler) as fehler:
+            pruefzeugnis.lies(datei)
+        return str(fehler.value).removeprefix(f"{datei}: ")
+
+    assert meldung(format=5) == (
+        "Formatversion 5 ist neuer als die bekannte Formatversion 4 – eine neuere Version von nachweis verwenden"
+    )
+    assert meldung(format="2") == "kein Prüfzeugnis im Format 1 oder 2 oder 3 oder 4 – „format“ ist '2'"
+    unvollstaendig = "kein vollständiges Prüfzeugnis – "
+    assert meldung(kundendokument=[]) == unvollstaendig + "Feld „kundendokument“ ist weder null noch ein Objekt"
+    anforderungen = bericht_mit_interner_oberanforderung(True)["anforderungen"]
+    del anforderungen[1]["belege"][0]["datum"]
+    text = unvollstaendig + "Pflichtfeld „anforderungen[].belege[].datum“ fehlt"
+    assert [meldung(anforderungen=x) for x in (anforderungen, anforderungen[::-1])] == [text] * 2
+    datei.write_bytes(b"\xff")
+    with pytest.raises(pruefzeugnis.PruefzeugnisFehler) as fehler:
+        pruefzeugnis.lies(datei)
+    assert str(fehler.value) == f"{datei}: nicht lesbar ('utf-8' codec can't decode byte 0xff in position 0: invalid start byte)"
+
+
+def test_reihenfolge_der_felder():
+    assert pruefzeugnis._danach(("a", "b", "c"), "b", "x", "y") == ("a", "b", "x", "y", "c")

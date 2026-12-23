@@ -3,18 +3,16 @@ abbricht, ohne etwas zu ändern. Jeder Test arbeitet in einem echten Git-Reposit
 
 from __future__ import annotations
 
-import shutil
 import subprocess
 import tomllib
 from pathlib import Path
 
 import pytest
-from hilfen import GitRepo, echtes_oft, messprotokoll
+from hilfen import GitRepo, echtes_oft, kopiere_beispiel, messprotokoll
 from nachweis import grundausstattung, historie, pfade, pruefung, stand, umzug
 from nachweis.__main__ import main
 from test_gestaltung import png
 
-BEISPIEL = Path(__file__).resolve().parents[1] / "beispiel"
 KLAERUNGEN = (
     "| Nr | Art | Punkt | Zuständig | Status | Antwort |\n|---|---|---|---|---|---|\n"
     "| K-001 | Frage | Welche Farbe? | Muster GmbH | offen | |\n"
@@ -395,11 +393,7 @@ def test_beispielprojekt_zieht_vollstaendig_um(tmp_path):
     """Das Beispiel zeigt jede Einstellung (EIN-0019). Nennt eine künftige eine weitere Datei, fällt hier auf, dass
     ``umziehen`` sie nicht kennt."""
     repo = GitRepo(tmp_path / "beispiel")
-    eingecheckt = subprocess.run(["git", "ls-files", "-z"], cwd=BEISPIEL, capture_output=True, check=True).stdout.decode()
-    for datei in filter(None, eingecheckt.split("\0")):
-        if (BEISPIEL / datei).is_file():
-            (repo.wurzel / datei).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy(BEISPIEL / datei, repo.wurzel / datei)
+    kopiere_beispiel(repo.wurzel)
     repo.schreibe(f"{pfade.lies(repo.wurzel).freigaben}/README.md", "Freigaben")
     repo.commit("Beispiel")
     ziehe_um(repo.wurzel, "anforderungen")
