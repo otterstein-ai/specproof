@@ -3,6 +3,22 @@
 Alle wesentlichen Änderungen an `nachweis`. Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX.Y.Z` auf dem Merge-Commit.
 
+## 1.17.0 – 2026-12-24
+
+- **Rust-Tests in Modulen (#49):** Ein Verweis trifft jetzt auch Tests, die cargo-nextest als `tests::alarm_ueber_28_grad`
+  schreibt. Er nennt die Funktion allein oder so viel vom Weg davor, wie nötig ist, mit Punkten: `start.gleicher_name`. Passen
+  mehrere Tests, ist er wie bisher „mehrdeutig“, und die Matrix nennt die Gruppen so, wie man sie in den Verweis schreibt. Das
+  kann auch einen Verweis treffen, der bisher galt, wenn ein Test gleichen Namens in einem Modul steht: dann den Weg mitnennen.
+- **Verweis mit `::` ist ein Befund (behoben):** Bisher fiel er ohne Meldung weg. Hatte die Anforderung einen zweiten,
+  bestandenen Test, stand sie als „erfüllt“ in der Matrix, auch wenn der erste durchgefallen war. `python -m nachweis pruefen`
+  nennt jetzt Datei, Zeile und die richtige Schreibweise. **Ein Projekt mit einem solchen Verweis besteht die Prüfung erst wieder,
+  wenn er mit Punkten geschrieben ist.**
+- **Parametrisierte Tests mit rstest** zählen gemeinsam unter ihrer Funktion, das schlechteste Ergebnis gilt. Fehlt eine Nummer,
+  weil cargo-nextest ausgelassene Tests nicht nennt, gilt der Test als übersprungen.
+- **Datum vom einzelnen Test,** wenn der Bericht es dort nennt, sonst wie bisher das der Suite darüber.
+- Für pytest, GoogleTest und die Mutationswerkzeuge bleibt die Zuordnung, wie sie ist. **Nach dem Update einmal
+  `python -m nachweis init` aufrufen,** damit das Projekt den neuen Skill und die neuen Konventionen bekommt.
+
 ## 1.16.0 – 2026-12-24
 
 - **Vergleich zweier Stände (#60):** `python -m nachweis vergleich [VON] [BIS]` schreibt `ausgabe/vergleich.pdf`: alle

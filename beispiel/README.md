@@ -39,6 +39,7 @@ nachweis/
   glossar.md           Begriffe und ihre Bedeutung
   logos/               Logos der Dokumente
 openspec/              Anforderungen, das Bild daneben unter specs/temperaturlogger/bilder/
+ausprobieren/          eine Datei und ihr Testbericht für einen Versuch, zählt nicht zum Projekt
 ausgabe/               erzeugte Dokumente, nicht eingecheckt
 ```
 
@@ -258,6 +259,8 @@ Jeder Versuch beginnt mit dem Stand aus Schritt 4 und endet mit `python -m pytes
 | Versuch | Was passiert |
 |---|---|
 | In `src/temperaturlogger.py` die Grenze auf `30.0` setzen | Ein Test schlägt fehl, `req~SAF-0001` ist „nicht erfüllt“ |
+| `ausprobieren/rust/alarm.rs` nach `tests/` kopieren und in `nachweis.toml` `junit = ["ausgabe/junit.xml", "ausprobieren/rust/nextest.xml"]` setzen | Ein zweiter Test belegt `req~SAF-0001`, diesmal in Rust und in einem Modul. Er ist durchgefallen, weil die Grenze in dieser Datei auf 30 °C steht: `req~SAF-0001` ist „nicht erfüllt“. Rust muss nicht installiert sein, der Bericht von cargo-nextest liegt daneben |
+| Dazu im Verweis in `tests/alarm.rs` `tests.alarm_ueber_28_grad` durch `tests::alarm_ueber_28_grad` ersetzen, wie der Test in Rust heißt | Die Prüfung meldet den Verweis mit Zeile und richtiger Schreibweise. Ohne diese Meldung fiele der durchgefallene Test still weg |
 | Das Messprotokoll löschen | `req~FNC-0001` ist „nicht geprüft“, die Prüfung meldet eine Lücke |
 | Die Analyse `an-01-knopfzelle.toml` löschen | `req~PFM-0001` ist offen („nicht geprüft“), die Prüfung meldet eine Lücke |
 | Bei `req~PFM-0001` die Verbindlichkeit auf `MUST` setzen (nur zum Ausprobieren, ohne neue Revision) | „nicht erfüllt“: Eine Muss-Anforderung lässt sich nicht wegbegründen |

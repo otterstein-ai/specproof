@@ -107,8 +107,8 @@ Die Kette: Anforderung → Umsetzung → Beleg.
 
 1. Die Aufgaben aus `tasks.md` abarbeiten. Über jede Stelle der Umsetzung `[impl->req~kurzname~N]` als
    Kommentar, über jede belegende Testfunktion `[utest~<testname>~1->req~kurzname~N]`. Der Testname ist der
-   Name, den der Testrahmen ins JUnit-XML schreibt; belegt ein Test mehrere Anforderungen, nennt ein Verweis
-   alle, durch Kommas getrennt. Verweise nie wörtlich in Testdaten oder Zeichenketten schreiben: OpenFastTrace
+   Name, den der Testrahmen ins JUnit-XML schreibt, bei Rust mit Punkten statt `::` (`tests.alarm`); belegt ein Test
+   mehrere Anforderungen, nennt ein Verweis alle, durch Kommas getrennt. Verweise nie wörtlich in Testdaten oder Zeichenketten schreiben: OpenFastTrace
    liest sie auch dort.
 2. Im selben Pull Request archivieren: `npx --yes @fission-ai/openspec@{{OPENSPEC}} archive <name> --yes`. Damit
    geht der Vorschlag in `openspec/specs/` über. **Bilder nimmt OpenSpec nicht mit:** Sie mit `git mv` aus
@@ -127,6 +127,7 @@ Die Kette: Anforderung → Umsetzung → Beleg.
 | `req~x~2 (-impl, -utest)` | Die genannten Nachweisarten fehlen. | Verweise ergänzen oder die Umsetzung schreiben. |
 | `[outdated] → req~x~2` | Der Verweis nennt eine alte Revision. | Prüfen, ob Code oder Test zur neuen Bedeutung passen, dann die Revision im Verweis heben. |
 | `[orphaned] → req~x~1` | Der Verweis zielt auf eine Kennung, die es nicht gibt. | Tippfehler beheben oder den Verweis entfernen. |
+| `Verweis „…“ wird nicht gelesen, „::“ ist darin nicht erlaubt` | Der Verweis nennt einen Rust-Test, wie Rust ihn schreibt. Ohne den Befund zählte sein Ergebnis nicht, auch kein durchgefallenes. | Die genannte Schreibweise mit Punkten übernehmen. |
 | `hat keine OpenFastTrace-Kennung`, `hat keine Needs-Zeile` | Feldzeile fehlt. | Im Vorschlag ergänzen. |
 | `die Aussage enthält das Schlüsselwort …` | `MUST` und Co. stehen im Satz. | Aus der Aussage nehmen; als Wort im Text in Backticks setzen. |
 | `Verbindlichkeit „MUST NOT“ gibt es seit 1.13.0 nicht mehr`, ebenso `SHOULD NOT` | Ein Verbot in der früheren Schreibweise. | Umschreiben (Ablauf 14). Nie nur das Wort austauschen: Aus dem Verbot würde eine Pflicht. |

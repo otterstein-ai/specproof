@@ -283,6 +283,36 @@ OpenFastTrace liest sie auch aus Zeichenketten.
   (`test_x[a]` → `test_x`), parametrisierte GoogleTest-Tests (`Inst/FooTest.DoesBlah/0` →
   `FooTest.DoesBlah`) und typisierte (`FooTest/0` → `FooTest`). Grenze: Typisierte GoogleTest-Tests mit selbst
   vergebenem Typnamen (`FooTest/Int`) erscheinen unter der Gruppe `Int`.
+- **Rust** (ab 1.17.0): Unit-Tests stehen meist in einem Modul, und cargo-nextest schreibt sie als
+  `tests::alarm_ueber_28_grad` ins JUnit-XML. Im Verweis stehen Punkte statt `::`:
+
+      // [utest~alarm_ueber_28_grad~1->req~SAF-0001~1]
+      #[test]
+      fn alarm_ueber_28_grad() { … }
+
+  Der Name der Funktion genügt. Gibt es ihn mehrmals, nennt der Verweis so viel vom Weg davor, wie nötig ist:
+
+  | Test im Paket `geraet` | Verweis, vom kürzesten zum ganzen Weg |
+  |---|---|
+  | `fn alarm` in `mod tests` in `src/lib.rs` | `alarm`, `tests.alarm`, `geraet.tests.alarm` |
+  | `fn alarm` in `mod tests` in `src/main.rs` | `alarm`, `tests.alarm`, `bin.geraet.tests.alarm`, `geraet.bin.geraet.tests.alarm` |
+  | `fn start` in `tests/betrieb.rs` | `start`, `betrieb.start`, `geraet.betrieb.start` |
+
+  Ein ganzer Weg geht vor: `geraet.tests.alarm` meint den Test aus `src/lib.rs`. Haben zwei Tests denselben ganzen Weg, etwa
+  `mod betrieb` in `src/lib.rs` und die Datei `tests/betrieb.rs`, hilft nur Umbenennen. Einen Verweis mit `::` meldet
+  `python -m nachweis pruefen` als Befund, denn OpenFastTrace übergeht ihn.
+
+  Den Bericht schreibt `cargo nextest run --no-fail-fast` mit dieser Einstellung in `.config/nextest.toml`; in `nachweis.toml`
+  steht dann `junit = ["target/nextest/default/junit.xml"]`:
+
+      [profile.default.junit]
+      path = "junit.xml"
+
+- **Varianten von rstest** (ab 1.17.0) zählen wie die von pytest gemeinsam unter ihrer Funktion: `grenze::case_1` und
+  `grenze::case_2_kalt` → `grenze`. Tests mit `#[ignore]` lässt cargo-nextest im Bericht weg. Fehlt deshalb eine Nummer, gilt der
+  Test als übersprungen. Grenzen: Eine fehlende **letzte** Variante ist nicht zu erkennen. Varianten nur aus `#[values]` haben
+  „kein Ergebnis“, weil ihre Namen (`grad_1_27`) von gewöhnlichen Funktionen nicht zu unterscheiden sind; mit mindestens einem
+  `#[case]` zählen sie mit.
 - Ein Testname, auf den ein Verweis zielt, besteht aus Buchstaben, Ziffern, Unterstrich, Bindestrich und
   Punkt. Schreibt ein Testrahmen Freitext-Namen mit Leerzeichen ins JUnit-XML, braucht der belegende Test
   einen Namen in dieser Form. Was der Testrahmen schreibt, steht im JUnit-XML.
