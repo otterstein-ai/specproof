@@ -10,8 +10,8 @@ from pathlib import Path
 from typing import Callable
 
 from . import (
-    __version__, aenderungen, ausgabe, bilder, dokumente, freigaben, gestaltung, historie, junit, kennungen, klaerungen,
-    kuerzel, kundendokument, manuell, matrix, mutation, oft, pdf, pruefung, pruefzeugnis, staende, stand,
+    __version__, aenderungen, ausgabe, bilder, dokumente, freigaben, gestaltung, glossar, historie, junit, kennungen,
+    klaerungen, kuerzel, kundendokument, manuell, matrix, mutation, oft, pdf, pruefung, pruefzeugnis, staende, stand,
 )
 
 
@@ -269,13 +269,16 @@ def abnahme(
 # [impl->req~PRZ-0009~2]
 # [impl->req~KUN-0007~1]
 # [impl->req~KLA-0008~1]
+# [impl->req~GLO-0005~1]
 def freigabe(
     wurzel: Path, git: stand.GitLauf, baseline: str, ordner: Path, melde: Callable[[str], None] = lambda _: None
 ) -> tuple[Path, stand.Stand, aenderungen.Aenderungen | None]:
     """Freigabedokument als PDF für den aktuellen Stand; mit den Änderungen gegenüber der jüngsten früheren Baseline
-    mit gültigem Freigabedatensatz. Die Stände vergleicht es ohne Checkout."""
+    mit gültigem Freigabedatensatz. Die Stände vergleicht es ohne Checkout. Hat das Glossar einen Befund, entsteht
+    kein Dokument (``glossar.GlossarFehler``): Lieber keines als eines, in dem ein Begriff fehlt."""
     konfig = pruefung.lies_konfiguration(wurzel)
     anforderungen = kennungen.sammle(wurzel / konfig.spezifikationen)
+    begriffe = glossar_der_freigabe(wurzel, git, baseline, konfig, anforderungen)
     anforderungen = bilder.im_arbeitsverzeichnis(anforderungen, wurzel, git)
     s = stand.ermittle(git, baseline)
     vorige = next((b for b in gueltige_baselines(wurzel, git) if b.name != baseline), None)
@@ -297,8 +300,8 @@ def freigabe(
                 melde(f"{a.bezeichnung}: {abbildung.hinweis} – den Grund nennt python -m nachweis pruefen")
     datei = dokumente.schreibe_freigabe(
         anforderungen, s, baseline, konfig.projekt, ordner / name, aend, form, bereiche, abdeckung, teil,
-        bezugstitel(wurzel, konfig, anforderungen) if teil is not None else None,
-        bestand,
+        bezugstitel(wurzel, konfig, anforderungen) if teil is not None or begriffe is not None else None,
+        bestand, begriffe,
     )
     return datei, s, aend
 
@@ -410,6 +413,35 @@ def klaerungen_der_freigabe(
     if vorige is None:
         return klaerungen.fuer_freigabe(liste, baseline), False
     return klaerungen.fuer_freigabe(liste, baseline, vorige.name, klaerungen.liste_im_stand(git, vorige.name)), False
+
+
+# [impl->req~GLO-0003~1]
+# [impl->req~GLO-0004~1]
+# [impl->req~GLO-0005~1]
+def glossar_der_freigabe(
+    wurzel: Path,
+    git: stand.GitLauf,
+    baseline: str,
+    konfig: pruefung.Konfiguration | None = None,
+    anforderungen: list[kennungen.Anforderung] | None = None,
+) -> glossar.Freigabeteil | None:
+    """Die Begriffe und ihre Änderungen seit der vorigen Baseline mit gültigem Freigabedatensatz; ohne Abschnitt
+    [glossar] None. Mit Befunden ``glossar.GlossarFehler``."""
+    konfig = konfig or pruefung.lies_konfiguration(wurzel)
+    if konfig.glossar is None:
+        return None
+    if anforderungen is None:
+        anforderungen = kennungen.sammle(wurzel / konfig.spezifikationen)
+    dokument, _ = lies_kundendokument(wurzel, konfig)
+    gelesen, befunde = pruefung.pruefe_glossar(wurzel, konfig, anforderungen, pruefung.kunden_der_liste(dokument, konfig))
+    if befunde or gelesen is None:
+        raise glossar.GlossarFehler(befunde)
+    vorige = next((b for b in gueltige_baselines(wurzel, git) if b.name != baseline), None)
+    if vorige is None:
+        return glossar.Freigabeteil(tuple(gelesen.sortiert()))
+    alt = glossar.glossar_im_stand(git, vorige.name)
+    vergleich = glossar.vergleiche(alt, gelesen, vorige.name, staende.lies_stand(git, vorige.name), anforderungen)
+    return glossar.Freigabeteil(tuple(gelesen.sortiert()), vergleich)
 
 
 # [impl->req~KLA-0012~1]

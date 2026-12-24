@@ -4,8 +4,8 @@ Beide teilen Satz und Gestaltung mit Prüfzeugnis und Nachweismatrix (``satz``):
 Projekt, Parteien, Soll, Ist und Zeitpunkt; Fußzeile mit Stand und Seite, bei einem Entwurf „ENTWURF“.
 
 - **Freigabedokument:** jede gültige Anforderung im Wortlaut, nach Bereich gruppiert, davor die Änderungen
-  gegenüber der vorigen Baseline, die Zuordnung zum Kundendokument und die Klärungen, am Ende die Freigabe mit
-  Unterschriftsfeld des Auftraggebers.
+  gegenüber der vorigen Baseline, die Zuordnung zum Kundendokument, die Klärungen und die Begriffe des Glossars,
+  am Ende die Freigabe mit Unterschriftsfeld des Auftraggebers.
 - **Abnahmeprotokoll:** Urteil und Zählung aus der Matrix desselben Laufs, offene Punkte, begründete Abweichungen,
   Felder für weitere Mängel, die Abnahmeerklärung zum Ankreuzen und die Unterschriften beider Seiten.
 - **Offene Klärungen:** die offenen Punkte der Klärungsliste je Zuständigem, zum Verschicken.
@@ -15,6 +15,7 @@ Projekt, Parteien, Soll, Ist und Zeitpunkt; Fußzeile mit Stand und Seite, bei e
 from __future__ import annotations
 
 import textwrap
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from itertools import zip_longest
 from pathlib import Path
@@ -23,9 +24,9 @@ from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
 from reportlab.platypus import CondPageBreak, Indenter, KeepTogether, PageBreak, Paragraph, Spacer, Table
 
-from . import __version__, gliederung, historie, kennungen, kuerzel
+from . import __version__, gliederung, glossar, historie, kennungen, kuerzel
 from .aenderungen import Aenderungen, Eintrag, inhalt
-from .fassungen import Fassung, fassung, gegenueber, ohne_markdown
+from .fassungen import Fassung, fassung, gegenueber, ohne_markdown, text_gegenueber
 from .kennungen import BILDSTELLE
 from .klaerungen import ARTEN, AUFTRAG, Freigabeteil, Punkt, satz_der_ersten_seite
 from .gestaltung import Gestaltung
@@ -35,7 +36,8 @@ from .satz import (
     BREITE, EINZUG, ENTFERNT, ETIKETT, GRUEN, H2, H3, HINTERGRUND, KLEIN, NEU, OHNE_BEREICH, TEXT, TEXT_FETT, ZELLE,
     ZELLE_FETT, Abbildung, Kopf, absaetze, abweichung, angekreuzt, aussagen, datum, einzug, erste_seite, gruppenkopf, gruppentitel,
     kacheln, kennung_text, kennung_zelle, kunden_text, logos, markup, mit_symbol, ohne_rand, p, setze, soll_ist, spalten,
-    symbol, tabelle, untereinander, unterschriften, urteil, verbindlichkeit_merkmal, wortlaut_in_worten, zeitpunkt,
+    symbol, tabelle, untereinander, unterschriften, urteil, verbindlichkeit_merkmal, wort_breite, wortlaut_in_worten,
+    zeitpunkt,
 )
 from .stand import Stand, entwurfsgrund
 
@@ -263,6 +265,59 @@ def _aenderungen(a: Aenderungen, bilder: Bilder = Bilder()) -> list:
     return teile
 
 
+def _breite_der_begriffe(begriffe: Iterable[glossar.Begriff]) -> float:
+    return wort_breite((b.begriff for b in begriffe), 30, 55, ZELLE_FETT)
+
+
+def _mit_kundenwort(b: glossar.Begriff) -> list:
+    """Bedeutung und darunter, wie der Auftraggeber den Begriff nennt."""
+    return [p(b.bedeutung, ZELLE), *([p(f"Kundenwort: {b.kundenwort}", KLEIN)] if b.kundenwort else [])]
+
+
+def _begriff_gegenueber(g: glossar.Geaendert) -> tuple[list, list]:
+    """Bisherige und neue Bedeutung mit markierten Unterschieden, darunter das Kundenwort, wenn eine Fassung eines hat."""
+    alt, neu, _ = text_gegenueber(g.alt.bedeutung, g.neu.bedeutung)
+    seiten = [p(alt, ZELLE)], [p(neu, ZELLE)]
+    if g.alt.kundenwort or g.neu.kundenwort:
+        for seite, wort in zip(seiten, text_gegenueber(g.alt.kundenwort, g.neu.kundenwort)):
+            seite.append(p(f"Kundenwort: {wort or 'keines'}", KLEIN))
+    return seiten
+
+
+def _betroffen(g: glossar.Geaendert, titel: dict[str, str]) -> Paragraph:
+    """Je Anforderung aus dem Bezug, ob sich ihre Revision mit der Bedeutung geändert hat."""
+    if not g.betroffen:
+        return p(ALLGEMEIN, ZELLE)
+    zeilen = (f"{x.bezug} {titel.get(x.bezug, '')}".rstrip() + (f" – {x.revision}" if x.revision else "") for x in g.betroffen)
+    return untereinander(zeilen, ZELLE)
+
+
+# [impl->req~GLO-0004~1]
+def _begriffe_im_vergleich(a: glossar.Aenderungen, titel: dict[str, str]) -> list:
+    """Teil „Begriffe“ unter den Änderungen: neue, geänderte mit beiden Bedeutungen und entfallene mit der letzten."""
+    teile: list = [CondPageBreak(40 * mm), Spacer(1, 10), p(BEGRIFFE, H3)]
+    if a.ohne_glossar:
+        return [*teile, p(glossar.ohne_glossar_text(a), KLEIN)]
+    teile.append(p(glossar.aenderungen_text(a) + ".", KLEIN))
+    links = _breite_der_begriffe([*a.neu, *(g.neu for g in a.geaendert), *a.entfallen])
+    if a.neu:
+        teile += [Spacer(1, 4), tabelle(
+            [spalten("Neu", "Bedeutung")] + [[p(b.begriff, ZELLE_FETT), _mit_kundenwort(b)] for b in a.neu], [links, None]
+        )]
+    if a.geaendert:
+        teile += [Spacer(1, 4), p(ZEICHENERKLAERUNG, KLEIN), Spacer(1, 2), tabelle(
+            [spalten("Geändert", f"Bisher ({a.von})", "Neu", "Betroffene Anforderungen")]
+            + [[p(g.neu.begriff, ZELLE_FETT), *_begriff_gegenueber(g), _betroffen(g, titel)] for g in a.geaendert],
+            [links, (BREITE / mm - links - 42) / 2, None, 42],
+        )]
+    if a.entfallen:
+        teile += [Spacer(1, 4), tabelle(
+            [spalten("Entfallen", "Letzte Bedeutung")] + [[p(b.begriff, ZELLE_FETT), _mit_kundenwort(b)] for b in a.entfallen],
+            [links, None],
+        )]
+    return teile
+
+
 # [impl->req~TEI-0007~1]
 def gruppen(
     anforderungen: list[kennungen.Anforderung], bereiche: dict[str, str] | None
@@ -413,6 +468,28 @@ def _klaerungen(t: Freigabeteil, titel: dict[str, str]) -> list:
     return teile
 
 
+BEGRIFFE = "Begriffe"
+BEGRIFFE_SATZ = (
+    "Diese Begriffe gelten für alle Anforderungen in diesem Dokument. Mit seiner Unterschrift bestätigt der Auftraggeber "
+    "ihre Bedeutung."
+)
+ALLGEMEIN = "gilt allgemein"
+
+
+# [impl->req~GLO-0003~1]
+def _begriffe(begriffe: tuple[glossar.Begriff, ...], titel: dict[str, str]) -> list:
+    """Abschnitt „Begriffe“ unmittelbar vor dem Wortlaut der Anforderungen."""
+    return [
+        PageBreak(), p(BEGRIFFE, H2), p(BEGRIFFE_SATZ, KLEIN), Spacer(1, 3),
+        tabelle(
+            [spalten("Begriff", "Bedeutung", "Kundenwort", "Bezug")]
+            + [[p(b.begriff, ZELLE_FETT), p(b.bedeutung, ZELLE), p(b.kundenwort or "–", ZELLE), _bezug(b.bezug, titel)]
+               for b in begriffe],
+            [_breite_der_begriffe(begriffe), None, wort_breite((b.kundenwort for b in begriffe), 24, 40, ZELLE), 42],
+        ),
+    ]
+
+
 # [impl->req~TEI-0007~1]
 # [impl->req~ABN-0022~1]
 def _anforderung(platz: gliederung.Platz[kennungen.Anforderung], bereich: str, bilder: Bilder) -> list:
@@ -454,6 +531,8 @@ def _gruppenbalken(kurz: str, name: str, anzahl: int) -> Table:
 # [impl->req~KLA-0008~1]
 # [impl->req~KLA-0010~1]
 # [impl->req~ABN-0021~1]
+# [impl->req~GLO-0003~1]
+# [impl->req~GLO-0004~1]
 def schreibe_freigabe(
     anforderungen: list[kennungen.Anforderung],
     stand: Stand,
@@ -467,11 +546,12 @@ def schreibe_freigabe(
     klaerungen: Freigabeteil | None = None,
     bezugstitel: dict[str, str] | None = None,
     bilder: Bilder = Bilder(),
+    begriffe: glossar.Freigabeteil | None = None,
 ) -> Path:
     """Das Freigabedokument als PDF. ``bereiche`` ist die Legende der Bereichskürzel; ohne sie gruppiert es nach
     Fähigkeit (Ordner der Spezifikation). ``kundendokument`` ist die Zuordnung zum Kundendokument, ``klaerungen``
     der Teil aus der Klärungsliste; ohne sie fehlt der Abschnitt. ``bilder`` sind die Bilder dieses Stands und des
-    vorigen."""
+    vorigen, ``begriffe`` der Teil aus dem Glossar."""
     gueltig = [a for a in anforderungen if len(a.kennungen) == 1]
     kopf = _kopf(
         "Freigabe des Anforderungsstands", projekt, stand, baseline, stand.entwurf,
@@ -507,12 +587,18 @@ def schreibe_freigabe(
         inhalt += [Spacer(1, 3), p(f"Gegenüber {aenderungen.von}: {aenderungen_text(aenderungen)}.", KLEIN)]
     if klaerungen is not None:
         inhalt += [Spacer(1, 3), p(satz_der_ersten_seite(klaerungen), KLEIN)]
+    if begriffe is not None and begriffe.begriffe:
+        inhalt += [Spacer(1, 3), p(glossar.satz_der_ersten_seite(len(begriffe.begriffe)), KLEIN)]
     if aenderungen is not None:
         inhalt += [PageBreak(), *_aenderungen(aenderungen, bilder)]
+    if begriffe is not None and begriffe.aenderungen is not None and not begriffe.aenderungen.leer:
+        inhalt += _begriffe_im_vergleich(begriffe.aenderungen, bezugstitel or {})
     if kundendokument is not None:
         inhalt += _abdeckung(kundendokument)
     if klaerungen is not None:
         inhalt += _klaerungen(klaerungen, bezugstitel or {})
+    if begriffe is not None and begriffe.begriffe:
+        inhalt += _begriffe(begriffe.begriffe, bezugstitel or {})
 
     inhalt.append(PageBreak())
     erste = True
@@ -529,7 +615,8 @@ def schreibe_freigabe(
         p("Freigabe", H2),
         p(
             f"Der Auftraggeber gibt den oben aufgeführten Anforderungsstand ({kennungen.anzahl_text(len(gueltig))}, "
-            f"Commit {stand.commit}) als Baseline {baseline} frei."
+            f"Commit {stand.commit}) als Baseline {baseline} frei"
+            + (" und bestätigt die Bedeutung der aufgeführten Begriffe." if begriffe is not None and begriffe.begriffe else ".")
         ),
         Spacer(1, 10 * mm),
         unterschriften(["Auftraggeber"]),

@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import datetime as dt
 import re
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from io import BytesIO
 from itertools import groupby
@@ -253,6 +253,13 @@ def kennung_breite(angaben: list[tuple[str, str, int]], mindestens: float, art: 
         for text, nummer, ebene in angaben if nummer
     ]
     return max([mindestens, *(min(b / mm, 2.2 * mindestens) for b in noetig)])
+
+
+def wort_breite(texte: Iterable[str], mindestens: float, hoechstens: float, art: ParagraphStyle) -> float:
+    """Breite einer Spalte in mm, in der das längste Wort nicht mitten durch bricht."""
+    woerter = [w for text in texte for w in lesbar(text).split()]
+    laengstes = max((pdfmetrics.stringWidth(w, art.fontName, art.fontSize) for w in woerter), default=0)
+    return min(max(mindestens, (laengstes + 7) / mm), hoechstens)  # 7: Innenabstände der Tabelle und etwas Luft
 
 
 # [impl->req~KUN-0005~1]
