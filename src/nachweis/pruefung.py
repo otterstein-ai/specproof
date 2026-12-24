@@ -14,8 +14,8 @@ from pathlib import Path
 from typing import Callable, Iterable, Iterator
 
 from . import (
-    aenderungen, bilder, freigaben, gestaltung, glossar, grundausstattung, historie, kennungen, klaerungen, kuerzel,
-    kundendokument, manuell, matrix, oft, pfade, staende, stand,
+    aenderungen, bilder, freigaben, gestaltung, glossar, grundausstattung, historie, junit, kennungen, klaerungen,
+    kuerzel, kundendokument, manuell, matrix, oft, pfade, staende, stand,
 )
 from .dokumente import Projekt
 
@@ -38,10 +38,13 @@ DEFEKTE = re.compile(r"^not ok - \d+ total, (\d+) direct, (\d+) transitive defec
 # weitere_dateitypen = [".vhi", "README.txt"] – mit Punkt eine Endung, sonst ein Dateiname.
 WEITERE_ENDUNGEN = (".s", ".S", ".asm", ".vhd", ".vhdl", ".ino", ".ld", ".cmake", ".mk", ".ps1")
 WEITERE_NAMEN = ("Makefile", "CMakeLists.txt")
+DOKUMENTATION = (".md", ".txt", ".rst")
 UEBERSPRINGEN = {".git", ".cache", ".venv", "venv", "node_modules", "__pycache__"}
 VERWEIS = re.compile(
     r"\[\s*([a-z][a-z0-9]*)(?:~([A-Za-z0-9][A-Za-z0-9_.-]*)~(\d+))?\s*->\s*([a-z][a-z0-9]*~[A-Za-z0-9][A-Za-z0-9_.-]*~\d+)\s*\]"
 )
+# Ein Verweis mit ``::`` im Namen, wie ein Test in Rust heißt. OpenFastTrace übergeht ihn ohne Meldung.
+VERWEIS_MIT_DOPPELPUNKTEN = re.compile(r"\[\s*[a-z][a-z0-9]*~([^\s~\[\]]*::[^\s~\[\]]*)~\d+\s*->")
 
 OftLauf = Callable[[list[str]], subprocess.CompletedProcess[str]]
 
@@ -180,6 +183,40 @@ def bewerte_trace(lauf: subprocess.CompletedProcess[str], ausgenommen: int = 0) 
     return False, bericht
 
 
+def _dateien(wurzel: Path, quellen: Iterable[str]) -> Iterator[Path]:
+    """Jede Datei unter den Quellen einmal, ohne die Ordner aus ``UEBERSPRINGEN``."""
+    gesehen: set[Path] = set()
+    for quelle in quellen:
+        basis = wurzel / quelle
+        for datei in [basis] if basis.is_file() else sorted(p for p in basis.rglob("*") if p.is_file()):
+            if datei not in gesehen and not any(teil in UEBERSPRINGEN for teil in datei.relative_to(wurzel).parts[:-1]):
+                gesehen.add(datei)
+                yield datei
+
+
+# [impl->req~KET-0015~1]
+def verweise_mit_doppelpunkten(wurzel: Path, quellen: Iterable[str]) -> list[kennungen.Befund]:
+    """Verweise, die niemand liest, weil ihr Name ``::`` enthält. Dokumentation bleibt außen vor: Dort stehen Verweise
+    als Beispiele."""
+    befunde: list[kennungen.Befund] = []
+    for datei in _dateien(wurzel, quellen):
+        if datei.suffix.lower() in DOKUMENTATION:
+            continue
+        with datei.open("rb") as offen:
+            anfang = offen.read(8192)
+            if b"\0" in anfang:  # keine Textdatei, etwa ein übersetztes Programm
+                continue
+            text = (anfang + offen.read()).decode("utf-8", errors="replace")
+        for nummer, zeile in enumerate(text.splitlines() if "::" in text else [], start=1):
+            for name in VERWEIS_MIT_DOPPELPUNKTEN.findall(zeile):
+                befunde.append(kennungen.Befund(
+                    datei.relative_to(wurzel), nummer,
+                    f"Verweis „{name}“ wird nicht gelesen, „::“ ist darin nicht erlaubt. Mit Punkten schreiben: "
+                    f"{junit.als_verweis(name)}",
+                ))
+    return befunde
+
+
 # [impl->req~KET-0009~1]
 def weitere_verweise(wurzel: Path, quellen: list[str], zusaetzlich: tuple[str, ...] = ()) -> list[str]:
     """Verweise aus Dateien, die OpenFastTrace nicht liest, als Zeilen für die erzeugte Verweisdatei.
@@ -190,23 +227,16 @@ def weitere_verweise(wurzel: Path, quellen: list[str], zusaetzlich: tuple[str, .
     endungen = set(WEITERE_ENDUNGEN) | {z for z in zusaetzlich if z.startswith(".")}
     namen = set(WEITERE_NAMEN) | {z for z in zusaetzlich if not z.startswith(".")}
     zeilen: list[str] = []
-    gesehen: set[Path] = set()
-    for quelle in quellen:
-        basis = wurzel / quelle
-        kandidaten = [basis] if basis.is_file() else sorted(p for p in basis.rglob("*") if p.is_file())
-        for datei in kandidaten:
-            relativ = datei.relative_to(wurzel)
-            if datei in gesehen or any(teil in UEBERSPRINGEN for teil in relativ.parts[:-1]):
-                continue
-            if datei.suffix not in endungen and datei.name not in namen:
-                continue
-            gesehen.add(datei)
-            for nummer, zeile in enumerate(datei.read_text(encoding="utf-8", errors="replace").splitlines(), start=1):
-                for i, (art, name, revision, ziel) in enumerate(VERWEIS.findall(zeile)):
-                    if not name:
-                        name = manuell.gueltiger_name(f"{relativ.as_posix()}-{nummer}" + (f"-{i + 1}" if i else ""))
-                        revision = "1"
-                    zeilen.append(f"# [{art}~{name}~{revision}->{ziel}]")
+    for datei in _dateien(wurzel, quellen):
+        if datei.suffix not in endungen and datei.name not in namen:
+            continue
+        relativ = datei.relative_to(wurzel).as_posix()
+        for nummer, zeile in enumerate(datei.read_text(encoding="utf-8", errors="replace").splitlines(), start=1):
+            for i, (art, name, revision, ziel) in enumerate(VERWEIS.findall(zeile)):
+                if not name:
+                    name = manuell.gueltiger_name(f"{relativ}-{nummer}" + (f"-{i + 1}" if i else ""))
+                    revision = "1"
+                zeilen.append(f"# [{art}~{name}~{revision}->{ziel}]")
     return zeilen
 
 
@@ -491,6 +521,7 @@ def pruefe_projekt(
     # [impl->req~PRZ-0009~2]
     ergebnis.befunde += [str(b) for b in gestaltung.pruefe(konfig.gestaltung, wurzel, wurzel / KONFIGDATEI)]
     ergebnis.hinweise += gestaltung.hinweise(konfig.gestaltung)
+    ergebnis.befunde += [str(b) for b in verweise_mit_doppelpunkten(wurzel, vorhandene_quellen(wurzel, konfig))]
     nachweise = manuell.lies(wurzel / konfig.nachweise)
 
     with trace_quellen(wurzel, konfig, anforderungen, nachweise) as quellen:

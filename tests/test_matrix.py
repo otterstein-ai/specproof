@@ -264,6 +264,20 @@ def test_verweis_mit_gruppe_belegt_die_anforderung():
     assert m.zeilen[0].ergebnis == matrix.ERFUELLT
 
 
+# [utest~test_durchgefallener_rust_test_im_modul~1->req~MAT-0016~1]
+@pytest.mark.parametrize(
+    "verweis, erwartet",
+    [("alarm_ueber_28_grad", matrix.NICHT_ERFUELLT), ("start.gleicher_name", matrix.ERFUELLT), ("luecke", matrix.NICHT_GEPRUEFT),
+     ("gleicher_name", matrix.NICHT_GEPRUEFT), ("spiel.tests.alarm", matrix.NICHT_GEPRUEFT)],
+)
+def test_durchgefallener_rust_test_im_modul(verweis, erwartet):
+    ergebnisse = junit.lies([Path(__file__).parent / "daten" / "nextest-0.9.154.xml"])
+    m = matrix.erzeuge(
+        [anforderung("req~a~1")], [element("req~a~1", ("impl", "utest"), abdeckung(verweis))], ergebnisse, [], STAND
+    )
+    assert m.zeilen[0].ergebnis == erwartet
+
+
 # ---------------------------------------------------------------- Stufen und Verlauf (1.1.0)
 
 METHODE = {"meas": "messung", "anal": "analyse", "insp": "inspektion"}

@@ -255,6 +255,68 @@ def test_assembler_belegt_umsetzung_mit_echtem_openfasttrace(tmp_path):
     assert not pruefung.pruefe_projekt(ohne, echtes_oft(ohne)).ok
 
 
+# ---------------------------------------------------------------- Verweise mit „::“ (1.17.0)
+
+
+def befunde_mit_doppelpunkten(wurzel, dateien: dict[str, str | bytes]) -> list[str]:
+    for name, inhalt in dateien.items():
+        datei = wurzel / name
+        datei.parent.mkdir(parents=True, exist_ok=True)
+        datei.write_bytes(inhalt if isinstance(inhalt, bytes) else inhalt.encode("utf-8"))
+    return [str(b) for b in pruefung.verweise_mit_doppelpunkten(wurzel, ["src"])]
+
+
+# [utest~test_verweis_mit_doppelpunkten_ist_ein_befund~1->req~KET-0015~1]
+def test_verweis_mit_doppelpunkten_ist_ein_befund(tmp_path):
+    text = "\n" * 11 + f"    // {verweis('utest~tests::alarm~1->req~SAF-0001~1')}\n"
+    assert befunde_mit_doppelpunkten(tmp_path, {"src/lib.rs": text}) == [
+        "src/lib.rs:12: Verweis „tests::alarm“ wird nicht gelesen, „::“ ist darin nicht erlaubt. Mit Punkten schreiben: tests.alarm"
+    ]
+
+
+# [utest~test_doppelpunkte_mit_echtem_openfasttrace~1->req~KET-0015~1]
+def test_doppelpunkte_mit_echtem_openfasttrace(tmp_path):
+    """Ein zweiter Beleg schließt die Kette. Ohne den Befund fiele der erste Verweis still weg."""
+    spec = stufen_spec(block("start", "MUST", "utest"))
+    zweiter = f"// {verweis('utest~start.init~1->req~start~1')}\n"
+    mit = projekt_mit(tmp_path / "mit", spec, {"src/lib.rs": zweiter + f"// {verweis('utest~tests::alarm~1->req~start~1')}\n"})
+    ergebnis = pruefung.pruefe_projekt(mit, echtes_oft(mit))
+    (befund,) = ergebnis.befunde
+    assert befund.startswith("src/lib.rs:2: ") and befund.endswith(": tests.alarm") and not ergebnis.ok
+    ohne = projekt_mit(tmp_path / "ohne", spec, {"src/lib.rs": zweiter + f"// {verweis('utest~tests.alarm~1->req~start~1')}\n"})
+    assert pruefung.pruefe_projekt(ohne, echtes_oft(ohne)).befunde == []
+
+
+# [utest~test_doppelpunkte_ausserhalb_des_namens~1->req~KET-0015~1]
+def test_doppelpunkte_ausserhalb_des_namens(tmp_path):
+    """Punkte im Namen, ``::`` im Code daneben, in einer Liste, ohne Verweis und in einem übersetzten Programm."""
+    falsch = verweis("utest~tests::alarm~1->req~a~1")
+    assert befunde_mit_doppelpunkten(tmp_path, {
+        "src/a.rs": f"use super::*; // {verweis('utest~tests.alarm~1->req~a~1')} std::mem\n",
+        "src/b.rs": "let x = [a::b, c::d]; // [siehe tests::alarm]\nassert!(v[i::MAX] -> req);\n",
+        "src/programm.bin": b"\0" + falsch.encode(),
+        "src/node_modules/x.rs": falsch,
+    }) == []
+
+
+# [utest~test_doppelpunkte_in_dokumentation~1->req~KET-0015~1]
+def test_doppelpunkte_in_dokumentation(tmp_path):
+    falsch = verweis("utest~tests::alarm~1->req~a~1")
+    dateien = {f"src/{name}": falsch for name in ("LIESMICH.md", "notiz.txt", "anhang.rst", "GROSS.MD")}
+    assert befunde_mit_doppelpunkten(tmp_path, dateien) == []
+
+
+# [utest~test_schreibweise_mit_punkten~1->req~KET-0015~1]
+def test_schreibweise_mit_punkten(tmp_path):
+    """Jeder Verweis einer Zeile, auch in Dateien, die nur ``nachweis`` liest. Die Schreibweise passt zur Zuordnung: ohne
+    den Variantenteil von rstest, mit Punkten auch statt des Schrägstrichs."""
+    a, b = verweis("utest~a::b~1->req~a~1"), verweis("itest~c::bin/c::t::f::case_1~2 -> req~b~1")
+    befunde = befunde_mit_doppelpunkten(tmp_path, {"src/z.s": f"; {a} {b}\n", "src/lang.rs": "//\n" * 5000 + f"// {a}\n"})
+    assert [(x.split(": ", 1)[0], x.rsplit(": ", 1)[1]) for x in befunde] == [
+        ("src/lang.rs:5001", "a.b"), ("src/z.s:1", "a.b"), ("src/z.s:1", "c.bin.c.t.f")
+    ]
+
+
 def test_veraltete_anweisungen_sind_nur_ein_hinweis(projekt):
     oft_lauf = falsches_oft(aspec(("a", "1")), "ok - 2 total", 0)
     ohne = pruefung.pruefe_projekt(projekt, oft_lauf)
