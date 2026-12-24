@@ -1,0 +1,6 @@
+$ python -m nachweis vergleich HEAD~1 HEAD --nur-geaenderte
+Vergleich zweier Stände
+  bisher: HEAD~1 · Commit 111111111111 · 05.12.2026, 10:00 Uhr
+  neu:    HEAD · Commit 222222222222 · 05.12.2026, 10:00 Uhr
+Kein Unterschied: Anforderungen und Begriffe sind gleich – kein Dokument geschrieben
+== Rückgabewert 0

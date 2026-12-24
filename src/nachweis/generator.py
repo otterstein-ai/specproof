@@ -12,6 +12,7 @@ from typing import Callable
 from . import (
     __version__, aenderungen, ausgabe, bilder, dokumente, freigaben, gestaltung, glossar, historie, junit, kennungen,
     klaerungen, kuerzel, kundendokument, manuell, matrix, mutation, oft, pdf, pruefung, pruefzeugnis, staende, stand,
+    vergleich, vergleichsdokument,
 )
 
 
@@ -488,3 +489,31 @@ def schreibe_historie(
     dokumente.schreibe_historie(h, konfig.projekt, dateien[0], gestaltung_der_dokumente(wurzel, konfig, melde), bereiche)
     ausgabe.schreibe_historie_csv(h, dateien[1])
     return h, [], dateien
+
+
+# ---------------------------------------------------------------- Vergleich zweier Stände
+
+VERGLEICH_PDF = "vergleich.pdf"
+
+
+# [impl->req~VGL-0001~1]
+# [impl->req~VGL-0002~1]
+# [impl->req~VGL-0003~1]
+def schreibe_vergleich(
+    wurzel: Path,
+    git: stand.GitLauf,
+    ordner: Path,
+    von: str | None = None,
+    bis: str | None = None,
+    vorschlag: str | None = None,
+    nur_geaenderte: bool = False,
+    melde: Callable[[str], None] = lambda _: None,
+) -> tuple[vergleich.Vergleich, Path | None]:
+    """(Vergleich, PDF). Ohne Unterschied entsteht keine Datei."""
+    konfig = pruefung.lies_konfiguration(wurzel)
+    v = vergleich.erstelle(wurzel, git, von, bis, vorschlag, melde)
+    if v.leer:
+        return v, None
+    bereiche = konfig.legende.bereiche if konfig.legende is not None else None
+    form = gestaltung_der_dokumente(wurzel, konfig, melde)
+    return v, vergleichsdokument.schreibe(v, konfig.projekt, ordner / VERGLEICH_PDF, form, bereiche, nur_geaenderte)

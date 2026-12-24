@@ -400,6 +400,17 @@ def test_referenz_historie(lauf, vergleiche, zustand):
     vergleiche(l)
 
 
+# [utest~test_referenz_vergleich~1->req~VGL-0003~1, req~VGL-0008~1]
+@jeder
+def test_referenz_vergleich(lauf, vergleiche, zustand):
+    """„aenderung“ zeigt jede Markierung; in den beiden anderen Zuständen gibt es keinen Unterschied und kein Dokument."""
+    l = lauf(zustand)
+    l.befehl("vergleich", *([] if zustand == "anfang" else ["baseline/1.0"]))
+    l.datei("vergleich.pdf")
+    l.befehl("vergleich", "HEAD~1", "HEAD", "--nur-geaenderte", ablage="vergleich-nur-geaenderte")
+    vergleiche(l)
+
+
 # [utest~test_referenz_pruefen_matrix_und_kennung~1->req~KET-0012~1]
 @jeder
 def test_referenz_pruefen_matrix_und_kennung(lauf, vergleiche, zustand):

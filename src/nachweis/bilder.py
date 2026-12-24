@@ -133,7 +133,7 @@ def pruefe(anforderungen: list[Anforderung], wurzel: Path, git: GitLauf) -> list
 # ------------------------------------------------------------------------------------------------ Vergleich und Inhalt
 
 
-def _objektkennungen(git: GitLauf, wurzel: Path, pfade: list[str]) -> dict[str, str]:
+def objektkennungen(git: GitLauf, wurzel: Path, pfade: list[str]) -> dict[str, str]:
     """Die Kennung, unter der Git den Inhalt jeder Datei führte, mit den Umwandlungen aus ``.gitattributes``."""
     ergebnis: dict[str, str] = {}
     for i in range(0, len(pfade), JE_AUFRUF):
@@ -165,7 +165,7 @@ def mit_bildkennungen(
 def im_arbeitsverzeichnis(anforderungen: list[Anforderung], wurzel: Path, git: GitLauf) -> list[Anforderung]:
     """Mit den Objektkennungen der Bilder, wie sie jetzt im Arbeitsverzeichnis liegen."""
     return mit_bildkennungen(
-        anforderungen, wurzel, lambda pfade: _objektkennungen(git, wurzel, [x for x in pfade if (wurzel / x).is_file()])
+        anforderungen, wurzel, lambda pfade: objektkennungen(git, wurzel, [x for x in pfade if (wurzel / x).is_file()])
     )
 
 

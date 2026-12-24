@@ -6,6 +6,7 @@
     python -m nachweis freigabe --baseline NAME [--wurzel PFAD] [--ausgabe ORDNER]
     python -m nachweis klaerungen [--wurzel PFAD] [--ausgabe ORDNER] [--zustaendig NAME]   # offene Klärungen
     python -m nachweis historie [KENNUNG ...] [--bis STAND] [--wurzel PFAD] [--ausgabe ORDNER]   # wer hat wann was geändert
+    python -m nachweis vergleich [VON] [BIS] [--vorschlag NAME] [--nur-geaenderte] [--wurzel PFAD] [--ausgabe ORDNER]
     python -m nachweis ci      [--wurzel PFAD] [--junit DATEI ...] [--baseline NAME] [--ausgabe ORDNER] [--release-anhang DATEI]
     python -m nachweis sichte DATEI            # Prüfzeugnis pruefzeugnis.json prüfen und ausgeben
     python -m nachweis kennung KÜRZEL [--wurzel PFAD]   # nächste freie Kennung, etwa req~SEC-0004~1
@@ -53,12 +54,14 @@ from . import (
     staende,
     stand,
     umzug,
+    vergleich,
+    vorschlag,
 )
 
 FEHLER = (
     oft.OftFehler, junit.JunitFehler, manuell.ManuellFehler, freigaben.FreigabeFehler, staende.StandFehler,
     mutation.MutationFehler, pruefzeugnis.PruefzeugnisFehler, kuerzel.KuerzelFehler, klaerungen.KlaerungenFehler,
-    historie.HistorieFehler, pfade.PfadFehler,
+    historie.HistorieFehler, pfade.PfadFehler, vergleich.VergleichFehler, vorschlag.VorschlagFehler,
 )
 
 
@@ -327,6 +330,43 @@ def _historie(argumente: argparse.Namespace) -> int:
     return 0
 
 
+# [impl->req~VGL-0001~1]
+# [impl->req~VGL-0008~1]
+def _vergleich(argumente: argparse.Namespace) -> int:
+    if argumente.vorschlag is not None and (argumente.von or argumente.bis):
+        print("Fehler: --vorschlag steht allein, ohne VON und BIS", file=sys.stderr)
+        return 2
+    wurzel = Path(argumente.wurzel).resolve()
+    hinweise: list[str] = []
+    v, datei = generator.schreibe_vergleich(
+        wurzel, stand.git_lauf(wurzel), _ordner(argumente, wurzel), argumente.von, argumente.bis, argumente.vorschlag,
+        argumente.nur_geaenderte, hinweise.append,
+    )
+    print("Vergleich zweier Stände")
+    for wort, seite in (("bisher", v.von), ("neu", v.bis)):
+        print(f"  {wort + ':':8}{seite.name} · {seite.commit_text} · {satz.zeitpunkt(seite.zeitpunkt)[0]}")
+    for x in hinweise:
+        print(f"  Hinweis: {x}")
+    if datei is None:
+        print("Kein Unterschied: Anforderungen und Begriffe sind gleich – kein Dokument geschrieben")
+        frueher = _ordner(argumente, wurzel) / generator.VERGLEICH_PDF
+        if frueher.is_file():
+            print(f"Von einem früheren Vergleich liegt noch da: {frueher}")
+        return 0
+    print(f"Anforderungen: {vergleich.anzahl_text(v.eintraege)}")
+    for e in v.eintraege:
+        if e.art != vergleich.UNVERAENDERT:
+            print("  " + "  ".join(x for x in (f"{e.art:<9}", vergleich.kurzname(e.jetzt), e.revisionen, e.jetzt.titel) if x))
+    if v.begriffe:
+        print(f"Begriffe: {vergleich.anzahl_text(v.begriffe)}")
+        for b in v.begriffe:
+            if b.art != vergleich.UNVERAENDERT:
+                print(f"  {b.art:<9}  {b.name}")
+    print()
+    print(datei)
+    return 0
+
+
 def _oft(rest: list[str]) -> int:
     programm = oft.hole(_zwischenspeicher(Path.cwd()))
     return subprocess.run([str(programm), *rest]).returncode
@@ -541,6 +581,7 @@ def main(argv: list[str] | None = None) -> int:
         "mutation": _mutation,
         "klaerungen": _klaerungen,
         "historie": _historie,
+        "vergleich": _vergleich,
         "init": _init,
         "umziehen": _umziehen,
     }
@@ -628,6 +669,18 @@ def parser() -> argparse.ArgumentParser:
     h.add_argument("--bis", default=historie.VORGABE, metavar="STAND", help="Tag, Zweig oder Commit, mit dem die Historie endet (Vorgabe: HEAD)")
     h.add_argument("--wurzel", default=".", help="Projektordner (Vorgabe: aktueller Ordner)")
     h.add_argument("--ausgabe", help="Ausgabeordner (Vorgabe aus nachweis.toml)")
+    ve = unter.add_parser(
+        "vergleich", help="zwei Stände der Anforderungen als ein PDF zum Lesen, Änderungen farbig bis auf den Buchstaben"
+    )
+    ve.add_argument("von", nargs="?", metavar="VON", help="Tag, Branch oder Commit (Vorgabe: letzter Commit)")
+    ve.add_argument("bis", nargs="?", metavar="BIS", help="Tag, Branch oder Commit (Vorgabe: Arbeitsstand, auch nicht eingecheckt)")
+    ve.add_argument(
+        "--vorschlag", metavar="NAME",
+        help="statt zweier Stände: die gültigen Anforderungen und was nach Übernahme von openspec/changes/NAME gälte",
+    )
+    ve.add_argument("--nur-geaenderte", action="store_true", help="unveränderte Anforderungen und Begriffe weglassen")
+    ve.add_argument("--wurzel", default=".", help="Projektordner (Vorgabe: aktueller Ordner)")
+    ve.add_argument("--ausgabe", help="Ausgabeordner (Vorgabe aus nachweis.toml)")
     unter.add_parser("oft", help="OpenFastTrace in der festgelegten Version direkt aufrufen")
     return parser
 

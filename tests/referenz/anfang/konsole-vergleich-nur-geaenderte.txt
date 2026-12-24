@@ -1,0 +1,4 @@
+$ python -m nachweis vergleich HEAD~1 HEAD --nur-geaenderte
+== Fehlerausgabe
+Fehler: Den Stand HEAD~1 gibt es im Repository nicht
+== Rückgabewert 2

@@ -1,0 +1,19 @@
+$ python -m nachweis vergleich baseline/1.0
+Vergleich zweier Stände
+  bisher: baseline/1.0 · Commit 111111111111 · 05.12.2026, 10:00 Uhr
+  neu:    Arbeitsstand · Commit 444444444444 · 01.02.2027, 14:05 Uhr
+Anforderungen: 1 neu, 5 geändert, 1 entfallen, 7 unverändert
+  geändert   SAF-0001  Rev. 1 → Rev. 2  Alarm bei Übertemperatur
+  geändert   FNC-0001  Rev. 1  Messgenauigkeit
+  geändert   REG-0001  Rev. 1  Typenschild
+  entfallen  USE-0001  Rev. 1  Anzeige in Fahrenheit
+  geändert   INF-0001  Rev. 1  Sensormodul
+  geändert   USE-0005  Rev. 1  Kein Blenden im Dunkeln
+  neu        SEC-0002  Rev. 1  Kopplung nur mit Bestätigung
+Begriffe: 1 neu, 1 geändert, 1 entfallen, 1 unverändert
+  geändert   Alarm
+  entfallen  Messwert
+  neu        Übertemperatur
+
+<Projekt>/ausgabe/vergleich.pdf
+== Rückgabewert 0

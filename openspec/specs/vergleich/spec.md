@@ -156,7 +156,7 @@ Titel, Revision, Verbindlichkeit, Nachweisarten, Änderungsgrund und die übrige
 Needs: impl, utest
 
 #### Scenario: Neue Revision
-- **WHEN** `req~SAF-0001~1` zu `req~SAF-0001~2` wird
+- **WHEN** `SAF-0001` von Revision 1 auf Revision 2 steigt
 - **THEN** steht bei der Anforderung „Rev. 1“ als entfernt und „Rev. 2“ als neu
 
 #### Scenario: Andere Verbindlichkeit
