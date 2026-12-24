@@ -27,6 +27,7 @@ freigaben = "freigaben"
 [kuerzel]
 ABN = "Abnahmeunterlagen"
 EIN = "Einbindung"
+GLO = "Glossar"
 HIS = "Historie"
 KET = "Nachweiskette"
 KLA = "Klärungsliste"
