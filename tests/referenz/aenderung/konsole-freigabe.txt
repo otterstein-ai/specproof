@@ -8,6 +8,9 @@ Freigabedokument · baseline/1.1 · Commit 444444444444 · ENTWURF
   ! req~USE-0002~1: Text geändert bei gleicher Revision – Bedeutung prüfen (Teile hinzugekommen: USE-0005)
   ! req~USE-0005~1: Text geändert bei gleicher Revision – Bedeutung prüfen
 Klärungen: 2 offene Klärungen. 1 Annahme gilt mit dieser Freigabe als bestätigt.
+Glossar: 3 Begriffe gelten mit dieser Freigabe als bestätigt.
+Begriffe gegenüber baseline/1.0: 1 neu, 1 geändert, 1 entfallen, 1 unverändert
+  ! Alarm geändert – betroffen: SAF-0001: Rev. 1 → Rev. 2, USE-0004: Revision gleich, SEC-0002: neu, LH-1.1
 
 <Projekt>/ausgabe/freigabe-baseline-1.1.pdf
 == Rückgabewert 0

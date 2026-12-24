@@ -3,6 +3,21 @@
 Alle wesentlichen Änderungen an `nachweis`. Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX.Y.Z` auf dem Merge-Commit.
 
+## 1.15.0 – 2026-12-24
+
+- **Glossar (#48):** Begriffe und ihre Bedeutung stehen in einer Markdown-Tabelle, mit `[glossar] datei` in `nachweis.toml`,
+  wahlweise mit dem Wort des Auftraggebers und Bezug auf Anforderungen. Das Freigabedokument führt sie unmittelbar vor den
+  Anforderungen auf, und bei der Unterschrift steht: „… und bestätigt die Bedeutung der aufgeführten Begriffe.“ **Die Sätze
+  sind Formulierungsvorschläge, keine Rechtsberatung.**
+- **Geänderte Bedeutung:** Ab der zweiten Baseline zeigt das Freigabedokument neue, geänderte und entfallene Begriffe, bei
+  geänderten beide Fassungen mit markierten Unterschieden und je betroffener Anforderung, ob ihre Revision gestiegen ist.
+  Bisher konnte sich eine Bedeutung ändern, ohne dass es jemand sah.
+- **Befunde:** `pruefen` meldet doppelte und leere Begriffe, leere Bedeutungen und unbekannte Bezüge mit Datei und Zeile. Mit
+  einem Befund im Glossar entsteht kein Freigabedokument, und `freigabe` endet mit 1.
+- `umziehen` verschiebt auch das Glossar. Der Skill beschreibt den Ablauf „Begriffe führen“: Ein KI-Assistent trägt nur
+  Bedeutungen ein, die ein Mensch oder eine Unterlage genannt hat.
+- Ohne Abschnitt `[glossar]` ändert sich nichts. Das Beispielprojekt zeigt drei Begriffe.
+
 ## 1.14.0 – 2026-12-23
 
 - **Bilder in Anforderungen (#52):** Steht in einer Anforderung `![Startbild](bilder/start.png)` in einer eigenen Zeile,

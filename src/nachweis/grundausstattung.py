@@ -75,6 +75,7 @@ def agents_abschnitt(orte: Pfade = pfade.NEU) -> str:
 # [impl->req~EIN-0017~1]
 # [impl->req~EIN-0013~1]
 # [impl->req~KLA-0009~1]
+# [impl->req~GLO-0007~1]
 # [impl->req~TEI-0009~1]
 # [impl->req~ABN-0019~1]
 def skill(orte: Pfade = pfade.NEU) -> str:

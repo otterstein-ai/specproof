@@ -16,9 +16,8 @@
     python -m nachweis oft [ARGUMENTE ...]     # OpenFastTrace in der festgelegten Version
 
 Rückgabewerte: 0 = in Ordnung, 1 = Befunde (bei matrix und abnahme nur mit --streng; bei sichte: Prüfsumme passt
-nicht; bei klaerungen: Befunde in der Klärungsliste; bei historie: unbekannte Kennung; bei umziehen: Umzug nicht
-möglich, nichts geändert), 2 = Werkzeug- oder
-Eingabefehler.
+nicht; bei klaerungen: Befunde in der Klärungsliste; bei freigabe: Befunde im Glossar; bei historie: unbekannte
+Kennung; bei umziehen: Umzug nicht möglich, nichts geändert), 2 = Werkzeug- oder Eingabefehler.
 """
 
 from __future__ import annotations
@@ -35,6 +34,7 @@ from . import (
     anhang,
     freigaben,
     generator,
+    glossar,
     grundausstattung,
     historie,
     junit,
@@ -186,11 +186,20 @@ def _abnahme_lauf(argumente: argparse.Namespace) -> tuple[int, matrix.Matrix, li
 # [impl->req~ABN-0007~1]
 # [impl->req~PRZ-0009~2]
 # [impl->req~KLA-0008~1]
+# [impl->req~GLO-0004~1]
+# [impl->req~GLO-0005~1]
 def _freigabe(argumente: argparse.Namespace) -> int:
     wurzel = Path(argumente.wurzel).resolve()
     gestaltung: list[str] = []
     git = stand.git_lauf(wurzel)
-    datei, s, aend = generator.freigabe(wurzel, git, argumente.baseline, _ordner(argumente, wurzel), gestaltung.append)
+    try:
+        datei, s, aend = generator.freigabe(wurzel, git, argumente.baseline, _ordner(argumente, wurzel), gestaltung.append)
+    except glossar.GlossarFehler as fehler:
+        print(f"Glossar mit {len(fehler.befunde)} Befund(en) – kein Freigabedokument erzeugt:")
+        for befund in fehler.befunde:
+            print(f"  - {befund}")
+        return 1
+    begriffe = generator.glossar_der_freigabe(wurzel, git, argumente.baseline)
     teil, fehlerhaft = generator.klaerungen_der_freigabe(wurzel, git, argumente.baseline)
     print(f"Freigabedokument · {argumente.baseline} · Commit {s.commit}" + (" · ENTWURF" if s.entwurf else ""))
     if s.entwurf:
@@ -209,11 +218,30 @@ def _freigabe(argumente: argparse.Namespace) -> int:
         print(f"Klärungen: {klaerungen.satz_der_ersten_seite(teil)}")
         for x in teil.faellig:
             print(f"  ! {x.nr} fällig mit dieser Freigabe: {x.punkt} ({x.zustaendig})")
+    if begriffe is not None:
+        _begriffe_ausgeben(begriffe)
     for g in gestaltung:
         print(f"  Gestaltung der Dokumente: {g}")
     print()
     print(datei)
     return 0
+
+
+# [impl->req~GLO-0004~1]
+def _begriffe_ausgeben(teil: glossar.Freigabeteil) -> None:
+    """Zahl der Begriffe, was sich an ihnen geändert hat, und jeder geänderte mit den betroffenen Anforderungen."""
+    if teil.begriffe:
+        print(f"Glossar: {glossar.satz_der_ersten_seite(len(teil.begriffe))}")
+    a = teil.aenderungen
+    if a is None or a.leer:
+        return
+    if a.ohne_glossar:
+        print(f"  {glossar.ohne_glossar_text(a)}")
+        return
+    print(f"Begriffe gegenüber {a.von}: {glossar.aenderungen_text(a)}")
+    for g in a.geaendert:
+        betroffen = ", ".join(f"{x.bezug}: {x.revision}" if x.revision else x.bezug for x in g.betroffen)
+        print(f"  ! {g.neu.begriff} geändert – betroffen: {betroffen or 'alle Anforderungen, die den Begriff benutzen'}")
 
 
 # [impl->req~KLA-0006~1]

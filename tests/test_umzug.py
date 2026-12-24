@@ -154,6 +154,18 @@ def test_klaerungsliste_umstellungsliste_und_logos(git_repo):
     assert historie.lies_umstellungen(wurzel, pruefung.lies_konfiguration(wurzel).historie) == {"req~genau": "req~FNC-0001"}
 
 
+# [utest~test_glossar_zieht_um~1->req~GLO-0006~1]
+def test_glossar_zieht_um(git_repo):
+    wurzel = altes_projekt(git_repo, EINSTELLUNGEN + '\n[glossar]\ndatei = "docs/glossar.md"\n')
+    git_repo.schreibe("docs/glossar.md", "| Begriff | Bedeutung |\n|---|---|\n| Alarm | Die Leuchte ist rot. |\n")
+    git_repo.commit("Glossar")
+    ergebnis = ziehe_um(wurzel)
+    assert "docs/glossar.md → nachweis/glossar.md" in ergebnis.verschoben
+    assert einstellungen(wurzel)["glossar"]["datei"] == "nachweis/glossar.md"
+    assert (wurzel / "nachweis/glossar.md").is_file() and not (wurzel / "docs/glossar.md").exists()
+    assert pruefung.pruefe_projekt(wurzel, echtes_oft(wurzel)).ok
+
+
 # [utest~test_ein_bild_fuer_beide_logos~1->req~EIN-0018~1]
 def test_ein_bild_fuer_beide_logos(git_repo):
     wurzel = altes_projekt(git_repo)

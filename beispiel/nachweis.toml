@@ -54,6 +54,10 @@ nicht_uebernommen = "nachweis/kundendokument/nicht-uebernommen.csv"
 datei = "nachweis/klaerungen.md"
 beteiligte = ["Muster GmbH", "Beispiel Entwicklung"]
 
+# Glossar: Begriffe und ihre Bedeutung, vom Auftraggeber mit der Freigabe bestätigt (../docs/konventionen.md Abschnitt 18).
+[glossar]
+datei = "nachweis/glossar.md"
+
 # Historie: python -m nachweis historie SAF-0001 zeigt, wer die Anforderung wann und warum geändert hat
 # (../docs/konventionen.md Abschnitt 16).
 [historie]

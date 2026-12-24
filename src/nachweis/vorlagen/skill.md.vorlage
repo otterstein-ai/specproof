@@ -1,6 +1,6 @@
 ---
 name: nachweis
-description: Anforderungen mit Kennung anlegen und ändern, Code und Tests mit ihnen verknüpfen, die Nachweiskette prüfen und Freigabe- und Abnahmeunterlagen erzeugen, mit python -m nachweis. Nutzen, wenn eine Anforderung angelegt, geändert oder umgesetzt wird, wenn python -m nachweis pruefen oder validiere Befunde meldet, wenn eine Inspektion, Messung, Demonstration oder Analyse belegt werden soll, vor einer Freigabe oder Abnahme, wenn das Prüfzeugnis eines Bestandteils gesichtet werden soll, wenn eine Einstellung in nachweis.toml geändert werden soll – etwa Logo, Kopf- oder Fußzeile des Prüfzeugnisses –, wenn eine bestehende Planung in Anforderungen übernommen wird, wenn eine Vorgabe in Teilanforderungen zerlegt werden soll, wenn ein Kundendokument wie ein Lastenheft mit seinen Kennungen übernommen oder zugeordnet werden soll, wenn offene Fragen, Annahmen oder Zulieferungen mit Zuständigem in der Klärungsliste geführt werden sollen und wenn gefragt ist, wer eine Anforderung wann geändert hat.
+description: Anforderungen mit Kennung anlegen und ändern, Code und Tests mit ihnen verknüpfen, die Nachweiskette prüfen und Freigabe- und Abnahmeunterlagen erzeugen, mit python -m nachweis. Nutzen, wenn eine Anforderung angelegt, geändert oder umgesetzt wird, wenn python -m nachweis pruefen oder validiere Befunde meldet, wenn eine Inspektion, Messung, Demonstration oder Analyse belegt werden soll, vor einer Freigabe oder Abnahme, wenn das Prüfzeugnis eines Bestandteils gesichtet werden soll, wenn eine Einstellung in nachweis.toml geändert werden soll – etwa Logo, Kopf- oder Fußzeile des Prüfzeugnisses –, wenn eine bestehende Planung in Anforderungen übernommen wird, wenn eine Vorgabe in Teilanforderungen zerlegt werden soll, wenn ein Kundendokument wie ein Lastenheft mit seinen Kennungen übernommen oder zugeordnet werden soll, wenn offene Fragen, Annahmen oder Zulieferungen mit Zuständigem in der Klärungsliste geführt werden sollen, wenn Begriffe und ihre Bedeutung im Glossar festgehalten werden sollen und wenn gefragt ist, wer eine Anforderung wann geändert hat.
 license: CC0-1.0
 metadata:
   author: nachweis
@@ -43,6 +43,8 @@ Die Kette: Anforderung → Umsetzung → Beleg.
   Antwort sähe aus wie eine Zusage des Auftraggebers.
 - **Änderungsgrund:** Er steht in einem Dokument, das der Auftraggeber unterschreibt. Der Assistent schreibt ihn nur,
   wenn ein Mensch oder eine Unterlage ihn nennt, und fragt sonst nach. Er erfindet keinen (Ablauf 12).
+- **Glossar:** Der Auftraggeber bestätigt jede Bedeutung mit seiner Unterschrift. Der Assistent trägt nur Bedeutungen ein,
+  die ein Mensch oder eine Unterlage genannt hat (Ablauf 15).
 
 ## Abläufe
 
@@ -141,6 +143,8 @@ Die Kette: Anforderung → Umsetzung → Beleg.
 | `hinter „Änderungsgrund:“ steht kein Text` | Ein leeres Feld. | Den Grund erfragen und eintragen oder das Feld entfernen (Ablauf 12). |
 | `die Aussage fehlt; nach dem Änderungsgrund soll eine Leerzeile stehen` | Die Aussage zählt zum Änderungsgrund. | Eine Leerzeile zwischen Grund und Aussage setzen. |
 | Hinweis `… geändert, ohne neuen Änderungsgrund: …` | Das nächste Freigabedokument zeigt dort „kein Grund angegeben“. Kein Befund. | Den Grund erfragen und als Vorschlag nachtragen (Ablauf 12); die Revision bleibt. |
+| `Begriff … doppelt`, `leerer Begriff`, `leere Bedeutung` | Eine Zeile im Glossar ist unvollständig oder steht zweimal da. Bis das behoben ist, entsteht kein Freigabedokument. | Doppelte zusammenführen; eine fehlende Bedeutung erfragen, nicht erfinden (Ablauf 15). |
+| `Bezug … ist keine Anforderung`, `… ist weder eine Anforderung noch eine Kennung des Kundendokuments` | Klärungsliste oder Glossar nennt eine Kennung, die es nicht gibt. | Kennung berichtigen; ist die Anforderung entfallen, aus dem Bezug nehmen. |
 | `Baseline-Tag … hat keinen Freigabedatensatz` | Ein Tag ohne Freigabe. | Einem Menschen melden; nicht selbst beheben. |
 
 Belegt ein Test zwar, scheitert aber, steht die Anforderung in der Matrix als „nicht erfüllt“. Das ist ein
@@ -179,6 +183,9 @@ Für `insp`, `meas`, `demo` und `anal` braucht es einen Datensatz unter `{{NACHW
 3. Mit einer Klärungsliste zeigt das Freigabedokument die offenen Punkte, die Annahmen, die der Auftraggeber mit
    der Unterschrift bestätigt, und die seit der letzten Baseline geklärten Punkte; die Ausgabe nennt die mit
    dieser Freigabe fälligen. Danach die bestätigten Annahmen nachtragen (Ablauf 10, Schritt 5).
+4. Mit einem Glossar führt es die Begriffe vor den Anforderungen auf und zeigt, welche Bedeutung sich geändert hat. Nennt
+   die Ausgabe zu einem geänderten Begriff „Revision gleich“, vor der Unterschrift ansehen, ob die Anforderung wirklich
+   dasselbe verlangt wie vorher (Ablauf 15, Schritt 5).
 
 ### 6. Abnahme
 
@@ -478,6 +485,27 @@ Kennung, einen eigenen Beleg und ein eigenes Ergebnis (Konventionen, Abschnitt 1
 Der alte und der neue Wortlaut sind beide mit 1.12.0 gültig. Am einfachsten wird also erst umgeschrieben und danach die
 Version gewechselt; so bleibt die Prüfung durchgehend grün.
 
+### 15. Begriffe führen
+
+Das Glossar erklärt die Begriffe, die Auftraggeber und Auftragnehmer gleich verstehen müssen (Konventionen,
+Abschnitt 18): `[glossar] datei` in `nachweis.toml`, eine Markdown-Tabelle mit `Begriff`, `Bedeutung` und wahlweise
+`Kundenwort` und `Bezug`. Das Freigabedokument führt sie auf, und der Auftraggeber bestätigt sie mit seiner Unterschrift.
+
+1. Aufnehmen, was in den Anforderungen vorkommt und sich verschieden verstehen lässt oder beim Auftraggeber anders heißt.
+   Sagt er „Warnung“ und die Anforderungen „Alarm“, steht „Warnung“ unter `Kundenwort`. Wörter, die jeder gleich versteht,
+   gehören nicht hinein.
+2. **Die Bedeutung nennt ein Mensch oder eine Unterlage.** Kennt sie niemand, kommt der Begriff als `Frage` in die
+   Klärungsliste („Gehört zum Alarm auch ein Ton?“, Ablauf 10) und nicht mit einer erfundenen Bedeutung ins Glossar. Führt
+   das Projekt keine Klärungsliste, fragt der Assistent den Menschen.
+3. Was das System leisten soll, gehört in eine Anforderung (Ablauf 1). Eine Vorgabe in einer Bedeutung, etwa „spätestens
+   nach 2 Sekunden“, prüft niemand.
+4. `python -m nachweis pruefen` aufrufen; Befunde zum Glossar beheben. Solange es einen gibt, entsteht kein
+   Freigabedokument.
+5. **Ändert sich eine Bedeutung,** jede Anforderung durchsehen, die den Begriff benutzt, nicht nur die aus dem `Bezug`: in
+   `openspec/specs/` und in offenen Vorschlägen nach dem Begriff und seinen gebeugten Formen suchen. Verlangt eine
+   Anforderung dadurch etwas anderes, steigt ihre Revision, auch wenn ihr Text gleich bleibt, als Vorschlag mit
+   Änderungsgrund (Ablauf 12). Dem Menschen beide Gruppen nennen: die mit neuer und die mit gleicher Revision.
+
 ## Befehle
 
 Jeder Befehl außer `sichte` und `oft` nimmt `--wurzel PFAD` (Vorgabe: aktueller Ordner); `--help` nennt alle
@@ -490,19 +518,20 @@ Optionen.
 | `python -m nachweis ci [--junit DATEI] [--release-anhang DATEI]` | fester Ablauf für jede CI: validieren, prüfen, Abnahmeprotokoll, Matrix und Prüfzeugnis; mit `--release-anhang` die Dateien für ein Release |
 | `python -m nachweis matrix [--junit DATEI] [--streng]` | Nachweismatrix als PDF und CSV |
 | `python -m nachweis abnahme [--junit DATEI] [--streng]` | Abnahmeprotokoll, Nachweismatrix und Prüfzeugnis aus einem Lauf |
-| `python -m nachweis freigabe --baseline NAME` | Freigabedokument des aktuellen Anforderungsstands mit den Änderungen seit der letzten Baseline |
+| `python -m nachweis freigabe --baseline NAME` | Freigabedokument des aktuellen Anforderungsstands mit den Änderungen seit der letzten Baseline; mit einem Befund im Glossar entsteht keines |
 | `python -m nachweis klaerungen [--zustaendig NAME]` | offene Punkte der Klärungsliste je Zuständigem, überfällige zuerst, als PDF zum Verschicken; mit `--zustaendig` nur die eines Zuständigen |
 | `python -m nachweis mutation [--bericht DATEI] [--mutmut ORDNER]` | Ergebnis eines Mutationslaufs als Vermerk ablegen |
 | `python -m nachweis sichte DATEI` | Prüfzeugnis `pruefzeugnis.json` prüfen – Format und Prüfsumme – und seine Angaben in fester Reihenfolge ausgeben |
 | `python -m nachweis historie [KENNUNG …] [--bis STAND]` | wer hat eine Anforderung wann und warum geändert, aus der Git-Historie, mit den Freigaben; ohne Kennung alle. PDF und CSV sind intern, nicht für den Auftraggeber |
 | `python -m nachweis kennung KÜRZEL` | nächste freie Kennung eines Bereichskürzels ausgeben, etwa `req~SEC-0004~1` |
 | `python -m nachweis init [--ohne-code]` | Grundausstattung anlegen; aktualisiert diesen Skill und den Abschnitt in `AGENTS.md`, auch nach einer Änderung der Pfade in `nachweis.toml` |
-| `python -m nachweis umziehen [--ordner NAME]` | in einem bestehenden Projekt Nachweise, Freigaben, Konventionen, Kundendokument, Klärungsliste, Umstellungslisten und Logos nach `nachweis/` verschieben und `nachweis.toml` umstellen; ändert nur das Arbeitsverzeichnis, ein Mensch gibt den Pull Request frei |
+| `python -m nachweis umziehen [--ordner NAME]` | in einem bestehenden Projekt Nachweise, Freigaben, Konventionen, Kundendokument, Klärungsliste, Glossar, Umstellungslisten und Logos nach `nachweis/` verschieben und `nachweis.toml` umstellen; ändert nur das Arbeitsverzeichnis, ein Mensch gibt den Pull Request frei |
 | `python -m nachweis oft …` | OpenFastTrace in der festgelegten Version direkt aufrufen |
 
 Rückgabewerte: 0 in Ordnung, 1 Befunde (bei `matrix` und `abnahme` nur mit `--streng`, bei `sichte`: Prüfsumme
-passt nicht, bei `historie`: Kennung unbekannt), 2 Werkzeug- oder Eingabefehler. Die Prüfung und `historie` brauchen die
-volle Git-Historie mit Tags, `validiere` braucht Node.js. Die Ergebnisse landen in `ausgabe/` (nicht eingecheckt).
+passt nicht, bei `freigabe`: Befunde im Glossar, bei `historie`: Kennung unbekannt), 2 Werkzeug- oder Eingabefehler. Die
+Prüfung und `historie` brauchen die volle Git-Historie mit Tags, `validiere` braucht Node.js. Die Ergebnisse landen in
+`ausgabe/` (nicht eingecheckt).
 
 ## Einstellungen
 
@@ -536,6 +565,7 @@ aus der Vorlage von `python -m nachweis init`. Ausnahme sind `nachweise`, `freig
 | `[kundendokument]` | `nicht_uebernommen` | Wahlweise: bewusst nicht übernommene Vorgaben, CSV wie die Liste mit Kopfzeile `Kennung;Vorgabe;Grund`; das Freigabedokument führt sie unter „Bewusst nicht übernommen“ | `"{{ORDNER}}kundendokument/nicht-uebernommen.csv"` |
 | `[klaerungen]` | `datei` | Klärungsliste: Markdown-Tabelle mit `Nr`, `Art`, `Punkt`, `Zuständig`, `Status`, wahlweise `Bezug`, `Frist`, `Antwort` | `"{{ORDNER}}klaerungen.md"` |
 | `[klaerungen]` | `beteiligte` | Wahlweise: die erlaubten Zuständigen; jeder andere ist ein Befund | `["Muster GmbH", "Auftragnehmer"]` |
+| `[glossar]` | `datei` | Glossar: Markdown-Tabelle mit `Begriff`, `Bedeutung`, wahlweise `Kundenwort`, `Bezug` | `"{{ORDNER}}glossar.md"` |
 | `[historie]` | `umstellungen` | Wahlweise: CSV-Dateien mit den Spalten `alt` und `neu`; die Historie führt eine umgestellte Kennung unter der neuen fort | `["{{ORDNER}}umstellung.csv"]` |
 | `[kuerzel]` | je Kürzel ein Eintrag | Legende der Bereichskürzel: drei Großbuchstaben und der Bereich | `SEC = "Security"` |
 | `[mutation]` | `berichte` | Mutationsberichte im offenen Format (StrykerJS, Mull) | `["reports/mutation/mutation.json"]` |

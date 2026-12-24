@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Callable, Iterable, Iterator
 
 from . import (
-    aenderungen, bilder, freigaben, gestaltung, grundausstattung, historie, kennungen, klaerungen, kuerzel,
+    aenderungen, bilder, freigaben, gestaltung, glossar, grundausstattung, historie, kennungen, klaerungen, kuerzel,
     kundendokument, manuell, matrix, oft, pfade, staende, stand,
 )
 from .dokumente import Projekt
@@ -64,6 +64,7 @@ class Konfiguration:
     kundendokument: kundendokument.Einstellung | None = None  # Abschnitt [kundendokument]; None ohne Abschnitt
     klaerungen: klaerungen.Einstellung | None = None  # Abschnitt [klaerungen]; None ohne Abschnitt
     historie: historie.Einstellung = historie.Einstellung()  # Abschnitt [historie]
+    glossar: glossar.Einstellung | None = None  # Abschnitt [glossar]; None ohne Abschnitt
 
     @property
     def nachweise(self) -> str:
@@ -83,6 +84,7 @@ def lies_konfiguration(wurzel: Path) -> Konfiguration:
     einstellungen = gestaltung.Einstellungen()
     kunde = None
     klaerung = None
+    begriffe = None
     verlauf = historie.Einstellung()
     orte = pfade.VORGABE
     datei = wurzel / KONFIGDATEI
@@ -97,6 +99,7 @@ def lies_konfiguration(wurzel: Path) -> Konfiguration:
         einstellungen = gestaltung.aus_toml(inhalt)
         kunde = kundendokument.aus_toml(inhalt)
         klaerung = klaerungen.aus_toml(inhalt)
+        begriffe = glossar.aus_toml(inhalt)
         verlauf = historie.aus_toml(inhalt)
         orte = pfade.aus_toml(inhalt)
     return Konfiguration(
@@ -117,6 +120,7 @@ def lies_konfiguration(wurzel: Path) -> Konfiguration:
         gestaltung=einstellungen,
         kundendokument=kunde,
         klaerungen=klaerung,
+        glossar=begriffe,
         historie=verlauf,
     )
 
@@ -377,7 +381,7 @@ def luecken_der_oberanforderungen(
 
 
 def kunden_der_liste(dokument: kundendokument.Kundendokument | None, konfig: Konfiguration) -> set[str] | None:
-    """Die Kennungen des Kundendokuments für die Bezüge der Klärungsliste: ohne Abschnitt keine, mit fehlerhafter
+    """Die Kennungen des Kundendokuments für die Bezüge von Klärungsliste und Glossar: ohne Abschnitt keine, mit fehlerhafter
     Liste None (nicht prüfbar)."""
     if konfig.kundendokument is None:
         return set()
@@ -406,6 +410,16 @@ def pruefe_klaerungen(
     ]
     hinweise += klaerungen.hinweise_zu_annahmen(liste, frueher)
     return [str(b) for b in befunde], hinweise
+
+
+# [impl->req~GLO-0002~1]
+def pruefe_glossar(
+    wurzel: Path, konfig: Konfiguration, anforderungen: list[kennungen.Anforderung], kunden: set[str] | None
+) -> tuple[glossar.Glossar | None, list[kennungen.Befund]]:
+    """Das Glossar mit allen Befunden; ohne Abschnitt [glossar] (None, [])."""
+    if konfig.glossar is None:
+        return None, []
+    return glossar.lies_und_pruefe(konfig.glossar, wurzel, wurzel / KONFIGDATEI, anforderungen, kunden)
 
 
 HOECHSTENS_GENANNT = 10
@@ -467,11 +481,13 @@ def pruefe_projekt(
             ergebnis.befunde += [str(b) for b in befunde]
             if offen:
                 ergebnis.hinweise.append(kundendokument.hinweis(dokument, offen))
+    kunden = kunden_der_liste(dokument, konfig)
     befunde_, hinweise_ = pruefe_klaerungen(
-        wurzel, konfig, anforderungen, kunden_der_liste(dokument, konfig), git, freigaben_, heute or dt.date.today()
+        wurzel, konfig, anforderungen, kunden, git, freigaben_, heute or dt.date.today()
     )
     ergebnis.befunde += befunde_
     ergebnis.hinweise += hinweise_
+    ergebnis.befunde += [str(b) for b in pruefe_glossar(wurzel, konfig, anforderungen, kunden)[1]]
     # [impl->req~PRZ-0009~2]
     ergebnis.befunde += [str(b) for b in gestaltung.pruefe(konfig.gestaltung, wurzel, wurzel / KONFIGDATEI)]
     ergebnis.hinweise += gestaltung.hinweise(konfig.gestaltung)

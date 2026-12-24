@@ -388,7 +388,8 @@ auf dem Commit, den der Auftraggeber freigegeben hat. **Ein Tag ohne Freigabe is
    (mit Legende) oder je Fähigkeit, mit Verbindlichkeit, Aussage, Nachweisarten in Worten und Szenarien, ohne
    Markdown-Zeichen, mit den Bildern an ihrer Stelle –, mit Commit und Unterschriftsfeld. **Maßgeblich ist das
    Dokument** (ab 1.14.0): Wortlaut und Bilder gelten so, wie sie dort stehen; der Commit nennt den Stand im Repository,
-   aus dem es erzeugt wurde. Ab der zweiten Baseline nennt es vorn die Änderungen
+   aus dem es erzeugt wurde. Mit einem Glossar stehen vor den Anforderungen die Begriffe (Abschnitt 18).
+   Ab der zweiten Baseline nennt es vorn die Änderungen
    gegenüber der letzten freigegebenen: neu, geändert (Revision alt → neu), entfallen und gesondert **„Text
    geändert, Revision gleich“** – erlaubt bei reiner Umformulierung, aber vor der Freigabe bewusst ansehen.
    Zeilenumbrüche und Leerzeichen allein zählen nicht als Änderung. Zu jeder geänderten Anforderung stehen dort der
@@ -725,6 +726,8 @@ ist ein Hinweis an das Team – Test ergänzen oder bewusst hinnehmen –, kein 
 - **Klärungsliste:** Der Assistent legt Punkte an und ändert ihren Text, trägt eine Antwort aber nur ein, wenn
   ein Mensch sie gegeben hat, und immer mit Quelle (Abschnitt 14). Eine erfundene Antwort sähe aus wie eine
   Zusage des Auftraggebers.
+- **Glossar:** Der Assistent trägt nur Bedeutungen ein, die ein Mensch oder eine Unterlage genannt hat (Abschnitt 18). Einen
+  Begriff ohne bekannte Bedeutung nimmt er als Frage in die Klärungsliste auf.
 - **Prüfzeugnis eines Bestandteils:** Der Assistent prüft es mit `python -m nachweis sichte`, vergleicht die
   Prüfsumme mit der Stückliste, fasst es in fester Form zusammen und schlägt den Inspektionsdatensatz als Text
   vor (Abschnitt 12) – Schritt für Schritt im Skill, Ablauf 8.
@@ -1094,6 +1097,7 @@ Repository öffnet, was zusammengehört:
       freigaben/           Freigabedatensätze und unterschriebene Dokumente (Abschnitt 7)
       kundendokument/      Listen zum Kundendokument (Abschnitt 13), nur wenn es eines gibt
       klaerungen.md        Klärungsliste (Abschnitt 14), nur wenn das Projekt eine führt
+      glossar.md           Glossar (Abschnitt 18), nur wenn das Projekt eines führt
       umstellung.csv       nur nach einer Umstellung der Kennungen (Abschnitt 16)
       logos/               Logos der Dokumente (Abschnitt 8), nur wenn das Projekt welche hat
     openspec/              Anforderungen und Änderungsvorschläge
@@ -1120,7 +1124,7 @@ bestehendes Projekt läuft also weiter, ohne etwas zu ändern:
     python -m nachweis umziehen --ordner anforderungen   # oder in einen anderen Ordner
 
 Der Befehl verschiebt mit `git mv` Nachweise, Freigaben, Konventionen, die Listen des Kundendokuments, Klärungsliste,
-Umstellungslisten und Logos, stellt `nachweis.toml` und `openspec/config.yaml` um und erneuert Abschnitt und Skill. Er
+Glossar, Umstellungslisten und Logos, stellt `nachweis.toml` und `openspec/config.yaml` um und erneuert Abschnitt und Skill. Er
 verlangt ein Arbeitsverzeichnis ohne nicht committete Änderungen und committet nicht: Den Umzug gibt ein Mensch als
 eigenen Pull Request frei. Baselines bleiben gültig, weil ihre Freigabedatensätze mitziehen.
 
@@ -1134,3 +1138,65 @@ eigenen Pull Request frei. Baselines bleiben gültig, weil ihre Freigabedatensä
   genügt es, sie zu löschen und `python -m nachweis init` aufzurufen.
 - **Vorher offene Branches zusammenführen.** Legt einer danach noch einen Freigabedatensatz am alten Ort ab, findet die
   Prüfung ihn nicht und meldet die Baseline als nicht freigegeben.
+
+## 18. Glossar
+
+Dasselbe Wort heißt nicht für jeden dasselbe: Gehört zum „Alarm“ ein Ton, oder ist nur die rote Leuchte gemeint? Das
+**Glossar** (ab 1.15.0) erklärt die Begriffe des Projekts, und der Auftraggeber bestätigt sie mit der Freigabe.
+
+    [glossar]
+    datei = "nachweis/glossar.md"
+
+Die Datei ist Markdown; gelesen wird ihre erste Tabelle, deren Kopfzeile alle Pflichtspalten enthält. Text davor
+und danach ist erlaubt.
+
+    | Begriff | Bedeutung | Kundenwort | Bezug |
+    |---|---|---|---|
+    | Alarm | Die Statusleuchte ist rot; einen Ton gibt es nicht. | Warnung | SAF-0001, LH-017 |
+    | Normalbetrieb | Das Gerät misst, und es besteht kein Alarm. | | |
+
+| Spalte | Pflicht | Inhalt |
+|---|---|---|
+| `Begriff` | ja | das Wort, wie es in den Anforderungen steht; eindeutig, Groß- und Kleinschreibung zählt nicht |
+| `Bedeutung` | ja | was es in diesem Projekt heißt, in einer Zeile; ein senkrechter Strich steht als `\|` |
+| `Kundenwort` | nein | wie der Auftraggeber es nennt, wenn er ein anderes Wort benutzt; darf auch ein anderer Begriff des Glossars sein |
+| `Bezug` | nein | Kurznamen von Anforderungen (`SAF-0001`) oder Kennungen des Kundendokuments (`LH-017`), durch Kommas getrennt; leer heißt: gilt allgemein |
+
+Weitere Spalten werden übergangen. Hinein gehört, was in den Anforderungen vorkommt und sich verschieden verstehen lässt
+oder beim Auftraggeber anders heißt. **Was das System leisten soll, gehört in eine Anforderung:** Steht in einer
+Bedeutung „spätestens nach 2 Sekunden“, verlangt niemand dafür einen Beleg.
+
+**Prüfung** in `python -m nachweis pruefen`:
+
+| Fall | Wirkung |
+|---|---|
+| Datei fehlt, ist nicht UTF-8 oder hat keine Tabelle mit `Begriff` und `Bedeutung` | Befund, scheitert |
+| Begriff leer oder doppelt; Bedeutung leer | Befund mit Zeile, scheitert |
+| Bezug weder Anforderung noch Kennung des Kundendokuments | Befund mit Zeile und Bezug, scheitert |
+
+Ob eine Bedeutung stimmt und ob die Anforderungen den Begriff einheitlich benutzen, prüft nur ein Mensch.
+
+**Im Freigabedokument** steht unmittelbar vor dem Wortlaut der Anforderungen der Abschnitt „Begriffe“: alle Begriffe in
+alphabetischer Reihenfolge mit Bedeutung, Kundenwort und Bezug. Die erste Seite nennt ihre Zahl, und bei der
+Unterschrift steht, dass der Auftraggeber mit der Baseline auch die Bedeutung der Begriffe bestätigt. **Diese Sätze sind
+Formulierungsvorschläge, keine Rechtsberatung.** Hat das Glossar einen Befund, entsteht kein Freigabedokument, und
+`python -m nachweis freigabe` endet mit 1: Der Auftraggeber soll keine Anforderungen unterschreiben, deren Begriffe er
+nicht gesehen hat.
+
+**Änderungen seit der vorigen Baseline** stehen unter „Änderungen gegenüber baseline/1.0“ in einem eigenen Teil „Begriffe“:
+
+| Teil | Inhalt |
+|---|---|
+| Neu | Begriffe, die es zum Tag der vorigen Baseline nicht gab; gab es noch kein Glossar, nur ein Satz |
+| Geändert | andere Bedeutung oder anderes Kundenwort: beide Fassungen mit markierten Unterschieden, dazu jede Anforderung aus `Bezug` mit „Rev. 1 → Rev. 2“, „Revision gleich“ oder „neu“ |
+| Entfallen | die letzte Bedeutung |
+
+Leerraum, Groß- und Kleinschreibung des Begriffs und ein anderer `Bezug` sind keine Änderung. **Eine geänderte Bedeutung
+kann eine Anforderung ändern, deren Text gleich bleibt.** Deshalb wird jede Anforderung durchgesehen, die den Begriff
+benutzt, auch wenn `Bezug` sie nicht nennt; verlangt sie jetzt etwas anderes, steigt ihre Revision (Abschnitt 3).
+„Revision gleich“ ist kein Befund, sondern die Stelle, an der beide Seiten noch einmal hinsehen.
+
+Ohne Abschnitt `[glossar]` gibt es nichts davon, auch nicht, wenn die vorige Baseline ein Glossar hatte. Wer es aufgeben
+will, lässt den Abschnitt bis zur nächsten Freigabe stehen und leert die Tabelle: So führt das Freigabedokument alle
+Begriffe als entfallen auf. `init` legt kein Glossar an; die Vorlage von `nachweis.toml` nennt den Abschnitt als
+Kommentar. Abnahmeprotokoll, Matrix und Prüfzeugnis enthalten keine Begriffe.

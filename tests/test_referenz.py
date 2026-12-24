@@ -189,6 +189,12 @@ def _in_aenderung(ordner: Path) -> Projekt:
     p.repo.schreibe(f"{archiv}/specs/temperaturlogger/spec.md", delta)
     liste = p.wurzel / "nachweis/klaerungen.md"
     liste.write_text(liste.read_text(encoding="utf-8") + KLAERUNG, encoding="utf-8", newline="\n")
+    begriffe = p.wurzel / "nachweis/glossar.md"
+    begriffe.write_text(_ersetze(
+        begriffe.read_text(encoding="utf-8"),
+        ("zeigt ohne Ton an", "zeigt mit einem Ton an"), ("SAF-0001, USE-0004, LH-1.1", "SAF-0001, USE-0004, SEC-0002, LH-1.1"),
+        ("| Messwert | Eine gemessene Temperatur in Grad Celsius. | | |", "| Übertemperatur | Mehr als 30 °C. | zu heiß | |"),
+    ), encoding="utf-8", newline="\n")
     p.commit("Grenze auf 30 °C\n\nCo-Authored-By: E. Entwicklung <e@example.invalid>")
     p.repo.git("switch", "-q", "main")
     p.repo.git("merge", "-q", "--no-ff", "-m", "Merge pull request #7 from muster/hoehere-grenze\n\nHöhere Grenze", "hoehere-grenze")

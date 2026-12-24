@@ -128,14 +128,22 @@ def als_text(a: kennungen.Anforderung) -> str:
 
 
 # [impl->req~ABN-0017~1]
+# [impl->req~GLO-0004~1]
+def text_gegenueber(alt: str, neu: str) -> tuple[str, str, bool]:
+    """Ein Text in beiden Fassungen, Entferntes und Neues markiert, und ob es einen Unterschied gibt."""
+    stuecke_alt, stuecke_neu = unterschiede.vergleiche([alt], [neu])
+    anders = unterschiede.markiert(stuecke_alt) or unterschiede.markiert(stuecke_neu)
+    return _text(stuecke_alt[0], ENTFERNT), _text(stuecke_neu[0], NEU), anders
+
+
+# [impl->req~ABN-0017~1]
 def gegenueber(alt: Fassung, neu: Fassung) -> tuple[Fassung, Fassung, bool]:
     """Beide Fassungen mit Markierung – Entferntes in der alten, Neues in der neuen – und ob es einen Unterschied gibt."""
     felder_alt: dict = {}
     felder_neu: dict = {}
     anders = False
     for feld in ("titel", "wort", "aussage", "nachweis"):
-        stuecke_alt, stuecke_neu = unterschiede.vergleiche([getattr(alt, feld)], [getattr(neu, feld)])
-        felder_alt[feld], felder_neu[feld] = _text(stuecke_alt[0], ENTFERNT), _text(stuecke_neu[0], NEU)
-        anders = anders or unterschiede.markiert(stuecke_alt) or unterschiede.markiert(stuecke_neu)
+        felder_alt[feld], felder_neu[feld], feld_anders = text_gegenueber(getattr(alt, feld), getattr(neu, feld))
+        anders = anders or feld_anders
     felder_alt["szenarien"], felder_neu["szenarien"], andere_szenarien = _szenarien(alt, neu)
     return Fassung(**felder_alt), Fassung(**felder_neu), anders or andere_szenarien

@@ -6,8 +6,8 @@
 
 # Code, der über Ergebnisse entscheidet: Hier bleibt kein Fund ohne Test oder Grund.
 entscheidend = [
-    "ablauf", "aenderungen", "freigaben", "junit", "kennungen", "klaerungen", "kuerzel", "kundendokument", "manuell",
-    "matrix", "mutation", "pruefung", "pruefzeugnis", "staende", "stand",
+    "ablauf", "aenderungen", "freigaben", "glossar", "junit", "kennungen", "klaerungen", "kuerzel", "kundendokument",
+    "manuell", "matrix", "mutation", "pruefung", "pruefzeugnis", "staende", "stand", "tabellen",
 ]
 
 # ---------------------------------------------------------------- überall
