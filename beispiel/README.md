@@ -36,6 +36,7 @@ nachweis/
   freigaben/           Freigabedatensätze und unterschriebene Dokumente (ab Schritt 3)
   kundendokument/      Listen zum Lastenheft des Auftraggebers
   klaerungen.md        Klärungsliste
+  glossar.md           Begriffe und ihre Bedeutung
   logos/               Logos der Dokumente
 openspec/              Anforderungen, das Bild daneben unter specs/temperaturlogger/bilder/
 ausgabe/               erzeugte Dokumente, nicht eingecheckt
@@ -81,6 +82,12 @@ python -m nachweis klaerungen
 ```
 
 aus, als `ausgabe/klaerungen.pdf` zum Verschicken; mit `--zustaendig` nur die eines Zuständigen.
+
+**Glossar.** Gehört zum Alarm ein Ton? Das Lastenheft wollte einen, dieses Gerät hat keinen. Damit beide Seiten dasselbe
+meinen, stehen drei Begriffe mit ihrer Bedeutung in `nachweis/glossar.md` (in `nachweis.toml` unter `[glossar]`). „Alarm“ nennt
+in der Spalte `Kundenwort` das Wort des Lastenhefts, „Temperaturalarm“, und in `Bezug` die Anforderungen, auf die es
+ankommt. „Messwert“ hat keinen Bezug und gilt allgemein. Das Freigabedokument führt die Begriffe vor den Anforderungen auf,
+und der Auftraggeber bestätigt sie mit seiner Unterschrift.
 
 **Bestandteil.** Das Sensormodul entsteht in einem eigenen Repository und weist seine Anforderungen selbst mit
 `nachweis` nach; an jedes Release hängt es sein Prüfzeugnis. Die Stückliste `bestandteile.toml` nennt Version,
@@ -154,7 +161,8 @@ python -m nachweis freigabe --baseline baseline/1.0
 
 Die Ausgabe nennt `K-001` als fällig mit dieser Freigabe. Das Freigabedokument führt unter „Klärungen“ die
 offenen Punkte auf, die Annahme `K-002` als „mit dieser Freigabe bestätigt“ und die abgeschlossenen Punkte `K-003` bis
-`K-005` mit ihrer Antwort. Der Auftraggeber unterschreibt `ausgabe/freigabe-baseline-1.0.pdf`. Im Beispiel steht die
+`K-005` mit ihrer Antwort. Danach stehen unter „Begriffe“ die drei aus dem Glossar; die Ausgabe sagt „3 Begriffe gelten mit
+dieser Freigabe als bestätigt“. Der Auftraggeber unterschreibt `ausgabe/freigabe-baseline-1.0.pdf`. Im Beispiel steht die
 erzeugte Datei für das unterschriebene Dokument:
 
 ```bash
@@ -257,6 +265,8 @@ Jeder Versuch beginnt mit dem Stand aus Schritt 4 und endet mit `python -m pytes
 | Dazu unter `Verbindlichkeit: MUST` eine Leerzeile, die Zeile `Änderungsgrund: Das Gerät hängt jetzt in der Sonne, 28 °C sind dort normal.` und wieder eine Leerzeile einfügen | Das Freigabedokument nennt den Grund bei `req~SAF-0001`, und der Hinweis der Prüfung ist weg |
 | Diese Änderung einchecken und `python -m nachweis historie SAF-0001` aufrufen | Die Historie hat einen zweiten Eintrag „Revision 1 → 2“; „28 °C“ steht darin als entfernt, „30 °C“ als neu |
 | In der Spezifikation `req~USE-0001~1` in `req~USE-0009~1` umbenennen (nur zum Ausprobieren: Eine Kennung ändert sich sonst nie) und einchecken; dann eine Datei `umstellung.csv` mit den Zeilen `alt;neu` und `req~USE-0001;req~USE-0009` anlegen und in `nachweis.toml` `umstellungen = ["umstellung.csv"]` setzen | `python -m nachweis historie USE-0009` führt die Historie fort: „Kennung umgestellt: req~USE-0001 → req~USE-0009“. Ohne die Datei stünde `USE-0001` als entfallen und `USE-0009` als neu da |
+| In `nachweis/glossar.md` beim Alarm „ohne Ton“ durch „mit einem Ton“ ersetzen und einchecken, die Anforderungen nicht anfassen | `python -m nachweis freigabe --baseline baseline/1.1` nennt „Alarm geändert“, und das Freigabedokument zeigt beide Bedeutungen. Bei `req~SAF-0001` und `req~USE-0004` steht „Revision gleich“: Hier ist zu entscheiden, ob sie jetzt etwas anderes verlangen |
+| In `nachweis/glossar.md` beim Alarm die Bedeutung löschen | Die Prüfung meldet „Alarm: leere Bedeutung“, und `python -m nachweis freigabe --baseline baseline/1.1` erzeugt kein Dokument |
 | Das Bild `openspec/specs/temperaturlogger/bilder/statusleuchte.png` mit `nachweis/logos/muster-gmbh.png` überschreiben, den Text nicht anfassen | `python -m nachweis freigabe --baseline baseline/1.1` führt `req~USE-0002` unter „Text geändert, Revision gleich“ und zeigt das bisherige Bild über dem neuen, mit dem Vermerk „Bild geändert“ |
 | Das Bild löschen | Die Prüfung meldet: „bilder/statusleuchte.png“ nicht gefunden |
 | In `statusleuchte` die Farbe `rot` durch `gelb` ersetzen | `req~USE-0004` ist „nicht erfüllt“ und mit ihr die Oberanforderung `req~USE-0002`; der andere Teil bleibt „erfüllt“ |

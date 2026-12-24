@@ -1,8 +1,8 @@
 """Umzug eines bestehenden Projekts unter einen Ordner: ``python -m nachweis umziehen [--ordner nachweis]``.
 
 Verschoben wird mit ``git mv``, was ``nachweis.toml`` nennt: Nachweise, Freigaben, Konventionen, Kundendokument,
-Klärungsliste, Umstellungslisten der Historie und Logos. Danach nennen ``nachweis.toml``, ``openspec/config.yaml``, der
-Abschnitt in ``AGENTS.md`` und der Skill die neuen Pfade. Committet wird nicht: Den Umzug gibt ein Mensch frei.
+Klärungsliste, Glossar, Umstellungslisten der Historie und Logos. Danach nennen ``nachweis.toml``,
+``openspec/config.yaml``, der Abschnitt in ``AGENTS.md`` und der Skill die neuen Pfade. Committet wird nicht: Den Umzug gibt ein Mensch frei.
 
 Erst entsteht der ganze Plan und wird geprüft (``plane``), dann ändert sich etwas (``ziehe_um``). Scheitert ein
 ``git mv`` trotzdem, nimmt der Befehl die schon verschobenen Dateien zurück. Ein halber Umzug bleibt so nicht stehen.
@@ -158,6 +158,7 @@ def stelle_um(
 # ---------------------------------------------------------------- Plan
 
 
+# [impl->req~GLO-0006~1]
 def _dateien(inhalt: dict) -> list[tuple[str, str, str, str]]:
     """(Abschnitt, Schlüssel, Wert, Unterordner) je einzelner Datei aus ``nachweis.toml``, die umziehen soll."""
     gefunden = []
@@ -165,6 +166,7 @@ def _dateien(inhalt: dict) -> list[tuple[str, str, str, str]]:
         ("kundendokument", "liste", "kundendokument/"),
         ("kundendokument", "nicht_uebernommen", "kundendokument/"),
         ("klaerungen", "datei", ""),
+        ("glossar", "datei", ""),
         ("historie", "umstellungen", ""),
         ("projekt", "logo_auftraggeber", "logos/"),
         ("projekt", "logo_auftragnehmer", "logos/"),

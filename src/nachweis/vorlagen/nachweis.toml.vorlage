@@ -62,6 +62,11 @@ interne = true
 # datei = "nachweis/klaerungen.md"
 # beteiligte = ["Muster GmbH", "Auftragnehmer"]   # wahlweise: nur diese Zuständigen sind erlaubt
 
+# Glossar (nachweis/konventionen.md Abschnitt 18): Begriffe und ihre Bedeutung als Markdown-Tabelle. Das Freigabedokument
+# führt sie auf, und der Auftraggeber bestätigt sie mit seiner Unterschrift. Zum Einschalten beide Rauten entfernen.
+# [glossar]
+# datei = "nachweis/glossar.md"
+
 # Historie (nachweis/konventionen.md Abschnitt 16): python -m nachweis historie SAF-0001 zeigt aus Git, wer die Anforderung
 # wann und warum geändert hat. Hat das Projekt seine Kennungen einmal umgestellt, etwa von req~alarm auf req~SAF-0001,
 # führt eine CSV mit den Spalten alt und neu die Historie unter der neuen fort. Zum Einschalten beide Rauten entfernen.

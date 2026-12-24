@@ -120,12 +120,12 @@ def test_vorlage_nennt_pfade_unter_nachweis(tmp_path):
         assert (konfig["matrix"]["nachweise"], konfig["projekt"]["freigaben"]) == ("nachweis/nachweise", "nachweis/freigaben")
         assert konfig["projekt"]["konventionen"] == "nachweis/konventionen.md"
         # Auskommentierte Abschnitte einschalten: So nutzt ein Projekt sie, also müssen ihre Beispiele stimmen.
-        an = tomllib.loads(re.sub(r"^# (?=\[(?:kundendokument|klaerungen|historie)\]|[a-z_]+ = )", "", text, flags=re.MULTILINE))
+        an = tomllib.loads(re.sub(r"^# (?=\[(?:kundendokument|klaerungen|glossar|historie)\]|[a-z_]+ = )", "", text, flags=re.MULTILINE))
         beispiele = [
             an["kundendokument"]["liste"], an["kundendokument"]["nicht_uebernommen"], an["klaerungen"]["datei"],
-            *an["historie"]["umstellungen"], *re.findall(r'"([^"]*logos/[^"]*)"', text),
+            an["glossar"]["datei"], *an["historie"]["umstellungen"], *re.findall(r'"([^"]*logos/[^"]*)"', text),
         ]
-        assert len(beispiele) == 5 and all(b.startswith("nachweis/") for b in beispiele), beispiele
+        assert len(beispiele) == 6 and all(b.startswith("nachweis/") for b in beispiele), beispiele
         assert "docs/" not in text and '"kunde/' not in text
         assert ohne_code or konfig["mutation"]["vermerk"] == "nachweis/nachweise/mutation.json"
 

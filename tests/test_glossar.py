@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from hilfen import anforderung_neu, pdf_seiten, pdf_text, spec_md
-from nachweis import __main__, dokumente, glossar, kennungen, pruefung
+from nachweis import __main__, dokumente, glossar, grundausstattung, kennungen, pruefung
 from nachweis.glossar import Aenderungen, Begriff, Betroffen, Einstellung, Geaendert, Glossar
 from nachweis.stand import Stand
 from test_aenderungen import freigegeben
@@ -419,3 +419,26 @@ def test_freigabe_mit_fehlerfreiem_glossar(git_repo, tmp_path, capsys):
     assert "Glossar: 1 Begriff gilt mit dieser Freigabe als bestätigt.\n" in capsys.readouterr().out
     text = pdf_text(tmp_path / "aus/freigabe-baseline-1.0.pdf")
     assert "SAF-0001 Alarm bei Übertemperatur LH-017 Alarm laut Lastenheft" in text
+
+
+# ---------------------------------------------------------------- GLO-0007: Skill
+
+
+def ablauf_begriffe() -> str:
+    skill = grundausstattung.skill()
+    return " ".join(skill[skill.index("### 15. Begriffe führen"):skill.index("## Befehle")].split())
+
+
+# [utest~test_skill_unbekannte_bedeutung~1->req~GLO-0007~1]
+def test_skill_unbekannte_bedeutung():
+    assert "**Die Bedeutung nennt ein Mensch oder eine Unterlage.** Kennt sie niemand, kommt der Begriff als `Frage` in die " in ablauf_begriffe()
+    assert "nicht mit einer erfundenen Bedeutung ins Glossar" in ablauf_begriffe()
+    skill = grundausstattung.skill()
+    grenzen = " ".join(skill[skill.index("## Grenzen"):skill.index("## Abläufe")].split())
+    assert "trägt nur Bedeutungen ein, die ein Mensch oder eine Unterlage genannt hat (Ablauf 15)" in grenzen
+
+
+# [utest~test_skill_geaenderte_bedeutung~1->req~GLO-0007~1]
+def test_skill_geaenderte_bedeutung():
+    assert "**Ändert sich eine Bedeutung,** jede Anforderung durchsehen, die den Begriff benutzt" in ablauf_begriffe()
+    assert "Verlangt eine Anforderung dadurch etwas anderes, steigt ihre Revision" in ablauf_begriffe()

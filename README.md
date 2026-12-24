@@ -52,6 +52,9 @@ fest.*
   Freigabedokument führt offene Punkte, mit der Unterschrift bestätigte Annahmen und die seit der letzten
   Baseline gegebenen Antworten auf; das Abnahmeprotokoll nennt die offenen Punkte, ohne dass sie das Urteil
   ändern.
+- **Glossar:** Was heißt „Alarm“ in diesem Projekt, und wie nennt es der Auftraggeber? Begriffe und Bedeutungen stehen in
+  einer Markdown-Tabelle. Das Freigabedokument führt sie vor den Anforderungen auf, der Auftraggeber bestätigt sie mit
+  seiner Unterschrift, und ab der zweiten Baseline zeigt es jede geänderte Bedeutung mit den betroffenen Anforderungen.
 - **Nachweismatrix** aus Testergebnissen (JUnit-XML) und manuellen Nachweisen – Inspektion, Messung,
   Demonstration, Analyse – mit Prüfer, Datum und geprüfter Version.
 - **Nur PDF für Menschen:** Freigabedokument, Abnahmeprotokoll, Nachweismatrix und Prüfzeugnis entstehen als
@@ -118,7 +121,7 @@ ein vorhandenes OpenFastTrace-Programm. Alle PDF setzt [ReportLab](https://www.r
 (BSD), das `pip` mit installiert – ohne Browser und ohne Systembibliotheken ([ADR 0003](docs/adr/0003-pdf-technik.md)).
 
 ```bash
-pip install "git+https://github.com/otterstein-ai/specproof@v1.14.0"
+pip install "git+https://github.com/otterstein-ai/specproof@v1.15.0"
 ```
 
 **Erprobte Größe:** Ein künstliches Projekt mit 500 Anforderungen, jede mit Umsetzung und Test, durchläuft
@@ -131,8 +134,8 @@ OpenFastTrace und OpenSpec und ohne die Tests des Projekts.
 
 [`beispiel/`](beispiel/) ist ein kleines, vollständiges Projekt: ein Temperaturlogger, der jede Möglichkeit des
 Werkzeugs mindestens einmal zeigt – jede Stufe der Verbindlichkeit, jede Nachweisart, Teilanforderungen, eine
-begründete Abweichung, Kundendokument, Klärungsliste, einen Bestandteil aus einem anderen Repository, jede Einstellung
-und jeden Befehl. Ein Test schlägt fehl, wenn etwas davon fehlt. Sein README führt Schritt für Schritt von den
+begründete Abweichung, Kundendokument, Klärungsliste, Glossar, einen Bestandteil aus einem anderen Repository, jede
+Einstellung und jeden Befehl. Ein Test schlägt fehl, wenn etwas davon fehlt. Sein README führt Schritt für Schritt von den
 Anforderungen über die Freigabe bis zur Abnahme, zum Prüfzeugnis und zum Mutationslauf. Ein Integrationstest spielt
 genau diese Schritte bei jedem CI-Lauf durch.
 
@@ -164,7 +167,7 @@ nachweis/
 openspec/              Anforderungen und Änderungsvorschläge
 ```
 
-Nach Bedarf kommen unter `nachweis/` das Kundendokument, die Klärungsliste und Logos dazu. Jeder Pfad ist eine
+Nach Bedarf kommen unter `nachweis/` das Kundendokument, die Klärungsliste, das Glossar und Logos dazu. Jeder Pfad ist eine
 Einstellung in `nachweis.toml`: [Konventionen, Abschnitt 17](docs/konventionen.md#17-ordner-und-pfade).
 
 **Bestehende Projekte** aus der Zeit vor 1.12.0 laufen mit ihren Ordnern unverändert weiter. Wer den neuen Aufbau will,
@@ -199,7 +202,7 @@ Einzelheiten: [Konventionen, Abschnitt 11](docs/konventionen.md#11-ki-assistente
   with:
     fetch-depth: 0                       # Historie und Tags, sonst bricht die Prüfung ab
 # … Tests des Projekts …
-- uses: otterstein-ai/specproof/aktion@<commit>   # v1.14.0 – Commit siehe unten
+- uses: otterstein-ai/specproof/aktion@<commit>   # v1.15.0 – Commit siehe unten
   if: ${{ !cancelled() }}
 ```
 
@@ -207,7 +210,7 @@ Der Baustein installiert `nachweis` in genau der eingebundenen Version und legt 
 Nachweismatrix und Prüfzeugnis als Artefakt `nachweis-berichte` ab – auch wenn etwas fehlschlägt.
 
 Eingebunden wird über den Commit, nicht über den Tag: Ein Tag lässt sich verschieben, ein Commit nicht. Den
-Commit einer Version nennt `git ls-remote https://github.com/otterstein-ai/specproof "refs/tags/v1.14.0^{}"`.
+Commit einer Version nennt `git ls-remote https://github.com/otterstein-ai/specproof "refs/tags/v1.15.0^{}"`.
 Neue Versionen schlägt Dependabot vor und erneuert dabei Commit und Kommentar:
 
 ```yaml
@@ -239,7 +242,7 @@ jobs:
 **Andere CI** (GitLab, Jenkins, …) – mit voller Git-Historie, Python und Node.js:
 
 ```bash
-pip install "git+https://github.com/otterstein-ai/specproof@v1.14.0"
+pip install "git+https://github.com/otterstein-ai/specproof@v1.15.0"
 python -m nachweis ci                    # Rückgabewert ≠ 0, wenn ein Schritt fehlschlägt; Dokumente in ausgabe/
 python -m nachweis ci --release-anhang anhang.txt   # bei einem Release: die anzuhängenden Dateien, leer heißt keine
 ```
@@ -261,7 +264,7 @@ je Werkzeug: [Konventionen, Abschnitt 9](docs/konventionen.md#9-mutationstests).
 1. **Vereinbaren:** Anforderungen entstehen als OpenSpec-Änderungsvorschlag, jede mit Kennung,
    Verbindlichkeit und den verlangten Nachweisarten, auf Wunsch mit den Kennungen aus dem Lastenheft des
    Auftraggebers (`[kundendokument]` in `nachweis.toml`). Was noch zu klären ist, steht mit Zuständigem in der
-   Klärungsliste (`[klaerungen]`).
+   Klärungsliste (`[klaerungen]`), was die Begriffe heißen, im Glossar (`[glossar]`).
 2. **Freigeben:** `python -m nachweis freigabe --baseline baseline/1.0` erzeugt das Freigabedokument. Nach
    der Unterschrift des Auftraggebers kommen Freigabedatensatz und Tag `baseline/1.0` ins Repository.
 3. **Umsetzen und ändern:** Code, Tests und Messprotokolle verweisen auf die Kennungen. Jede Änderung läuft
@@ -293,8 +296,8 @@ Die verbindlichen Regeln für Anforderungen, Kennungen, Nachweise und Freigaben 
 | `python -m nachweis oft …` | OpenFastTrace in der festgelegten Version direkt aufrufen |
 
 Rückgabewerte: 0 in Ordnung, 1 Befunde (bei `matrix` und `abnahme` nur mit `--streng`: eine Anforderung ist
-offen; bei `sichte`: Prüfsumme passt nicht; bei `historie`: Kennung unbekannt; bei `umziehen`:
-nicht möglich, nichts geändert), 2 Werkzeug- oder Eingabefehler. `--help` nennt alle Optionen.
+offen; bei `sichte`: Prüfsumme passt nicht; bei `freigabe`: Befunde im Glossar; bei `historie`: Kennung
+unbekannt; bei `umziehen`: nicht möglich, nichts geändert), 2 Werkzeug- oder Eingabefehler. `--help` nennt alle Optionen.
 
 ## Eigene Nachweise
 

@@ -121,6 +121,8 @@ def test_beispiel_bis_zur_abnahme(tmp_path):
     freigabe = _befehl(projekt, "python -m nachweis freigabe --baseline baseline/1.0")
     assert freigabe.returncode == 0, freigabe.stdout + freigabe.stderr
     assert "K-001 fällig mit dieser Freigabe" in freigabe.stdout
+    assert "3 Begriffe gelten mit dieser Freigabe als bestätigt" in freigabe.stdout
+    assert "3 Begriffe gelten mit dieser Freigabe als bestätigt" in " ".join(ANLEITUNG.split())
     klaerungen = _befehl(projekt, "python -m nachweis klaerungen")
     assert klaerungen.returncode == 0, klaerungen.stdout + klaerungen.stderr
     assert "Muster GmbH (2)" in klaerungen.stdout and (projekt / "ausgabe/klaerungen.pdf").is_file()
@@ -181,6 +183,12 @@ def test_beispiel_bis_zur_abnahme(tmp_path):
     assert teil.index("K-001") < teil.index("Mit dieser Freigabe bestätigte Annahmen") < teil.index("K-002")
     assert "K-003 Frage Welche Knopfzelle ist vorgesehen? geklärt CR2032, laut Mail vom 01.12.2026" in teil
 
+    # Das Glossar steht nach den Klärungen und vor dem Wortlaut, die Bestätigung bei der Unterschrift
+    begriffe = teil[teil.index("Diese Begriffe gelten für alle Anforderungen in diesem Dokument."):]
+    assert "Alarm Das Gerät zeigt ohne Ton an, dass es zu warm ist. Temperaturalarm SAF-0001 Alarm bei Übertemperatur" in begriffe
+    assert "Wenn die gemessene Temperatur 28 °C überschreitet" in begriffe
+    assert "als Baseline baseline/1.0 frei und bestätigt die Bedeutung der aufgeführten Begriffe." in begriffe
+
     # 7. Historie (die Nummern folgen der Anleitung; Schritt 6 spielt test_beispiel_mutationslauf durch)
     historie = _befehl(projekt, "python -m nachweis historie SAF-0001")
     assert historie.returncode == 0, historie.stdout + historie.stderr
@@ -189,6 +197,7 @@ def test_beispiel_bis_zur_abnahme(tmp_path):
     assert "neu, Revision 1" in historie.stdout and freigegeben in historie.stdout and "SAF-0002" not in historie.stdout
     assert all((ausgabe / f"aenderungsprotokoll.{endung}").is_file() for endung in ("pdf", "csv"))
     _probiere_umzug(repo, projekt)
+    _probiere_glossar(repo, projekt)
     _probiere_historie(repo, projekt)
 
 
@@ -203,6 +212,31 @@ def _probiere_umzug(repo: GitRepo, projekt: Path) -> None:
     assert pruefen.returncode == 0, pruefen.stdout + pruefen.stderr  # die Baseline ist weiter belegt
     _git(repo, "git reset --hard")
     assert (projekt / "nachweis/freigaben/baseline-1.0.toml").is_file() and repo.git("status", "--porcelain") == ""
+
+
+def _probiere_glossar(repo: GitRepo, projekt: Path) -> None:
+    """Die beiden Versuche zum Glossar aus „Ausprobieren“: geänderte und fehlende Bedeutung."""
+    datei = projekt / "nachweis/glossar.md"
+    text = datei.read_text(encoding="utf-8")
+    freigabe = "python -m nachweis freigabe --baseline baseline/1.1"
+    assert text.count("ohne Ton") == 1 and "„ohne Ton“ durch „mit einem Ton“" in ANLEITUNG and "„Alarm geändert“" in ANLEITUNG
+    datei.write_text(text.replace("ohne Ton", "mit einem Ton"), encoding="utf-8", newline="\n")
+    repo.commit("Bedeutung")
+    geaendert = _befehl(projekt, freigabe)
+    assert geaendert.returncode == 0, geaendert.stdout + geaendert.stderr
+    betroffen = "SAF-0001: Revision gleich, USE-0004: Revision gleich, LH-1.1"
+    assert f"  ! Alarm geändert – betroffen: {betroffen}\n" in geaendert.stdout
+    dokument = projekt / "ausgabe/freigabe-baseline-1.1.pdf"
+    seite = pdf_text(dokument)
+    seite = seite[seite.index("0 neu, 1 geändert, 0 entfallen, 2 unverändert."):]
+    assert "Das Gerät zeigt ohne Ton an" in seite and "Das Gerät zeigt mit einem Ton an" in seite
+
+    dokument.unlink()
+    datei.write_text(text.replace("Das Gerät zeigt ohne Ton an, dass es zu warm ist.", ""), encoding="utf-8", newline="\n")
+    ohne = _befehl(projekt, freigabe)
+    assert ohne.returncode == 1 and "Alarm: leere Bedeutung" in ohne.stdout and not dokument.exists()
+    assert "„Alarm: leere Bedeutung“" in ANLEITUNG
+    repo.git("reset", "-q", "--hard", "HEAD~1")
 
 
 def _probiere_historie(repo: GitRepo, projekt: Path) -> None:

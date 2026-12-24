@@ -63,8 +63,8 @@ class Konfiguration:
     gestaltung: gestaltung.Einstellungen = gestaltung.Einstellungen()  # Logos und [pruefzeugnis]
     kundendokument: kundendokument.Einstellung | None = None  # Abschnitt [kundendokument]; None ohne Abschnitt
     klaerungen: klaerungen.Einstellung | None = None  # Abschnitt [klaerungen]; None ohne Abschnitt
-    glossar: glossar.Einstellung | None = None  # Abschnitt [glossar]; None ohne Abschnitt
     historie: historie.Einstellung = historie.Einstellung()  # Abschnitt [historie]
+    glossar: glossar.Einstellung | None = None  # Abschnitt [glossar]; None ohne Abschnitt
 
     @property
     def nachweise(self) -> str:

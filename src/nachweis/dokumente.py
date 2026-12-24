@@ -288,7 +288,10 @@ def _betroffen(g: glossar.Geaendert, titel: dict[str, str]) -> Paragraph:
     """Je Anforderung aus dem Bezug, ob sich ihre Revision mit der Bedeutung geändert hat."""
     if not g.betroffen:
         return p(ALLGEMEIN, ZELLE)
-    zeilen = (f"{x.bezug} {titel.get(x.bezug, '')}".rstrip() + (f" – {x.revision}" if x.revision else "") for x in g.betroffen)
+    zeilen = []
+    for x in g.betroffen:
+        revision = x.revision.replace(" ", "\u00a0")  # „Rev. 1 -> Rev. 2“ bleibt in einer Zeile
+        zeilen.append(f"{x.bezug} {titel.get(x.bezug, '')}".rstrip() + (f" – {revision}" if revision else ""))
     return untereinander(zeilen, ZELLE)
 
 

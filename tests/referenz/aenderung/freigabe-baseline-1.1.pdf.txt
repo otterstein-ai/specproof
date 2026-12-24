@@ -3,7 +3,7 @@ Author: nachweis
 Subject: Commit 444444444444
 Creator: nachweis 0.0.0
 
-== Seite 1 von 59, 595.3 × 841.9
+== Seite 1 von 61, 595.3 × 841.9
 57.0 714.5  fett 8.0 #57606a „FREIGABE DES ANFORDERUNGSSTANDS“
 57.0 685.5  fett 24.0 #000000 „Temperaturlogger (Beispiel)“
 57.0 667.5  normal 10.0 #57606a „Auftraggeber Muster GmbH · Auftragnehmer Beispiel Entwicklung“
@@ -69,6 +69,7 @@ Linie #d0d7de 0.4: ab 57.0 263.6, bis 550.3 263.6
 Linie #57606a 0.9: ab 57.0 415.6, bis 550.3 415.6
 57.0 253.1  normal 7.5 #57606a „Gegenüber baseline/1.0: 1 neu, 1 geändert, 1 entfallen, 5 Text geändert bei gleicher Revision, 6 unverändert.“
 57.0 240.6  normal 7.5 #57606a „2 offene Klärungen. 1 Annahme gilt mit dieser Freigabe als bestätigt.“
+57.0 228.1  normal 7.5 #57606a „3 Begriffe gelten mit dieser Freigabe als bestätigt.“
 271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
 255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
 Bild 900 × 300 (07b3b5385c9f): 51.0 745.5 bis 187.1 790.9
@@ -78,9 +79,9 @@ Bild 900 × 300 (15fdf4a4bf76): 408.2 745.5 bis 544.3 790.9
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-490.0 29.8  normal 7.5 #57606a „Seite 1 von 59“
+490.0 29.8  normal 7.5 #57606a „Seite 1 von 61“
 
-== Seite 2 von 59, 595.3 × 841.9
+== Seite 2 von 61, 595.3 × 841.9
 57.0 772.4  fett 12.5 #000000 „Änderungen gegenüber baseline/1.0“
 57.0 756.4  normal 7.5 #57606a „1 neu, 1 geändert, 1 entfallen, 5 Text geändert bei gleicher Revision, 6 unverändert.“
 57.0 740.4  fett 10.0 #000000 „Neu“
@@ -191,9 +192,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-490.0 29.8  normal 7.5 #57606a „Seite 2 von 59“
+490.0 29.8  normal 7.5 #57606a „Seite 2 von 61“
 
-== Seite 3 von 59, 595.3 × 841.9
+== Seite 3 von 61, 595.3 × 841.9
 60.0 774.8  fett 7.5 #57606a „Kennung“
 145.1 774.8  fett 7.5 #57606a „Revision“
 241.4 774.8  fett 7.5 #57606a „Titel“
@@ -297,9 +298,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-490.0 29.8  normal 7.5 #57606a „Seite 3 von 59“
+490.0 29.8  normal 7.5 #57606a „Seite 3 von 61“
 
-== Seite 4 von 59, 595.3 × 841.9
+== Seite 4 von 61, 595.3 × 841.9
 57.0 764.9  fett 10.0 #000000 „USE-0002 Rev. 1 Statusleuchte“
 57.0 752.9  fett 9.0 #000000 „Änderungsgrund:“ + normal 9.0 #000000 „ kein Grund angegeben“
 57.0 740.9  normal 9.0 #000000 „Teile hinzugekommen: USE-0005“
@@ -344,9 +345,64 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-490.0 29.8  normal 7.5 #57606a „Seite 4 von 59“
+490.0 29.8  normal 7.5 #57606a „Seite 4 von 61“
 
-== Seite 5 von 59, 595.3 × 841.9
+== Seite 5 von 61, 595.3 × 841.9
+57.0 764.9  fett 10.0 #000000 „Begriffe“
+57.0 754.4  normal 7.5 #57606a „1 neu, 1 geändert, 1 entfallen, 1 unverändert.“
+60.0 738.3  fett 7.5 #57606a „Neu“
+145.1 738.3  fett 7.5 #57606a „Bedeutung“
+60.0 718.3  fett 8.0 #000000 „Übertemperatur“
+145.1 723.1  normal 8.0 #000000 „Mehr als 30 °C.“
+145.1 713.6  normal 7.5 #57606a „Kundenwort: zu heiß“
+Linie #d0d7de 0.4: ab 57.0 733.7, bis 550.3 733.7
+Linie #d0d7de 0.4: ab 57.0 709.0, bis 550.3 709.0
+Linie #57606a 0.9: ab 57.0 733.7, bis 550.3 733.7
+Linie #cf222e 1.0: ab 167.7 699.3, bis 270.2 699.3
+Linie #1a7f37 1.0: ab 324.9 696.5, bis 401.2 696.5
+57.0 697.5  normal 7.5 #57606a „In der bisherigen Fassung ist “ + normal 7.5 #cf222e „Entferntes durchgestrichen“ + normal 7.5 #57606a „, in der neuen “ + normal 7.5 #1a7f37 „Neues unterstrichen“ + normal 7.5 #57606a „.“
+60.0 683.4  fett 7.5 #57606a „Geändert“
+145.1 683.4  fett 7.5 #57606a „Bisher (baseline/1.0)“
+289.6 683.4  fett 7.5 #57606a „Neu“
+434.2 683.4  fett 7.5 #57606a „Betroffene Anforderungen“
+60.0 633.2  fett 8.0 #000000 „Alarm“
+Linie #cf222e 1.0: ab 209.9 644.9, bis 229.9 644.9
+145.1 642.9  normal 8.0 #000000 „Das Gerät zeigt “ + normal 8.0 #cf222e „ohne“ + normal 8.0 #000000 „ Ton an, dass“
+145.1 632.9  normal 8.0 #000000 „es zu warm ist.“
+145.1 623.4  normal 7.5 #57606a „Kundenwort: Temperaturalarm“
+Linie #1a7f37 1.0: ab 354.5 641.9, bis 395.1 641.9
+289.6 642.9  normal 8.0 #000000 „Das Gerät zeigt “ + normal 8.0 #1a7f37 „mit einem“ + normal 8.0 #000000 „ Ton an,“
+289.6 632.9  normal 8.0 #000000 „dass es zu warm ist.“
+289.6 623.4  normal 7.5 #57606a „Kundenwort: Temperaturalarm“
+434.2 668.2  normal 8.0 #000000 „SAF-0001 Alarm bei“
+434.2 658.2  normal 8.0 #000000 „Übertemperatur –“
+434.2 648.2  normal 8.0 #000000 „Rev. 1 -“ + normal 8.0 #000000 „>“ + normal 8.0 #000000 „ Rev. 2“
+434.2 638.2  normal 8.0 #000000 „USE-0004 Rot bei Alarm –“
+434.2 628.2  normal 8.0 #000000 „Revision gleich“
+434.2 618.2  normal 8.0 #000000 „SEC-0002 Kopplung nur mit“
+434.2 608.2  normal 8.0 #000000 „Bestätigung – neu“
+434.2 598.2  normal 8.0 #000000 „LH-1.1 Temperaturalarm“
+Linie #d0d7de 0.4: ab 57.0 678.8, bis 550.3 678.8
+Linie #d0d7de 0.4: ab 57.0 593.6, bis 550.3 593.6
+Linie #57606a 0.9: ab 57.0 678.8, bis 550.3 678.8
+60.0 579.5  fett 7.5 #57606a „Entfallen“
+145.1 579.5  fett 7.5 #57606a „Letzte Bedeutung“
+60.0 564.3  fett 8.0 #000000 „Messwert“
+145.1 564.3  normal 8.0 #000000 „Eine gemessene Temperatur in Grad Celsius.“
+Linie #d0d7de 0.4: ab 57.0 574.9, bis 550.3 574.9
+Linie #d0d7de 0.4: ab 57.0 559.7, bis 550.3 559.7
+Linie #57606a 0.9: ab 57.0 574.9, bis 550.3 574.9
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+490.0 29.8  normal 7.5 #57606a „Seite 5 von 61“
+
+== Seite 6 von 61, 595.3 × 841.9
 57.0 772.4  fett 12.5 #000000 „Kundendokument: Lastenheft Muster GmbH, Fassung 1“
 57.0 756.4  normal 7.5 #57606a „3 Kennungen: 1 aufgegriffen, 1 entfallen, 1 nicht aufgegriffen. Mit der Freigabe bestätigt der Auftraggeber die Zuordnung und“
 57.0 746.9  normal 7.5 #57606a „die entfallenen Kennungen; die nicht aufgegriffenen bleiben bis zur Abnahme offene Punkte.“
@@ -398,9 +454,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-490.0 29.8  normal 7.5 #57606a „Seite 5 von 59“
+490.0 29.8  normal 7.5 #57606a „Seite 6 von 61“
 
-== Seite 6 von 59, 595.3 × 841.9
+== Seite 7 von 61, 595.3 × 841.9
 57.0 772.4  fett 12.5 #000000 „Klärungen“
 57.0 756.4  normal 7.5 #57606a „2 offene Klärungen. 1 Annahme gilt mit dieser Freigabe als bestätigt. Offene Punkte hindern die Freigabe nicht: Der“
 57.0 746.9  normal 7.5 #57606a „Auftraggeber gibt in Kenntnis dieser Punkte frei.“
@@ -508,9 +564,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-490.0 29.8  normal 7.5 #57606a „Seite 6 von 59“
+490.0 29.8  normal 7.5 #57606a „Seite 7 von 61“
 
-== Seite 7 von 59, 595.3 × 841.9
+== Seite 8 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -604,9 +660,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-490.0 29.8  normal 7.5 #57606a „Seite 7 von 59“
+490.0 29.8  normal 7.5 #57606a „Seite 8 von 61“
 
-== Seite 8 von 59, 595.3 × 841.9
+== Seite 9 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -683,9 +739,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-490.0 29.8  normal 7.5 #57606a „Seite 8 von 59“
+490.0 29.8  normal 7.5 #57606a „Seite 9 von 61“
 
-== Seite 9 von 59, 595.3 × 841.9
+== Seite 10 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -702,9 +758,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-490.0 29.8  normal 7.5 #57606a „Seite 9 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 10 von 61“
 
-== Seite 10 von 59, 595.3 × 841.9
+== Seite 11 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -721,9 +777,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 10 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 11 von 61“
 
-== Seite 11 von 59, 595.3 × 841.9
+== Seite 12 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -740,9 +796,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 11 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 12 von 61“
 
-== Seite 12 von 59, 595.3 × 841.9
+== Seite 13 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -759,9 +815,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 12 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 13 von 61“
 
-== Seite 13 von 59, 595.3 × 841.9
+== Seite 14 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -778,9 +834,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 13 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 14 von 61“
 
-== Seite 14 von 59, 595.3 × 841.9
+== Seite 15 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -797,9 +853,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 14 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 15 von 61“
 
-== Seite 15 von 59, 595.3 × 841.9
+== Seite 16 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -816,9 +872,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 15 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 16 von 61“
 
-== Seite 16 von 59, 595.3 × 841.9
+== Seite 17 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -835,9 +891,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 16 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 17 von 61“
 
-== Seite 17 von 59, 595.3 × 841.9
+== Seite 18 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -854,9 +910,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 17 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 18 von 61“
 
-== Seite 18 von 59, 595.3 × 841.9
+== Seite 19 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -873,9 +929,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 18 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 19 von 61“
 
-== Seite 19 von 59, 595.3 × 841.9
+== Seite 20 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -892,9 +948,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 19 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 20 von 61“
 
-== Seite 20 von 59, 595.3 × 841.9
+== Seite 21 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -911,9 +967,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 20 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 21 von 61“
 
-== Seite 21 von 59, 595.3 × 841.9
+== Seite 22 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -930,9 +986,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 21 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 22 von 61“
 
-== Seite 22 von 59, 595.3 × 841.9
+== Seite 23 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -949,9 +1005,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 22 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 23 von 61“
 
-== Seite 23 von 59, 595.3 × 841.9
+== Seite 24 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -968,9 +1024,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 23 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 24 von 61“
 
-== Seite 24 von 59, 595.3 × 841.9
+== Seite 25 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -987,9 +1043,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 24 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 25 von 61“
 
-== Seite 25 von 59, 595.3 × 841.9
+== Seite 26 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1006,9 +1062,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 25 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 26 von 61“
 
-== Seite 26 von 59, 595.3 × 841.9
+== Seite 27 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1025,9 +1081,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 26 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 27 von 61“
 
-== Seite 27 von 59, 595.3 × 841.9
+== Seite 28 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1044,9 +1100,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 27 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 28 von 61“
 
-== Seite 28 von 59, 595.3 × 841.9
+== Seite 29 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1063,9 +1119,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 28 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 29 von 61“
 
-== Seite 29 von 59, 595.3 × 841.9
+== Seite 30 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1082,9 +1138,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 29 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 30 von 61“
 
-== Seite 30 von 59, 595.3 × 841.9
+== Seite 31 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1101,9 +1157,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 30 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 31 von 61“
 
-== Seite 31 von 59, 595.3 × 841.9
+== Seite 32 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1120,9 +1176,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 31 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 32 von 61“
 
-== Seite 32 von 59, 595.3 × 841.9
+== Seite 33 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1139,9 +1195,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 32 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 33 von 61“
 
-== Seite 33 von 59, 595.3 × 841.9
+== Seite 34 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1158,9 +1214,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 33 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 34 von 61“
 
-== Seite 34 von 59, 595.3 × 841.9
+== Seite 35 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1177,9 +1233,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 34 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 35 von 61“
 
-== Seite 35 von 59, 595.3 × 841.9
+== Seite 36 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1196,9 +1252,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 35 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 36 von 61“
 
-== Seite 36 von 59, 595.3 × 841.9
+== Seite 37 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1215,9 +1271,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 36 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 37 von 61“
 
-== Seite 37 von 59, 595.3 × 841.9
+== Seite 38 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1234,9 +1290,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 37 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 38 von 61“
 
-== Seite 38 von 59, 595.3 × 841.9
+== Seite 39 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1253,9 +1309,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 38 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 39 von 61“
 
-== Seite 39 von 59, 595.3 × 841.9
+== Seite 40 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1272,9 +1328,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 39 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 40 von 61“
 
-== Seite 40 von 59, 595.3 × 841.9
+== Seite 41 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1291,9 +1347,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 40 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 41 von 61“
 
-== Seite 41 von 59, 595.3 × 841.9
+== Seite 42 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1310,9 +1366,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 41 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 42 von 61“
 
-== Seite 42 von 59, 595.3 × 841.9
+== Seite 43 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1329,9 +1385,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 42 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 43 von 61“
 
-== Seite 43 von 59, 595.3 × 841.9
+== Seite 44 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1348,9 +1404,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 43 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 44 von 61“
 
-== Seite 44 von 59, 595.3 × 841.9
+== Seite 45 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1367,9 +1423,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 44 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 45 von 61“
 
-== Seite 45 von 59, 595.3 × 841.9
+== Seite 46 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1386,9 +1442,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 45 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 46 von 61“
 
-== Seite 46 von 59, 595.3 × 841.9
+== Seite 47 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1405,9 +1461,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 46 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 47 von 61“
 
-== Seite 47 von 59, 595.3 × 841.9
+== Seite 48 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1424,9 +1480,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 47 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 48 von 61“
 
-== Seite 48 von 59, 595.3 × 841.9
+== Seite 49 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1443,9 +1499,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 48 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 49 von 61“
 
-== Seite 49 von 59, 595.3 × 841.9
+== Seite 50 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1462,9 +1518,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 49 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 50 von 61“
 
-== Seite 50 von 59, 595.3 × 841.9
+== Seite 51 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1481,9 +1537,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 50 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 51 von 61“
 
-== Seite 51 von 59, 595.3 × 841.9
+== Seite 52 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1500,9 +1556,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 51 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 52 von 61“
 
-== Seite 52 von 59, 595.3 × 841.9
+== Seite 53 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1519,9 +1575,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 52 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 53 von 61“
 
-== Seite 53 von 59, 595.3 × 841.9
+== Seite 54 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1538,9 +1594,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 53 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 54 von 61“
 
-== Seite 54 von 59, 595.3 × 841.9
+== Seite 55 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1557,9 +1613,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 54 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 55 von 61“
 
-== Seite 55 von 59, 595.3 × 841.9
+== Seite 56 von 61, 595.3 × 841.9
 54.0 774.8  fett 7.5 #57606a „Nr“
 96.5 774.8  fett 7.5 #57606a „Art“
 156.1 774.8  fett 7.5 #57606a „Punkt“
@@ -1577,9 +1633,51 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 55 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 56 von 61“
 
-== Seite 56 von 59, 595.3 × 841.9
+== Seite 57 von 61, 595.3 × 841.9
+57.0 772.4  fett 12.5 #000000 „Begriffe“
+57.0 756.4  normal 7.5 #57606a „Diese Begriffe gelten für alle Anforderungen in diesem Dokument. Mit seiner Unterschrift bestätigt der Auftraggeber ihre“
+57.0 746.9  normal 7.5 #57606a „Bedeutung.“
+60.0 731.8  fett 7.5 #57606a „Begriff“
+145.1 731.8  fett 7.5 #57606a „Bedeutung“
+356.8 731.8  fett 7.5 #57606a „Kundenwort“
+434.2 731.8  fett 7.5 #57606a „Bezug“
+60.0 691.6  fett 8.0 #000000 „Alarm“
+145.1 696.6  normal 8.0 #000000 „Das Gerät zeigt mit einem Ton an, dass es zu“
+145.1 686.6  normal 8.0 #000000 „warm ist.“
+356.8 691.6  normal 8.0 #000000 „Temperaturalarm“
+434.2 716.6  normal 8.0 #000000 „SAF-0001 Alarm bei“
+434.2 706.6  normal 8.0 #000000 „Übertemperatur“
+434.2 696.6  normal 8.0 #000000 „USE-0004 Rot bei Alarm“
+434.2 686.6  normal 8.0 #000000 „SEC-0002 Kopplung nur mit“
+434.2 676.6  normal 8.0 #000000 „Bestätigung“
+434.2 666.6  normal 8.0 #000000 „LH-1.1 Temperaturalarm“
+60.0 646.4  fett 8.0 #000000 „Normalbetrieb“
+145.1 646.4  normal 8.0 #000000 „Das Gerät misst, und es besteht kein Alarm.“
+356.8 646.4  normal 8.0 #000000 „–“
+434.2 651.4  normal 8.0 #000000 „USE-0003 Grün im“
+434.2 641.4  normal 8.0 #000000 „Normalbetrieb“
+60.0 626.2  fett 8.0 #000000 „Übertemperatur“
+145.1 626.2  normal 8.0 #000000 „Mehr als 30 °C.“
+356.8 626.2  normal 8.0 #000000 „zu heiß“
+434.2 626.2  normal 8.0 #000000 „–“
+Linie #d0d7de 0.4: ab 57.0 727.2, bis 550.3 727.2
+Linie #d0d7de 0.4: ab 57.0 662.0, bis 550.3 662.0
+Linie #d0d7de 0.4: ab 57.0 636.8, bis 550.3 636.8
+Linie #d0d7de 0.4: ab 57.0 621.6, bis 550.3 621.6
+Linie #57606a 0.9: ab 57.0 727.2, bis 550.3 727.2
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Freigabe des Anforderungsstands Temperaturlogger (Beispiel)“
+412.5 810.7  fett 7.5 #cf222e „ENTWURF – nicht freigabefähig“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  fett 7.5 #cf222e „ENTWURF“
+98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
+485.2 29.8  normal 7.5 #57606a „Seite 57 von 61“
+
+== Seite 58 von 61, 595.3 × 841.9
 Fläche #e6eaef: Rechteck 51.0 784.9 bis 544.3 761.9
 55.0 769.4  fett 10.5 #57606a „SAF“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Safety“
 482.6 771.9  normal 8.0 #57606a „1 Anforderung“
@@ -1665,9 +1763,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 56 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 58 von 61“
 
-== Seite 57 von 59, 595.3 × 841.9
+== Seite 59 von 61, 595.3 × 841.9
 Fläche #e6eaef: Rechteck 51.0 773.5 bis 544.3 750.5
 55.0 758.0  fett 10.5 #57606a „INF“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Schnittstellen“
 482.6 760.5  normal 8.0 #57606a „1 Anforderung“
@@ -1740,9 +1838,9 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 57 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 59 von 61“
 
-== Seite 58 von 59, 595.3 × 841.9
+== Seite 60 von 61, 595.3 × 841.9
 68.4 774.9  fett 10.0 #000000 „1.3 USE-0005 Rev. 1 Kein Blenden im Dunkeln“
 68.4 764.4  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit SHOULD · Teil von USE-0002“
 68.4 749.4  fett 9.0 #000000 „Soll:“ + normal 9.0 #000000 „ Die Statusleuchte blendet im abgedunkelten Raum nicht.“
@@ -1830,12 +1928,12 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 58 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 60 von 61“
 
-== Seite 59 von 59, 595.3 × 841.9
+== Seite 61 von 61, 595.3 × 841.9
 57.0 772.4  fett 12.5 #000000 „Freigabe“
 57.0 754.9  normal 9.0 #000000 „Der Auftraggeber gibt den oben aufgeführten Anforderungsstand (13 Anforderungen, Commit“
-57.0 742.9  normal 9.0 #000000 „444444444444) als Baseline baseline/1.1 frei.“
+57.0 742.9  normal 9.0 #000000 „444444444444) als Baseline baseline/1.1 frei und bestätigt die Bedeutung der aufgeführten Begriffe.“
 57.0 701.5  fett 10.0 #000000 „Auftraggeber“
 57.0 651.2  normal 7.5 #57606a „Ort, Datum“
 57.0 601.8  normal 7.5 #57606a „Name in Druckbuchstaben“
@@ -1851,4 +1949,4 @@ Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
 98.0 29.8  normal 7.5 #57606a „Commit 444444444444“
-485.2 29.8  normal 7.5 #57606a „Seite 59 von 59“
+485.2 29.8  normal 7.5 #57606a „Seite 61 von 61“

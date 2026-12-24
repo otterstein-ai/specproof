@@ -5,6 +5,7 @@ Umzug in <Projekt>
   verschoben: nachweis/kundendokument/lastenheft.csv → belege/kundendokument/lastenheft.csv
   verschoben: nachweis/kundendokument/nicht-uebernommen.csv → belege/kundendokument/nicht-uebernommen.csv
   verschoben: nachweis/klaerungen.md → belege/klaerungen.md
+  verschoben: nachweis/glossar.md → belege/glossar.md
   verschoben: nachweis/logos/muster-gmbh.png → belege/logos/muster-gmbh.png
   verschoben: nachweis/logos/beispiel-entwicklung.png → belege/logos/beispiel-entwicklung.png
   geändert:   nachweis.toml

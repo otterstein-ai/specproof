@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 from hilfen import befehle_der_kommandozeile, schluessel_der_vorlage
-from nachweis import kennungen, klaerungen, manuell, matrix
+from nachweis import glossar, kennungen, klaerungen, manuell, matrix
 
 BEISPIEL = Path(__file__).resolve().parents[1] / "beispiel"
 ANLEITUNG = (BEISPIEL / "README.md").read_text(encoding="utf-8")
@@ -138,6 +138,18 @@ def test_klaerungen_ohne_datum_als_frist():
     punkte = _punkte()
     assert {p.art for p in punkte} == set(klaerungen.ARTEN) and {p.status for p in punkte} == set(klaerungen.STATUS)
     assert all(p.frist.datum is None for p in punkte)
+
+
+# [utest~test_glossar_des_beispiels~1->req~EIN-0019~1]
+def test_glossar_des_beispiels():
+    """Drei Begriffe: mit und ohne Kundenwort, mit und ohne Bezug; die Anleitung erklärt sie."""
+    datei = BEISPIEL / "nachweis/glossar.md"
+    gelesen, befunde = glossar.lies_text(datei.read_text(encoding="utf-8"), datei)
+    assert befunde == [] and len(gelesen.begriffe) == 3
+    assert {bool(b.kundenwort) for b in gelesen.begriffe} == {bool(b.bezug) for b in gelesen.begriffe} == {True, False}
+    anforderungen = (BEISPIEL / "openspec/specs/temperaturlogger/spec.md").read_text(encoding="utf-8")
+    assert all(b.begriff in anforderungen for b in gelesen.begriffe)
+    assert "**Glossar.**" in ANLEITUNG and all(f"„{b.begriff}“" in ANLEITUNG for b in gelesen.begriffe if b.kundenwort or not b.bezug)
 
 
 def leere_ohne_kommentar(text: str) -> list[str]:
