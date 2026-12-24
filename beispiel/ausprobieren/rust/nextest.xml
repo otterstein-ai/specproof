@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Bericht von cargo-nextest 0.9.154 zu alarm.rs, gekürzt um die Ausgaben der Tests -->
+<testsuites name="nextest-run" tests="2" skipped="0" failures="1" errors="0" uuid="d92bd99b-aa5e-44ca-a8ef-cf39cb061296" timestamp="2026-12-24T15:23:57.056+04:00" time="0.020">
+    <testsuite name="temperaturlogger" tests="2" skipped="0" errors="0" failures="1">
+        <testcase name="tests::alarm_ueber_28_grad" classname="temperaturlogger" timestamp="2026-12-24T15:23:57.056+04:00" time="0.014">
+            <failure message="thread &apos;tests::alarm_ueber_28_grad&apos; panicked at src\lib.rs:15:9" type="test failure with exit code 101"/>
+        </testcase>
+        <testcase name="tests::kein_alarm_bei_20_grad" classname="temperaturlogger" timestamp="2026-12-24T15:23:57.056+04:00" time="0.018"/>
+    </testsuite>
+</testsuites>

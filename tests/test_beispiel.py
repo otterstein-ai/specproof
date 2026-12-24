@@ -12,9 +12,10 @@ import shutil
 import subprocess
 import sys
 import tomllib
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from hilfen import GitRepo, pdf_text
+from hilfen import GitRepo, kopiere_beispiel, pdf_text
 from pypdf import PdfReader
 from nachweis import grundausstattung, kennungen, kuerzel, manuell, matrix, mutation, pruefung, pruefzeugnis
 from nachweis.dokumente import ohne_markdown
@@ -263,6 +264,41 @@ def _probiere_historie(repo: GitRepo, projekt: Path) -> None:
     )
     fortgefuehrt = _befehl(projekt, "python -m nachweis historie USE-0009").stdout
     assert "Kennung umgestellt: req~USE-0001 → req~USE-0009" in fortgefuehrt
+
+
+# [utest~test_beispiel_rust_versuch~1->req~MAT-0016~1, req~KET-0015~1]
+def test_beispiel_rust_versuch(tmp_path):
+    """Die beiden Versuche mit dem Rust-Test aus „Ausprobieren“: Durchgefallen im Modul, dann mit „::“ im Verweis."""
+    projekt = tmp_path / "temperaturlogger"
+    kopiere_beispiel(projekt)
+    GitRepo(projekt).commit("Beispiel")
+    assert _befehl(projekt, "python -m pytest --junitxml=ausgabe/junit.xml").returncode == 0
+    vorlage = projekt / "ausprobieren/rust"
+    rust = (vorlage / "alarm.rs").read_text(encoding="utf-8")
+    bericht = ET.parse(vorlage / "nextest.xml").getroot()
+    funktionen = {f.get("name", "").removeprefix("tests::") for f in bericht.iter("testcase")}
+    assert funktionen == set(re.findall(r"#\[test\]\n    fn (\w+)", rust))  # der Bericht gehört zur Datei
+
+    einstellungen = projekt / "nachweis.toml"
+    alt, neu = 'junit = ["ausgabe/junit.xml"]', 'junit = ["ausgabe/junit.xml", "ausprobieren/rust/nextest.xml"]'
+    text = einstellungen.read_text(encoding="utf-8")
+    assert text.count(alt) == 1 and f"`{neu}`" in ANLEITUNG and "`ausprobieren/rust/alarm.rs` nach `tests/`" in ANLEITUNG
+    einstellungen.write_text(text.replace(alt, neu), encoding="utf-8", newline="\n")
+    ziel = projekt / "tests/alarm.rs"
+    ziel.write_text(rust, encoding="utf-8", newline="\n")
+    pruefen = _befehl(projekt, "python -m nachweis pruefen")
+    assert pruefen.returncode == 0, pruefen.stdout + pruefen.stderr
+    _befehl(projekt, "python -m nachweis matrix")
+    zeile = _matrix(projekt)["req~SAF-0001"]
+    assert "tests.alarm_ueber_28_grad – nicht bestanden" in zeile[4] and zeile[7] == "nicht erfüllt"
+
+    assert "`tests.alarm_ueber_28_grad` durch `tests::alarm_ueber_28_grad`" in ANLEITUNG
+    falsch = rust.replace("tests.alarm_ueber_28_grad", "tests::alarm_ueber_28_grad")
+    ziel.write_text(falsch, encoding="utf-8", newline="\n")
+    pruefen = _befehl(projekt, "python -m nachweis pruefen")
+    nummer = 1 + falsch[: falsch.index("utest~")].count("\n")
+    assert pruefen.returncode == 1 and f"tests/alarm.rs:{nummer}: Verweis „tests::alarm_ueber_28_grad“" in pruefen.stdout
+    assert "Mit Punkten schreiben: tests.alarm_ueber_28_grad" in pruefen.stdout
 
 
 # [itest~test_beispiel_mutationslauf~1->req~EIN-0007~7]
