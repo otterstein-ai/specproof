@@ -38,7 +38,7 @@ def texte(befunde: list[kennungen.Befund]) -> list[tuple[str, int, str]]:
     return [(b.datei.name, b.zeile, b.text) for b in befunde]
 
 
-# ---------------------------------------------------------------- Konfiguration und Tabelle
+# ---------------------------------------------------------------- Konfiguration
 
 
 # [utest~test_abschnitt_der_klaerungen~1->req~KLA-0001~1, req~KLA-0004~1]
@@ -63,25 +63,6 @@ def test_anleitung_ohne_klaerungsliste():
         "eintragen und dort eine Tabelle mit den Spalten Nr, Art, Punkt, Zuständig und Status anlegen (nachweis/konventionen.md "
         "Abschnitt 14)."
     )
-
-
-@pytest.mark.parametrize("zeile, zellen", [
-    ("  | a |  b   c | d\\|e |  ", ["a", "b c", "d|e"]), ("a | b", ["a", "b"]), ("| a | b", ["a", "b"]), ("a | b |", ["a", "b"]),
-    ("| a \\|", ["a |"]), ("|", [""]), ("||", [""]), ("| | |", ["", ""]), ("a", ["a"]),
-])
-def test_zellen_einer_zeile(zeile, zellen):
-    assert klaerungen._zellen(zeile) == zellen
-
-
-# [utest~test_tabellen_einer_datei~1->req~KLA-0001~1]
-def test_tabellen_einer_datei():
-    """Eine Tabelle hat Kopf- und Trennzeile und endet mit der ersten Zeile ohne Strich; Zeilennummern zählen ab 1."""
-    t = klaerungen._Tabelle
-    text = "| A | B |\n|---|:---:|\n| 1 | 2 |\n  | 3 |\nText\n| kein | Kopf |\n| C |\n| :---: |\n\n| D |\n|---|\n| E |\n|---|\n| F |"
-    assert klaerungen._tabellen(text) == [
-        t(["A", "B"], 1, [(3, ["1", "2"]), (4, ["3"])]), t(["C"], 7, []), t(["D"], 10, [(12, ["E"]), (13, ["---"]), (14, ["F"])]),
-    ]
-    assert klaerungen._tabellen("") == [] and klaerungen._tabellen("| A |") == []
 
 
 # ---------------------------------------------------------------- Einträge

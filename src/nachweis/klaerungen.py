@@ -17,12 +17,13 @@ from __future__ import annotations
 
 import datetime as dt
 import re
-import tomllib
-from dataclasses import dataclass, field
-from pathlib import Path, PurePosixPath
-from . import kennungen
+from dataclasses import dataclass
+from pathlib import Path
+
+from . import kennungen, tabellen
 from .pfade import Pfade
 from .stand import BASELINE_PRAEFIX, GitLauf
+from .tabellen import einfach, titel_der_anforderungen
 
 ABSCHNITT = "klaerungen"
 DATEI = "klaerungen.pdf"
@@ -42,12 +43,8 @@ AUFTRAG = {
     ZULIEFERUNG: "Zulieferungen – bitte liefern",
 }
 
-KOPFZEILE = re.compile(r"^\s*\|")
-TRENNZEILE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
-STRICH = re.compile(r"(?<!\\)\|")
 ISO_DATUM = re.compile(r"^\d{4}-\d{1,2}-\d{1,2}$")
 DEUTSCHES_DATUM = re.compile(r"^(\d{1,2})\.(\d{1,2})\.(\d{4})$")
-VOLLE_KENNUNG = re.compile(r"^req~(.+)~\d+$")
 
 
 class KlaerungenFehler(ValueError):
@@ -117,11 +114,6 @@ class Liste:
         return [p for p in self.punkte if p.offen]
 
 
-def einfach(text: str) -> str:
-    """Leerraum zusammengefasst, wie die Übersicht Namen vergleicht."""
-    return " ".join(text.split())
-
-
 def aus_toml(inhalt: dict) -> Einstellung | None:
     """Der Abschnitt ``[klaerungen]``; None ohne Abschnitt."""
     abschnitt = inhalt.get(ABSCHNITT)
@@ -140,43 +132,7 @@ def aus_toml(inhalt: dict) -> Einstellung | None:
     return Einstellung(str(abschnitt.get("datei", "")).strip(), beteiligte, fehler)
 
 
-# ---------------------------------------------------------------- Tabelle lesen
-
-
-def _zellen(zeile: str) -> list[str]:
-    """Die Zellen einer Tabellenzeile; ``\\|`` ist ein Strich im Text."""
-    text = zeile.strip()
-    teile = STRICH.split(text)
-    if text.startswith("|"):
-        teile = teile[1:]
-    if len(teile) > 1 and re.search(r"(?<!\\)\|$", text):
-        teile = teile[:-1]
-    return [einfach(t.replace("\\|", "|")) for t in teile]
-
-
-@dataclass
-class _Tabelle:
-    kopf: list[str]
-    kopfzeile: int
-    zeilen: list[tuple[int, list[str]]] = field(default_factory=list)
-
-
-def _tabellen(text: str) -> list[_Tabelle]:
-    """Alle Markdown-Tabellen mit Kopfzeile, Trennzeile und Zeilen, in der Reihenfolge der Datei."""
-    zeilen = text.splitlines()
-    tabellen: list[_Tabelle] = []
-    i = 0
-    while i < len(zeilen):
-        if KOPFZEILE.match(zeilen[i]) and i + 1 < len(zeilen) and TRENNZEILE.match(zeilen[i + 1]):
-            tabelle = _Tabelle(_zellen(zeilen[i]), i + 1)
-            i += 2
-            while i < len(zeilen) and KOPFZEILE.match(zeilen[i]):
-                tabelle.zeilen.append((i + 1, _zellen(zeilen[i])))
-                i += 1
-            tabellen.append(tabelle)
-            continue
-        i += 1
-    return tabellen
+# ---------------------------------------------------------------- Liste lesen
 
 
 def _erlaubt(wert: str, erlaubt: tuple[str, ...]) -> str | None:
@@ -211,30 +167,13 @@ def lies_frist(text: str) -> Frist | str:
 def lies_text(text: str, datei: Path) -> tuple[Liste | None, list[kennungen.Befund]]:
     """Die Punkte der ersten Tabelle mit allen Pflichtspalten und die Befunde zu ihren Einträgen. Ohne eine solche
     Tabelle gibt es keine Liste."""
-    tabellen = _tabellen(text)
-    tabelle = next((t for t in tabellen if all(s in t.kopf for s in PFLICHT)), None)
-    if tabelle is None:
-        pflicht = ", ".join(PFLICHT[:-1]) + f" und {PFLICHT[-1]}"
-        if not tabellen:
-            return None, [kennungen.Befund(datei, 0, f"keine Tabelle gefunden – erwartet ist eine Tabelle mit den Spalten {pflicht}")]
-        erste = tabellen[0]
-        fehlend = " und ".join(f"„{s}“" for s in PFLICHT if s not in erste.kopf)
-        return None, [kennungen.Befund(
-            datei, erste.kopfzeile, f"Tabelle ohne Spalte {fehlend} – erwartet sind die Spalten {pflicht}"
-        )]
-    spalte = {name: i for i, name in enumerate(tabelle.kopf) if name}
-
-    def wert(werte: list[str], name: str) -> str:
-        i = spalte.get(name)
-        return werte[i] if i is not None and i < len(werte) else ""
-
-    befunde: list[kennungen.Befund] = []
+    zeilen, befunde = tabellen.lies_zeilen(text, datei, PFLICHT)
+    if zeilen is None:
+        return None, befunde
     punkte: list[Punkt] = []
     erste_zeile: dict[str, int] = {}
-    for zeile, werte in tabelle.zeilen:
-        if not any(werte):
-            continue
-        nr, art, status = wert(werte, SPALTE_NR), wert(werte, SPALTE_ART), wert(werte, SPALTE_STATUS)
+    for z in zeilen:
+        nr, art, status, zeile = z[SPALTE_NR], z[SPALTE_ART], z[SPALTE_STATUS], z.nummer
         name = nr or f"Zeile {zeile}"
 
         def melde(grund: str) -> None:
@@ -252,21 +191,20 @@ def lies_text(text: str, datei: Path) -> tuple[Liste | None, list[kennungen.Befu
         status_ = _erlaubt(status, STATUS)
         if status_ is None:
             melde(f"Status „{status}“ unbekannt – erlaubt sind {', '.join(STATUS)}" if status else "leerer Status")
-        if not wert(werte, SPALTE_PUNKT):
+        if not z[SPALTE_PUNKT]:
             melde("leerer Punkt")
-        if not wert(werte, SPALTE_ZUSTAENDIG):
+        if not z[SPALTE_ZUSTAENDIG]:
             melde("kein Zuständiger")
-        antwort = wert(werte, SPALTE_ANTWORT)
+        antwort = z[SPALTE_ANTWORT]
         if status_ in (GEKLAERT, ENTFAELLT) and not antwort:
             melde(f"Status {status_} ohne Antwort – die Antwort oder den Grund mit Quelle eintragen")
-        frist = lies_frist(wert(werte, SPALTE_FRIST))
+        frist = lies_frist(z[SPALTE_FRIST])
         if isinstance(frist, str):
             melde(frist)
-            frist = Frist(wert(werte, SPALTE_FRIST))
-        bezug = tuple(b for b in (einfach(x) for x in wert(werte, SPALTE_BEZUG).split(",")) if b)
+            frist = Frist(z[SPALTE_FRIST])
         punkte.append(Punkt(
-            nr, art_ or art, wert(werte, SPALTE_PUNKT), wert(werte, SPALTE_ZUSTAENDIG), status_ or status, bezug, frist,
-            antwort, zeile,
+            nr, art_ or art, z[SPALTE_PUNKT], z[SPALTE_ZUSTAENDIG], status_ or status,
+            z.liste(SPALTE_BEZUG), frist, antwort, zeile,
         ))
     return Liste(datei, tuple(punkte)), befunde
 
@@ -279,15 +217,9 @@ def lies(einstellung: Einstellung, wurzel: Path, konfigdatei: Path) -> tuple[Lis
     if not einstellung.datei:
         return None, [*befunde, kennungen.Befund(konfigdatei, 0, '[klaerungen] nennt keine Datei (datei = "…")')]
     datei = wurzel / einstellung.datei
-    try:
-        roh = datei.read_bytes()
-    except OSError:
-        return None, [*befunde, kennungen.Befund(datei, 0, "Klärungsliste nicht gefunden")]
-    try:
-        text = roh.decode("utf-8-sig")
-    except UnicodeDecodeError as fehler:
-        zeile = roh[: fehler.start].count(b"\n") + 1
-        return None, [*befunde, kennungen.Befund(datei, zeile, "Klärungsliste ist nicht in UTF-8 gespeichert")]
+    text = tabellen.lies_datei(datei, "Klärungsliste")
+    if isinstance(text, kennungen.Befund):
+        return None, [*befunde, text]
     liste, weitere = lies_text(text, datei)
     return liste, befunde + weitere
 
@@ -295,34 +227,10 @@ def lies(einstellung: Einstellung, wurzel: Path, konfigdatei: Path) -> tuple[Lis
 # ---------------------------------------------------------------- Prüfung
 
 
-def kurzname(kennung: str) -> str:
-    """``req~SAF-0001~2`` → ``SAF-0001``."""
-    return kennungen.ohne_revision(kennung).removeprefix("req~")
-
-
-def titel_der_anforderungen(anforderungen: list[kennungen.Anforderung]) -> dict[str, str]:
-    """Kurzname → Titel jeder gültigen Anforderung."""
-    return {kurzname(a.kennungen[0]): a.titel for a in anforderungen if len(a.kennungen) == 1}
-
-
 # [impl->req~KLA-0003~1]
 def pruefe_bezuege(liste: Liste, anforderungen: dict[str, str], kunden: set[str] | None) -> list[kennungen.Befund]:
-    """Jeder Bezug ist der Kurzname einer gültigen Anforderung oder eine Kennung des Kundendokuments.
-    ``kunden=None`` heißt: Die Liste des Kundendokuments ist fehlerhaft, Bezüge darauf lassen sich nicht prüfen."""
-    befunde = []
-    for p in liste.punkte:
-        for b in p.bezug:
-            if b in anforderungen or (kunden is None or b in kunden):
-                continue
-            treffer = VOLLE_KENNUNG.match(b)
-            if treffer and treffer.group(1) in anforderungen:
-                grund = f"Bezug {b} ohne req~ und Revision schreiben: {treffer.group(1)}"
-            elif kunden:
-                grund = f"Bezug {b} ist weder eine Anforderung noch eine Kennung des Kundendokuments"
-            else:
-                grund = f"Bezug {b} ist keine Anforderung; ohne Kundendokument gelten nur Kurznamen wie SAF-0001"
-            befunde.append(kennungen.Befund(liste.datei, p.zeile, f"{p.nr or 'Zeile ' + str(p.zeile)}: {grund}"))
-    return befunde
+    """Die Befunde zu den Bezügen der Punkte (``tabellen.pruefe_bezuege``)."""
+    return tabellen.pruefe_bezuege(liste.datei, [(p.nr, p.zeile, p.bezug) for p in liste.punkte], anforderungen, kunden)
 
 
 # [impl->req~KLA-0004~1]
@@ -406,21 +314,13 @@ def hinweise_zu_annahmen(liste: Liste, frueher: list[tuple[str, Liste]]) -> list
 def liste_im_stand(git: GitLauf, stand: str, konfigdatei: str = "nachweis.toml") -> Liste | None:
     """Die Klärungsliste im Git-Stand ``stand`` nach der ``nachweis.toml`` dieses Stands; None, wenn es dort keine
     gab oder sie nicht lesbar ist. Das Arbeitsverzeichnis bleibt unberührt."""
-    konfig = git(["show", f"{stand}:{konfigdatei}"])
-    if konfig.returncode != 0:
-        return None
-    try:
-        einstellung = aus_toml(tomllib.loads(konfig.stdout))
-    except tomllib.TOMLDecodeError:
-        return None
-    if einstellung is None or not einstellung.datei:
-        return None
-    pfad = PurePosixPath(einstellung.datei.replace("\\", "/")).as_posix()
-    inhalt = git(["show", f"{stand}:{pfad}"])
-    if inhalt.returncode != 0:
-        return None
-    liste, _ = lies_text(inhalt.stdout, Path(pfad))
-    return liste
+
+    def datei(inhalt: dict) -> str:
+        einstellung = aus_toml(inhalt)
+        return einstellung.datei if einstellung is not None else ""
+
+    gelesen = tabellen.text_im_stand(git, stand, datei, konfigdatei)
+    return lies_text(*gelesen)[0] if gelesen is not None else None
 
 
 # ---------------------------------------------------------------- Übersicht je Zuständigem
