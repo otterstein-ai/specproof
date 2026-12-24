@@ -1,6 +1,6 @@
 ---
 name: nachweis
-description: Anforderungen mit Kennung anlegen und ändern, Code und Tests mit ihnen verknüpfen, die Nachweiskette prüfen und Freigabe- und Abnahmeunterlagen erzeugen, mit python -m nachweis. Nutzen, wenn eine Anforderung angelegt, geändert oder umgesetzt wird, wenn python -m nachweis pruefen oder validiere Befunde meldet, wenn eine Inspektion, Messung, Demonstration oder Analyse belegt werden soll, vor einer Freigabe oder Abnahme, wenn das Prüfzeugnis eines Bestandteils gesichtet werden soll, wenn eine Einstellung in nachweis.toml geändert werden soll – etwa Logo, Kopf- oder Fußzeile des Prüfzeugnisses –, wenn eine bestehende Planung in Anforderungen übernommen wird, wenn eine Vorgabe in Teilanforderungen zerlegt werden soll, wenn ein Kundendokument wie ein Lastenheft mit seinen Kennungen übernommen oder zugeordnet werden soll, wenn offene Fragen, Annahmen oder Zulieferungen mit Zuständigem in der Klärungsliste geführt werden sollen, wenn Begriffe und ihre Bedeutung im Glossar festgehalten werden sollen und wenn gefragt ist, wer eine Anforderung wann geändert hat.
+description: Anforderungen mit Kennung anlegen und ändern, Code und Tests damit verknüpfen, die Nachweiskette prüfen, Freigabe- und Abnahmeunterlagen erzeugen und Stände vergleichen, mit python -m nachweis. Nutzen, wenn eine Anforderung angelegt, geändert, umgesetzt oder in Teilanforderungen zerlegt wird, wenn python -m nachweis pruefen oder validiere Befunde meldet, wenn eine Inspektion, Messung, Demonstration oder Analyse belegt werden soll, vor einer Freigabe oder Abnahme, wenn das Prüfzeugnis eines Bestandteils gesichtet oder eine Einstellung in nachweis.toml geändert werden soll (etwa das Logo), wenn eine bestehende Planung oder ein Kundendokument wie ein Lastenheft übernommen wird, wenn offene Fragen, Annahmen oder Zulieferungen in die Klärungsliste oder Begriffe ins Glossar sollen, wenn gefragt ist, wer eine Anforderung wann geändert hat, und wenn jemand sehen will, was sich an den Anforderungen geändert hat, etwa die neuesten Änderungen, seit einer Baseline, zwischen zwei Commits oder durch einen Vorschlag.
 license: CC0-1.0
 metadata:
   author: nachweis
@@ -506,6 +506,46 @@ Abschnitt 18): `[glossar] datei` in `nachweis.toml`, eine Markdown-Tabelle mit `
    Anforderung dadurch etwas anderes, steigt ihre Revision, auch wenn ihr Text gleich bleibt, als Vorschlag mit
    Änderungsgrund (Ablauf 12). Dem Menschen beide Gruppen nennen: die mit neuer und die mit gleicher Revision.
 
+### 16. Stände vergleichen
+
+Der Mensch will lesen, was sich an den Anforderungen geändert hat: „Zeig mir die neuesten Änderungen“, „Was ist seit der
+Freigabe anders?“. `python -m nachweis vergleich` schreibt dafür `ausgabe/vergleich.pdf`: alle Anforderungen im Wortlaut,
+Entferntes rot, Neues grün, bis auf den Buchstaben (Konventionen, Abschnitt 19). Der Befehl nimmt nur eindeutige Stände;
+**die freien Worte übersetzt der Assistent:**
+
+| Der Mensch sagt | Aufruf |
+|---|---|
+| „die neuesten Änderungen“ | der erste Fall, der zutrifft: **1.** nicht eingecheckte Änderungen an Spezifikationen oder Glossar: `vergleich`; **2.** ein offener Vorschlag dieses Zweigs: `vergleich --vorschlag NAME`; **3.** der letzte Commit, der Anforderungen geändert hat, gegen seinen Vorgänger: `vergleich COMMIT~1 COMMIT` |
+| „was du gerade gemacht hast“ | hat die Sitzung einen Vorschlag geschrieben: `vergleich --vorschlag NAME`; sonst der Commit, auf dem sie begann, gegen den Arbeitsstand: `vergleich COMMIT` |
+| „seit der letzten Freigabe“ | die jüngste Baseline gegen den Arbeitsstand: `vergleich baseline/1.0` |
+| „letzte Woche gegen heute“ | der letzte Commit vor dem genannten Tag gegen den Arbeitsstand: `vergleich COMMIT` |
+| „was dieser Pull Request ändert“ | der Commit, an dem der Zweig vom Hauptzweig abging, gegen den Zweig: `vergleich COMMIT ZWEIG` |
+
+1. Die Stände bestimmen, nicht raten:
+
+   ```
+   git status --short -- openspec/specs <Datei des Glossars>                       # nicht eingecheckt?
+   git diff --name-only --diff-filter=d <Hauptzweig>... -- openspec/changes ":(exclude)openspec/changes/archive"   # Vorschlag dieses Zweigs?
+   git log -1 --first-parent --format="%h %ci %s" -- openspec/specs                # letzte Änderung an Anforderungen
+   git log -1 --first-parent --before="2026-12-17 00:00" --format="%h %ci %s"      # Stand vor einem Tag
+   git describe --tags --abbrev=0 --match "baseline/*"                             # jüngste Baseline
+   git merge-base <Hauptzweig> <Zweig>                                             # Anfang des Zweigs
+   ```
+
+   Ein neuer Vorschlag ist oft selbst noch nicht eingecheckt; dann nennt ihn `git status --short -- openspec/changes`.
+2. **Beide Stände nennen, bevor das Dokument entsteht,** mit Name, Commit und Datum: „Ich vergleiche baseline/1.0 (Commit
+   4f26290 vom 05.12.2026) mit dem Arbeitsstand, der auf Commit 90dc4ec vom 24.12.2026 beruht.“ Bei einem Vorschlag dessen
+   Namen und den Commit, auf dem der Arbeitsstand beruht.
+3. **Passen mehrere Deutungen, fragen,** mit den möglichen Ständen zur Auswahl. Etwa wenn es zwei offene Vorschläge gibt oder
+   „letzte Woche“ vor oder nach einer Freigabe liegen kann. Ein Vergleich der falschen Stände sieht genauso überzeugend aus.
+4. Den Befehl aufrufen. Beim Korrekturlesen ist das ganze Dokument gut, bei wenigen Änderungen in vielen Anforderungen
+   `--nur-geaenderte`. Sagt der Befehl „Kein Unterschied“, das so weitergeben und keine anderen Stände unterschieben.
+5. Dem Menschen den Pfad des Dokuments nennen, dazu die Zahl der neuen, geänderten und entfallenen Anforderungen und jeden
+   Hinweis aus der Ausgabe.
+6. Das Dokument darf an den Auftraggeber gehen: Es nennt weder Autoren noch Commit-Nachrichten. **Freigegeben wird damit
+   nichts;** zum Unterschreiben ist das Freigabedokument da (Ablauf 5). Wer etwas warum geändert hat, sagt die Historie
+   (Ablauf 13).
+
 ## Befehle
 
 Jeder Befehl außer `sichte` und `oft` nimmt `--wurzel PFAD` (Vorgabe: aktueller Ordner); `--help` nennt alle
@@ -523,6 +563,7 @@ Optionen.
 | `python -m nachweis mutation [--bericht DATEI] [--mutmut ORDNER]` | Ergebnis eines Mutationslaufs als Vermerk ablegen |
 | `python -m nachweis sichte DATEI` | Prüfzeugnis `pruefzeugnis.json` prüfen – Format und Prüfsumme – und seine Angaben in fester Reihenfolge ausgeben |
 | `python -m nachweis historie [KENNUNG …] [--bis STAND]` | wer hat eine Anforderung wann und warum geändert, aus der Git-Historie, mit den Freigaben; ohne Kennung alle. PDF und CSV sind intern, nicht für den Auftraggeber |
+| `python -m nachweis vergleich [VON] [BIS] [--vorschlag NAME] [--nur-geaenderte]` | zwei Stände der Anforderungen als PDF zum Lesen, Änderungen farbig bis auf den Buchstaben. Ohne `BIS` gegen den Arbeitsstand, ohne `VON` ab dem letzten Commit; mit `--vorschlag` die gültigen Anforderungen gegen die nach seiner Übernahme (Ablauf 16) |
 | `python -m nachweis kennung KÜRZEL` | nächste freie Kennung eines Bereichskürzels ausgeben, etwa `req~SEC-0004~1` |
 | `python -m nachweis init [--ohne-code]` | Grundausstattung anlegen; aktualisiert diesen Skill und den Abschnitt in `AGENTS.md`, auch nach einer Änderung der Pfade in `nachweis.toml` |
 | `python -m nachweis umziehen [--ordner NAME]` | in einem bestehenden Projekt Nachweise, Freigaben, Konventionen, Kundendokument, Klärungsliste, Glossar, Umstellungslisten und Logos nach `nachweis/` verschieben und `nachweis.toml` umstellen; ändert nur das Arbeitsverzeichnis, ein Mensch gibt den Pull Request frei |

@@ -1200,3 +1200,58 @@ Ohne Abschnitt `[glossar]` gibt es nichts davon, auch nicht, wenn die vorige Bas
 will, lässt den Abschnitt bis zur nächsten Freigabe stehen und leert die Tabelle: So führt das Freigabedokument alle
 Begriffe als entfallen auf. `init` legt kein Glossar an; die Vorlage von `nachweis.toml` nennt den Abschnitt als
 Kommentar. Abnahmeprotokoll, Matrix und Prüfzeugnis enthalten keine Begriffe.
+
+## 19. Stände vergleichen
+
+Wer Anforderungen überarbeitet hat, will sie noch einmal lesen, und wer mit dem Auftraggeber über Änderungen spricht, will
+sie zeigen. Beides geht am besten im fertigen Text, in dem nur das Geänderte auffällt:
+
+    python -m nachweis vergleich                               # letzter Commit → Arbeitsstand
+    python -m nachweis vergleich baseline/1.0                  # Baseline → Arbeitsstand
+    python -m nachweis vergleich baseline/1.0 baseline/1.1     # Baseline → Baseline
+    python -m nachweis vergleich 4f26290 main                  # Commit → Branch
+    python -m nachweis vergleich --vorschlag hoehere-grenze    # gültig → nach Übernahme des Vorschlags
+
+Der Befehl (ab 1.16.0) schreibt `ausgabe/vergleich.pdf` und ändert sonst nichts. Jeder Stand ist ein Tag, ein Branch oder ein
+Commit; heißen ein Tag und ein Branch gleich, gilt der Tag. Der **Arbeitsstand** sind die Dateien, wie sie gerade daliegen,
+auch neue und nicht eingecheckte. Sind Anforderungen und Begriffe beider Stände gleich, sagt der Befehl das und schreibt kein
+Dokument. Einem KI-Assistenten genügen freie Worte wie „die neuesten Änderungen“; er nennt die Stände, bevor er vergleicht.
+
+**Das Dokument** nennt auf der ersten Seite beide Stände mit Commit und Zeitpunkt und die Zahl der neuen, geänderten,
+entfallenen und unveränderten Anforderungen. Danach folgen die Begriffe des Glossars und alle Anforderungen im Wortlaut, in der
+Reihenfolge des neuen Stands; eine entfallene steht an ihrer bisherigen Stelle. Mit `--nur-geaenderte` fehlen die
+unveränderten, und das Dokument nennt ihre Zahl.
+
+| Markierung | Bedeutung |
+|---|---|
+| kräftig rot, durchgestrichen | entfernt |
+| kräftig grün, unterstrichen | neu |
+| blass rot, dann blass grün | ein nur teilweise geändertes Wort: Kräftig sind allein die Buchstaben, die sich unterscheiden |
+| blass mit „verschoben, war hier“ und „verschoben, steht jetzt hier“ | wortgleich an anderer Stelle derselben Anforderung |
+| ohne Farbe | unverändert |
+
+- Eine **Zahl** ist mit ihrer Einheit immer ganz markiert: aus „28 °C“ wird „30 °C“. Eine einzelne Ziffer übersieht man.
+- Stimmt weniger als die Hälfte der Wörter eines **Satzes** überein, steht erst der alte ganz da, dann der neue. Auch der Teil
+  bis zu einem Strichpunkt zählt als Satz.
+- **Verschoben** heißen kann ein Satz der Aussage, ein Schritt oder ein ganzes Szenario. Wandert ein Satz in eine andere
+  Anforderung, ist er dort neu und hier entfernt: Er verlangt jetzt etwas an anderer Stelle.
+- Kennung, Revision, Titel, Feldzeilen, Nachweisarten und Begriffe folgen denselben Regeln. Ein ausgetauschtes **Bild** steht
+  zweimal da, das bisherige rot, das neue grün gerahmt.
+- Zeilenumbrüche, Leerzeichen, die Reihenfolge der Anforderungen und ihre Datei sind keine Änderung.
+- Umgestellte Kennungen (`[historie] umstellungen`, Abschnitt 16) gelten als dieselbe Anforderung.
+
+**Ein offener Vorschlag** wird nur im Speicher übernommen, wie es `openspec archive` täte. Passt er nicht zu den gültigen
+Anforderungen, etwa weil er eine ändert, die es nicht gibt, bricht der Befehl ab: Ein Vergleich, in dem eine Änderung fehlt,
+wäre schlimmer als keiner. Fehlt in einer geänderten Anforderung ein bisheriges Szenario, nennt es ein Hinweis; der Vergleich
+zeigt es als entfernt.
+
+**Drei Dokumente zeigen Änderungen:**
+
+| Dokument | wofür | für wen |
+|---|---|---|
+| Vergleich | lesen und besprechen, zwischen beliebigen Ständen | Team und Auftraggeber; ohne Autoren, Commit-Nachrichten und Begründungen aus Vorschlägen |
+| Freigabedokument (Abschnitt 7) | unterschreiben, seit der letzten Baseline | Auftraggeber |
+| Änderungsprotokoll (Abschnitt 16) | nachsehen, wer was wann warum geändert hat | nur das Team |
+
+**Freigegeben wird mit dem Vergleich nichts,** und das steht auf jeder Seite. `nachweis.toml` muss im obersten Ordner des
+Repositorys liegen; in einem Unterordner geht nur `--vorschlag`.

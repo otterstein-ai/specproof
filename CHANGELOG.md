@@ -3,6 +3,26 @@
 Alle wesentlichen Änderungen an `nachweis`. Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX.Y.Z` auf dem Merge-Commit.
 
+## 1.16.0 – 2026-12-24
+
+- **Vergleich zweier Stände (#60):** `python -m nachweis vergleich [VON] [BIS]` schreibt `ausgabe/vergleich.pdf`: alle
+  Anforderungen im Wortlaut, Entferntes rot und durchgestrichen, Neues grün und unterstrichen, bis auf den einzelnen Buchstaben.
+  Verglichen werden beliebige Tags, Branches und Commits; ohne `BIS` der Arbeitsstand samt nicht eingecheckter Änderungen, ohne
+  Angabe seit dem letzten Commit.
+- **Zwei Stärken:** Kräftig ist, was fehlt oder neu ist. Blass ist der unveränderte Teil eines geänderten Worts und Text, der
+  innerhalb einer Anforderung nur an anderer Stelle steht, mit „verschoben, war hier“ und „verschoben, steht jetzt hier“.
+  Zahlen sind mit ihrer Einheit immer ganz markiert.
+- **Offener Vorschlag:** `vergleich --vorschlag NAME` zeigt, was nach seiner Übernahme anders wäre, ohne eine Datei zu ändern.
+- **Auch Begriffe, Angaben und Bilder:** Geänderte Begriffe des Glossars, Revisionen, Feldzeilen und Nachweisarten sind genauso
+  markiert, ausgetauschte Bilder stehen rot und grün gerahmt untereinander. `--nur-geaenderte` lässt Unverändertes weg.
+- **Für das Gespräch mit dem Auftraggeber:** Das Dokument nennt weder Autoren noch Commit-Nachrichten noch Begründungen aus
+  Vorschlägen. Es ist keine Freigabe, und das steht auf jeder Seite.
+- Der Skill beschreibt den Ablauf „Stände vergleichen“: Ein KI-Assistent übersetzt freie Worte wie „die neuesten Änderungen“ in
+  zwei Stände, nennt sie mit Commit und Datum und fragt, wenn mehrere passen. Seine Beschreibung ist kürzer gefasst und hält
+  jetzt die Grenze von 1024 Zeichen ein. **Nach dem Update einmal `python -m nachweis init` aufrufen,** damit das Projekt den
+  neuen Skill bekommt.
+- Freigabedokument, Änderungsprotokoll und alle übrigen Dokumente bleiben, wie sie sind.
+
 ## 1.15.0 – 2026-12-24
 
 - **Glossar (#48):** Begriffe und ihre Bedeutung stehen in einer Markdown-Tabelle, mit `[glossar] datei` in `nachweis.toml`,
