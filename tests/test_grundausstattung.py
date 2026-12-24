@@ -429,6 +429,39 @@ def test_skill_aendert_einstellung_auf_zuruf():
     assert len(schritte) >= 3
 
 
+def ablauf_vergleichen() -> str:
+    text = grundausstattung.skill()
+    return " ".join(text[text.index("### 16. Stände vergleichen"):text.index("## Befehle")].split())
+
+
+# [utest~test_skill_uebersetzt_freie_worte~1->req~VGL-0009~1]
+def test_skill_uebersetzt_freie_worte():
+    """Für „die neuesten Änderungen“ steht die Reihenfolge fest, jede andere Umschreibung hat ihren Aufruf."""
+    text = ablauf_vergleichen()
+    neueste = text[text.index("| „die neuesten Änderungen“ |"):text.index("| „was du gerade gemacht hast“ |")]
+    folge = ["nicht eingecheckte Änderungen", "`vergleich`", "offener Vorschlag", "`vergleich --vorschlag NAME`",
+             "letzte Commit, der Anforderungen geändert hat", "`vergleich COMMIT~1 COMMIT`"]
+    stellen = [neueste.index(x) for x in folge]
+    assert "der erste Fall, der zutrifft" in neueste and stellen == sorted(stellen)
+    for worte in ("seit der letzten Freigabe", "letzte Woche gegen heute", "was dieser Pull Request ändert"):
+        assert f"| „{worte}“ |" in text
+
+
+# [utest~test_skill_nennt_staende_und_fragt~1->req~VGL-0009~1]
+def test_skill_nennt_staende_und_fragt():
+    text = ablauf_vergleichen()
+    nennen, fragen = "**Beide Stände nennen, bevor das Dokument entsteht,** mit Name, Commit und Datum", "**Passen mehrere Deutungen, fragen,**"
+    assert text.index(nennen) < text.index(fragen) < text.index("4. Den Befehl aufrufen.")
+
+
+# [utest~test_skill_beschreibung_nicht_zu_lang~1->req~EIN-0010~1]
+def test_skill_beschreibung_nicht_zu_lang():
+    """Assistenten lesen von der Beschreibung höchstens 1024 Zeichen; was danach steht, löst den Skill nicht aus."""
+    beschreibung = re.search(r"^description: (.+)$", grundausstattung.skill(), re.MULTILINE).group(1)
+    assert len(beschreibung) <= 1024
+    assert ": " not in beschreibung and " #" not in beschreibung  # sonst wäre es kein einfacher YAML-Text
+
+
 def test_skill_kopf_traegt_name_und_version():
     text = grundausstattung.skill()
     assert text.startswith("---\nname: nachweis\n") and "{{" not in text

@@ -1,0 +1,471 @@
+Title: Vergleich zweier Stände Temperaturlogger (Beispiel)
+Author: nachweis
+Subject: Commit 444444444444
+Creator: nachweis 0.0.0
+
+== Seite 1 von 5, 595.3 × 841.9
+57.0 714.5  fett 8.0 #57606a „VERGLEICH ZWEIER STÄNDE“
+57.0 685.5  fett 24.0 #000000 „Temperaturlogger (Beispiel)“
+57.0 667.5  normal 10.0 #57606a „Auftraggeber Muster GmbH · Auftragnehmer Beispiel Entwicklung“
+57.0 650.5  fett 10.0 #000000 „Dieses Dokument dient dem Lesen und Besprechen. Es ist keine Freigabe.“
+57.0 619.7  fett 8.0 #57606a „BISHER“
+57.0 605.2  fett 10.5 #000000 „baseline/1.0“
+57.0 593.2  normal 7.5 #57606a „Commit 111111111111“
+57.0 583.7  normal 7.5 #57606a „05.12.2026, 10:00 Uhr (UTC+1)“
+311.6 619.7  fett 8.0 #57606a „NEU“
+311.6 605.2  fett 10.5 #000000 „Arbeitsstand“
+311.6 593.2  normal 7.5 #57606a „Commit 444444444444“
+311.6 583.7  normal 7.5 #57606a „01.02.2027, 14:05 Uhr (UTC+1)“
+Linie #d0d7de 0.5: ab 303.6 578.7, bis 303.6 627.7
+57.0 554.2  fett 12.5 #000000 „Anforderungen“
+Fläche #f6f8fa: Rechteck 51.0 545.7 bis 544.3 496.7
+58.0 519.7  fett 20.0 #000000 „1“
+58.0 505.7  normal 8.0 #000000 „neu“
+181.3 519.7  fett 20.0 #000000 „5“
+181.3 505.7  normal 8.0 #000000 „geändert“
+304.6 519.7  fett 20.0 #000000 „1“
+304.6 505.7  normal 8.0 #000000 „entfallen“
+427.9 519.7  fett 20.0 #000000 „7“
+427.9 505.7  normal 8.0 #000000 „unverändert“
+Linie #ffffff 2.0: ab 174.3 496.7, bis 174.3 545.7
+Linie #ffffff 2.0: ab 297.6 496.7, bis 297.6 545.7
+Linie #ffffff 2.0: ab 420.9 496.7, bis 420.9 545.7
+57.0 486.2  normal 7.5 #57606a „Begriffe: 1 neu, 1 geändert, 1 entfallen, 1 unverändert.“
+57.0 459.7  fett 12.5 #000000 „So sind Änderungen markiert“
+60.0 441.1  fett 7.5 #57606a „Darstellung“
+235.8 441.1  fett 7.5 #57606a „Bedeutung“
+Fläche #ff9d9d: Rechteck 60.0 421.9 bis 96.4 433.9
+Linie #000000 1.0: ab 60.0 427.1, bis 96.4 427.1
+60.0 424.9  normal 9.0 #000000 „entfernt“
+235.8 424.9  normal 8.0 #000000 „Kräftig rot und durchgestrichen: stand bisher da.“
+Fläche #86dd9b: Rechteck 60.0 404.7 bis 77.0 416.7
+Linie #000000 1.0: ab 60.0 406.5, bis 77.0 406.5
+60.0 407.7  normal 9.0 #000000 „neu“
+235.8 407.7  normal 8.0 #000000 „Kräftig grün und unterstrichen: ist dazugekommen.“
+Fläche #ffe1e1: Rechteck 60.0 383.5 bis 102.8 395.5
+Fläche #def5e3: Rechteck 105.7 383.5 bis 148.5 395.5
+Fläche #86dd9b: Rechteck 148.5 383.5 bis 154.0 395.5
+Linie #000000 1.0: ab 148.5 385.3, bis 154.0 385.3
+60.0 386.5  normal 9.0 #000000 „Messwert“ + normal 9.0 #000000 „ “ + normal 9.0 #000000 „Messwert“ + normal 9.0 #000000 „e“
+235.8 391.5  normal 8.0 #000000 „Blass: der Teil eines geänderten Worts, der gleich geblieben ist. Kräftig ist“
+235.8 381.5  normal 8.0 #000000 „nur der Unterschied.“
+Fläche #ffe1e1: Rechteck 60.0 358.3 bis 79.5 370.3
+60.0 361.3  normal 9.0 #000000 „Satz“ + normal 9.0 #000000 „ “ + normal 6.5 #57606a „(verschoben, war hier)“
+235.8 366.3  normal 8.0 #000000 „Blass mit Hinweis: Der Text ist gleich geblieben und steht jetzt an anderer“
+235.8 356.3  normal 8.0 #000000 „Stelle.“
+60.0 340.1  normal 9.0 #000000 „ohne Farbe“
+235.8 340.1  normal 8.0 #000000 „unverändert“
+Linie #d0d7de 0.4: ab 57.0 436.5, bis 550.3 436.5
+Linie #d0d7de 0.4: ab 57.0 419.3, bis 550.3 419.3
+Linie #d0d7de 0.4: ab 57.0 402.1, bis 550.3 402.1
+Linie #d0d7de 0.4: ab 57.0 376.9, bis 550.3 376.9
+Linie #d0d7de 0.4: ab 57.0 351.7, bis 550.3 351.7
+Linie #d0d7de 0.4: ab 57.0 334.5, bis 550.3 334.5
+Linie #57606a 0.9: ab 57.0 436.5, bis 550.3 436.5
+57.0 324.0  normal 7.5 #57606a „Erzeugt mit nachweis 0.0.0.“
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+Bild 900 × 300 (07b3b5385c9f): 51.0 745.5 bis 187.1 790.9
+51.0 736.4  normal 6.5 #8c959f „AUFTRAGGEBER“
+Bild 900 × 300 (15fdf4a4bf76): 408.2 745.5 bis 544.3 790.9
+485.3 736.4  normal 6.5 #8c959f „AUFTRAGNEHMER“
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  normal 7.5 #57606a „bisher: baseline/1.0 · neu: Arbeitsstand“
+494.8 29.8  normal 7.5 #57606a „Seite 1 von 5“
+
+== Seite 2 von 5, 595.3 × 841.9
+57.0 772.4  fett 12.5 #000000 „Begriffe“
+60.0 753.8  fett 7.5 #57606a „Begriff“
+145.1 753.8  fett 7.5 #57606a „Bedeutung“
+439.9 753.8  fett 7.5 #57606a „Kundenwort“
+60.0 738.6  fett 8.0 #000000 „Alarm“
+60.0 729.1  normal 7.5 #57606a „geändert“
+Fläche #ff9d9d: Rechteck 209.9 731.8 bis 229.9 741.8
+Fläche #86dd9b: Rechteck 232.4 731.8 bis 273.1 741.8
+Linie #000000 1.0: ab 209.9 735.8, bis 229.9 735.8
+Linie #000000 1.0: ab 232.4 732.8, bis 273.1 732.8
+145.1 733.8  normal 8.0 #000000 „Das Gerät zeigt “ + normal 8.0 #000000 „ohne“ + normal 8.0 #000000 „ “ + normal 8.0 #000000 „mit einem“ + normal 8.0 #000000 „ Ton an, dass es zu warm ist.“
+439.9 733.8  normal 8.0 #000000 „Temperaturalarm“
+Fläche #ff9d9d: Rechteck 60.0 711.9 bis 103.5 721.9
+Linie #000000 1.0: ab 60.0 715.9, bis 103.5 715.9
+60.0 713.9  fett 8.0 #000000 „Messwert“
+60.0 704.4  normal 7.5 #57606a „entfallen“
+Fläche #ff9d9d: Rechteck 145.1 707.1 bis 326.0 717.1
+Linie #000000 1.0: ab 145.1 711.1, bis 326.0 711.1
+145.1 709.1  normal 8.0 #000000 „Eine gemessene Temperatur in Grad Celsius.“
+439.9 709.1  normal 8.0 #000000 „–“
+60.0 689.2  fett 8.0 #000000 „Normalbetrieb“
+145.1 689.2  normal 8.0 #000000 „Das Gerät misst, und es besteht kein Alarm.“
+439.9 689.2  normal 8.0 #000000 „–“
+Fläche #86dd9b: Rechteck 60.0 672.0 bis 133.2 682.0
+Linie #000000 1.0: ab 60.0 673.0, bis 133.2 673.0
+60.0 674.0  fett 8.0 #000000 „Übertemperatur“
+60.0 664.5  normal 7.5 #57606a „neu“
+Fläche #86dd9b: Rechteck 145.1 667.2 bis 206.5 677.2
+Linie #000000 1.0: ab 145.1 668.2, bis 206.5 668.2
+145.1 669.2  normal 8.0 #000000 „Mehr als 30 °C.“
+Fläche #86dd9b: Rechteck 439.9 667.2 bis 468.9 677.2
+Linie #000000 1.0: ab 439.9 668.2, bis 468.9 668.2
+439.9 669.2  normal 8.0 #000000 „zu heiß“
+Linie #d0d7de 0.4: ab 57.0 749.2, bis 550.3 749.2
+Linie #d0d7de 0.4: ab 57.0 724.5, bis 550.3 724.5
+Linie #d0d7de 0.4: ab 57.0 699.8, bis 550.3 699.8
+Linie #d0d7de 0.4: ab 57.0 684.6, bis 550.3 684.6
+Linie #d0d7de 0.4: ab 57.0 659.9, bis 550.3 659.9
+Linie #57606a 0.9: ab 57.0 749.2, bis 550.3 749.2
+Fläche #e6eaef: Rechteck 51.0 637.2 bis 544.3 614.2
+55.0 621.7  fett 10.5 #57606a „SAF“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Safety“
+482.6 624.2  normal 8.0 #57606a „1 Anforderung“
+Linie #24292f 1.6: ab 51.0 637.2, bis 544.3 637.2
+Fläche #ff9d9d: Rechteck 114.3 589.9 bis 149.5 602.9
+Fläche #86dd9b: Rechteck 153.0 589.9 bis 188.2 602.9
+Linie #000000 1.0: ab 114.3 595.4, bis 149.5 595.4
+Linie #000000 1.0: ab 153.0 591.6, bis 188.2 591.6
+57.0 592.9  fett 10.0 #000000 „SAF-0001 “ + fett 10.0 #000000 „Rev. 1“ + fett 10.0 #000000 „ “ + fett 10.0 #000000 „Rev. 2“ + fett 10.0 #000000 „ Alarm bei Übertemperatur“
+57.0 582.4  normal 7.5 #57606a „geändert · Bereich Safety · Kunde LH-1.1 · Verbindlichkeit MUST“
+Fläche #86dd9b: Rechteck 148.6 564.4 bis 335.2 576.4
+Linie #000000 1.0: ab 148.6 566.2, bis 335.2 566.2
+57.0 567.4  fett 9.0 #000000 „Änderungsgrund:“ + normal 9.0 #000000 „ “ + normal 9.0 #000000 „Im Sommer zu viele Alarme, siehe K-001.“
+Fläche #ff9d9d: Rechteck 245.4 549.4 bis 270.5 561.4
+Fläche #86dd9b: Rechteck 273.3 549.4 bis 298.4 561.4
+Fläche #86dd9b: Rechteck 433.2 549.4 bis 459.3 561.4
+Linie #000000 1.0: ab 245.4 554.6, bis 270.5 554.6
+Linie #000000 1.0: ab 273.3 551.2, bis 298.4 551.2
+Linie #000000 1.0: ab 433.2 551.2, bis 459.3 551.2
+57.0 552.4  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Wenn die gemessene Temperatur “ + normal 9.0 #000000 „28 °C“ + normal 9.0 #000000 „ “ + normal 9.0 #000000 „30 °C“ + normal 9.0 #000000 „ überschreitet, löst das Gerät “ + normal 9.0 #000000 „sofort“ + normal 9.0 #000000 „ einen Alarm aus.“
+57.0 541.9  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Test“
+Fläche #f6f8fa: Rechteck 57.0 536.9 bis 550.3 520.5
+60.0 526.9  fett 8.0 #000000 „Szenario: Über der Grenze“
+60.0 511.0  fett 7.5 #57606a „WHEN“
+102.5 510.5  normal 8.0 #000000 „die gemessene Temperatur 28,5 °C beträgt“
+60.0 496.6  fett 7.5 #57606a „THEN“
+102.5 496.1  normal 8.0 #000000 „ist der Alarm aktiv“
+Linie #d0d7de 0.4: ab 57.0 520.5, bis 550.3 520.5
+Linie #d0d7de 0.4: ab 57.0 506.1, bis 550.3 506.1
+Linie #d0d7de 0.4: ab 57.0 491.7, bis 550.3 491.7
+Fläche #f6f8fa: Rechteck 57.0 488.7 bis 550.3 472.3
+60.0 478.7  fett 8.0 #000000 „Szenario: Genau an der Grenze“
+60.0 462.8  fett 7.5 #57606a „WHEN“
+102.5 462.3  normal 8.0 #000000 „die gemessene Temperatur 28,0 °C beträgt“
+60.0 448.4  fett 7.5 #57606a „THEN“
+102.5 447.9  normal 8.0 #000000 „ist der Alarm nicht aktiv“
+Linie #d0d7de 0.4: ab 57.0 472.3, bis 550.3 472.3
+Linie #d0d7de 0.4: ab 57.0 457.9, bis 550.3 457.9
+Linie #d0d7de 0.4: ab 57.0 443.5, bis 550.3 443.5
+Fläche #e6eaef: Rechteck 51.0 422.1 bis 544.3 399.1
+55.0 406.6  fett 10.5 #57606a „FNC“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Funktion“
+482.6 409.1  normal 8.0 #57606a „1 Anforderung“
+Linie #24292f 1.6: ab 51.0 422.1, bis 544.3 422.1
+57.0 377.8  fett 10.0 #000000 „FNC-0001 Rev. 1 Messgenauigkeit“
+Fläche #ff9d9d: Rechteck 195.0 365.3 bis 219.4 374.8
+Fläche #86dd9b: Rechteck 224.2 365.3 bis 241.5 374.8
+Linie #57606a 1.0: ab 195.0 369.1, bis 219.4 369.1
+Linie #57606a 1.0: ab 224.2 366.3, bis 241.5 366.3
+57.0 367.3  normal 7.5 #57606a „geändert · Bereich Funktion · Kunde “ + normal 7.5 #57606a „LH-1.2“ + normal 7.5 #57606a „, “ + normal 7.5 #57606a „LH-1“ + normal 7.5 #57606a „ · Verbindlichkeit MUST“
+57.0 352.3  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Das Gerät misst die Temperatur im Bereich 0 °C bis 40 °C auf ±0,5 K genau.“
+57.0 341.8  normal 7.5 #57606a „Nachweis: Messung“
+Fläche #f6f8fa: Rechteck 57.0 336.8 bis 550.3 320.4
+60.0 326.8  fett 8.0 #000000 „Szenario: Vergleich mit einem Referenzthermometer“
+60.0 310.9  fett 7.5 #57606a „WHEN“
+102.5 310.4  normal 8.0 #000000 „das Gerät neben einem kalibrierten Referenzthermometer misst“
+60.0 296.5  fett 7.5 #57606a „THEN“
+102.5 296.0  normal 8.0 #000000 „weicht sein Messwert höchstens 0,5 K vom Referenzwert ab“
+Linie #d0d7de 0.4: ab 57.0 320.4, bis 550.3 320.4
+Linie #d0d7de 0.4: ab 57.0 306.0, bis 550.3 306.0
+Linie #d0d7de 0.4: ab 57.0 291.6, bis 550.3 291.6
+Fläche #e6eaef: Rechteck 51.0 270.2 bis 544.3 247.2
+55.0 254.7  fett 10.5 #57606a „REG“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Normen und Recht“
+482.6 257.2  normal 8.0 #57606a „1 Anforderung“
+Linie #24292f 1.6: ab 51.0 270.2, bis 544.3 270.2
+57.0 225.9  fett 10.0 #000000 „REG-0001 Rev. 1 Typenschild“
+57.0 215.4  normal 7.5 #57606a „geändert · Bereich Normen und Recht · Verbindlichkeit MUST“
+Fläche #ff9d9d: Rechteck 179.1 197.4 bis 223.2 209.4
+Fläche #86dd9b: Rechteck 226.1 197.4 bis 243.0 209.4
+Linie #000000 1.0: ab 179.1 202.6, bis 223.2 202.6
+Linie #000000 1.0: ab 226.1 199.3, bis 243.0 199.3
+57.0 200.4  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Das Gerät trägt ein “ + normal 9.0 #000000 „dauerhaft“ + normal 9.0 #000000 „ “ + normal 9.0 #000000 „fest“ + normal 9.0 #000000 „ angebrachtes Typenschild mit Hersteller, Typ und“
+57.0 188.4  normal 9.0 #000000 „Seriennummer.“
+57.0 177.9  normal 7.5 #57606a „Nachweis: Inspektion“
+Fläche #f6f8fa: Rechteck 57.0 172.9 bis 550.3 156.5
+60.0 162.9  fett 8.0 #000000 „Szenario: Sichtprüfung“
+60.0 147.0  fett 7.5 #57606a „WHEN“
+102.5 146.5  normal 8.0 #000000 „ein Prüfer das Gerät von außen ansieht“
+60.0 132.6  fett 7.5 #57606a „THEN“
+102.5 132.1  normal 8.0 #000000 „sind Hersteller, Typ und Seriennummer lesbar“
+Linie #d0d7de 0.4: ab 57.0 156.5, bis 550.3 156.5
+Linie #d0d7de 0.4: ab 57.0 142.1, bis 550.3 142.1
+Linie #d0d7de 0.4: ab 57.0 127.7, bis 550.3 127.7
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Vergleich zweier Stände Temperaturlogger (Beispiel)“
+481.2 810.7  fett 7.5 #57606a „keine Freigabe“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  normal 7.5 #57606a „bisher: baseline/1.0 · neu: Arbeitsstand“
+494.8 29.8  normal 7.5 #57606a „Seite 2 von 5“
+
+== Seite 3 von 5, 595.3 × 841.9
+Fläche #e6eaef: Rechteck 51.0 784.9 bis 544.3 761.9
+55.0 769.4  fett 10.5 #57606a „PFM“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Leistung“
+482.6 771.9  normal 8.0 #57606a „1 Anforderung“
+Linie #24292f 1.6: ab 51.0 784.9, bis 544.3 784.9
+57.0 740.5  fett 10.0 #000000 „PFM-0001 Rev. 1 Ein Jahr mit einer Knopfzelle“
+57.0 730.0  normal 7.5 #57606a „Bereich Leistung · Verbindlichkeit SHOULD“
+57.0 715.0  fett 9.0 #000000 „Soll:“ + normal 9.0 #000000 „ Das Gerät läuft mit einer Knopfzelle CR2032 mindestens ein Jahr lang.“
+57.0 704.5  normal 7.5 #57606a „Nachweis: Messung“
+Fläche #f6f8fa: Rechteck 57.0 699.5 bis 550.3 683.1
+60.0 689.5  fett 8.0 #000000 „Szenario: Dauerbetrieb“
+60.0 673.6  fett 7.5 #57606a „WHEN“
+102.5 673.1  normal 8.0 #000000 „das Gerät mit einer neuen CR2032 jede Minute misst“
+60.0 659.2  fett 7.5 #57606a „THEN“
+102.5 658.7  normal 8.0 #000000 „arbeitet es nach einem Jahr noch“
+Linie #d0d7de 0.4: ab 57.0 683.1, bis 550.3 683.1
+Linie #d0d7de 0.4: ab 57.0 668.7, bis 550.3 668.7
+Linie #d0d7de 0.4: ab 57.0 654.3, bis 550.3 654.3
+Fläche #e6eaef: Rechteck 51.0 633.0 bis 544.3 610.0
+55.0 617.5  fett 10.5 #57606a „USE“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Bedienbarkeit“
+472.6 620.0  normal 8.0 #57606a „5 Anforderungen“
+Linie #24292f 1.6: ab 51.0 633.0, bis 544.3 633.0
+Fläche #ff9d9d: Rechteck 57.0 585.7 bis 111.2 598.7
+Fläche #ff9d9d: Rechteck 114.6 585.7 bis 149.9 598.7
+Fläche #ff9d9d: Rechteck 153.4 585.7 bis 277.3 598.7
+Linie #000000 1.0: ab 57.0 591.2, bis 111.2 591.2
+Linie #000000 1.0: ab 114.6 591.2, bis 149.9 591.2
+Linie #000000 1.0: ab 153.4 591.2, bis 277.3 591.2
+57.0 588.7  fett 10.0 #000000 „USE-0001“ + fett 10.0 #000000 „ “ + fett 10.0 #000000 „Rev. 1“ + fett 10.0 #000000 „ “ + fett 10.0 #000000 „Anzeige in Fahrenheit“
+Fläche #ff9d9d: Rechteck 246.2 576.2 bis 262.4 585.7
+Linie #57606a 1.0: ab 246.2 580.0, bis 262.4 580.0
+57.0 578.2  normal 7.5 #57606a „entfallen · Bereich Bedienbarkeit · Verbindlichkeit “ + normal 7.5 #57606a „MAY“
+Fläche #ff9d9d: Rechteck 57.0 560.2 bis 78.9 572.2
+Fläche #ff9d9d: Rechteck 85.4 560.2 bis 387.6 572.2
+Linie #000000 1.0: ab 57.0 565.4, bis 78.9 565.4
+Linie #000000 1.0: ab 85.4 565.4, bis 387.6 565.4
+57.0 563.2  fett 9.0 #000000 „Darf“ + fett 9.0 #000000 „:“ + normal 9.0 #000000 „ “ + normal 9.0 #000000 „Auf Wunsch zeigt das Gerät die Temperatur in Grad Fahrenheit an.“
+Fläche #ff9d9d: Rechteck 97.8 550.7 bis 140.2 560.2
+Fläche #ff9d9d: Rechteck 145.0 550.7 bis 217.7 560.2
+Linie #57606a 1.0: ab 97.8 554.5, bis 140.2 554.5
+Linie #57606a 1.0: ab 145.0 554.5, bis 217.7 554.5
+57.0 552.7  normal 7.5 #57606a „Nachweis: “ + normal 7.5 #57606a „Umsetzung“ + normal 7.5 #57606a „, “ + normal 7.5 #57606a „automatischer Test“
+Fläche #f6f8fa: Rechteck 57.0 547.7 bis 550.3 531.3
+Fläche #ff9d9d: Rechteck 105.1 535.7 bis 158.2 545.7
+Linie #000000 1.0: ab 105.1 539.7, bis 158.2 539.7
+60.0 537.7  fett 8.0 #000000 „Szenario: “ + fett 8.0 #000000 „Umschalten“
+Fläche #ff9d9d: Rechteck 60.0 519.3 bis 86.0 529.3
+Linie #57606a 1.0: ab 60.0 523.6, bis 86.0 523.6
+60.0 521.8  fett 7.5 #57606a „WHEN“
+Fläche #ff9d9d: Rechteck 102.5 519.3 bis 286.3 529.3
+Linie #000000 1.0: ab 102.5 523.3, bis 286.3 523.3
+102.5 521.3  normal 8.0 #000000 „der Nutzer die Einheit auf Fahrenheit umstellt“
+Fläche #ff9d9d: Rechteck 60.0 504.9 bis 82.8 514.9
+Linie #57606a 1.0: ab 60.0 509.2, bis 82.8 509.2
+60.0 507.4  fett 7.5 #57606a „THEN“
+Fläche #ff9d9d: Rechteck 102.5 504.9 bis 238.9 514.9
+Linie #000000 1.0: ab 102.5 508.9, bis 238.9 508.9
+102.5 506.9  normal 8.0 #000000 „zeigt das Gerät 20 °C als 68 °F an“
+Linie #d0d7de 0.4: ab 57.0 531.3, bis 550.3 531.3
+Linie #d0d7de 0.4: ab 57.0 516.9, bis 550.3 516.9
+Linie #d0d7de 0.4: ab 57.0 502.5, bis 550.3 502.5
+57.0 482.5  fett 10.0 #000000 „USE-0002 Rev. 1 Statusleuchte“
+57.0 472.0  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit MUST“
+57.0 457.0  fett 9.0 #000000 „Muss:“
+Bild 520 × 212 (e0fe5a75759b): 57.0 290.0 bis 447.0 449.0
+57.0 279.5  normal 7.5 #57606a „Eine Statusleuchte zeigt den Zustand des Geräts in zwei Farben. Gerät von vorn: grün ohne Alarm, rot bei Alarm“
+57.0 265.0  normal 7.5 #57606a „Nachweis: Teilanforderungen“
+Fläche #f6f8fa: Rechteck 57.0 260.0 bis 550.3 243.6
+60.0 250.0  fett 8.0 #000000 „Szenario: Zwei Zustände“
+60.0 234.1  fett 7.5 #57606a „WHEN“
+102.5 233.6  normal 8.0 #000000 „das Gerät misst“
+60.0 219.7  fett 7.5 #57606a „THEN“
+102.5 219.2  normal 8.0 #000000 „leuchtet die Statusleuchte in genau einer der beiden Farben“
+Linie #d0d7de 0.4: ab 57.0 243.6, bis 550.3 243.6
+Linie #d0d7de 0.4: ab 57.0 229.2, bis 550.3 229.2
+Linie #d0d7de 0.4: ab 57.0 214.8, bis 550.3 214.8
+68.4 194.8  fett 10.0 #000000 „USE-0003 Rev. 1 Grün im Normalbetrieb“
+68.4 184.3  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit MUST · Teil von USE-0002 Rev. 1“
+68.4 169.3  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Ohne Alarm leuchtet die Statusleuchte grün.“
+68.4 158.8  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Test“
+Fläche #f6f8fa: Rechteck 68.4 153.8 bis 550.3 137.4
+71.4 143.8  fett 8.0 #000000 „Szenario: Unter der Grenze“
+71.4 127.9  fett 7.5 #57606a „WHEN“
+113.9 127.4  normal 8.0 #000000 „die gemessene Temperatur 20 °C beträgt“
+71.4 113.5  fett 7.5 #57606a „THEN“
+113.9 113.0  normal 8.0 #000000 „leuchtet die Statusleuchte grün“
+Linie #d0d7de 0.4: ab 68.4 137.4, bis 550.3 137.4
+Linie #d0d7de 0.4: ab 68.4 123.0, bis 550.3 123.0
+Linie #d0d7de 0.4: ab 68.4 108.6, bis 550.3 108.6
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Vergleich zweier Stände Temperaturlogger (Beispiel)“
+481.2 810.7  fett 7.5 #57606a „keine Freigabe“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  normal 7.5 #57606a „bisher: baseline/1.0 · neu: Arbeitsstand“
+494.8 29.8  normal 7.5 #57606a „Seite 3 von 5“
+
+== Seite 4 von 5, 595.3 × 841.9
+68.4 774.9  fett 10.0 #000000 „USE-0004 Rev. 1 Rot bei Alarm“
+68.4 764.4  normal 7.5 #57606a „Bereich Bedienbarkeit · Verbindlichkeit MUST · Teil von USE-0002 Rev. 1“
+68.4 749.4  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Bei Alarm leuchtet die Statusleuchte rot.“
+68.4 738.9  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Integrationstest“
+Fläche #f6f8fa: Rechteck 68.4 733.9 bis 550.3 717.5
+71.4 723.9  fett 8.0 #000000 „Szenario: Vom Sensor bis zur Leuchte“
+71.4 708.0  fett 7.5 #57606a „WHEN“
+113.9 707.5  normal 8.0 #000000 „der Sensor 28,5 °C liefert und das Gerät einen Messzyklus durchläuft“
+71.4 693.6  fett 7.5 #57606a „THEN“
+113.9 693.1  normal 8.0 #000000 „leuchtet die Statusleuchte rot“
+Linie #d0d7de 0.4: ab 68.4 717.5, bis 550.3 717.5
+Linie #d0d7de 0.4: ab 68.4 703.1, bis 550.3 703.1
+Linie #d0d7de 0.4: ab 68.4 688.7, bis 550.3 688.7
+68.4 668.7  fett 10.0 #000000 „USE-0005 Rev. 1 Kein Blenden im Dunkeln“
+Fläche #86dd9b: Rechteck 329.4 656.2 bis 366.2 665.7
+Fläche #86dd9b: Rechteck 368.6 656.2 bis 392.4 665.7
+Linie #57606a 1.0: ab 329.4 657.2, bis 366.2 657.2
+Linie #57606a 1.0: ab 368.6 657.2, bis 392.4 657.2
+68.4 658.2  normal 7.5 #57606a „geändert · Bereich Bedienbarkeit · Verbindlichkeit SHOULD · Teil von “ + normal 7.5 #57606a „USE-0002“ + normal 7.5 #57606a „ “ + normal 7.5 #57606a „Rev. 1“
+68.4 643.2  fett 9.0 #000000 „Soll:“ + normal 9.0 #000000 „ Die Statusleuchte blendet im abgedunkelten Raum nicht.“
+68.4 632.7  normal 7.5 #57606a „Nachweis: Demonstration“
+Fläche #f6f8fa: Rechteck 68.4 627.7 bis 550.3 611.3
+71.4 617.7  fett 8.0 #000000 „Szenario: Gerät am Nachttisch“
+71.4 601.8  fett 7.5 #57606a „WHEN“
+113.9 601.3  normal 8.0 #000000 „das Gerät im abgedunkelten Raum einen Meter neben dem Betrachter steht“
+71.4 587.4  fett 7.5 #57606a „THEN“
+113.9 586.9  normal 8.0 #000000 „empfindet er die Statusleuchte nicht als störend“
+Linie #d0d7de 0.4: ab 68.4 611.3, bis 550.3 611.3
+Linie #d0d7de 0.4: ab 68.4 596.9, bis 550.3 596.9
+Linie #d0d7de 0.4: ab 68.4 582.5, bis 550.3 582.5
+Fläche #e6eaef: Rechteck 51.0 561.1 bis 544.3 538.1
+55.0 545.6  fett 10.5 #57606a „INF“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Schnittstellen“
+482.6 548.1  normal 8.0 #57606a „1 Anforderung“
+Linie #24292f 1.6: ab 51.0 561.1, bis 544.3 561.1
+57.0 516.8  fett 10.0 #000000 „INF-0001 Rev. 1 Sensormodul“
+Fläche #86dd9b: Rechteck 274.7 504.3 bis 296.9 513.8
+Linie #57606a 1.0: ab 274.7 505.4, bis 296.9 505.4
+57.0 506.3  normal 7.5 #57606a „geändert · Bereich Schnittstellen · Verbindlichkeit MUST · “ + normal 7.5 #57606a „intern“
+57.0 491.3  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Das Sensormodul ist in der Version der Stückliste eingebunden, und sein Prüfzeugnis ist“
+57.0 479.3  normal 9.0 #000000 „abnahmefähig, ohne offene Anforderung.“
+57.0 468.8  normal 7.5 #57606a „Nachweis: Inspektion“
+Fläche #f6f8fa: Rechteck 57.0 463.8 bis 550.3 447.4
+60.0 453.8  fett 8.0 #000000 „Szenario: Prüfzeugnis sichten“
+60.0 437.9  fett 7.5 #57606a „WHEN“
+102.5 437.4  normal 8.0 #000000 „ein Prüfer das Prüfzeugnis des Sensormoduls in der Version der Stückliste mit python -m nachweis sichte prüft“
+60.0 423.5  fett 7.5 #57606a „THEN“
+102.5 423.0  normal 8.0 #000000 „passt die Prüfsumme und stimmt mit der Stückliste überein, und das Prüfzeugnis nennt den Stand“
+102.5 413.0  normal 8.0 #000000 „abnahmefähig, ohne offene Anforderung“
+Linie #d0d7de 0.4: ab 57.0 447.4, bis 550.3 447.4
+Linie #d0d7de 0.4: ab 57.0 433.0, bis 550.3 433.0
+Linie #d0d7de 0.4: ab 57.0 408.6, bis 550.3 408.6
+Fläche #e6eaef: Rechteck 51.0 387.3 bis 544.3 364.3
+55.0 371.8  fett 10.5 #57606a „SEC“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Security“
+472.6 374.3  normal 8.0 #57606a „2 Anforderungen“
+Linie #24292f 1.6: ab 51.0 387.3, bis 544.3 387.3
+57.0 342.9  fett 10.0 #000000 „SEC-0001 Rev. 1 Keine Messwerte an fremde Geräte“
+57.0 332.4  normal 7.5 #57606a „Bereich Security · Verbindlichkeit MUST“
+57.0 317.4  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Das Gerät sendet Messwerte nur an ein gekoppeltes Gerät.“
+57.0 306.9  normal 7.5 #57606a „Nachweis: Umsetzung, automatischer Negativtest“
+Fläche #f6f8fa: Rechteck 57.0 301.9 bis 550.3 285.5
+60.0 291.9  fett 8.0 #000000 „Szenario: Fremdes Gerät fragt an“
+60.0 276.0  fett 7.5 #57606a „WHEN“
+102.5 275.5  normal 8.0 #000000 „ein nicht gekoppeltes Gerät Messwerte anfordert“
+60.0 261.6  fett 7.5 #57606a „THEN“
+102.5 261.1  normal 8.0 #000000 „erhält es keine“
+Linie #d0d7de 0.4: ab 57.0 285.5, bis 550.3 285.5
+Linie #d0d7de 0.4: ab 57.0 271.1, bis 550.3 271.1
+Linie #d0d7de 0.4: ab 57.0 256.7, bis 550.3 256.7
+Fläche #86dd9b: Rechteck 57.0 233.7 bis 110.4 246.7
+Fläche #86dd9b: Rechteck 113.9 233.7 bis 149.1 246.7
+Fläche #86dd9b: Rechteck 152.6 233.7 bis 323.2 246.7
+Linie #000000 1.0: ab 57.0 235.5, bis 110.4 235.5
+Linie #000000 1.0: ab 113.9 235.5, bis 149.1 235.5
+Linie #000000 1.0: ab 152.6 235.5, bis 323.2 235.5
+57.0 236.7  fett 10.0 #000000 „SEC-0002“ + fett 10.0 #000000 „ “ + fett 10.0 #000000 „Rev. 1“ + fett 10.0 #000000 „ “ + fett 10.0 #000000 „Kopplung nur mit Bestätigung“
+Fläche #86dd9b: Rechteck 205.6 224.2 bis 226.9 233.7
+Linie #57606a 1.0: ab 205.6 225.3, bis 226.9 225.3
+57.0 226.2  normal 7.5 #57606a „neu · Bereich Security · Verbindlichkeit “ + normal 7.5 #57606a „MUST“
+Fläche #86dd9b: Rechteck 57.0 208.2 bis 83.1 220.2
+Fläche #86dd9b: Rechteck 89.6 208.2 bis 474.9 220.2
+Linie #000000 1.0: ab 57.0 210.1, bis 83.1 210.1
+Linie #000000 1.0: ab 89.6 210.1, bis 474.9 210.1
+57.0 211.2  fett 9.0 #000000 „Muss“ + fett 9.0 #000000 „:“ + normal 9.0 #000000 „ “ + normal 9.0 #000000 „Das Gerät koppelt sich mit einem anderen Gerät erst, wenn der Nutzer das bestätigt:“
+Fläche #86dd9b: Rechteck 57.0 196.2 bis 191.9 208.2
+Linie #000000 1.0: ab 57.0 198.1, bis 191.9 198.1
+Fläche #86dd9b: Rechteck 57.0 184.2 bis 115.7 196.2
+Fläche #86dd9b: Rechteck 115.7 184.2 bis 174.9 196.2
+Linie #000000 1.0: ab 57.0 186.1, bis 174.9 186.1
+57.0 199.2  normal 9.0 #000000 „- am Gerät mit der Taste oder“
+57.0 187.2  normal 9.0 #000000 „- in der App -“ + normal 9.0 #000000 „> „Koppeln“.“
+Fläche #86dd9b: Rechteck 97.8 174.7 bis 140.2 184.2
+Fläche #86dd9b: Rechteck 145.0 174.7 bis 245.1 184.2
+Linie #57606a 1.0: ab 97.8 175.8, bis 140.2 175.8
+Linie #57606a 1.0: ab 145.0 175.8, bis 245.1 175.8
+57.0 176.7  normal 7.5 #57606a „Nachweis: “ + normal 7.5 #57606a „Umsetzung“ + normal 7.5 #57606a „, “ + normal 7.5 #57606a „automatischer Negativtest“
+Fläche #f6f8fa: Rechteck 57.0 171.7 bis 550.3 155.3
+Fläche #86dd9b: Rechteck 105.1 159.7 bis 186.4 169.7
+Linie #000000 1.0: ab 105.1 160.7, bis 186.4 160.7
+60.0 161.7  fett 8.0 #000000 „Szenario: “ + fett 8.0 #000000 „Ohne Bestätigung“
+Fläche #86dd9b: Rechteck 60.0 143.3 bis 86.0 153.3
+Linie #57606a 1.0: ab 60.0 144.9, bis 86.0 144.9
+60.0 145.8  fett 7.5 #57606a „WHEN“
+Fläche #86dd9b: Rechteck 102.5 143.3 bis 369.6 153.3
+Linie #000000 1.0: ab 102.5 144.3, bis 369.6 144.3
+102.5 145.3  normal 8.0 #000000 „ein fremdes Gerät die Kopplung anfragt und niemand sie bestätigt“
+Fläche #86dd9b: Rechteck 60.0 128.9 bis 82.8 138.9
+Linie #57606a 1.0: ab 60.0 130.5, bis 82.8 130.5
+60.0 131.4  fett 7.5 #57606a „THEN“
+Fläche #86dd9b: Rechteck 102.5 128.9 bis 189.5 138.9
+Linie #000000 1.0: ab 102.5 129.9, bis 189.5 129.9
+102.5 130.9  normal 8.0 #000000 „bleibt es ungekoppelt“
+Linie #d0d7de 0.4: ab 57.0 155.3, bis 550.3 155.3
+Linie #d0d7de 0.4: ab 57.0 140.9, bis 550.3 140.9
+Linie #d0d7de 0.4: ab 57.0 126.5, bis 550.3 126.5
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Vergleich zweier Stände Temperaturlogger (Beispiel)“
+481.2 810.7  fett 7.5 #57606a „keine Freigabe“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  normal 7.5 #57606a „bisher: baseline/1.0 · neu: Arbeitsstand“
+494.8 29.8  normal 7.5 #57606a „Seite 4 von 5“
+
+== Seite 5 von 5, 595.3 × 841.9
+Fläche #e6eaef: Rechteck 51.0 784.9 bis 544.3 761.9
+55.0 769.4  fett 10.5 #57606a „REL“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Zuverlässigkeit“
+482.6 771.9  normal 8.0 #57606a „1 Anforderung“
+Linie #24292f 1.6: ab 51.0 784.9, bis 544.3 784.9
+57.0 740.5  fett 10.0 #000000 „REL-0001 Rev. 1 Messwerte von 30 Tagen“
+57.0 730.0  normal 7.5 #57606a „Bereich Zuverlässigkeit · Verbindlichkeit MUST“
+57.0 715.0  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Der Speicher fasst die Messwerte von 30 Tagen bei einer Messung je Minute.“
+57.0 704.5  normal 7.5 #57606a „Nachweis: Analyse“
+Fläche #f6f8fa: Rechteck 57.0 699.5 bis 550.3 683.1
+60.0 689.5  fett 8.0 #000000 „Szenario: Speicherbedarf“
+60.0 673.6  fett 7.5 #57606a „WHEN“
+102.5 673.1  normal 8.0 #000000 „das Gerät 30 Tage lang jede Minute misst“
+60.0 659.2  fett 7.5 #57606a „THEN“
+102.5 658.7  normal 8.0 #000000 „ist kein Messwert überschrieben“
+Linie #d0d7de 0.4: ab 57.0 683.1, bis 550.3 683.1
+Linie #d0d7de 0.4: ab 57.0 668.7, bis 550.3 668.7
+Linie #d0d7de 0.4: ab 57.0 654.3, bis 550.3 654.3
+Fläche #e6eaef: Rechteck 51.0 633.0 bis 544.3 610.0
+55.0 617.5  fett 10.5 #57606a „MNT“ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „ “ + fett 10.5 #000000 „Wartbarkeit“
+482.6 620.0  normal 8.0 #57606a „1 Anforderung“
+Linie #24292f 1.6: ab 51.0 633.0, bis 544.3 633.0
+57.0 588.7  fett 10.0 #000000 „MNT-0001 Rev. 1 Grenzwert an einer Stelle“
+57.0 578.2  normal 7.5 #57606a „Bereich Wartbarkeit · Verbindlichkeit MUST · intern“
+57.0 563.2  fett 9.0 #000000 „Muss:“ + normal 9.0 #000000 „ Der Grenzwert des Alarms steht im Code an genau einer Stelle.“
+57.0 552.7  normal 7.5 #57606a „Nachweis: Inspektion“
+Fläche #f6f8fa: Rechteck 57.0 547.7 bis 550.3 531.3
+60.0 537.7  fett 8.0 #000000 „Szenario: Durchsicht“
+60.0 521.8  fett 7.5 #57606a „WHEN“
+102.5 521.3  normal 8.0 #000000 „ein Entwickler den Code nach dem Grenzwert durchsucht“
+60.0 507.4  fett 7.5 #57606a „THEN“
+102.5 506.9  normal 8.0 #000000 „findet er genau eine Festlegung“
+Linie #d0d7de 0.4: ab 57.0 531.3, bis 550.3 531.3
+Linie #d0d7de 0.4: ab 57.0 516.9, bis 550.3 516.9
+Linie #d0d7de 0.4: ab 57.0 502.5, bis 550.3 502.5
+271.6 823.5  normal 7.0 #57606a „Beispielprojekt“
+255.8 18.4  normal 7.0 #57606a „Bestellung 4500012345“
+51.0 810.7  fett 7.5 #57606a „Vergleich zweier Stände Temperaturlogger (Beispiel)“
+481.2 810.7  fett 7.5 #57606a „keine Freigabe“
+Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
+Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
+51.0 29.8  normal 7.5 #57606a „bisher: baseline/1.0 · neu: Arbeitsstand“
+494.8 29.8  normal 7.5 #57606a „Seite 5 von 5“

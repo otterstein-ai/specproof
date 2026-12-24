@@ -78,6 +78,7 @@ def agents_abschnitt(orte: Pfade = pfade.NEU) -> str:
 # [impl->req~GLO-0007~1]
 # [impl->req~TEI-0009~1]
 # [impl->req~ABN-0019~1]
+# [impl->req~VGL-0009~1]
 def skill(orte: Pfade = pfade.NEU) -> str:
     text = vorlage("skill.md").replace("{{VERSION}}", __version__).replace("{{OPENSPEC}}", OPENSPEC_VERSION)
     return orte.setze_ein(text)

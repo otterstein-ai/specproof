@@ -35,7 +35,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Flowable, KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-from . import matrix
+from . import matrix, unterschiede
 from .kennungen import BILDSTELLE
 from .kundendokument import ENTFAELLT, NICHT_AUFGEGRIFFEN
 from .gestaltung import Gestaltung
@@ -178,16 +178,44 @@ SCHRITT_WORT = stil("schritt_wort", fontName=FETT, fontSize=7.5, leading=10, tex
 ENTFERNT = ("\ue000", "\ue001")
 NEU = ("\ue002", "\ue003")
 _MARKIERT = re.compile("\ue000([^\ue000-\ue003]*)\ue001|\ue002([^\ue000-\ue003]*)\ue003")
+# Im Vergleich zweier Stände stehen beide Fassungen in einem Text, wie mit dem Marker hinterlegt. Kräftig ist, was fehlt
+# oder neu ist, blass, was nur verschoben ist oder zu einem geänderten Wort gehört (``unterschiede``).
+_ENDE = "\ue00f"
+HINTERLEGT = {
+    unterschiede.ENTFERNT: ("\ue005", "#ff9d9d", "<strike>", "</strike>"),
+    unterschiede.NEU: ("\ue006", "#86dd9b", "<u>", "</u>"),
+    unterschiede.ENTFERNT_BLASS: ("\ue007", "#ffe1e1", "", ""),
+    unterschiede.NEU_BLASS: ("\ue008", "#def5e3", "", ""),
+}
+_HINWEIS = "\ue009"
+_HINTERLEGT = re.compile("([\ue005-\ue009])([^\ue005-\ue00f]*)\ue00f")
+_JE_MARKE = {marke: angaben for marke, *angaben in HINTERLEGT.values()}
 
 
 # [impl->req~ABN-0017~1]
 def markup(text: str) -> str:
     """Text als Markup für ``Paragraph``: lesbar, maskiert, Entferntes durchgestrichen und Neues unterstrichen."""
+    text = _HINTERLEGT.sub(_hinterlegt, escape(lesbar(text)))
     return _MARKIERT.sub(
         lambda t: f"<font color='{ROT.hexval().replace('0x', '#')}'><strike>{t.group(1)}</strike></font>"
         if t.group(1) is not None else f"<font color='{GRUEN.hexval().replace('0x', '#')}'><u>{t.group(2)}</u></font>",
-        escape(lesbar(text)),
+        text,
     )
+
+
+# [impl->req~VGL-0004~1]
+def _hinterlegt(t: re.Match[str]) -> str:
+    if t.group(1) == _HINWEIS:
+        return f"<font name='{SCHRIFT}' size='6.5' color='#57606a'>{t.group(2)}</font>"
+    farbe, davor, danach = _JE_MARKE[t.group(1)]
+    return f"<font backColor='{farbe}'>{davor}{t.group(2)}{danach}</font>"
+
+
+# [impl->req~VGL-0004~1]
+def mit_marken(teile: unterschiede.Teile) -> str:
+    """Beide Fassungen in einem Text, für ``markup`` markiert. Keine Marke reicht über einen Umbruch."""
+    marken = {art: angaben[0] for art, angaben in HINTERLEGT.items()} | {unterschiede.HINWEIS: _HINWEIS}
+    return "".join(f"{marken[art]}{text}{_ENDE}" if art in marken else text for text, art in teile)
 
 
 def p(text: object, art: ParagraphStyle = TEXT) -> Paragraph:
@@ -323,6 +351,7 @@ class Kopf:
     stand_entwurf: str = "ENTWURF – nicht abnahmefähig"
     dokument_id: str = ""  # nur beim Prüfzeugnis
     ohne_tag: str = "ohne Tag"  # beim Ist, wenn der Commit keinen Tag trägt
+    fuss: str = ""  # unten links statt Tags und Commit, beim Vergleich beide Stände
 
     @property
     def ist(self) -> str:
@@ -695,7 +724,7 @@ def kacheln(anzahl: dict[str, int], breite: float = BREITE) -> Table:
 # Verbotsstufen kommen nur noch in Ständen aus der Zeit vor 1.13.0 vor.
 # [impl->req~KET-0013~1]
 IN_WORTEN = {"MUST": "Muss", "MUST NOT": "Darf nicht", "SHOULD": "Soll", "SHOULD NOT": "Soll nicht", "MAY": "Darf"}
-AUFZAEHLUNG = re.compile(r"^[ \t]*(?:[-*+]|\d+\.)[ \t]")
+AUFZAEHLUNG = re.compile("^[ \\t\ue005-\ue009]*(?:[-*+]|\\d+\\.)[ \\t\ue00f]")  # auch hinterlegt
 
 
 # [impl->req~ABN-0009~4]
@@ -717,18 +746,21 @@ class Abbildung:
     bild: ImageReader | None
     hinweis: str = ""
     vermerk: str = ""  # hinter der Beschreibung, etwa „Bild geändert“
+    rahmen: str = ""  # Farbe des Rahmens
+    etikett: str = ""  # über dem Bild, etwa „bisher“
 
 
 BILD_HOEHE = HOCH[1] / 2
+RAHMEN = 3.0
 BILDPUNKT = inch / 96  # so groß zeigt ihn auch ein Browser; größer wäre er nur gröber
 
 
 class Rasterbild(Flowable):
     """Ein Bild ohne Verzerrung: höchstens so breit wie der Text, höchstens eine halbe Seite hoch, nie vergrößert."""
 
-    def __init__(self, bild: ImageReader):
+    def __init__(self, bild: ImageReader, rahmen: str = ""):
         super().__init__()
-        self.bild = bild
+        self.bild, self.rahmen = bild, rahmen
 
     def wrap(self, breite: float, _):
         b, h = self.bild.getSize()
@@ -738,16 +770,23 @@ class Rasterbild(Flowable):
 
     def draw(self):
         self.canv.drawImage(self.bild, 0, 0, self.width, self.height)
+        if self.rahmen:
+            self.canv.saveState()
+            self.canv.setStrokeColor(colors.HexColor(self.rahmen))
+            self.canv.setLineWidth(RAHMEN)
+            self.canv.rect(-RAHMEN / 2, -RAHMEN / 2, self.width + RAHMEN, self.height + RAHMEN, stroke=1, fill=0)
+            self.canv.restoreState()
 
 
 # [impl->req~ABN-0022~1]
 # [impl->req~ABN-0023~1]
 def _abbildung(a: Abbildung, beschreibung: str) -> KeepTogether:
     """Das Bild und darunter seine Beschreibung (Markup), immer auf derselben Seite."""
-    bild = Rasterbild(a.bild) if a.bild is not None else p(a.hinweis, HINWEIS)
+    bild = Rasterbild(a.bild, a.rahmen) if a.bild is not None else p(a.hinweis, HINWEIS)
     darunter = f"{beschreibung} – <b>{markup(a.vermerk)}</b>" if a.vermerk else beschreibung
     luft = 0 if a.bild is not None else HINWEIS.borderPadding  # den Rahmen zeichnet ReportLab außen um den Absatz
-    return KeepTogether([Spacer(1, 5 + luft), bild, Spacer(1, 3 + luft), Paragraph(darunter, KLEIN), Spacer(1, 5)])
+    etikett = [p(a.etikett, ETIKETT), Spacer(1, 3 + luft)] if a.etikett else []
+    return KeepTogether([Spacer(1, 5 + luft), *etikett, bild, Spacer(1, 3 + luft), Paragraph(darunter, KLEIN), Spacer(1, 5)])
 
 
 # [impl->req~ABN-0009~4]
@@ -859,7 +898,7 @@ def unterschriften(rollen: list[str], breite: float = BREITE) -> Table:
 # [impl->req~PRZ-0008~2]
 def leinwand(kopf: Kopf, gestaltung: Gestaltung, bilder: list[tuple[str, Path]], seite: tuple[float, float]) -> type[Canvas]:
     """Leinwand, die erst am Ende Kopf- und Fußzeile mit „Seite n von m“ auf jede Seite schreibt."""
-    links_unten = lesbar(kopf.ist + (f" · Dokument-ID {kopf.dokument_id}" if kopf.dokument_id else ""))
+    links_unten = lesbar((kopf.fuss or kopf.ist) + (f" · Dokument-ID {kopf.dokument_id}" if kopf.dokument_id else ""))
     kopf_links = lesbar(kopf.ueberschrift)
 
     class Leinwand(Canvas):

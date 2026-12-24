@@ -36,6 +36,7 @@ KUN = "Kundendokument"
 MAT = "Nachweismatrix"
 MUT = "Mutationstests"
 PRZ = "Prüfzeugnis"
+VGL = "Vergleich"
 
 # Einstellungen für `python -m nachweis mutation` (siehe docs/konventionen.md Abschnitt 9).
 [mutation]

@@ -15,10 +15,11 @@ Projekt, Parteien, Soll, Ist und Zeitpunkt; Fußzeile mit Stand und Seite, bei e
 from __future__ import annotations
 
 import textwrap
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from itertools import zip_longest
 from pathlib import Path
+from typing import TypeVar
 
 from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
@@ -321,22 +322,41 @@ def _begriffe_im_vergleich(a: glossar.Aenderungen, titel: dict[str, str]) -> lis
     return teile
 
 
+T = TypeVar("T")
+
+
 # [impl->req~TEI-0007~1]
+def gruppiere(
+    eintraege: Iterable[T], anforderung: Callable[[T], kennungen.Anforderung], bereiche: dict[str, str] | None
+) -> list[tuple[str, str, list[gliederung.Platz[T]]]]:
+    """[(Name, Kürzel, Plätze)]: mit Legende nach Bereich, sonst nach Fähigkeit. Ein Teil steht in der Gruppe seiner
+    Oberanforderung. ``anforderung`` nennt zu jedem Eintrag die Anforderung, nach der er sich richtet."""
+
+    def kennung(e: T) -> str:
+        a = anforderung(e)
+        return kennungen.ohne_revision(a.kennungen[0]) if len(a.kennungen) == 1 else a.titel
+
+    def name(e: T) -> str:
+        a = anforderung(e)
+        if bereiche is None:
+            return a.faehigkeit
+        return next((x for x in (kuerzel.bereich(k, bereiche) for k in a.kennungen) if x), OHNE_BEREICH)
+
+    ergebnis = []
+    for n, plaetze in gliederung.gliedere(eintraege, kennung, lambda e: anforderung(e).teil_von, name):
+        treffer = kuerzel.KURZNAME.fullmatch(kennungen.kurzname(kennung(plaetze[0].eintrag)))
+        kurz = treffer.group(1) if treffer and bereiche is not None and n != OHNE_BEREICH else ""
+        ergebnis.append((n, kurz, plaetze))
+    return ergebnis
+
+
 def gruppen(
     anforderungen: list[kennungen.Anforderung], bereiche: dict[str, str] | None
 ) -> tuple[str, list[tuple[str, str, list[gliederung.Platz[kennungen.Anforderung]]]]]:
-    """(Art der Gruppe, [(Name, Kürzel, Plätze)]): mit Legende nach Bereich, sonst nach Fähigkeit. Ein Teil steht in
-    der Gruppe seiner Oberanforderung. Die Gliederungsnummern gelten auch in der Nachweismatrix."""
-
-    def name(a: kennungen.Anforderung) -> str:
-        return a.faehigkeit if bereiche is None else kuerzel.bereich(a.kennungen[0], bereiche) or OHNE_BEREICH
-
-    ergebnis = []
-    for n, plaetze in gliederung.anforderungen(anforderungen, name):
-        treffer = kuerzel.KURZNAME.fullmatch(kennungen.kurzname(plaetze[0].eintrag.kennungen[0]))
-        kurz = treffer.group(1) if treffer and bereiche is not None and n != OHNE_BEREICH else ""
-        ergebnis.append((n, kurz, plaetze))
-    return ("Bereich" if bereiche is not None else "Fähigkeit"), ergebnis
+    """(Art der Gruppe, ``gruppiere``) für die gültigen Anforderungen; Blöcke ohne genau eine Kennung meldet die Prüfung.
+    Die Gliederungsnummern gelten auch in der Nachweismatrix."""
+    eindeutige = [a for a in anforderungen if len(a.kennungen) == 1]
+    return ("Bereich" if bereiche is not None else "Fähigkeit"), gruppiere(eindeutige, lambda a: a, bereiche)
 
 
 def _kurz(kennung: str) -> str:
@@ -513,7 +533,7 @@ def _anforderung(platz: gliederung.Platz[kennungen.Anforderung], bereich: str, b
     return [Indenter(left=links), *teile, Indenter(left=-links)] if links else teile
 
 
-def _gruppenbalken(kurz: str, name: str, anzahl: int) -> Table:
+def gruppenbalken(kurz: str, name: str, anzahl: int) -> Table:
     """Überschrift einer Gruppe von Anforderungen über die ganze Breite, rechts ihre Zahl."""
     zellen, stil_ = gruppenkopf(gruppentitel(kurz, name), kennungen.anzahl_text(anzahl), 2, 0, 0)
     balken = Table([zellen], colWidths=[BREITE - 45 * mm, 45 * mm])
@@ -606,7 +626,7 @@ def schreibe_freigabe(
     inhalt.append(PageBreak())
     erste = True
     for name, kurz, liste in gruppen_:
-        inhalt += [CondPageBreak(60 * mm), *([] if erste else [Spacer(1, 4 * mm)]), _gruppenbalken(kurz, name, len(liste)),
+        inhalt += [CondPageBreak(60 * mm), *([] if erste else [Spacer(1, 4 * mm)]), gruppenbalken(kurz, name, len(liste)),
                    Spacer(1, 4 * mm)]
         erste = False
         for platz in liste:
@@ -970,7 +990,7 @@ def schreibe_historie(
     gruppen_ = _gruppen_der_historie(h, bereiche)
     inhalt += [p("Übersicht", H2), _uebersicht_der_historie(gruppen_), PageBreak(), p(HISTORIE_ZEICHEN, KLEIN), Spacer(1, 4 * mm)]
     for name, kurz, liste in gruppen_:
-        inhalt += [CondPageBreak(60 * mm), _gruppenbalken(kurz, name, len(liste)), Spacer(1, 4 * mm)]
+        inhalt += [CondPageBreak(60 * mm), gruppenbalken(kurz, name, len(liste)), Spacer(1, 4 * mm)]
         for v in liste:
             inhalt += _verlauf(v)
     setze(datei, kopf, gestaltung, inhalt)
