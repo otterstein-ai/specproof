@@ -354,7 +354,7 @@ def test_referenz_freigabedokument(lauf, vergleiche, zustand):
     vergleiche(l)
 
 
-# [utest~test_referenz_abnahmeprotokoll_matrix_und_pruefzeugnis~1->req~ABN-0005~3, req~MAT-0006~8, req~PRZ-0005~4, req~PRZ-0004~5]
+# [utest~test_referenz_abnahmeprotokoll_matrix_und_pruefzeugnis~1->req~ABN-0005~3, req~MAT-0006~8, req~PRZ-0005~5, req~PRZ-0004~5]
 @jeder
 def test_referenz_abnahmeprotokoll_matrix_und_pruefzeugnis(lauf, vergleiche, zustand):
     l = lauf(zustand)

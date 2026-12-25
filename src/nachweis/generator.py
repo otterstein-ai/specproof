@@ -231,7 +231,7 @@ def vorbehalte(s: stand.Stand, gueltig: list[freigaben.Baseline]) -> list[str]:
 
 # [impl->req~ABN-0005~3]
 # [impl->req~PRZ-0001~5]
-# [impl->req~PRZ-0005~4]
+# [impl->req~PRZ-0005~5]
 # [impl->req~PRZ-0008~2]
 # [impl->req~PRZ-0010~1]
 # [impl->req~PRZ-0011~1]
