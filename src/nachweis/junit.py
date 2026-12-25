@@ -88,7 +88,7 @@ def _weg(klasse: str, name: str) -> tuple[str, str]:
     return ".".join(t for t in (*gruppe, *module) if t), funktion
 
 
-# [impl->req~KET-0015~1]
+# [impl->req~KET-0015~2]
 def als_verweis(name: str) -> str:
     """Schreibweise für den Verweis auf einen Rust-Test: ``tests::grenze::case_1`` → ``tests.grenze``."""
     return re.sub("::|/", ".", ohne_variante(name)[0]).strip(".")

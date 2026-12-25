@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import datetime as dt
+import os
 import re
 import shutil
 import subprocess
 import tempfile
 import tomllib
+import unicodedata
+from collections import Counter
 from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from pathlib import Path
@@ -40,11 +43,35 @@ WEITERE_ENDUNGEN = (".s", ".S", ".asm", ".vhd", ".vhdl", ".ino", ".ld", ".cmake"
 WEITERE_NAMEN = ("Makefile", "CMakeLists.txt")
 DOKUMENTATION = (".md", ".txt", ".rst")
 UEBERSPRINGEN = {".git", ".cache", ".venv", "venv", "node_modules", "__pycache__"}
+# Was OpenFastTrace als Namen annimmt: Buchstaben jeder Sprache, auch aus Grundzeichen und Akzent zusammengesetzt.
+_ZEICHEN = r"[\w\u0300-\u036f-]"
+_NAME = rf"[^\W\d_]{_ZEICHEN}*(?:\.{_ZEICHEN}+)*"
+_LEER = r"[ \t\f\v]*"  # Einen geschützten Leerraum nimmt OpenFastTrace nicht an.
+_ZIEL = rf"[a-z][a-z0-9]*~{_NAME}~\d+"
 VERWEIS = re.compile(
-    r"\[\s*([a-z][a-z0-9]*)(?:~([A-Za-z0-9][A-Za-z0-9_.-]*)~(\d+))?\s*->\s*([a-z][a-z0-9]*~[A-Za-z0-9][A-Za-z0-9_.-]*~\d+)\s*\]"
+    rf"\[{_LEER}([a-z][a-z0-9]*)(?:~({_NAME})~(\d+))?{_LEER}->{_LEER}({_ZIEL}(?:{_LEER},{_LEER}{_ZIEL})*){_LEER}\]"
 )
 # Ein Verweis mit ``::`` im Namen, wie ein Test in Rust heißt. OpenFastTrace übergeht ihn ohne Meldung.
 VERWEIS_MIT_DOPPELPUNKTEN = re.compile(r"\[\s*[a-z][a-z0-9]*~([^\s~\[\]]*::[^\s~\[\]]*)~\d+\s*->")
+
+# Ein gemeinter Verweis: Klammer und Nachweisart, dahinter ein Pfeil in irgendeiner Schreibweise und ein Ziel. Ob es das Ziel
+# gibt, entscheidet ``_kurzname``. Vor ``(``, ``[`` und ``::`` steht kein Ziel, sondern Code wie ``(impl->start())``.
+ARTEN = ("impl", *(art for art in matrix.METHODEN if art != kennungen.NEEDS_TEILE))
+_BEGINN = re.compile(rf"[\[(]\s*({'|'.join(ARTEN)})(?![^\W_])", re.IGNORECASE)
+_WORT = r"((?:req\s*~\s*)?[A-Za-z0-9][A-Za-z0-9_.-]*+)(?![(\[]|::)"
+_PFEIL_UND_ZIEL = re.compile(rf"(?:[-=–—]+>+|[→⇒⟶⟹➔➜])\s*{_WORT}", re.IGNORECASE)
+# Ohne Pfeil nur, wenn das Ziel mit ``req~`` gleich nach Art und Name steht; sonst wäre „(itest für req~…)“ ein Verweis.
+_NUR_ZIEL = re.compile(rf"(?:[~-]\S*?)?[^\w\[\]()]*(?<![^\W_])(?=req\s*~){_WORT}", re.IGNORECASE)
+_WEITERES_ZIEL = re.compile(rf"\s*[,;/&+|]\s*{_WORT}", re.IGNORECASE)
+_REVISION = re.compile(r"(?:\s*~\s*\w+)?")
+# Die Stelle endet mit ihrer schließenden Klammer, wenn Leerraum folgt, spätestens vor dem nächsten Verweis:
+# ``[utest~alarm~1] belegt …`` ist nur eine Erwähnung, die Klammer in ``[utest~alarm[a]~1->…]`` gehört zum Namen.
+_ENDE = {
+    auf: re.compile(rf"\{zu}(?=\s|$)|(?=\[\s*(?:{'|'.join(ARTEN)})\s*[~-])", re.IGNORECASE) for auf, zu in ("[]", "()")
+}
+_KLAMMER_ZU = re.compile(r"(?:\s*[\])])?")
+_HOECHSTLAENGE = 1000  # Zeichen je Stelle; hält die Suche in sehr langen Zeilen kurz, etwa in erzeugtem JavaScript
+_KOMMENTARZEICHEN = re.compile(r"\s*(?:/[/*]+!?|\*+/?|#+|;+|--+(?!>)|%+|'+)?\s*")
 
 OftLauf = Callable[[list[str]], subprocess.CompletedProcess[str]]
 
@@ -194,49 +221,173 @@ def _dateien(wurzel: Path, quellen: Iterable[str]) -> Iterator[Path]:
                 yield datei
 
 
-# [impl->req~KET-0015~1]
-def verweise_mit_doppelpunkten(wurzel: Path, quellen: Iterable[str]) -> list[kennungen.Befund]:
-    """Verweise, die niemand liest, weil ihr Name ``::`` enthält. Dokumentation bleibt außen vor: Dort stehen Verweise
-    als Beispiele."""
+def _zeilen(text: str) -> list[str]:
+    """Zeilen, wie OpenFastTrace sie zählt. ``splitlines`` trennt auch an einem Seitenvorschub."""
+    return re.split(r"\r\n|\r|\n", text)
+
+
+def _liest_nachweis(datei: Path, zusaetzlich: tuple[str, ...]) -> bool:
+    """Ob ``nachweis`` die Verweise dieser Datei selbst liest, weil OpenFastTrace es nicht tut."""
+    return datei.suffix in {*WEITERE_ENDUNGEN, *(z for z in zusaetzlich if z.startswith("."))} or datei.name in {
+        *WEITERE_NAMEN, *(z for z in zusaetzlich if not z.startswith("."))
+    }
+
+
+@dataclass(frozen=True)
+class GemeinterVerweis:
+    text: str
+    art: str  # wie geschrieben
+    name: str  # leer bei der Kurzform
+    ziele: tuple[str, ...]  # Kurznamen von Anforderungen des Projekts
+    richtig: bool  # so geschrieben, wie OpenFastTrace es liest
+
+    # [impl->req~KET-0015~2]
+    def schreibweise(self, gueltige: dict[str, str]) -> str:
+        """Die richtige Schreibweise. Welcher Test gemeint war, weiß nur, wer ihn geschrieben hat."""
+        art = self.art.lower()
+        name = "~<testname>~1" if art in matrix.AUTOMATISCH else ""
+        return f"[{art}{name}->{', '.join(gueltige[z] for z in self.ziele)}]"
+
+
+def _kurzname(wort: str, bekannte: Iterable[str]) -> str | None:
+    """Der Kurzname einer Anforderung in ``req~SAF-0001``, ``SAF-0001.`` oder ``req-SAF-0001-1``."""
+    wort = re.sub(r"^req\s*~\s*", "", wort, flags=re.IGNORECASE).rstrip(".")
+    ohne_tilden = re.sub(r"^req[-_]|-\d+$", "", wort, flags=re.IGNORECASE)
+    return next((k for k in (wort, ohne_tilden) if k in bekannte), None)
+
+
+# [impl->req~KET-0015~2]
+def _lies_stelle(text: str, bekannte: Iterable[str]) -> tuple[GemeinterVerweis | None, bool]:
+    """(der gemeinte Verweis, mit dem der Text beginnt; ob die Stelle in diesem Text endet)."""
+    beginn = _BEGINN.match(text)
+    ende = _ENDE[text[0]].search(text, beginn.end())
+    text = text[:ende.end()] if ende else text
+    ohne_pfeil = _NUR_ZIEL.match(text, beginn.end())
+    for fund in (*_PFEIL_UND_ZIEL.finditer(text, beginn.end()), *([ohne_pfeil] if ohne_pfeil else [])):
+        ziele: list[str] = []
+        weiteres: re.Match[str] | None = fund
+        while weiteres and (ziel := _kurzname(weiteres[1], bekannte)):
+            ziele.append(ziel)
+            stelle = _REVISION.match(text, weiteres.end()).end()
+            weiteres = _WEITERES_ZIEL.match(text, stelle)
+        if ziele:
+            geschrieben = " ".join(text[:_KLAMMER_ZU.match(text, stelle).end()].split())
+            name = text[beginn.end():fund.start()].strip().removeprefix("~").rpartition("~")[0]
+            return GemeinterVerweis(geschrieben, beginn[1], name, tuple(ziele), VERWEIS.match(text) is not None), True
+    return None, ende is not None
+
+
+# [impl->req~KET-0015~2]
+def gemeinte_verweise(zeile: str, naechste: str, bekannte: Iterable[str]) -> dict[int, GemeinterVerweis]:
+    """Stelle in der Zeile → Verweis, mit dem jemand eine Anforderung des Projekts gemeint hat. Endet eine Stelle nicht in
+    ihrer Zeile, zählt die nächste ohne ihr Kommentarzeichen mit; richtig geschrieben ist sie dann nicht."""
+    gefunden: dict[int, GemeinterVerweis] = {}
+    for beginn in _BEGINN.finditer(zeile):
+        text = zeile[beginn.start():beginn.start() + _HOECHSTLAENGE]
+        verweis, zu_ende = _lies_stelle(text, bekannte)
+        if verweis is None and not zu_ende and len(text) < _HOECHSTLAENGE:
+            fortsetzung = _KOMMENTARZEICHEN.sub("", naechste[:_HOECHSTLAENGE], count=1)
+            verweis = _lies_stelle(f"{text} {fortsetzung}", bekannte)[0]
+            verweis = replace(verweis, richtig=False) if verweis else None
+        if verweis is not None:
+            gefunden[beginn.start()] = verweis
+    return gefunden
+
+
+def _ort(wurzel: Path, pfad: str | Path) -> str:
+    """Ein Weg in einer Schreibweise: OpenFastTrace nennt ihn wie die Quelle, etwa mit ``./``, und unter macOS mit anders
+    zusammengesetzten Umlauten."""
+    return unicodedata.normalize("NFC", os.path.normpath(wurzel / pfad))
+
+
+# [impl->req~KET-0015~2]
+def ungelesene_verweise(
+    wurzel: Path, quellen: Iterable[str], anforderungen: list[kennungen.Anforderung], elemente: list[oft.Element],
+    zusaetzlich: tuple[str, ...] = (),
+) -> list[kennungen.Befund]:
+    """Gemeinte Verweise, die niemand liest. Maßgeblich ist, was OpenFastTrace gelesen hat (``elemente``), in den eigenen
+    Dateitypen die Schreibweise. Dokumentation bleibt außen vor: Dort stehen Verweise als Beispiele."""
+    gueltige = {kennungen.kurzname(k): k for k in sorted(kennungen.erwartete_kennungen(anforderungen))}
+    gelesen: dict[tuple[str, int], Counter[tuple[str, str]]] = {}
+    orte = {pfad: _ort(wurzel, pfad) for pfad in {e.quelldatei for e in elemente}}
+    for e in elemente:
+        art, name, _ = e.kennung.split("~")
+        gelesen.setdefault((orte[e.quelldatei], e.quellzeile), Counter())[art, name] += 1
+
+    def ist_gelesen(verweis: GemeinterVerweis, hier: Counter[tuple[str, str]]) -> bool:
+        """Jeder Beleg im Bericht steht für einen Verweis. Bei der Kurzform vergibt OpenFastTrace den Namen selbst, aus dem
+        Kurznamen und einer Prüfsumme."""
+        kurzform = re.compile(rf"{re.escape(verweis.ziele[0])}(?:-\d+)?")
+        for art, name in hier:
+            if art == verweis.art and hier[art, name] and (name == verweis.name if verweis.name else kurzform.fullmatch(name)):
+                hier[art, name] -= 1
+                return True
+        return False
+
     befunde: list[kennungen.Befund] = []
     for datei in _dateien(wurzel, quellen):
-        if datei.suffix.lower() in DOKUMENTATION:
+        eigene = _liest_nachweis(datei, zusaetzlich)
+        if datei.suffix.lower() in DOKUMENTATION and not eigene:
             continue
         with datei.open("rb") as offen:
             anfang = offen.read(8192)
             if b"\0" in anfang:  # keine Textdatei, etwa ein übersetztes Programm
                 continue
             text = (anfang + offen.read()).decode("utf-8", errors="replace")
-        for nummer, zeile in enumerate(text.splitlines() if "::" in text else [], start=1):
-            for name in VERWEIS_MIT_DOPPELPUNKTEN.findall(zeile):
-                befunde.append(kennungen.Befund(
-                    datei.relative_to(wurzel), nummer,
-                    f"Verweis „{name}“ wird nicht gelesen, „::“ ist darin nicht erlaubt. Mit Punkten schreiben: "
-                    f"{junit.als_verweis(name)}",
-                ))
+        if not _BEGINN.search(text) and "::" not in text:
+            continue
+        ort, zeilen = _ort(wurzel, datei), _zeilen(text)
+        for nummer, (zeile, naechste) in enumerate(zip(zeilen, [*zeilen[1:], ""]), start=1):
+            texte: dict[int, str] = {}  # Stelle in der Zeile → Befund
+            for fund in VERWEIS_MIT_DOPPELPUNKTEN.finditer(zeile):
+                texte[fund.start()] = (
+                    f"Verweis „{fund[1]}“ wird nicht gelesen, „::“ ist darin nicht erlaubt. Mit Punkten schreiben: "
+                    f"{junit.als_verweis(fund[1])}"
+                )
+            hier = gelesen.get((ort, nummer), Counter())
+            # Richtig geschriebene zuerst: Ein falscher mit demselben Testnamen daneben gilt sonst als gelesen.
+            gemeint = gemeinte_verweise(zeile, naechste, gueltige)
+            for stelle, verweis in sorted(gemeint.items(), key=lambda g: not g[1].richtig):
+                if stelle in texte or (verweis.richtig if eigene else ist_gelesen(verweis, hier)):
+                    continue
+                texte[stelle] = f"Verweis „{verweis.text}“ wird nicht gelesen" + (
+                    _ungelesener_typ(datei) if verweis.richtig else f". Richtig: {verweis.schreibweise(gueltige)}"
+                )
+            befunde += [kennungen.Befund(datei.relative_to(wurzel), nummer, texte[stelle]) for stelle in sorted(texte)]
     return befunde
 
 
+def _ungelesener_typ(datei: Path) -> str:
+    typ = datei.suffix or datei.name
+    weg = (
+        f'In nachweis.toml unter [trace] weitere_dateitypen = ["{typ}"] ergänzen'
+        if datei.suffix or not typ.startswith(".") else "In eine Datei setzen, die gelesen wird"
+    )
+    return f", weil „{typ}“ kein bekannter Dateityp ist. {weg}"
+
+
 # [impl->req~KET-0009~1]
+# [impl->req~KET-0016~1]
 def weitere_verweise(wurzel: Path, quellen: list[str], zusaetzlich: tuple[str, ...] = ()) -> list[str]:
     """Verweise aus Dateien, die OpenFastTrace nicht liest, als Zeilen für die erzeugte Verweisdatei.
 
     Kurzformen bekommen Pfad und Zeile als Namen (``impl~firmware-start.s-12~1``), damit der Bericht
-    von OpenFastTrace die Fundstelle zeigt; Langformen bleiben, wie sie sind.
+    von OpenFastTrace die Fundstelle zeigt, und je Ziel eine Zeile. Langformen bleiben mit allen Zielen
+    in einer Zeile: Zweimal derselbe Testname wäre ein Duplikat.
     """
-    endungen = set(WEITERE_ENDUNGEN) | {z for z in zusaetzlich if z.startswith(".")}
-    namen = set(WEITERE_NAMEN) | {z for z in zusaetzlich if not z.startswith(".")}
     zeilen: list[str] = []
     for datei in _dateien(wurzel, quellen):
-        if datei.suffix not in endungen and datei.name not in namen:
+        if not _liest_nachweis(datei, zusaetzlich):
             continue
         relativ = datei.relative_to(wurzel).as_posix()
-        for nummer, zeile in enumerate(datei.read_text(encoding="utf-8", errors="replace").splitlines(), start=1):
-            for i, (art, name, revision, ziel) in enumerate(VERWEIS.findall(zeile)):
-                if not name:
-                    name = manuell.gueltiger_name(f"{relativ}-{nummer}" + (f"-{i + 1}" if i else ""))
-                    revision = "1"
-                zeilen.append(f"# [{art}~{name}~{revision}->{ziel}]")
+        for nummer, zeile in enumerate(_zeilen(datei.read_text(encoding="utf-8", errors="replace")), start=1):
+            stelle = 0
+            for art, name, revision, liste in VERWEIS.findall(zeile):
+                ziele = re.split(rf"{_LEER},{_LEER}", liste)
+                for ziel in [", ".join(ziele)] if name else ziele:
+                    stelle += 1
+                    kurz = manuell.gueltiger_name(f"{relativ}-{nummer}" + (f"-{stelle}" if stelle > 1 else ""))
+                    zeilen.append(f"# [{art}~{name or kurz}~{revision or 1}->{ziel}]")
     return zeilen
 
 
@@ -521,11 +672,13 @@ def pruefe_projekt(
     # [impl->req~PRZ-0009~2]
     ergebnis.befunde += [str(b) for b in gestaltung.pruefe(konfig.gestaltung, wurzel, wurzel / KONFIGDATEI)]
     ergebnis.hinweise += gestaltung.hinweise(konfig.gestaltung)
-    ergebnis.befunde += [str(b) for b in verweise_mit_doppelpunkten(wurzel, vorhandene_quellen(wurzel, konfig))]
     nachweise = manuell.lies(wurzel / konfig.nachweise)
 
     with trace_quellen(wurzel, konfig, anforderungen, nachweise) as quellen:
         elemente = lies_elemente(oft_lauf, quellen)
+        ergebnis.befunde += [str(b) for b in ungelesene_verweise(
+            wurzel, vorhandene_quellen(wurzel, konfig), anforderungen, elemente, konfig.weitere_dateitypen
+        )]
         ergebnis.befunde += vergleiche_eingelesen(
             kennungen.erwartete_kennungen(anforderungen), elemente, konfig.spezifikationen
         )
