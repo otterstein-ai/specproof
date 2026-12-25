@@ -476,6 +476,16 @@ def test_sehr_lange_zeilen(tmp_path):
     assert [b.split(": ")[0] for b in befunde] == [f"src/{i}.js:1" for i in range(5)] and all(falsch in b for b in befunde)
 
 
+# [utest~test_viel_leerraum_nach_der_klammer~1->req~KET-0015~2]
+@pytest.mark.parametrize("anzahl", [990, 995, 996, 1200, 5000])
+def test_viel_leerraum_nach_der_klammer(tmp_path, anzahl):
+    """Erzeugter Code rückt weit ein. Das bricht die Prüfung nicht ab, und der Schreibfehler in der nächsten Zeile fällt auf."""
+    leer = " " * anzahl
+    zeilen = (f"tabelle = [{leer}impl]", f"rufe({leer}itest)", f"[{' ' * 800}impl=>req~a~1]", "[impl=>req~a~1]")
+    befunde = befunde_zu_verweisen(tmp_path, {"src/a.py": "\n".join(zeilen)}, ("a",))
+    assert [b.split(": ")[0] for b in befunde] == ["src/a.py:3", "src/a.py:4"]
+
+
 # [utest~test_ungelesener_dateityp~1->req~KET-0015~2]
 def test_ungelesener_dateityp(tmp_path):
     """Der Befund nennt die Einstellung, und mit ihr ist er weg und der Test zählt."""

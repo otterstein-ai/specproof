@@ -59,7 +59,8 @@ VERWEIS_MIT_DOPPELPUNKTEN = re.compile(r"\[\s*[a-z][a-z0-9]*~([^\s~\[\]]*::[^\s~
 # Ein gemeinter Verweis: Klammer und Nachweisart, dahinter ein Pfeil in irgendeiner Schreibweise und ein Ziel. Ob es das Ziel
 # gibt, entscheidet ``_kurzname``. Vor ``(``, ``[`` und ``::`` steht kein Ziel, sondern Code wie ``(impl->start())``.
 ARTEN = ("impl", *(art for art in matrix.METHODEN if art != kennungen.NEEDS_TEILE))
-_BEGINN = re.compile(rf"[\[(]\s*({'|'.join(ARTEN)})(?![^\W_])", re.IGNORECASE)
+# Der Leerraum nach der Klammer ist begrenzt, damit Klammer und Nachweisart immer in ``_HOECHSTLAENGE`` passen.
+_BEGINN = re.compile(rf"[\[(]\s{{0,900}}({'|'.join(ARTEN)})(?![^\W_])", re.IGNORECASE)
 _WORT = r"((?:req\s*~\s*)?[A-Za-z0-9][A-Za-z0-9_.-]*+)(?![(\[]|::)"
 _PFEIL_UND_ZIEL = re.compile(rf"(?:[-=–—]+>+|[→⇒⟶⟹➔➜])\s*{_WORT}", re.IGNORECASE)
 # Ohne Pfeil nur, wenn das Ziel mit ``req~`` gleich nach Art und Name steht; sonst wäre „(itest für req~…)“ ein Verweis.
