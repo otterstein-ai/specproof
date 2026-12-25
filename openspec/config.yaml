@@ -24,3 +24,4 @@ operations:
   archive:
     guidance:
       - Archivieren im selben PR wie die Umsetzung, damit gültige Anforderungen auf main nie unbelegt sind.
+      - Ausnahme ist eine Baseline, die vor der Umsetzung freigegeben wird. Dann archiviert ein eigener PR ohne Code, und `python -m nachweis pruefen` bleibt rot, bis unter „Offen“ nichts mehr steht.

@@ -323,6 +323,38 @@ def test_beispiel_rust_versuch(tmp_path):
     assert [_matrix(projekt)[k][7] for k in ("req~SAF-0001", "req~USE-0003")] == ["nicht geprüft"] * 2
 
 
+# [utest~test_beispiel_offen_und_fehler~1->req~KET-0017~1, req~KET-0018~1]
+def test_beispiel_offen_und_fehler(tmp_path):
+    """Die Versuche zu fehlendem Beleg und Tippfehler aus „Ausprobieren“, mit der Ergebniszeile aus der Anleitung."""
+    projekt = tmp_path / "temperaturlogger"
+    kopiere_beispiel(projekt)
+    GitRepo(projekt).commit("Beispiel")
+
+    def zeilen() -> list[str]:
+        pruefen = _befehl(projekt, "python -m nachweis pruefen")
+        assert pruefen.returncode == 1 and f"`{pruefen.stdout.splitlines()[-1]}`" in ANLEITUNG, pruefen.stdout
+        return pruefen.stdout.splitlines()
+
+    assert "| Beide Messprotokolle `mp-01-*.toml` löschen |" in ANLEITUNG
+    protokolle = list((projekt / "nachweis/nachweise").glob("mp-01-*.toml"))
+    assert len(protokolle) == 2
+    for protokoll in protokolle:
+        protokoll.unlink()
+    offen = zeilen()
+    assert offen[-4:-1] == ["Offen (1 von 13 Anforderungen):", "  - ohne meas (1): FNC-0001", ""] and "Fehler (1):" not in offen
+
+    assert "im Verweis `req~SEC-0001~1` durch `req~SEC-0010~1`" in ANLEITUNG
+    code = projekt / "src/temperaturlogger.py"
+    text = code.read_text(encoding="utf-8")
+    assert text.count("req~SEC-0001~1") == 1
+    code.write_text(text.replace("req~SEC-0001~1", "req~SEC-0010~1"), encoding="utf-8", newline="\n")
+    nummer = 1 + text[: text.index("req~SEC-0001~1")].count("\n")
+    assert zeilen()[-8:-1] == [
+        "Fehler (1):", f"  - src/temperaturlogger.py:{nummer}: Verweis auf req~SEC-0010~1 – diese Anforderung gibt es nicht", "",
+        "Offen (2 von 13 Anforderungen):", "  - ohne meas (1): FNC-0001", "  - ohne impl (1): SEC-0001", "",
+    ]
+
+
 # [itest~test_beispiel_mutationslauf~1->req~EIN-0007~7]
 def test_beispiel_mutationslauf(tmp_path):
     projekt = tmp_path / "temperaturlogger"

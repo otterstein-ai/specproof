@@ -110,7 +110,7 @@ Die Kette: Anforderung → Umsetzung → Beleg.
    Name, den der Testrahmen ins JUnit-XML schreibt, bei Rust mit Punkten statt `::` (`tests.alarm`); belegt ein Test
    mehrere Anforderungen, nennt ein Verweis alle, durch Kommas getrennt. Verweise nie wörtlich in Testdaten oder Zeichenketten schreiben: OpenFastTrace
    liest sie auch dort.
-2. Im selben Pull Request archivieren: `npx --yes @fission-ai/openspec@{{OPENSPEC}} archive <name> --yes`. Damit
+2. Im selben Pull Request archivieren, außer für eine Baseline vor der Umsetzung (Ablauf 17): `npx --yes @fission-ai/openspec@{{OPENSPEC}} archive <name> --yes`. Damit
    geht der Vorschlag in `openspec/specs/` über. **Bilder nimmt OpenSpec nicht mit:** Sie mit `git mv` aus
    `specs/<faehigkeit>/bilder/` des archivierten Vorschlags nach `openspec/specs/<faehigkeit>/bilder/` verschieben. Bei `MODIFIED` mit neuer Revision alle Verweise auf die neue
    Revision heben; hat die Anforderung Teile, gilt dazu Ablauf 11, Schritt 5.
@@ -120,13 +120,24 @@ Die Kette: Anforderung → Umsetzung → Beleg.
 
 ### 3. Befunde der Prüfung beheben
 
-`python -m nachweis pruefen` nennt Befunde mit Datei und Zeile; darüber steht der Bericht von OpenFastTrace.
+`python -m nachweis pruefen` teilt seine Befunde in zwei Gruppen; darüber steht der Bericht von OpenFastTrace, die letzte Zeile
+fasst zusammen, etwa „Ergebnis: 1 Fehler, 64 Anforderungen offen“:
+
+- **Offen** sind Anforderungen, denen Umsetzung oder Beleg fehlt. Das ist noch zu tun.
+- **Fehler** ist alles andere. Etwas stimmt nicht und wird zuerst behoben, auch wenn noch Anforderungen offen sind.
+
+Mit beidem endet die Prüfung mit 1. In einer Zusammenfassung für den Menschen beide Zahlen nennen, nicht nur „rot“.
 
 | Meldung | Bedeutung | Abhilfe |
 |---|---|---|
-| `req~x~2 (-impl, -utest)` | Die genannten Nachweisarten fehlen. | Verweise ergänzen oder die Umsetzung schreiben. |
-| `[outdated] → req~x~2` | Der Verweis nennt eine alte Revision. | Prüfen, ob Code oder Test zur neuen Bedeutung passen, dann die Revision im Verweis heben. |
-| `[orphaned] → req~x~1` | Der Verweis zielt auf eine Kennung, die es nicht gibt. | Tippfehler beheben oder den Verweis entfernen. |
+| Offen: `ohne impl, utest (2): SAF-0001, …` | Den Anforderungen fehlen die genannten Nachweisarten. | Umsetzung oder Test schreiben und verweisen; für `insp`, `meas`, `demo` und `anal` Ablauf 4. |
+| Offen: `mit unvollständigem Beleg` | Der Verweis verlangt selbst einen Beleg (`>>`), und der fehlt. | Den Bericht darüber lesen und den Beleg ergänzen. |
+| `Verweis auf req~x~1 – gültig ist Revision 2` | Der Verweis nennt eine andere Revision. | Prüfen, ob Code oder Test zur neuen Bedeutung passen, dann die Revision im Verweis heben. Nie ungelesen. |
+| `Verweis auf req~x~1 – diese Anforderung gibt es nicht` | Der Verweis zielt ins Leere. | Tippfehler beheben oder den Verweis entfernen. |
+| `Verweis auf … – die Anforderung verlangt „itest“ nicht` | Die Nachweisart steht nicht in der Needs-Zeile. | Im Verweis die verlangte Nachweisart nennen. Soll die Anforderung sie verlangen, ist das ein Vorschlag (Ablauf 12). |
+| `Der Name „…“ steht in mehreren Verweisen, auch in …` | Zwei Verweise mit demselben Testnamen. | Belegt ein Test mehrere Anforderungen, alle in einem Verweis nennen; sonst einen Test umbenennen. |
+| `Kennung … steht in keiner Spezifikation und ist nicht vollständig belegt` | Eine Datei unter den Quellen enthält eine eigene Anforderung. | Sie als Vorschlag in die Spezifikation aufnehmen (Ablauf 1) oder dort entfernen. |
+| `Von OpenFastTrace gemeldete Mängel: …, davon zugeordnet: …`, `OpenFastTrace meldet kein eindeutiges Ergebnis` | Die Prüfung kennt einen Mangel nicht, den OpenFastTrace meldet. | Den Bericht darüber lesen und einem Menschen melden. |
 | `Verweis „…“ wird nicht gelesen, „::“ ist darin nicht erlaubt` | Der Verweis nennt einen Rust-Test, wie Rust ihn schreibt. Ohne den Befund zählte sein Ergebnis nicht, auch kein durchgefallenes. | Die genannte Schreibweise mit Punkten übernehmen. |
 | `Verweis „…“ wird nicht gelesen. Richtig: …` | Ein Schreibfehler, etwa ein Leerzeichen im Testnamen, eine fehlende Revision oder Klammer. Auch hier zählte das Ergebnis des Tests ohne den Befund nicht. | Die genannte Schreibweise übernehmen, statt `<testname>` der Name aus dem JUnit-XML. Nennt sie eine neuere Revision als der Verweis, zuerst prüfen, ob Code oder Test zur neuen Bedeutung passen. |
 | `Verweis „…“ wird nicht gelesen, weil „.rb“ kein bekannter Dateityp ist` | Der Verweis ist richtig, aber weder OpenFastTrace noch `nachweis` liest Dateien dieser Art. | Die genannte Endung unter `[trace] weitere_dateitypen` ergänzen. |
@@ -142,7 +153,7 @@ Die Kette: Anforderung → Umsetzung → Beleg.
 | `die Zeile „Teil von:“ nennt … in Revision …, gültig ist Revision …` | Die Oberanforderung hat eine neue Revision. | Den Teil ansehen und den Verweis als Vorschlag anpassen (Ablauf 11, Schritt 5). |
 | `hat Teilanforderungen …, aber ihre Needs-Zeile nennt „req“ nicht`, `verlangt mit „req“ … Teilanforderungen` | Needs-Zeile und Zerlegung passen nicht zusammen. | `req` in der Needs-Zeile der Oberanforderung ergänzen oder streichen. |
 | `die Oberanforderung … gibt es nicht`, `steht in einer anderen Spezifikation`, `andere Sichtbarkeit`, `Kreis in der Zerlegung` | Die Zeile `Teil von:` passt nicht. | Kennung berichtigen; Teil und Oberanforderung gehören in dieselbe `spec.md`, mit gleicher Sichtbarkeit. |
-| `Oberanforderung … ist nicht vollständig belegt; offen: Teil …` | Einem Teil fehlt ein Beleg. | Den genannten Teil belegen; die Oberanforderung folgt. |
+| Offen: `Oberanforderung … ist nicht vollständig belegt; offen: Teil …` | Einem Teil fehlt ein Beleg. | Den genannten Teil belegen; die Oberanforderung folgt. |
 | `hinter „Änderungsgrund:“ steht kein Text` | Ein leeres Feld. | Den Grund erfragen und eintragen oder das Feld entfernen (Ablauf 12). |
 | `die Aussage fehlt; nach dem Änderungsgrund soll eine Leerzeile stehen` | Die Aussage zählt zum Änderungsgrund. | Eine Leerzeile zwischen Grund und Aussage setzen. |
 | Hinweis `… geändert, ohne neuen Änderungsgrund: …` | Das nächste Freigabedokument zeigt dort „kein Grund angegeben“. Kein Befund. | Den Grund erfragen und als Vorschlag nachtragen (Ablauf 12); die Revision bleibt. |
@@ -180,7 +191,8 @@ Für `insp`, `meas`, `demo` und `anal` braucht es einen Datensatz unter `{{NACHW
    zweiten Baseline vorn mit den Änderungen gegenüber der letzten freigegebenen; die Ausgabe nennt sie auch. Zu jeder
    geänderten Anforderung zeigt es den Änderungsgrund und die bisherige über der neuen Fassung. Maßgeblich ist, was in
    diesem Dokument steht, Bilder eingeschlossen. Vorher
-   `python -m nachweis pruefen` aufrufen: Ein Hinweis nennt, wo der Grund noch fehlt.
+   `python -m nachweis pruefen` aufrufen: Ein Hinweis nennt, wo der Grund noch fehlt. Sind Anforderungen noch nicht umgesetzt,
+   gilt Ablauf 17.
 2. Der Auftraggeber unterschreibt. Ein Mensch legt das unterschriebene Dokument und den Freigabedatensatz unter
    `{{FREIGABEN}}` ab und setzt den Tag (Konventionen, Abschnitt 7).
 3. Mit einer Klärungsliste zeigt das Freigabedokument die offenen Punkte, die Annahmen, die der Auftraggeber mit
@@ -219,7 +231,7 @@ einem Zug.
 3. Verbindlichkeit und Needs mit dem Menschen klären, wo die Planung sie nicht hergibt. Was sich nicht prüfen
    lässt, wird keine Anforderung.
 4. Jeder Vorschlag wird für sich freigegeben. Sind alle übernommen, kann ein Mensch eine erste Baseline
-   freigeben lassen (Ablauf 5).
+   freigeben lassen (Ablauf 5), auch bevor etwas umgesetzt ist (Ablauf 17).
 
 ### 8. Prüfzeugnis eines Bestandteils sichten
 
@@ -549,6 +561,24 @@ Entferntes rot, Neues grün, bis auf den Buchstaben (Konventionen, Abschnitt 19)
    nichts;** zum Unterschreiben ist das Freigabedokument da (Ablauf 5). Wer etwas warum geändert hat, sagt die Historie
    (Ablauf 13).
 
+### 17. Baseline vor der Umsetzung
+
+Der Auftraggeber soll freigeben, was gebaut wird, bevor es gebaut ist. Wer erst mit der Umsetzung archiviert (Ablauf 2), hat
+in der ersten Baseline nur, was schon fertig ist. Dann gilt diese Reihenfolge:
+
+1. **Archivieren:** Die freigegebenen Vorschläge in einem eigenen Pull Request ohne Code archivieren, mit dem Befehl und den
+   Bildern wie in Ablauf 2, Schritt 2.
+2. **Prüfen:** `python -m nachweis pruefen` endet jetzt mit 1. Unter „Offen“ stehen die neuen und geänderten Anforderungen.
+   Unter „Fehler“ dürfen nur Verweise auf die bisherige Revision geänderter Anforderungen hinzukommen: Ihr Code ist noch nicht
+   angepasst. Sie bleiben stehen, bis er es ist. Jeden anderen Fehler vor der Freigabe beheben.
+3. **Freigeben:** wie in Ablauf 5. Freigabedokument und Baseline brauchen keine Umsetzung.
+4. **Umsetzen:** in weiteren Pull Requests nach Ablauf 2, ohne das Archivieren. Die Aufgaben stehen in der `tasks.md` des
+   archivierten Vorschlags. Die Zahl unter „Offen“ sinkt mit jedem.
+
+**Dem Menschen vorher sagen:** Bis alles umgesetzt ist, bleibt die Prüfung rot, auch auf dem Hauptzweig. Ist sie dort als
+Pflicht eingestellt, sperrt sie in dieser Zeit jeden Merge. Wie das Projekt damit umgeht, entscheidet ein Mensch. In jedem Pull
+Request nennen, wie viele Fehler und wie viele offene Anforderungen die Prüfung zeigt: Rot allein sagt nicht, ob etwas kaputt ist.
+
 ## Befehle
 
 Jeder Befehl außer `sichte` und `oft` nimmt `--wurzel PFAD` (Vorgabe: aktueller Ordner); `--help` nennt alle
@@ -556,7 +586,7 @@ Optionen.
 
 | Aufruf | Zweck |
 |---|---|
-| `python -m nachweis pruefen` | Kennungen, Feldzeilen, Baselines und Nachweiskette prüfen |
+| `python -m nachweis pruefen` | Kennungen, Feldzeilen, Baselines und Nachweiskette prüfen; nennt Fehler und offene Anforderungen getrennt |
 | `python -m nachweis validiere` | OpenSpec {{OPENSPEC}} streng validieren; die Stufen `SHOULD` und `MAY` sind erlaubt |
 | `python -m nachweis ci [--junit DATEI] [--release-anhang DATEI]` | fester Ablauf für jede CI: validieren, prüfen, Abnahmeprotokoll, Matrix und Prüfzeugnis; mit `--release-anhang` die Dateien für ein Release |
 | `python -m nachweis matrix [--junit DATEI] [--streng]` | Nachweismatrix als PDF und CSV |

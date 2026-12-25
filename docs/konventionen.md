@@ -253,6 +253,10 @@ ISO/IEC 25010:2023, ergänzt um Schnittstellen und Recht):
   Steht nach `[` oder `(` eine Nachweisart und nach einem Pfeil eine Anforderung des Projekts und liest das niemand, meldet
   `python -m nachweis pruefen` die Stelle mit Datei, Zeile und richtiger Schreibweise. Das trifft etwa ein Leerzeichen im
   Testnamen, eine fehlende Revision, `=>` statt `->`, eine vergessene Klammer oder einen Verweis über zwei Zeilen.
+- **Fehler und offene Anforderungen getrennt** (ab 1.18.0): `python -m nachweis pruefen` nennt unter „Offen“ die Anforderungen,
+  denen Umsetzung oder Beleg fehlt, und unter „Fehler“ alles andere. Ein Verweis auf eine Anforderung oder Revision, die nicht
+  gilt, eine nicht verlangte Nachweisart und ein doppelter Name stehen dort je mit Datei und Zeile. Beides lässt die Prüfung
+  scheitern; die letzte Zeile nennt beide Zahlen.
 - Wer die Schreibweise in einem Kommentar erklärt, nimmt Platzhalter statt einer echten Kennung:
   `[utest~<testname>~1->req~<kurzname>~1]`.
 
@@ -454,7 +458,23 @@ Die Prüfung meldet jeden Tag `baseline/*`, zu dem kein Datensatz vorliegt, dess
 Commit nennt (verschobener Tag) oder dessen Dokument fehlt. Ein Datensatz ohne Tag ist kein Befund – das
 ist der Zustand zwischen Unterschrift und Tag.
 
-**Lesezugriff:** Der Ordner der Freigaben enthält vom Auftraggeber unterschriebene Dokumente. Wer das Repository
+### Baseline vor der Umsetzung
+
+In der Regel wird ein Vorschlag im selben Pull Request archiviert, der ihn umsetzt; so ist auf dem Hauptzweig keine gültige
+Anforderung unbelegt. Soll der Auftraggeber freigeben, was erst noch gebaut wird, gilt eine andere Reihenfolge (ab 1.18.0):
+
+1. Die freigegebenen Vorschläge in einem eigenen Pull Request ohne Code archivieren.
+2. `python -m nachweis pruefen` aufrufen: Offen sind die neuen und geänderten Anforderungen. Unter „Fehler“ kommen höchstens
+   Verweise auf die bisherige Revision geänderter Anforderungen hinzu, bis deren Code angepasst ist.
+3. Freigabe wie oben.
+4. In weiteren Pull Requests umsetzen, bis nichts mehr offen ist.
+
+Bis dahin endet die Prüfung mit 1, auch auf dem Hauptzweig. Ist sie dort als Pflicht eingestellt, sperrt sie so lange jeden
+Merge; wie das Projekt damit umgeht, entscheidet ein Mensch.
+
+### Lesezugriff
+
+Der Ordner der Freigaben enthält vom Auftraggeber unterschriebene Dokumente. Wer das Repository
 lesen darf, sieht sie. Kundenprojekte sind deshalb private Repositories.
 
 ## 8. Abnahme und Dokumente
@@ -1101,8 +1121,8 @@ Leerzeichen sind keine Änderung.
 
 **Warum.** Der Änderungsvorschlag, den derselbe Stand archiviert und dessen Deltas die Anforderung nennen, mit Name,
 Datum und dem ersten Absatz seines Abschnitts `## Why`. Dieser Absatz sollte deshalb für sich verständlich sein. Ohne
-passenden Vorschlag steht „ohne Änderungsvorschlag“. Der Vorschlag gehört in denselben Pull Request archiviert, der die
-Anforderung umsetzt; wird er später archiviert, findet die Historie ihn nicht.
+passenden Vorschlag steht „ohne Änderungsvorschlag“. Das Archivieren ändert die Anforderung und legt den Vorschlag ab, beides
+gehört in denselben Pull Request: in der Regel den der Umsetzung, bei einer Baseline vor der Umsetzung einen eigenen (Abschnitt 7).
 
 **Freigaben.** Jede Baseline mit gültigem Freigabedatensatz (Abschnitt 7) steht an ihrer Stelle: „freigegeben in
 baseline/1.0 am 10.12.2026 von M. Muster, Revision 1“.

@@ -109,7 +109,7 @@ jüngste Inspektion dieselbe Version nennen. Wie das im Einzelnen geht: Konventi
 |---|---|---|
 | `python -m nachweis ci` | fester Ablauf für jede CI: OpenSpec validieren, Nachweiskette prüfen, Dokumente erzeugen | Schritte 2 und 4 |
 | `python -m nachweis validiere` | nur OpenSpec validieren | erster Teil von `ci` |
-| `python -m nachweis pruefen` | nur Kennungen, Feldzeilen, Baselines und Nachweiskette prüfen | zweiter Teil von `ci` |
+| `python -m nachweis pruefen` | nur Kennungen, Feldzeilen, Baselines und Nachweiskette prüfen; nennt Fehler und offene Anforderungen getrennt | zweiter Teil von `ci` |
 | `python -m nachweis abnahme` | nur Abnahmeprotokoll, Nachweismatrix und Prüfzeugnis erzeugen | dritter Teil von `ci` |
 | `python -m nachweis matrix` | nur die Nachweismatrix erzeugen, als PDF und CSV | in `abnahme` enthalten |
 | `python -m nachweis freigabe --baseline baseline/1.0` | Freigabedokument zum Unterschreiben erzeugen | Schritt 3 |
@@ -265,11 +265,12 @@ Jeder Versuch beginnt mit dem Stand aus Schritt 4 und endet mit `python -m pytes
 | Dazu im Verweis in `tests/alarm.rs` `tests.alarm_ueber_28_grad` durch `tests::alarm_ueber_28_grad` ersetzen, wie der Test in Rust heißt | Die Prüfung meldet den Verweis mit Zeile und richtiger Schreibweise. Ohne diese Meldung fiele der durchgefallene Test still weg |
 | Statt der Doppelpunkte dort `->` durch `=>` ersetzen, ein Schreibfehler | Auch ihn meldet die Prüfung mit Zeile und der richtigen Schreibweise, `[utest~<testname>~1->req~SAF-0001~1]` |
 | Eine Datei `tests/alarm.rb` mit der Zeile `# [utest~alarm_geprüft~1->req~SAF-0001~1, req~USE-0003~1]` anlegen | Ruby liest weder OpenFastTrace noch `nachweis`. Die Prüfung meldet den Verweis und nennt die Einstellung, die fehlt. Mit `weitere_dateitypen = [".rb"]` in `nachweis.toml` ist sie wieder grün, und der Verweis zählt für beide Anforderungen: Beide sind „nicht geprüft“, denn zu diesem Test gibt es kein Ergebnis |
-| Das Messprotokoll löschen | `req~FNC-0001` ist „nicht geprüft“, die Prüfung meldet eine Lücke |
-| Die Analyse `an-01-knopfzelle.toml` löschen | `req~PFM-0001` ist offen („nicht geprüft“), die Prüfung meldet eine Lücke |
+| Beide Messprotokolle `mp-01-*.toml` löschen | `req~FNC-0001` ist „nicht geprüft“. Die Prüfung nennt sie unter „Offen“ und endet mit `Ergebnis: kein Fehler, 1 Anforderung offen`: Es fehlt etwas, aber nichts ist kaputt |
+| Dazu in `src/temperaturlogger.py` im Verweis `req~SEC-0001~1` durch `req~SEC-0010~1` ersetzen, ein Tippfehler | Der Verweis steht mit Datei und Zeile unter „Fehler“, `diese Anforderung gibt es nicht`. Offen ist jetzt auch `SEC-0001`, denn ihr fehlt die Umsetzung: `Ergebnis: 1 Fehler, 2 Anforderungen offen` |
+| Die Analyse `an-01-knopfzelle.toml` löschen | `req~PFM-0001` ist „nicht geprüft“, die Prüfung nennt sie unter „Offen“ |
 | Bei `req~PFM-0001` die Verbindlichkeit auf `MUST` setzen (nur zum Ausprobieren, ohne neue Revision) | „nicht erfüllt“: Eine Muss-Anforderung lässt sich nicht wegbegründen |
 | Eine Funktion mit `# [impl->req~USE-0001~1]` ergänzen, ohne Test | `req~USE-0001` ist „nicht geprüft“: Umgesetzt braucht auch eine `MAY`-Anforderung einen bestandenen Test |
-| In der Spezifikation die Grenze auf 30 °C ändern und die Kennung auf `req~SAF-0001~2` erhöhen | Die Verweise auf `~1` sind veraltet, bis Code und Tests nachgezogen sind; `python -m nachweis freigabe --baseline baseline/1.1` nennt die Änderung Rev. 1 → Rev. 2 mit „kein Grund angegeben“ und zeigt die bisherige Fassung über der neuen |
+| In der Spezifikation die Grenze auf 30 °C ändern und die Kennung auf `req~SAF-0001~2` erhöhen | Die Verweise auf `~1` stehen unter „Fehler“ und `SAF-0001` unter „Offen“, bis Code und Tests nachgezogen sind; `python -m nachweis freigabe --baseline baseline/1.1` nennt die Änderung Rev. 1 → Rev. 2 mit „kein Grund angegeben“ und zeigt die bisherige Fassung über der neuen |
 | Dazu unter `Verbindlichkeit: MUST` eine Leerzeile, die Zeile `Änderungsgrund: Das Gerät hängt jetzt in der Sonne, 28 °C sind dort normal.` und wieder eine Leerzeile einfügen | Das Freigabedokument nennt den Grund bei `req~SAF-0001`, und der Hinweis der Prüfung ist weg |
 | Diese Änderung noch nicht einchecken und `python -m nachweis vergleich` aufrufen | `ausgabe/vergleich.pdf` enthält alle Anforderungen im Wortlaut. Bei `req~SAF-0001` ist „28 °C“ rot und durchgestrichen, „30 °C“ grün und unterstrichen, ebenso Revision und Änderungsgrund; alles andere steht ohne Farbe da |
 | Diese Änderung einchecken und `python -m nachweis historie SAF-0001` aufrufen | Die Historie hat einen zweiten Eintrag „Revision 1 → 2“; „28 °C“ steht darin als entfernt, „30 °C“ als neu |
