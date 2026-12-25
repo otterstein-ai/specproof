@@ -3,6 +3,13 @@
 Alle wesentlichen Änderungen an `nachweis`. Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX.Y.Z` auf dem Merge-Commit.
 
+## 1.18.1 – 2026-12-25
+
+- **Absturz behoben (#78):** `python -m nachweis pruefen` brach mit `AttributeError: 'NoneType' object has no attribute 'end'` ab, wenn
+  in einer Quelldatei nach einer Klammer rund 1000 Leerzeichen und dann eine Nachweisart wie `impl` standen, am ehesten in erzeugtem
+  Code. Betroffen sind 1.17.1 bis 1.18.0. Solche Stellen übergeht die Prüfung jetzt.
+- Befehle, Einstellungen, Skill und Konventionen bleiben, wie sie sind.
+
 ## 1.18.0 – 2026-12-25
 
 - **Fehler und offene Anforderungen getrennt (#75):** `python -m nachweis pruefen` zeigt jetzt auf einen Blick, ob nur Umsetzung fehlt
