@@ -266,9 +266,10 @@ def _probiere_historie(repo: GitRepo, projekt: Path) -> None:
     assert "Kennung umgestellt: req~USE-0001 → req~USE-0009" in fortgefuehrt
 
 
-# [utest~test_beispiel_rust_versuch~1->req~MAT-0016~1, req~KET-0015~1]
+# [utest~test_beispiel_rust_versuch~1->req~MAT-0016~1, req~KET-0015~2, req~KET-0016~1]
 def test_beispiel_rust_versuch(tmp_path):
-    """Die beiden Versuche mit dem Rust-Test aus „Ausprobieren“: Durchgefallen im Modul, dann mit „::“ im Verweis."""
+    """Die Versuche zu Verweisen aus „Ausprobieren“: ein Rust-Test, durchgefallen im Modul, dann mit „::“ im Verweis und mit
+    einem Schreibfehler; zuletzt ein Verweis in einem Dateityp, den niemand liest."""
     projekt = tmp_path / "temperaturlogger"
     kopiere_beispiel(projekt)
     GitRepo(projekt).commit("Beispiel")
@@ -299,6 +300,27 @@ def test_beispiel_rust_versuch(tmp_path):
     nummer = 1 + falsch[: falsch.index("utest~")].count("\n")
     assert pruefen.returncode == 1 and f"tests/alarm.rs:{nummer}: Verweis „tests::alarm_ueber_28_grad“" in pruefen.stdout
     assert "Mit Punkten schreiben: tests.alarm_ueber_28_grad" in pruefen.stdout
+
+    assert "dort `->` durch `=>`" in ANLEITUNG and rust.count("->req~") == 1
+    ziel.write_text(rust.replace("->req~", "=>req~"), encoding="utf-8", newline="\n")
+    pruefen = _befehl(projekt, "python -m nachweis pruefen")
+    richtig = "[utest~<testname>~1->req~SAF-0001~1]"
+    assert pruefen.returncode == 1 and f"wird nicht gelesen. Richtig: {richtig}\n" in pruefen.stdout
+    assert f"tests/alarm.rs:{nummer}: " in pruefen.stdout and f"`{richtig}`" in ANLEITUNG
+    ziel.unlink()
+
+    zeile = "# [" + "utest~alarm_geprüft~1->req~SAF-0001~1, req~USE-0003~1]"
+    assert f"`tests/alarm.rb` mit der Zeile `{zeile}`" in ANLEITUNG
+    (projekt / "tests/alarm.rb").write_text(zeile + "\n", encoding="utf-8")
+    pruefen = _befehl(projekt, "python -m nachweis pruefen")
+    neu = 'weitere_dateitypen = [".rb"]'
+    assert pruefen.returncode == 1 and "tests/alarm.rb:1: " in pruefen.stdout and f"{neu} ergänzen" in pruefen.stdout
+    text = einstellungen.read_text(encoding="utf-8")
+    assert text.count("weitere_dateitypen = []") == 1 and f"`{neu}`" in ANLEITUNG
+    einstellungen.write_text(text.replace("weitere_dateitypen = []", neu), encoding="utf-8", newline="\n")
+    assert _befehl(projekt, "python -m nachweis pruefen").returncode == 0
+    _befehl(projekt, "python -m nachweis matrix")
+    assert [_matrix(projekt)[k][7] for k in ("req~SAF-0001", "req~USE-0003")] == ["nicht geprüft"] * 2
 
 
 # [itest~test_beispiel_mutationslauf~1->req~EIN-0007~7]

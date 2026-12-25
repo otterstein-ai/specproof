@@ -249,6 +249,12 @@ ISO/IEC 25010:2023, ergänzt um Schnittstellen und Recht):
   `# [utest~test_alarm_ueber_28_grad~1->req~SAF-0001~1, req~USE-0002~1]`. Zwei Tags mit demselben Testnamen
   meldet OpenFastTrace als Duplikat.
 - Das Kommentarzeichen richtet sich nach der Sprache (`//` in C, C++, TypeScript, `;` in Assembler).
+- **Kein Verweis fällt still weg** (ab 1.17.1): OpenFastTrace übergeht ohne Hinweis, was nicht genau so geschrieben ist.
+  Steht nach `[` oder `(` eine Nachweisart und nach einem Pfeil eine Anforderung des Projekts und liest das niemand, meldet
+  `python -m nachweis pruefen` die Stelle mit Datei, Zeile und richtiger Schreibweise. Das trifft etwa ein Leerzeichen im
+  Testnamen, eine fehlende Revision, `=>` statt `->`, eine vergessene Klammer oder einen Verweis über zwei Zeilen.
+- Wer die Schreibweise in einem Kommentar erklärt, nimmt Platzhalter statt einer echten Kennung:
+  `[utest~<testname>~1->req~<kurzname>~1]`.
 
 ### Dateitypen
 
@@ -256,8 +262,10 @@ OpenFastTrace liest Verweise aus den gängigen Quelltext- und Konfigurationsdate
 Rust, Go, TypeScript, YAML, TOML, JSON u. a.). Aus diesen Dateien liest `python -m nachweis` sie zusätzlich
 und gibt sie OpenFastTrace mit: Assembler (`.s`, `.S`, `.asm`), VHDL (`.vhd`, `.vhdl`), Arduino (`.ino`),
 Linkerskripte (`.ld`), CMake (`.cmake`, `CMakeLists.txt`), Make (`.mk`, `Makefile`) und PowerShell (`.ps1`).
-Ein Verweis in Kurzform bekommt dabei Pfad und Zeile als Namen, etwa `impl~src-firmware-start.s-12~1`.
-Weitere Typen ergänzt das Projekt in `nachweis.toml`:
+Ein Verweis in Kurzform bekommt dabei Pfad und Zeile als Namen, etwa `impl~src-firmware-start.s-12~1`. Mehrere
+Anforderungen in einem Verweis und Umlaute im Namen gehen dort wie in allen anderen Dateien (ab 1.17.1).
+Steht ein Verweis in einem Typ, den niemand liest, etwa `.rb`, meldet ihn die Prüfung (ab 1.17.1). Weitere Typen ergänzt
+das Projekt in `nachweis.toml`:
 
     [trace]
     weitere_dateitypen = [".vhi", "LIESMICH"]   # mit Punkt: Endung, sonst: Dateiname
@@ -314,7 +322,7 @@ OpenFastTrace liest sie auch aus Zeichenketten.
   „kein Ergebnis“, weil ihre Namen (`grad_1_27`) von gewöhnlichen Funktionen nicht zu unterscheiden sind; mit mindestens einem
   `#[case]` zählen sie mit.
 - Ein Testname, auf den ein Verweis zielt, besteht aus Buchstaben, Ziffern, Unterstrich, Bindestrich und
-  Punkt. Schreibt ein Testrahmen Freitext-Namen mit Leerzeichen ins JUnit-XML, braucht der belegende Test
+  Punkt und beginnt mit einem Buchstaben. Schreibt ein Testrahmen Freitext-Namen mit Leerzeichen ins JUnit-XML, braucht der belegende Test
   einen Namen in dieser Form. Was der Testrahmen schreibt, steht im JUnit-XML.
 
 ## 5. Manuelle Nachweise
