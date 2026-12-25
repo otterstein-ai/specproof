@@ -89,8 +89,7 @@ def test_ohne_ergebnis_von_oft_bricht_ab(projekt):
 
 # [utest~test_ok_mit_fehlercode_gilt_nicht_als_ok~1->req~KET-0006~3]
 def test_ok_mit_fehlercode_gilt_nicht_als_ok():
-    ok, _ = pruefung.bewerte_trace(lauf("ok - 2 total", 1))
-    assert not ok
+    assert pruefung.bewerte_trace(lauf("ok - 2 total", 1)) == (None, "ok - 2 total")
 
 
 def test_konfiguration_aus_datei(tmp_path):
@@ -144,16 +143,6 @@ BEGRUENDUNG_TOML = (
     'kennung = "req~iphone~1"\nmethode = "analyse"\nversion = "v1"\ndatum = 2026-12-06\npruefer = "M. Muster"\n'
     'urteil = "nicht umsetzbar"\nbegruendung = "Funktion X gibt es auf dem iPhone 11 nicht"\n'
 )
-
-
-def test_alle_maengel_ausgenommen_ist_ok():
-    ok, _ = pruefung.bewerte_trace(lauf("not ok - 3 total, 1 direct, 0 transitive defects", 1), ausgenommen=1)
-    assert ok
-
-
-def test_weiterer_mangel_neben_ausnahme_ist_nicht_ok():
-    ok, _ = pruefung.bewerte_trace(lauf("not ok - 3 total, 2 direct, 0 transitive defects", 1), ausgenommen=1)
-    assert not ok
 
 
 # [utest~test_begruendete_abweichung_ohne_befund~1->req~KET-0006~3]

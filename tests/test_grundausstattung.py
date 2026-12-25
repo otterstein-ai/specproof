@@ -358,6 +358,38 @@ def ablauf_sichten() -> str:
     return text[text.index("### 8. Prüfzeugnis eines Bestandteils sichten"):text.index("### 9. Kundendokument übernehmen")]
 
 
+def _abschnitt(text: str, titel: str) -> str:
+    """Der Abschnitt mit dieser Überschrift, Zeilenumbrüche als Leerzeichen."""
+    beginn = text.index(titel)
+    return " ".join(re.split(r"\n#{2,4} ", text[beginn + len(titel):])[0].split())
+
+
+# [utest~test_skill_baseline_vor_der_umsetzung~1->req~EIN-0020~1]
+def test_skill_baseline_vor_der_umsetzung():
+    skill = grundausstattung.skill()
+    ablauf = _abschnitt(skill, "### 17. Baseline vor der Umsetzung\n")
+    assert re.findall(r"\d\. \*\*(\w+):\*\*", ablauf) == ["Archivieren", "Prüfen", "Freigeben", "Umsetzen"]
+    for titel in ("### 2. Umsetzen\n", "### 5. Freigabe\n", "### 7. Bestehende Planung übernehmen\n"):
+        assert "Ablauf 17" in _abschnitt(skill, titel), titel
+    # Die rote Prüfung ist angekündigt, bevor jemand diesen Weg geht.
+    assert "`python -m nachweis pruefen` endet jetzt mit 1" in ablauf and "Bis alles umgesetzt ist, bleibt die Prüfung rot" in ablauf
+    assert "sperrt sie in dieser Zeit jeden Merge. Wie das Projekt damit umgeht, entscheidet ein Mensch." in ablauf
+
+
+# [utest~test_beide_wege_zu_archivieren_stehen_ueberall~1->req~EIN-0020~1]
+def test_beide_wege_zu_archivieren_stehen_ueberall():
+    """Wo das Archivieren mit der Umsetzung verlangt wird, steht auch die Ausnahme."""
+    konventionen = grundausstattung.konventionen()
+    for titel in ("### Baseline vor der Umsetzung\n", "## 16. Historie\n"):
+        assert "Baseline vor der Umsetzung" in titel + _abschnitt(konventionen, titel), titel
+    assert "im selben Pull Request archiviert, der ihn umsetzt" in _abschnitt(konventionen, "### Baseline vor der Umsetzung\n")
+    repo = Path(__file__).resolve().parents[1]
+    regeln = [grundausstattung.vorlage("openspec-config.yaml"), *(lies_text(repo / o / "openspec/config.yaml") for o in ("", "beispiel"))]
+    for text in regeln:
+        assert "Archivieren im selben PR wie die Umsetzung" in text
+        assert "Ausnahme ist eine Baseline, die vor der Umsetzung freigegeben wird." in text
+
+
 # [utest~test_skill_sichten_mit_fester_form~1->req~EIN-0015~2]
 def test_skill_sichten_mit_fester_form():
     ablauf = ablauf_sichten()

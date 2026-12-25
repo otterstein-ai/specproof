@@ -151,6 +151,7 @@ class Element:
     needs: tuple[str, ...] = ()
     abdeckungen: tuple["Abdeckung", ...] = ()
     quellzeile: int = 0  # Zeile des Verweises in der Quelldatei (ab 1), 0 wenn unbekannt
+    ziele: tuple[str, ...] = ()  # Kennungen, auf die das Element verweist, ob es sie gibt oder nicht
 
 
 @dataclass(frozen=True)
@@ -210,6 +211,10 @@ def lies_aspec(xml_text: str) -> list[Element]:
                     needs=needs,
                     abdeckungen=abdeckungen,
                     quellzeile=_zahl(objekt.findtext("sourceline", default="0")),
+                    ziele=tuple(
+                        f"{z.findtext('doctype', default='')}~{z.findtext('id', default='')}~{z.findtext('version', default='0')}"
+                        for z in objekt.findall("covering/coveredType")
+                    ),
                 )
             )
     return elemente

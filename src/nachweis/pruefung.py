@@ -1,16 +1,18 @@
-"""Die Prüfung eines Projekts: Kennungen, Vollständigkeit des Einlesens, Lücken."""
+"""Die Prüfung eines Projekts: Kennungen, Vollständigkeit des Einlesens, offene Anforderungen und Fehler."""
 
 from __future__ import annotations
 
 import datetime as dt
 import os
+import posixpath
 import re
 import shutil
 import subprocess
 import tempfile
+import textwrap
 import tomllib
 import unicodedata
-from collections import Counter
+from collections import Counter, defaultdict
 from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from pathlib import Path
@@ -159,17 +161,65 @@ def vorhandene_quellen(wurzel: Path, konfig: Konfiguration) -> list[str]:
     return [q for q in konfig.quellen if (wurzel / q).exists()]
 
 
+BREITE = 118  # der Ausgabe, für lange Listen von Kennungen
+
+
+# [impl->req~KET-0017~1]
+@dataclass(frozen=True)
+class Offen:
+    """Anforderungen, denen eine verlangte Nachweisart oder ein vollständiger Teil fehlt. Sie stehen nach dem gruppiert,
+    was fehlt; eine Oberanforderung hat ihre eigene Zeile mit Fundstelle und offenen Teilen."""
+
+    gruppen: tuple[tuple[str, tuple[str, ...]], ...] = ()  # (was fehlt, Kurznamen)
+    oberanforderungen: tuple[kennungen.Befund, ...] = ()
+
+    @property
+    def anzahl(self) -> int:
+        return sum(len(namen) for _, namen in self.gruppen) + len(self.oberanforderungen)
+
+    def zeilen(self) -> list[str]:
+        gruppen = [
+            textwrap.fill(
+                f"{was} ({len(namen)}): {', '.join(namen)}", BREITE, subsequent_indent="    ", break_on_hyphens=False,
+                break_long_words=False,
+            )
+            for was, namen in self.gruppen
+        ]
+        return gruppen + [str(b) for b in self.oberanforderungen]
+
+
 @dataclass
 class Ergebnis:
     anforderungen: int = 0
-    befunde: list[str] = field(default_factory=list)
+    fehler: list[str] = field(default_factory=list)
     oft_bericht: str = ""
     ausnahmen: list[tuple[str, str]] = field(default_factory=list)  # (Kennung, begründet nicht umgesetzt | optional)
     hinweise: list[str] = field(default_factory=list)  # ändern das Ergebnis nicht
+    offen: Offen = Offen()
+
+    @property
+    def befunde(self) -> list[str]:
+        """Alles, was die Prüfung scheitern lässt."""
+        return self.fehler + self.offen.zeilen()
 
     @property
     def ok(self) -> bool:
         return not self.befunde
+
+    # [impl->req~KET-0017~1]
+    def ausgabe(self) -> str:
+        """Fehler und offene Anforderungen in zwei Gruppen; die letzte Zeile fasst zusammen."""
+        if self.ok:
+            return "Nachweiskette in Ordnung."
+        gruppen: list[str] = []
+        if self.fehler:
+            gruppen += [f"Fehler ({len(self.fehler)}):", *(f"  - {x}" for x in self.fehler), ""]
+        offen = "keine Anforderung"
+        if self.offen.anzahl:
+            offen = kennungen.anzahl_text(self.offen.anzahl)
+            gruppen += [f"Offen ({self.offen.anzahl} von {kennungen.anzahl_text(self.anforderungen)}):"]
+            gruppen += [*(f"  - {x}" for x in self.offen.zeilen()), ""]
+        return "\n".join([*gruppen, f"Ergebnis: {len(self.fehler) or 'kein'} Fehler, {offen} offen"])
 
 
 def _unter(pfad: str, ordner: str) -> bool:
@@ -191,23 +241,81 @@ def vergleiche_eingelesen(erwartet: set[str], elemente: list[oft.Element], spezi
 
 
 # [impl->req~KET-0006~3]
-def bewerte_trace(lauf: subprocess.CompletedProcess[str], ausgenommen: int = 0) -> tuple[bool, str]:
-    """Liefert (ok, Bericht). Wirft OftFehler, wenn OpenFastTrace kein Urteil abgegeben hat.
-
-    ``ausgenommen``: Anzahl der Anforderungen, deren fehlende Abdeckung kein Fehler ist (begründet oder optional).
-    Sind alle Mängel genau diese, gilt die Kette als in Ordnung; jeder weitere Mangel zählt.
-    """
+def bewerte_trace(lauf: subprocess.CompletedProcess[str]) -> tuple[int | None, str]:
+    """Liefert (Zahl der Mängel, Bericht). Wirft OftFehler, wenn OpenFastTrace kein Urteil abgegeben hat. Die Zahl ist
+    None, wenn das Urteil keine nennt oder dem Rückgabewert widerspricht; dann ist die Kette nicht in Ordnung."""
     zeilen = [z for z in lauf.stdout.splitlines() if z.strip()]
     urteil = next((z for z in reversed(zeilen) if ZUSAMMENFASSUNG.match(z)), None)
     if urteil is None:
         raise oft.OftFehler(f"OpenFastTrace hat kein Ergebnis gemeldet (Rückgabewert {lauf.returncode}): {lauf.stderr.strip()}")
     bericht = "\n".join(zeilen)
     if ZUSAMMENFASSUNG.match(urteil).group(1) == "ok":
-        return lauf.returncode == 0, bericht
+        return 0 if lauf.returncode == 0 else None, bericht
     defekte = DEFEKTE.match(urteil)
-    if ausgenommen and defekte and int(defekte.group(1)) + int(defekte.group(2)) == ausgenommen:
-        return True, bericht
-    return False, bericht
+    return int(defekte.group(1)) + int(defekte.group(2)) if defekte else None, bericht
+
+
+# [impl->req~KET-0018~1]
+def fehlerhafte_verweise(
+    elemente: list[oft.Element], anforderungen: list[kennungen.Anforderung], spezifikationen: str
+) -> tuple[list[str], int]:
+    """(Fehler mit Fundstelle, Zahl der zugeordneten Mängel). OpenFastTrace zählt jedes Element einmal, an dem etwas
+    nicht stimmt: den Verweis, sein Ziel und jede Anforderung ohne vollständigen Beleg.
+
+    Was in einer Spezifikation steht, melden schon ``kennungen.pruefe`` und ``vergleiche_eingelesen``: doppelte und
+    unbekannte Kennungen und die Zeile ``Teil von:``. Es zählt mit, wird aber nicht noch einmal genannt."""
+    je_kennung: dict[str, list[int]] = defaultdict(list)
+    je_name: dict[str, list[int]] = defaultdict(list)
+    for i, e in enumerate(elemente):
+        je_kennung[e.kennung].append(i)
+        je_name[kennungen.ohne_revision(e.kennung)].append(i)
+    bekannte = kennungen.erwartete_kennungen(anforderungen)
+    maengel: set[int] = set()
+    fehler: list[tuple[str, int, str]] = []
+
+    def ort(e: oft.Element) -> tuple[str, int]:
+        return posixpath.normpath(e.quelldatei), e.quellzeile
+
+    for i, e in enumerate(elemente):
+        texte: list[str] = []
+        for ziel in e.ziele:
+            treffer = je_kennung.get(ziel, [])
+            andere = je_name.get(kennungen.ohne_revision(ziel), [])
+            art = e.kennung.split("~")[0]
+            if len(treffer) == 1 and art in elemente[treffer[0]].needs:
+                continue
+            maengel |= {i, *(treffer or andere)}
+            if not andere:
+                texte.append(f"Verweis auf {ziel} – diese Anforderung gibt es nicht")
+            elif not treffer:
+                gueltig = max(int(elemente[j].kennung.rsplit("~", 1)[1]) for j in andere)
+                texte.append(f"Verweis auf {ziel} – gültig ist Revision {gueltig}")
+            elif len(treffer) == 1:
+                texte.append(f"Verweis auf {ziel} – die Anforderung verlangt „{art}“ nicht")
+        gleiche = [ort(elemente[j]) for j in je_kennung[e.kennung] if j != i]
+        if gleiche:
+            texte.append(
+                f"Der Name „{kennungen.kurzname(e.kennung)}“ steht in mehreren Verweisen, auch in "
+                + ", ".join(f"{pfad}:{zeile}" for pfad, zeile in gleiche)
+            )
+        if gleiche or not e.abgedeckt:
+            maengel.add(i)
+        if not e.abgedeckt and e.needs and not e.ziele and e.kennung not in bekannte:
+            texte.append(f"Kennung {e.kennung} steht in keiner Spezifikation und ist nicht vollständig belegt")
+        if not _unter(e.quelldatei, spezifikationen):
+            fehler += [(*ort(e), text) for text in texte]
+    return [f"{pfad}:{zeile}: {text}" for pfad, zeile, text in sorted(fehler)], len(maengel)
+
+
+# [impl->req~KET-0018~1]
+def gegenprobe(gezaehlt: int | None, zugeordnet: int) -> list[str]:
+    """Ein Fehler, wenn OpenFastTrace eine andere Zahl von Mängeln meldet, als die Prüfung zuordnen kann. So geht auch ein
+    Mangel nicht unter, den die Zuordnung nicht kennt."""
+    if gezaehlt == zugeordnet:
+        return []
+    if gezaehlt is None:
+        return ["OpenFastTrace meldet kein eindeutiges Ergebnis (Bericht siehe oben)"]
+    return [f"Von OpenFastTrace gemeldete Mängel: {gezaehlt}, davon zugeordnet: {zugeordnet} (Bericht siehe oben)"]
 
 
 def _dateien(wurzel: Path, quellen: Iterable[str]) -> Iterator[Path]:
@@ -368,45 +476,59 @@ def _ungelesener_typ(datei: Path) -> str:
 
 # [impl->req~KET-0009~1]
 # [impl->req~KET-0016~1]
-def weitere_verweise(wurzel: Path, quellen: list[str], zusaetzlich: tuple[str, ...] = ()) -> list[str]:
+def weitere_verweise(
+    wurzel: Path, quellen: list[str], zusaetzlich: tuple[str, ...] = ()
+) -> list[manuell.Verweiszeile]:
     """Verweise aus Dateien, die OpenFastTrace nicht liest, als Zeilen für die erzeugte Verweisdatei.
 
     Kurzformen bekommen Pfad und Zeile als Namen (``impl~firmware-start.s-12~1``), damit der Bericht
     von OpenFastTrace die Fundstelle zeigt, und je Ziel eine Zeile. Langformen bleiben mit allen Zielen
     in einer Zeile: Zweimal derselbe Testname wäre ein Duplikat.
     """
-    zeilen: list[str] = []
+    zeilen: list[manuell.Verweiszeile] = []
     for datei in _dateien(wurzel, quellen):
         if not _liest_nachweis(datei, zusaetzlich):
             continue
-        relativ = datei.relative_to(wurzel).as_posix()
+        relativ = datei.relative_to(wurzel)
         for nummer, zeile in enumerate(_zeilen(datei.read_text(encoding="utf-8", errors="replace")), start=1):
             stelle = 0
             for art, name, revision, liste in VERWEIS.findall(zeile):
                 ziele = re.split(rf"{_LEER},{_LEER}", liste)
                 for ziel in [", ".join(ziele)] if name else ziele:
                     stelle += 1
-                    kurz = manuell.gueltiger_name(f"{relativ}-{nummer}" + (f"-{stelle}" if stelle > 1 else ""))
-                    zeilen.append(f"# [{art}~{name or kurz}~{revision or 1}->{ziel}]")
+                    kurz = manuell.gueltiger_name(f"{relativ.as_posix()}-{nummer}" + (f"-{stelle}" if stelle > 1 else ""))
+                    zeilen.append(manuell.Verweiszeile(f"# [{art}~{name or kurz}~{revision or 1}->{ziel}]", relativ, nummer))
     return zeilen
 
 
 class Quellen(list[str]):
     """Quellen für OpenFastTrace. Mit Teilanforderungen oder Änderungsgründen steht statt der Spezifikationen eine
-    Kopie darin (``kopie``); ``im_projekt`` führt einen Pfad darin auf die Spezifikation im Projekt zurück."""
+    Kopie darin (``kopie``); ``im_projekt`` führt einen Pfad darin auf die Spezifikation im Projekt zurück und
+    ``fundstelle`` eine Zeile der erzeugten Verweisdatei auf die Stelle, von der sie stammt (``herkunft``)."""
 
-    def __init__(self, pfade: Iterable[str], kopie: Path | None, spezifikationen: str):
+    def __init__(
+        self, pfade: Iterable[str], kopie: Path | None, spezifikationen: str, verweisordner: Path | None = None,
+        herkunft: Iterable[tuple[str, int]] = (),
+    ):
         super().__init__(pfade)
         # Der Name des temporären Ordners ist eindeutig. Der Weg dorthin nicht: OpenFastTrace kann ihn anders
         # schreiben (Verknüpfung, Umlaut im Benutzernamen), deshalb zählt nur, was nach diesem Namen kommt.
         self._marke = f"{kopie.parent.name}/{kopie.name}/" if kopie is not None else None
         self._spezifikationen = spezifikationen.replace("\\", "/").rstrip("/")
+        self._verweise = f"{verweisordner.parent.name}/{verweisordner.name}/" if verweisordner is not None else None
+        self._herkunft = tuple(herkunft)
 
     def im_projekt(self, pfad: str) -> str:
         if self._marke is None:
             return pfad
         _, marke, rest = pfad.replace("\\", "/").partition(self._marke)
         return f"{self._spezifikationen}/{rest}" if marke else pfad
+
+    # [impl->req~KET-0018~1]
+    def fundstelle(self, pfad: str, zeile: int) -> tuple[str, int]:
+        if self._verweise is not None and self._verweise in pfad.replace("\\", "/"):
+            return self._herkunft[zeile - 2]  # Die erste Zeile der Datei sagt, woher sie kommt.
+        return self.im_projekt(pfad), zeile
 
 
 # [impl->req~TEI-0005~1]
@@ -449,7 +571,8 @@ def _mit_kopie(wurzel: Path, quellen: Iterable[str], ordner: Path, kopie: Path) 
 def lies_elemente(oft_lauf: OftLauf, quellen: Quellen) -> list[oft.Element]:
     """Was OpenFastTrace aus den Quellen liest, mit Fundstellen im Projekt."""
     elemente = oft.lies_aspec(oft_lauf(["trace", "-o", "aspec", *quellen]).stdout)
-    return [replace(e, quelldatei=quellen.im_projekt(e.quelldatei)) for e in elemente]
+    orte = [quellen.fundstelle(e.quelldatei, e.quellzeile) for e in elemente]
+    return [replace(e, quelldatei=pfad, quellzeile=zeile) for e, (pfad, zeile) in zip(elemente, orte)]
 
 
 # [impl->req~TEI-0005~1]
@@ -480,7 +603,8 @@ def trace_quellen(
                 encoding="utf-8",
             )
             quellen = [*quellen, str(verweisordner)]
-        yield Quellen(quellen, kopie, konfig.spezifikationen)
+        herkunft = [((wurzel / z.datei).relative_to(wurzel).as_posix(), z.zeile) for z in zeilen]
+        yield Quellen(quellen, kopie, konfig.spezifikationen, verweisordner, herkunft)
 
 
 NUR_AUSGENOMMENE_TEILE = "nur ausgenommene Teile offen"
@@ -559,6 +683,28 @@ def luecken_der_oberanforderungen(
             + (f"; offen: {', '.join(fehlt)}" if fehlt else ""),
         ))
     return befunde
+
+
+# [impl->req~KET-0017~1]
+def offene_anforderungen(
+    anforderungen: list[kennungen.Anforderung], elemente: list[oft.Element], ausgenommen: set[str]
+) -> Offen:
+    """Die Anforderungen ohne vollständigen Beleg, außer den ausgenommenen. Eine nicht eingelesene ist ein Fehler, nicht
+    offen."""
+    nach_kennung = {e.kennung: e for e in elemente}
+    obere = {a.teil_von for a in anforderungen}
+    gruppen: dict[str, list[str]] = {}
+    for kennung in dict.fromkeys(k for a in anforderungen for k in a.kennungen):
+        element = nach_kennung.get(kennung)
+        if element is None or element.abgedeckt or kennung in ausgenommen or kennung in obere:
+            continue
+        fehlt = sorted(element.fehlende_arten, key=lambda art: (*element.needs, art).index(art))  # wie in der Needs-Zeile
+        was = f"ohne {', '.join(fehlt)}" if fehlt else "mit unvollständigem Beleg"
+        gruppen.setdefault(was, []).append(kennungen.kurzname(kennung))
+    return Offen(
+        tuple((was, tuple(namen)) for was, namen in gruppen.items()),
+        tuple(luecken_der_oberanforderungen(anforderungen, elemente, ausgenommen)),
+    )
 
 
 def kunden_der_liste(dokument: kundendokument.Kundendokument | None, konfig: Konfiguration) -> set[str] | None:
@@ -642,12 +788,12 @@ def pruefe_projekt(
     anforderungen = kennungen.sammle(wurzel / konfig.spezifikationen)
     # [impl->req~EIN-0011~2]
     ergebnis = Ergebnis(len(anforderungen), befunde, hinweise=grundausstattung.veraltete_anweisungen(wurzel, konfig.pfade))
-    ergebnis.befunde += [str(b) for b in kennungen.pruefe(anforderungen)]
+    ergebnis.fehler += [str(b) for b in kennungen.pruefe(anforderungen)]
     # [impl->req~KET-0014~1]
-    ergebnis.befunde += [str(b) for b in bilder.pruefe(anforderungen, wurzel, git)]
+    ergebnis.fehler += [str(b) for b in bilder.pruefe(anforderungen, wurzel, git)]
     if konfig.legende is not None:  # Kürzel sind freiwillig: ohne Legende keine Prüfung des Formats
-        ergebnis.befunde += [str(b) for b in kuerzel.pruefe_legende(konfig.legende, wurzel / KONFIGDATEI)]
-        ergebnis.befunde += [str(b) for b in kuerzel.pruefe_kurznamen(anforderungen, konfig.legende)]
+        ergebnis.fehler += [str(b) for b in kuerzel.pruefe_legende(konfig.legende, wurzel / KONFIGDATEI)]
+        ergebnis.fehler += [str(b) for b in kuerzel.pruefe_kurznamen(anforderungen, konfig.legende)]
     ohne_grund = hinweis_ohne_grund(git, freigaben_, bilder.im_arbeitsverzeichnis(anforderungen, wurzel, git))
     if ohne_grund:
         ergebnis.hinweise.append(ohne_grund)
@@ -656,39 +802,37 @@ def pruefe_projekt(
     dokument = None
     if konfig.kundendokument is not None:  # ohne Abschnitt kein Abgleich, nur die Zeilen selbst (kennungen)
         dokument, befunde = kundendokument.lies(konfig.kundendokument, wurzel, wurzel / KONFIGDATEI)
-        ergebnis.befunde += [str(b) for b in befunde]
+        ergebnis.fehler += [str(b) for b in befunde]
         if dokument is not None:
             befunde, offen = kundendokument.abgleich(dokument, anforderungen)
-            ergebnis.befunde += [str(b) for b in befunde]
+            ergebnis.fehler += [str(b) for b in befunde]
             if offen:
                 ergebnis.hinweise.append(kundendokument.hinweis(dokument, offen))
     kunden = kunden_der_liste(dokument, konfig)
     befunde_, hinweise_ = pruefe_klaerungen(
         wurzel, konfig, anforderungen, kunden, git, freigaben_, heute or dt.date.today()
     )
-    ergebnis.befunde += befunde_
+    ergebnis.fehler += befunde_
     ergebnis.hinweise += hinweise_
-    ergebnis.befunde += [str(b) for b in pruefe_glossar(wurzel, konfig, anforderungen, kunden)[1]]
+    ergebnis.fehler += [str(b) for b in pruefe_glossar(wurzel, konfig, anforderungen, kunden)[1]]
     # [impl->req~PRZ-0009~2]
-    ergebnis.befunde += [str(b) for b in gestaltung.pruefe(konfig.gestaltung, wurzel, wurzel / KONFIGDATEI)]
+    ergebnis.fehler += [str(b) for b in gestaltung.pruefe(konfig.gestaltung, wurzel, wurzel / KONFIGDATEI)]
     ergebnis.hinweise += gestaltung.hinweise(konfig.gestaltung)
     nachweise = manuell.lies(wurzel / konfig.nachweise)
 
     with trace_quellen(wurzel, konfig, anforderungen, nachweise) as quellen:
         elemente = lies_elemente(oft_lauf, quellen)
-        ergebnis.befunde += [str(b) for b in ungelesene_verweise(
+        ergebnis.fehler += [str(b) for b in ungelesene_verweise(
             wurzel, vorhandene_quellen(wurzel, konfig), anforderungen, elemente, konfig.weitere_dateitypen
         )]
-        ergebnis.befunde += vergleiche_eingelesen(
+        ergebnis.fehler += vergleiche_eingelesen(
             kennungen.erwartete_kennungen(anforderungen), elemente, konfig.spezifikationen
         )
         ergebnis.ausnahmen = ausnahmen(anforderungen, elemente, nachweise)
 
         klartext = oft_lauf(["trace", "-c", "BLACK_AND_WHITE", "-v", "FAILURE_DETAILS", *quellen])
-        ok, bericht = bewerte_trace(klartext, len(ergebnis.ausnahmen))
-        ergebnis.oft_bericht = bericht
-        if not ok:
-            ergebnis.befunde.append("OpenFastTrace meldet Lücken in der Nachweiskette (Bericht siehe oben)")
-            ausgenommen = {k for k, _ in ergebnis.ausnahmen}
-            ergebnis.befunde += [str(b) for b in luecken_der_oberanforderungen(anforderungen, elemente, ausgenommen)]
+        gezaehlt, ergebnis.oft_bericht = bewerte_trace(klartext)
+        fehler, zugeordnet = fehlerhafte_verweise(elemente, anforderungen, konfig.spezifikationen)
+        ergebnis.fehler += fehler + gegenprobe(gezaehlt, zugeordnet)
+        ergebnis.offen = offene_anforderungen(anforderungen, elemente, {k for k, _ in ergebnis.ausnahmen})
     return ergebnis

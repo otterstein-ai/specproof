@@ -3,6 +3,21 @@
 Alle wesentlichen Änderungen an `nachweis`. Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX.Y.Z` auf dem Merge-Commit.
 
+## 1.18.0 – 2026-12-25
+
+- **Fehler und offene Anforderungen getrennt (#75):** `python -m nachweis pruefen` zeigt jetzt auf einen Blick, ob nur Umsetzung fehlt
+  oder ob etwas kaputt ist. Anforderungen ohne Umsetzung oder Beleg stehen unter „Offen“, alles andere unter „Fehler“, und die letzte
+  Zeile fasst zusammen, etwa `Ergebnis: 1 Fehler, 64 Anforderungen offen`. Beides endet weiter mit dem Rückgabewert 1.
+- **Jeder fehlerhafte Verweis mit Datei und Zeile:** Ein Verweis auf eine Anforderung oder Revision, die nicht gilt, eine nicht verlangte
+  Nachweisart und ein doppelter Testname sind je ein eigener Fehler. Bisher standen sie nur im Bericht von OpenFastTrace, zwischen
+  allen Lücken.
+- **Neuer Ablauf „Baseline vor der Umsetzung“** in Skill und Konventionen: Der Auftraggeber kann freigeben, was erst noch gebaut wird.
+  Bis alles umgesetzt ist, bleibt die Prüfung rot.
+- **Ausgabe geändert:** Die Zeilen „N Befund(e):“ und „OpenFastTrace meldet Lücken in der Nachweiskette“ gibt es nicht mehr. Wer die
+  Ausgabe mit einem eigenen Skript auswertet, muss es anpassen.
+- **Nach dem Update einmal `python -m nachweis init` aufrufen,** damit das Projekt Skill und Konventionen bekommt, und die neue Zeile
+  der OpenSpec-Regeln übernehmen, die `init` nennt.
+
 ## 1.17.3 – 2026-12-25
 
 - **Fußzeile läuft nicht mehr über (#72, behoben):** Hingen viele Tags am geprüften Commit, lief im Prüfzeugnis die Fußzeile in die
