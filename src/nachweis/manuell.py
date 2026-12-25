@@ -25,7 +25,7 @@ from __future__ import annotations
 import datetime as dt
 import re
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 METHODEN = {"inspektion": "insp", "messung": "meas", "demonstration": "demo", "analyse": "anal"}
@@ -37,6 +37,7 @@ URTEILE = (BESTANDEN, NICHT_BESTANDEN, NICHT_UMSETZBAR)
 URTEIL_RANG = (NICHT_BESTANDEN, NICHT_UMSETZBAR, BESTANDEN)
 PFLICHT = ("kennung", "methode", "version", "datum", "pruefer", "urteil")
 KENNUNG = re.compile(r"^[a-z][a-z0-9]*~[A-Za-z0-9][A-Za-z0-9_.-]*~\d+$")
+ZEILE_KENNUNG = re.compile(r"""\s*["']?kennung["']?\s*=""")
 
 
 class ManuellFehler(ValueError):
@@ -55,6 +56,20 @@ class ManuellerNachweis:
     urteil: str
     beschreibung: str = ""
     begruendung: str = ""
+    zeile: int = field(default=1, compare=False)  # Zeile der Angabe „kennung“, für die Fundstelle
+
+
+class Verweiszeile(str):
+    """Eine Zeile der Datei, die ``nachweis`` für OpenFastTrace erzeugt. ``datei`` und ``zeile`` sagen, woher der
+    Verweis stammt."""
+
+    datei: Path
+    zeile: int
+
+    def __new__(cls, text: str, datei: Path, zeile: int) -> "Verweiszeile":
+        neu = super().__new__(cls, text)
+        neu.datei, neu.zeile = datei, zeile
+        return neu
 
 
 def _datum(wert: object, datei: Path) -> str:
@@ -74,6 +89,8 @@ def lies_datei(datei: Path) -> ManuellerNachweis:
     try:
         with datei.open("rb") as f:
             werte = tomllib.load(f)
+            f.seek(0)
+            zeilen = f.read().decode("utf-8").split("\n")
     except tomllib.TOMLDecodeError as fehler:
         raise ManuellFehler(f"{datei}: kein gültiges TOML: {fehler}") from None
     for angabe in PFLICHT:
@@ -103,6 +120,7 @@ def lies_datei(datei: Path) -> ManuellerNachweis:
         urteil=urteil,
         beschreibung=str(werte.get("beschreibung", "")).strip(),
         begruendung=begruendung,
+        zeile=next((i for i, z in enumerate(zeilen, start=1) if ZEILE_KENNUNG.match(z)), 1),
     )
 
 
@@ -148,7 +166,7 @@ def juengste(nachweise: list[ManuellerNachweis]) -> tuple[list[ManuellerNachweis
 
 
 # [impl->req~EIN-0001~2]
-def verweise(nachweise: list[ManuellerNachweis], aktuelle_kennungen: set[str], ordner: Path) -> list[str]:
+def verweise(nachweise: list[ManuellerNachweis], aktuelle_kennungen: set[str], ordner: Path) -> list[Verweiszeile]:
     """Je Datensatz zur AKTUELLEN Revision mit Urteil „bestanden“ oder „nicht bestanden“ eine Verweiszeile.
 
     Datensätze zu älteren Revisionen bleiben außen vor: Alte Protokolle dürfen liegen bleiben, ohne dass
@@ -156,7 +174,7 @@ def verweise(nachweise: list[ManuellerNachweis], aktuelle_kennungen: set[str], o
     Nachweisart; sie wertet ``nachweis`` selbst.
     """
     return [
-        f"# [{n.art}~{element_name(n, ordner)}~1->{n.kennung}]"
+        Verweiszeile(f"# [{n.art}~{element_name(n, ordner)}~1->{n.kennung}]", n.datei, n.zeile)
         for n in nachweise
         if n.kennung in aktuelle_kennungen and n.urteil != NICHT_UMSETZBAR
     ]

@@ -35,7 +35,15 @@ Hinweis: Klärungsliste: 2 offene Punkte mit verstrichener Frist – K-001 verst
 
 Hinweis: Klärungsliste: Annahme K-002 ist mit der Freigabe von baseline/1.0 bestätigt – Status auf geklärt setzen, Antwort „bestätigt mit der Freigabe von baseline/1.0“
 
-2 Befund(e):
+Fehler (4):
   - <Projekt>/openspec/specs/temperaturlogger/spec.md:33: Anforderung FNC-0001~1: Kundenkennung LH-1 entfällt laut Kundendokument „Lastenheft Muster GmbH, Fassung 1“ (Grund: Kapitelüberschrift ohne eigene Anforderung) – Zeile Kundenkennung oder Liste anpassen
-  - OpenFastTrace meldet Lücken in der Nachweiskette (Bericht siehe oben)
+  - src/temperaturlogger.py:8: Verweis auf req~SAF-0001~1 – gültig ist Revision 2
+  - tests/test_temperaturlogger.py:4: Verweis auf req~SAF-0001~1 – gültig ist Revision 2
+  - tests/test_temperaturlogger.py:9: Verweis auf req~SAF-0001~1 – gültig ist Revision 2
+
+Offen (2 von 13 Anforderungen):
+  - ohne impl, utest (1): SAF-0001
+  - ohne impl, negtest (1): SEC-0002
+
+Ergebnis: 4 Fehler, 2 Anforderungen offen
 == Rückgabewert 1

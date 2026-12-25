@@ -134,15 +134,13 @@ def test_abgleich_mit_dem_eingelesenen(ordner):
 # [utest~test_urteil_von_openfasttrace~1->req~KET-0006~3]
 def test_urteil_von_openfasttrace():
     """Es zählt das letzte Urteil; der Bericht enthält jede nicht leere Zeile."""
-    def bewerte(*zeilen: str, ausgenommen: int = 0, code: int = 0) -> tuple[bool, str]:
-        return pruefung.bewerte_trace(lauf("\n".join(zeilen), code), ausgenommen)
+    def bewerte(*zeilen: str, code: int = 0) -> tuple[int | None, str]:
+        return pruefung.bewerte_trace(lauf("\n".join(zeilen), code))
 
     vier, zwei = "not ok - 9 total, 3 direct, 1 transitive defects", "ok - 2 total"
-    assert bewerte(vier, "", "  ", zwei, "Ende") == (True, f"{vier}\n{zwei}\nEnde")
-    assert bewerte(zwei, vier, ausgenommen=4, code=1) == (True, f"{zwei}\n{vier}")
-    assert [bewerte(vier, ausgenommen=n)[0] for n in (0, 2, 3, 5)] == [False] * 4
-    assert bewerte("not ok - 9 total", ausgenommen=1) == (False, "not ok - 9 total")
-    assert not pruefung.bewerte_trace(lauf("not ok - 9 total, 1 direct, 0 transitive defects"))[0]
+    assert bewerte(vier, "", "  ", zwei, "Ende") == (0, f"{vier}\n{zwei}\nEnde")
+    assert bewerte(zwei, vier, code=1) == (4, f"{zwei}\n{vier}") and bewerte(vier)[0] == 4
+    assert bewerte("not ok - 9 total") == (None, "not ok - 9 total") and bewerte(zwei, code=2)[0] is None
     with pytest.raises(oft.OftFehler) as fehler:
         pruefung.bewerte_trace(lauf("Text\n", 3, " kaputt \n"))
     assert str(fehler.value) == "OpenFastTrace hat kein Ergebnis gemeldet (Rückgabewert 3): kaputt"
@@ -402,9 +400,10 @@ def test_jede_teilpruefung_steht_im_ergebnis(git_repo):
         f"{wurzel}/k.md:4: K-2: Bezug X-9 ist weder eine Anforderung noch eine Kennung des Kundendokuments",
         f"{wurzel}/nachweis.toml:13: „logo_auftraggeber“: Logo „fehlt.png“ nicht gefunden",
         "OpenFastTrace hat die Anforderung req~x~1 nicht eingelesen (Format in der Spezifikation prüfen)",
-        "OpenFastTrace meldet Lücken in der Nachweiskette (Bericht siehe oben)",
+        "ohne utest (2): SAF-0001, SAF-0003",
         f"{spec}:21: Oberanforderung SAF-0002 ist nicht vollständig belegt; offen: Nachweisart utest",
     ]
+    assert ergebnis.offen.anzahl == 3 and ergebnis.befunde == ergebnis.fehler + ergebnis.offen.zeilen()
     assert ergebnis.hinweise[1:] == [
         "1 Anforderung seit baseline/1.0 geändert, ohne neuen Änderungsgrund: SAF-0001 – das Freigabedokument zeigt dort „kein Grund "
         "angegeben“",
@@ -464,7 +463,7 @@ def test_ausgenommene_zaehlen_nicht_als_luecke(tmp_path):
     ergebnis = gepruefte(tmp_path, urteil.format(1), aspec)
     assert ergebnis == pruefung.Ergebnis(1, [], urteil.format(1), [("req~k~1", "optional")]) and ergebnis.ok
     assert gepruefte(tmp_path, urteil.format(2), aspec).befunde == [
-        "OpenFastTrace meldet Lücken in der Nachweiskette (Bericht siehe oben)"
+        "Von OpenFastTrace gemeldete Mängel: 2, davon zugeordnet: 1 (Bericht siehe oben)"
     ]
 
 

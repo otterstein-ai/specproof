@@ -83,13 +83,8 @@ def _pruefen(argumente: argparse.Namespace) -> int:
         print(ergebnis.oft_bericht + "\n")
     for hinweis in ergebnis.hinweise:
         print(f"Hinweis: {hinweis}\n")
-    if ergebnis.ok:
-        print("Nachweiskette in Ordnung.")
-        return 0
-    print(f"{len(ergebnis.befunde)} Befund(e):")
-    for befund in ergebnis.befunde:
-        print(f"  - {befund}")
-    return 1
+    print(ergebnis.ausgabe())
+    return 0 if ergebnis.ok else 1
 
 
 # [impl->req~ABN-0007~1]
