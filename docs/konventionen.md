@@ -471,6 +471,9 @@ Für Menschen entstehen nur PDF, für Werkzeuge daneben CSV und JSON:
 Jedes Dokument sagt auf der ersten Seite, was es ist: Art, Projekt, Auftraggeber und Auftragnehmer, Soll
 (Baseline), Ist (Tags und Commit) und Zeitpunkt; dazu die Logos. Kopf- und Fußzeile stehen auf jeder Seite, bei
 einem Vorbehalt mit „ENTWURF“. Alle setzen Kennungen als „SAF-0001 Rev. 1“ und Ergebnisse als Wort mit Symbol.
+Was jemand unterschreibt, Freigabedokument und Abnahmeprotokoll, nennt unten auf jeder Seite auch Baseline und Zeitpunkt
+(ab 1.17.2). So lässt sich eine einzelne Seite, etwa ein Scan, zuordnen. Reicht der Platz nicht, entfallen dort zuerst die
+Tags, dann wird die Schrift kleiner, zuletzt endet der Name der Baseline mit „…“; auf der ersten Seite steht alles ganz.
 
     python -m nachweis abnahme [--baseline baseline/1.0] [--streng]
 
