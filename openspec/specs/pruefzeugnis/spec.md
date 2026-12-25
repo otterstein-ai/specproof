@@ -148,7 +148,7 @@ Needs: impl, utest
 - **THEN** nennt die Ausgabe sie unter „Offen“ mit dem Zusatz „Teil von FNC-0010“
 
 ### Requirement: Prüfzeugnis als PDF
-`req~PRZ-0005~4`
+`req~PRZ-0005~5`
 
 Verbindlichkeit: MUST
 
@@ -166,7 +166,7 @@ Needs: impl, utest
 
 #### Scenario: Soll und Ist
 - **WHEN** der Bericht die Baseline `baseline/1.0`, den Tag `v1.0.0` und einen Commit nennt
-- **THEN** nennt das Deckblatt alle drei und die Fußzeile jeder Seite Tag und Commit, und ohne Tag steht beim Ist „ohne Tag“
+- **THEN** nennt das Deckblatt alle drei und die Fußzeile jeder Seite den Commit, und ohne Tag steht beim Ist „ohne Tag“
 
 #### Scenario: Lesbarer Zeitpunkt
 - **WHEN** der Bericht den Zeitpunkt `2026-12-15T14:43:10+01:00` nennt
