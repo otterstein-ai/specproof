@@ -472,8 +472,9 @@ Jedes Dokument sagt auf der ersten Seite, was es ist: Art, Projekt, Auftraggeber
 (Baseline), Ist (Tags und Commit) und Zeitpunkt; dazu die Logos. Kopf- und Fußzeile stehen auf jeder Seite, bei
 einem Vorbehalt mit „ENTWURF“. Alle setzen Kennungen als „SAF-0001 Rev. 1“ und Ergebnisse als Wort mit Symbol.
 Was jemand unterschreibt, Freigabedokument und Abnahmeprotokoll, nennt unten auf jeder Seite auch Baseline und Zeitpunkt
-(ab 1.17.2). So lässt sich eine einzelne Seite, etwa ein Scan, zuordnen. Reicht der Platz nicht, entfallen dort zuerst die
-Tags, dann wird die Schrift kleiner, zuletzt endet der Name der Baseline mit „…“; auf der ersten Seite steht alles ganz.
+(ab 1.17.2). So lässt sich eine einzelne Seite, etwa ein Scan, zuordnen. Die Tags des Commits stehen auf der ersten Seite und
+nicht in der Fußzeile: Der Commit führt zum genauen Stand. Was unten nicht in eine Zeile passt, etwa ein langer Name der
+Baseline, steht in der nächsten; gekürzt wird nichts (ab 1.17.3).
 
     python -m nachweis abnahme [--baseline baseline/1.0] [--streng]
 
@@ -551,7 +552,7 @@ kennt.
   **Wortlaut** – Aussage, Nachweisarten in Worten und Szenarien wie im Freigabedokument – und die Belege – Tests
   mit Name und Ergebnis, Nachweisdatensätze mit Ergebnis, geprüfter Version, Datum und Prüfer –, zuletzt die
   Hinweise. Aus einem Bericht der Formatversion 1 steht statt des Wortlauts „Wortlaut nicht im Bericht“.
-- **Kopf- und Fußzeile:** ab Seite 2 oben Projekt und Abnahmefähigkeit; unten auf jeder Seite Tags, Commit,
+- **Kopf- und Fußzeile:** ab Seite 2 oben Projekt und Abnahmefähigkeit; unten auf jeder Seite Commit,
   **Dokument-ID** und Seite, bei Vorbehalten davor „ENTWURF“ – so geht keine einzelne Seite als abnahmefähig
   durch. Die Dokument-ID sind die ersten zwölf Hexadezimalzeichen der Prüfsumme; sie verbindet jede Seite mit
   dem Bericht.

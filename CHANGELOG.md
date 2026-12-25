@@ -3,6 +3,16 @@
 Alle wesentlichen Änderungen an `nachweis`. Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX.Y.Z` auf dem Merge-Commit.
 
+## 1.17.3 – 2026-12-25
+
+- **Fußzeile läuft nicht mehr über (#72, behoben):** Hingen viele Tags am geprüften Commit, lief im Prüfzeugnis die Fußzeile in die
+  Seitenzahl und über den Blattrand, bei noch mehr Tags auch in Klärungsliste, Änderungsprotokoll und Nachweismatrix. Die Fußzeile
+  nennt jetzt in keinem Dokument mehr Tags. Der Commit führt zum genauen Stand, und die erste Seite nennt weiter alle Tags.
+- **Mehrere Zeilen statt Kürzen:** Passt ein langer Name nicht in die Fußzeile, bekommt sie eine weitere Zeile. Die kleinere Schrift und
+  das „…“ aus 1.17.2 entfallen. Auch der Vergleich nennt beide Stände ganz; bisher blieb von manchem langen Namen nur „…“ übrig.
+- Befehle, Einstellungen und der Bericht bleiben, wie sie sind. **Nach dem Update einmal `python -m nachweis init` aufrufen,**
+  damit das Projekt die neuen Konventionen bekommt.
+
 ## 1.17.2 – 2026-12-25
 
 - **Baseline und Zeitpunkt auf jeder Seite (#67):** Die Fußzeile von Freigabedokument und Abnahmeprotokoll nennt jetzt neben
