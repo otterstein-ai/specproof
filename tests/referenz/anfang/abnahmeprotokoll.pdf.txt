@@ -99,7 +99,7 @@ Linie #d0d7de 0.4: ab 57.0 83.5, bis 550.3 83.5
 Linie #57606a 0.9: ab 57.0 265.0, bis 550.3 265.0
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
-98.0 29.8  normal 7.5 #57606a „Commit 111111111111“
+98.0 29.8  normal 7.5 #57606a „keine Baseline · erstellt 07.12.2026, 09:30 Uhr · Commit 111111111111“
 494.8 29.8  normal 7.5 #57606a „Seite 1 von 2“
 
 == Seite 2 von 2, 595.3 × 841.9
@@ -142,5 +142,5 @@ Linie #57606a 0.7: ab 303.6 469.6, bis 521.9 469.6
 Linie #d0d7de 0.5: ab 51.0 806.5, bis 544.3 806.5
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 544.3 41.1
 51.0 29.8  fett 7.5 #cf222e „ENTWURF“
-98.0 29.8  normal 7.5 #57606a „Commit 111111111111“
+98.0 29.8  normal 7.5 #57606a „keine Baseline · erstellt 07.12.2026, 09:30 Uhr · Commit 111111111111“
 494.8 29.8  normal 7.5 #57606a „Seite 2 von 2“

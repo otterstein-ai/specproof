@@ -1,7 +1,8 @@
 """Druckfertige Dokumente als PDF: Freigabedokument und Abnahmeprotokoll (ADR 0004).
 
 Beide teilen Satz und Gestaltung mit Prüfzeugnis und Nachweismatrix (``satz``): erste Seite mit Logos, Art,
-Projekt, Parteien, Soll, Ist und Zeitpunkt; Fußzeile mit Stand und Seite, bei einem Entwurf „ENTWURF“.
+Projekt, Parteien, Soll, Ist und Zeitpunkt; Fußzeile mit Stand und Seite, bei einem Entwurf „ENTWURF“. Beide werden
+unterschrieben und nennen dort auch Baseline und Zeitpunkt.
 
 - **Freigabedokument:** jede gültige Anforderung im Wortlaut, nach Bereich gruppiert, davor die Änderungen
   gegenüber der vorigen Baseline, die Zuordnung zum Kundendokument, die Klärungen und die Begriffe des Glossars,
@@ -578,7 +579,7 @@ def schreibe_freigabe(
     gueltig = [a for a in anforderungen if len(a.kennungen) == 1]
     kopf = _kopf(
         "Freigabe des Anforderungsstands", projekt, stand, baseline, stand.entwurf,
-        stand_fertig="Anforderungsstand zur Freigabe", stand_entwurf="ENTWURF – nicht freigabefähig",
+        stand_fertig="Anforderungsstand zur Freigabe", stand_entwurf="ENTWURF – nicht freigabefähig", zur_unterschrift=True,
     )
     art, gruppen_ = gruppen(gueltig, bereiche)
 
@@ -725,7 +726,7 @@ def schreibe_abnahme(
     """Das Abnahmeprotokoll als PDF; ``klaerungen`` sind die offenen Punkte der Klärungsliste. Sie stehen unter den
     offenen Punkten und ändern das Urteil nicht."""
     s = m.stand
-    kopf = _kopf("Abnahmeprotokoll", projekt, s, s.baseline, bool(vorbehalte))
+    kopf = _kopf("Abnahmeprotokoll", projekt, s, s.baseline, bool(vorbehalte), zur_unterschrift=True)
     anzahl = m.anzahl()
     am, _ = zeitpunkt(s.zeitpunkt)
     inhalt: list = [

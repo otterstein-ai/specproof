@@ -7,7 +7,8 @@ Alle vier Dokumente sehen gleich aus:
   und Zeitpunkt mit der Version des Werkzeugs.
 - Ab Seite 2 oben links Art und Projekt, rechts der Stand („abnahmefähiger Stand“ oder „ENTWURF – …“).
 - Fußzeile jeder Seite: bei einem Entwurf „ENTWURF“, dann Tags und Commit, beim Prüfzeugnis die Dokument-ID; rechts
-  „Seite n von m“. So geht keine einzelne Seite eines Entwurfs als fertig durch.
+  „Seite n von m“. So geht keine einzelne Seite eines Entwurfs als fertig durch. Was jemand unterschreibt, nennt davor
+  Baseline und Zeitpunkt (ABN-0024): So lässt sich auch eine einzelne Seite zuordnen.
 - Eigene Kopf- und Fußzeile aus ``[projekt]`` auf jeder Seite, zusätzlich zu den festen Angaben.
 
 Jedes Ergebnis steht als Wort und mit einem Symbol, dessen Form es unterscheidet: lesbar auch schwarz-weiß gedruckt
@@ -17,6 +18,7 @@ und ohne Farbsehen (PRZ-0007). Kennungen stehen als „SAF-0001 Rev. 1“, nie m
 from __future__ import annotations
 
 import datetime as dt
+import math
 import re
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
@@ -55,6 +57,8 @@ RAND = 18 * mm
 BREITE = HOCH[0] - 2 * RAND
 BREITE_QUER = QUER[0] - 2 * RAND
 LOGO_BREITE, LOGO_HOEHE = 50 * mm, 16 * mm
+FUSS, FUSS_KLEINSTE = 7.5, 6  # Schriftgröße der Fußzeile, die kleinste nur bei wenig Platz
+FUSS_ABSTAND = 4 * mm  # mindestens bis zur Seitenzahl
 SCHWARZ = colors.HexColor("#24292f")
 GRAU = colors.HexColor("#57606a")
 HELLGRAU = colors.HexColor("#8c959f")
@@ -352,6 +356,7 @@ class Kopf:
     dokument_id: str = ""  # nur beim Prüfzeugnis
     ohne_tag: str = "ohne Tag"  # beim Ist, wenn der Commit keinen Tag trägt
     fuss: str = ""  # unten links statt Tags und Commit, beim Vergleich beide Stände
+    zur_unterschrift: bool = False  # dann stehen unten links auch Baseline und Zeitpunkt
 
     @property
     def ist(self) -> str:
@@ -893,12 +898,33 @@ def unterschriften(rollen: list[str], breite: float = BREITE) -> Table:
 # ------------------------------------------------------------------------------------------------ Seiten
 
 
+# [impl->req~ABN-0024~1]
+def fuss_links(kopf: Kopf, platz: float) -> tuple[str, float]:
+    """(Text unten links, Schriftgröße). Nennt er Baseline und Zeitpunkt und reicht der Platz nicht, entfallen erst die
+    Tags, dann wird die Schrift kleiner, zuletzt endet der Name der Baseline mit „…“. Ganz steht er auf der ersten Seite."""
+    if not kopf.zur_unterschrift:
+        return lesbar((kopf.fuss or kopf.ist) + (f" · Dokument-ID {kopf.dokument_id}" if kopf.dokument_id else "")), FUSS
+
+    def angaben(baseline: str, ist: str) -> str:
+        return lesbar(f"{baseline} · erstellt {zeitpunkt(kopf.zeitpunkt)[0]} · {ist}")
+
+    baseline, commit = baseline_in_worten(kopf.baseline), f"Commit {kopf.commit}"
+    for text in (angaben(baseline, kopf.ist), angaben(baseline, commit)):
+        breite = pdfmetrics.stringWidth(text, SCHRIFT, FUSS)
+        if breite <= platz:
+            return text, FUSS
+    groesse = max(FUSS_KLEINSTE, math.floor(10 * FUSS * platz / breite) / 10)
+    while baseline and pdfmetrics.stringWidth(text, SCHRIFT, groesse) > platz:
+        baseline = baseline[:-1]
+        text = angaben(f"{baseline}…", commit)
+    return text, groesse
+
+
 # [impl->req~ABN-0012~1]
 # [impl->req~PRZ-0005~4]
 # [impl->req~PRZ-0008~2]
 def leinwand(kopf: Kopf, gestaltung: Gestaltung, bilder: list[tuple[str, Path]], seite: tuple[float, float]) -> type[Canvas]:
     """Leinwand, die erst am Ende Kopf- und Fußzeile mit „Seite n von m“ auf jede Seite schreibt."""
-    links_unten = lesbar((kopf.fuss or kopf.ist) + (f" · Dokument-ID {kopf.dokument_id}" if kopf.dokument_id else ""))
     kopf_links = lesbar(kopf.ueberschrift)
 
     class Leinwand(Canvas):
@@ -920,6 +946,9 @@ def leinwand(kopf: Kopf, gestaltung: Gestaltung, bilder: list[tuple[str, Path]],
         def save(self):
             anzahl = len(self._seiten)
             breite, hoehe = seite
+            x = RAND + (pdfmetrics.stringWidth(ENTWURF + "  ", FETT, FUSS) if kopf.entwurf else 0)
+            seitenzahl = pdfmetrics.stringWidth(f"Seite {anzahl} von {anzahl}", SCHRIFT, FUSS)
+            links_unten, groesse = fuss_links(kopf, breite - RAND - seitenzahl - FUSS_ABSTAND - x)
             for zustand in self._seiten:
                 self.__dict__.update(zustand)
                 nummer = self._pageNumber
@@ -946,15 +975,14 @@ def leinwand(kopf: Kopf, gestaltung: Gestaltung, bilder: list[tuple[str, Path]],
                 self.setStrokeColor(LINIE)
                 self.setLineWidth(0.5)
                 self.line(RAND, 14.5 * mm, breite - RAND, 14.5 * mm)
-                x = RAND
                 if kopf.entwurf:
-                    self.setFont(FETT, 7.5)
+                    self.setFont(FETT, FUSS)
                     self.setFillColor(ROT)
-                    self.drawString(x, 10.5 * mm, ENTWURF)
-                    x += pdfmetrics.stringWidth(ENTWURF + "  ", FETT, 7.5)
-                self.setFont(SCHRIFT, 7.5)
+                    self.drawString(RAND, 10.5 * mm, ENTWURF)
+                self.setFont(SCHRIFT, groesse)
                 self.setFillColor(GRAU)
                 self.drawString(x, 10.5 * mm, links_unten)
+                self.setFont(SCHRIFT, FUSS)
                 self.drawRightString(breite - RAND, 10.5 * mm, f"Seite {nummer} von {anzahl}")
                 super().showPage()
             super().save()
