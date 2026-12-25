@@ -287,3 +287,59 @@ funktion = "_pfade"
 alt = "'C' in eintrag[:2]"
 neu = "'C' in eintrag[:3]"
 grund = "Das dritte Zeichen ist immer das Leerzeichen vor dem Pfad."
+
+[[stelle]]
+datei = "pruefung.py"
+funktion = "Offen.zeilen"
+alt = "break_on_hyphens=False"
+neu = "break_on_hyphens=None"
+grund = "Ein Schalter, der nur auf wahr oder falsch geprüft wird."
+
+[[stelle]]
+datei = "pruefung.py"
+funktion = "Offen.zeilen"
+alt = "break_long_words=False"
+neu = "break_long_words=None"
+grund = "Ein Schalter, der nur auf wahr oder falsch geprüft wird."
+
+[[stelle]]
+datei = "pruefung.py"
+funktion = "gemeinte_verweise"
+alt = "richtig=False"
+neu = "richtig=None"
+grund = "Ein Schalter, der nur auf wahr oder falsch geprüft wird."
+
+[[stelle]]
+datei = "pruefung.py"
+funktion = "_kurzname"
+alt = "'^req\\\\s*~\\\\s*'"
+neu = "'^REQ\\\\s*~\\\\s*'"
+grund = "Das Muster unterscheidet nicht zwischen Groß- und Kleinschreibung (re.IGNORECASE)."
+
+[[stelle]]
+datei = "pruefung.py"
+funktion = "_kurzname"
+alt = "'^req[-_]"
+neu = "'^REQ[-_]"
+grund = "Das Muster unterscheidet nicht zwischen Groß- und Kleinschreibung (re.IGNORECASE)."
+
+[[stelle]]
+datei = "pruefung.py"
+funktion = "ungelesene_verweise"
+alt = "decode('utf-8', errors='replace')"
+neu = "decode(errors='replace')"
+grund = "Ohne Angabe liest bytes.decode immer UTF-8, auf jedem System."
+
+[[stelle]]
+datei = "pruefung.py"
+funktion = "ungelesene_verweise"
+alt = "[*zeilen[1:], '']"
+neu = "[*zeilen[1:], 'XXXX']"
+grund = "Nach der letzten Zeile kommt nichts. Nur eine Anforderung, die genau XXXX heißt, fiele auf."
+
+[[stelle]]
+datei = "kennungen.py"
+funktion = "bilder_in"
+alt = "'x' * len(t.group())"
+neu = "'X' * len(t.group())"
+grund = "Ein Platzhalter gleicher Länge; jedes Wortzeichen gleicht dem anderen."

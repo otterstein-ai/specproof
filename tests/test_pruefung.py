@@ -406,6 +406,64 @@ def test_verweis_ueber_zwei_zeilen(tmp_path):
     ]
 
 
+# [utest~test_kurzname_in_anderer_schreibweise~1->req~KET-0015~2]
+def test_kurzname_in_anderer_schreibweise(tmp_path):
+    """Mit Punkt am Satzende, mit ``REQ`` und mit Bindestrichen ist dieselbe Anforderung gemeint."""
+    falsch = ("[impl->SAF-0001.]", "[impl=>REQ~SAF-0001~1]", "[impl->REQ-SAF-0001-1]", "[impl=>req~MAX~1]")
+    befunde = befunde_zu_verweisen(tmp_path, {"src/a.py": "\n".join(falsch)}, ("SAF-0001", "MAX"))
+    assert befunde == [
+        f"src/a.py:{i}: Verweis „{f}“ wird nicht gelesen. Richtig: {verweis(f'impl->req~{name}~1')}"
+        for i, (f, name) in enumerate(zip(falsch, ("SAF-0001", "SAF-0001", "SAF-0001", "MAX")), start=1)
+    ]
+
+
+# [utest~test_jede_datei_wird_durchsucht~1->req~KET-0015~2]
+def test_jede_datei_wird_durchsucht(tmp_path):
+    """Dokumentation, ein Programm und eine Datei ohne Verweis beenden die Suche nicht. Ein anderer Zeichensatz auch nicht,
+    ebenso wenig ein Nullzeichen weit hinten in einer Textdatei."""
+    falsch = verweis("impl->req~a")
+    befunde = befunde_zu_verweisen(tmp_path, {
+        "src/0.md": falsch, "src/1.bin": b"\0" + falsch.encode(), "src/2.py": "x = 1\n", "src/3.py": falsch,
+        "src/4.c": "// Größe\n".encode("latin-1") + falsch.encode(), "src/5.c": falsch.encode().ljust(8192) + b"\0",
+        "src/6.rs": verweis("test~tests::a~1->req~b~1"),
+    }, ("a",))
+    assert [b.split(": ")[0] for b in befunde] == ["src/3.py:1", "src/4.c:2", "src/5.c:1", "src/6.rs:1"]
+
+
+# [utest~test_belege_einer_zeile_werden_gezaehlt~1->req~KET-0015~2]
+def test_belege_einer_zeile_werden_gezaehlt(tmp_path):
+    """Jeder Beleg aus dem Bericht deckt einen Verweis mit genau seinem Namen."""
+    a = verweis("utest~a~1->req~alarm~1")
+    (tmp_path / "a.py").write_text(f"{a} {a}\n{verweis('utest~a~b~1->req~alarm~1')}\n", encoding="utf-8")
+    anforderungen = kennungen.lies_anforderungen(stufen_spec(block("alarm", "MUST")), Path("spec.md"))
+
+    def stellen(*zeilen: int) -> list[int]:
+        gelesen = [oft.Element("utest~a~1", "a.py", True, (), (), (), z) for z in zeilen]
+        return [b.zeile for b in pruefung.ungelesene_verweise(tmp_path, ["a.py"], anforderungen, gelesen)]
+
+    assert stellen(1, 1, 2) == [2] and stellen(1, 2) == [1, 2]
+
+
+# [utest~test_nach_sehr_langer_zeile_zaehlt_die_naechste_nicht~1->req~KET-0015~2]
+def test_nach_sehr_langer_zeile_zaehlt_die_naechste_nicht(tmp_path):
+    """Vom abgeschnittenen Ende führt kein Weg in die nächste Zeile."""
+    def befunde(laenge: int) -> list[str]:
+        return befunde_zu_verweisen(tmp_path, {"src/a.py": "[utest~".ljust(laenge, "x") + "\n->req~a~1]"}, ("a",))
+
+    assert befunde(1000) == befunde(5000) == [] and len(befunde(999)) == 1
+
+
+# [utest~test_eingestellter_dateityp_wird_geprueft~1->req~KET-0015~2]
+def test_eingestellter_dateityp_wird_geprueft(tmp_path):
+    """Ein Schreibfehler in ``regeln.txt`` fällt auf, sobald die Datei in ``nachweis.toml`` steht."""
+    dateien = {"src/a.py": f"# {verweis('impl->req~a~1')}\n", "src/regeln.txt": f"\n# {verweis('impl=>req~a~1')}\n"}
+    projekt = projekt_mit(tmp_path, stufen_spec(block("a", "MUST", "impl")), dateien)
+    assert pruefung.pruefe_projekt(projekt, echtes_oft(projekt)).befunde == []
+    (projekt / "nachweis.toml").write_text('[trace]\nweitere_dateitypen = ["regeln.txt"]\n', encoding="utf-8")
+    (befund,) = pruefung.pruefe_projekt(projekt, echtes_oft(projekt)).befunde
+    assert befund.startswith("src/regeln.txt:2: Verweis „") and "wird nicht gelesen" in befund
+
+
 # [utest~test_sehr_lange_zeilen~1->req~KET-0015~2]
 def test_sehr_lange_zeilen(tmp_path):
     """Erzeugter Code hat Zeilen mit Hunderttausenden Zeichen. Die Suche wächst mit der Länge, nicht mit ihrem Quadrat."""

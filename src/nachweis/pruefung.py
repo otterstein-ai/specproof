@@ -211,9 +211,7 @@ class Ergebnis:
         """Fehler und offene Anforderungen in zwei Gruppen; die letzte Zeile fasst zusammen."""
         if self.ok:
             return "Nachweiskette in Ordnung."
-        gruppen: list[str] = []
-        if self.fehler:
-            gruppen += [f"Fehler ({len(self.fehler)}):", *(f"  - {x}" for x in self.fehler), ""]
+        gruppen = [f"Fehler ({len(self.fehler)}):", *(f"  - {x}" for x in self.fehler), ""] if self.fehler else []
         offen = "keine Anforderung"
         if self.offen.anzahl:
             offen = kennungen.anzahl_text(self.offen.anzahl)
@@ -365,13 +363,12 @@ def _kurzname(wort: str, bekannte: Iterable[str]) -> str | None:
 
 
 # [impl->req~KET-0015~2]
-def _lies_stelle(text: str, bekannte: Iterable[str]) -> tuple[GemeinterVerweis | None, bool]:
-    """(der gemeinte Verweis, mit dem der Text beginnt; ob die Stelle in diesem Text endet)."""
+def _lies_stelle(text: str, bekannte: Iterable[str]) -> GemeinterVerweis | None:
+    """Der gemeinte Verweis, mit dem der Text beginnt."""
     beginn = _BEGINN.match(text)
     ende = _ENDE[text[0]].search(text, beginn.end())
     text = text[:ende.end()] if ende else text
-    ohne_pfeil = _NUR_ZIEL.match(text, beginn.end())
-    for fund in (*_PFEIL_UND_ZIEL.finditer(text, beginn.end()), *([ohne_pfeil] if ohne_pfeil else [])):
+    for fund in (*_PFEIL_UND_ZIEL.finditer(text), _NUR_ZIEL.match(text, beginn.end())):
         ziele: list[str] = []
         weiteres: re.Match[str] | None = fund
         while weiteres and (ziel := _kurzname(weiteres[1], bekannte)):
@@ -381,8 +378,8 @@ def _lies_stelle(text: str, bekannte: Iterable[str]) -> tuple[GemeinterVerweis |
         if ziele:
             geschrieben = " ".join(text[:_KLAMMER_ZU.match(text, stelle).end()].split())
             name = text[beginn.end():fund.start()].strip().removeprefix("~").rpartition("~")[0]
-            return GemeinterVerweis(geschrieben, beginn[1], name, tuple(ziele), VERWEIS.match(text) is not None), True
-    return None, ende is not None
+            return GemeinterVerweis(geschrieben, beginn[1], name, tuple(ziele), VERWEIS.match(text) is not None)
+    return None
 
 
 # [impl->req~KET-0015~2]
@@ -392,10 +389,11 @@ def gemeinte_verweise(zeile: str, naechste: str, bekannte: Iterable[str]) -> dic
     gefunden: dict[int, GemeinterVerweis] = {}
     for beginn in _BEGINN.finditer(zeile):
         text = zeile[beginn.start():beginn.start() + _HOECHSTLAENGE]
-        verweis, zu_ende = _lies_stelle(text, bekannte)
-        if verweis is None and not zu_ende and len(text) < _HOECHSTLAENGE:
-            fortsetzung = _KOMMENTARZEICHEN.sub("", naechste[:_HOECHSTLAENGE], count=1)
-            verweis = _lies_stelle(f"{text} {fortsetzung}", bekannte)[0]
+        verweis = _lies_stelle(text, bekannte)
+        if verweis is None and len(text) < _HOECHSTLAENGE:
+            anfang = naechste[:_HOECHSTLAENGE]
+            fortsetzung = anfang[_KOMMENTARZEICHEN.match(anfang).end():]
+            verweis = _lies_stelle(f"{text} {fortsetzung}", bekannte)
             verweis = replace(verweis, richtig=False) if verweis else None
         if verweis is not None:
             gefunden[beginn.start()] = verweis

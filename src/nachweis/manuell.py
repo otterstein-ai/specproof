@@ -87,10 +87,8 @@ def _datum(wert: object, datei: Path) -> str:
 # [impl->req~MAT-0009~1]
 def lies_datei(datei: Path) -> ManuellerNachweis:
     try:
-        with datei.open("rb") as f:
-            werte = tomllib.load(f)
-            f.seek(0)
-            zeilen = f.read().decode("utf-8").split("\n")
+        text = datei.read_bytes().decode("utf-8")
+        werte = tomllib.loads(text)
     except tomllib.TOMLDecodeError as fehler:
         raise ManuellFehler(f"{datei}: kein gültiges TOML: {fehler}") from None
     for angabe in PFLICHT:
@@ -120,7 +118,7 @@ def lies_datei(datei: Path) -> ManuellerNachweis:
         urteil=urteil,
         beschreibung=str(werte.get("beschreibung", "")).strip(),
         begruendung=begruendung,
-        zeile=next((i for i, z in enumerate(zeilen, start=1) if ZEILE_KENNUNG.match(z)), 1),
+        zeile=next((i for i, z in enumerate(text.split("\n"), start=1) if ZEILE_KENNUNG.match(z)), 1),
     )
 
 

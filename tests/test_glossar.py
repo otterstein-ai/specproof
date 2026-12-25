@@ -391,6 +391,19 @@ def test_glossar_zu_einem_frueheren_stand():
 
     assert glossar.glossar_im_stand(git, "gut") == Glossar(Path("docs/g.md"), (Begriff("Alarm", "Die Leuchte ist rot.", "Warnung", ("SAF-0001",), 3),))
     assert [glossar.glossar_im_stand(git, s) for s in ("unbekannt", "kaputt", "ohne", "leer", "fehlt", "tabelle")] == [None] * 6
+    gefragt: list[str] = []
+    assert glossar.glossar_im_stand(lambda args: gefragt.append(args[1]) or git(args), "ohne") is None
+    assert gefragt == ["ohne:nachweis.toml"], "ohne den Abschnitt sucht niemand eine Datei"
+
+
+def test_text_des_fehlers_nennt_jeden_befund():
+    befunde = [kennungen.Befund(DATEI, 3, "leerer Begriff"), kennungen.Befund(DATEI, 4, "leere Bedeutung")]
+    fehler = glossar.GlossarFehler(befunde)
+    assert str(fehler) == "docs/glossar.md:3: leerer Begriff; docs/glossar.md:4: leere Bedeutung" and fehler.befunde == befunde
+
+
+def test_ordnung_wie_im_woerterbuch():
+    assert glossar.ordnung("Übermaß") == ("ubermass", "übermass")
 
 
 # ---------------------------------------------------------------- GLO-0005: kein Dokument mit fehlerhaftem Glossar

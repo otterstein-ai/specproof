@@ -265,6 +265,9 @@ def test_liste_zu_einem_frueheren_stand():
     assert klaerungen.liste_im_stand(git, "anders", "sub/nachweis.toml") == Liste(Path("k.md"), ())
     for stand in ("unbekannt", "kaputt", "ohne", "leer", "fehlt", "tabelle"):
         assert klaerungen.liste_im_stand(git, stand) is None, stand
+    aufrufe.clear()
+    assert klaerungen.liste_im_stand(git, "ohne") is None
+    assert aufrufe == [["show", "ohne:nachweis.toml"]], "ohne den Abschnitt sucht niemand eine Datei"
 
 
 # ---------------------------------------------------------------- Übersicht und Freigabe
