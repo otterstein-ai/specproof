@@ -3,6 +3,21 @@
 Alle wesentlichen Änderungen an `nachweis`. Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX.Y.Z` auf dem Merge-Commit.
 
+## 1.17.1 – 2026-12-25
+
+- **Kein Verweis fällt still weg (#66, behoben):** Ein Schreibfehler im Verweis, etwa ein Leerzeichen im Testnamen, eine fehlende
+  Revision, `=>` statt `->` oder eine vergessene Klammer, blieb bisher ohne Meldung, sobald die Anforderung noch einen anderen
+  Beleg hatte. War der Test dahinter durchgefallen, konnte sie trotzdem „erfüllt“ sein. `python -m nachweis pruefen` nennt jetzt
+  Datei, Zeile und die richtige Schreibweise. **Ein Projekt mit einem solchen Verweis besteht die Prüfung erst wieder, wenn er
+  berichtigt ist.**
+- **Ungelesene Dateitypen:** Steht ein Verweis in einer Datei, die weder OpenFastTrace noch `nachweis` liest, etwa `.rb`, `.dart`
+  oder `.vue`, meldet die Prüfung ihn und nennt die Einstellung `weitere_dateitypen`, mit der er zählt.
+- **Mehrere Anforderungen in einem Verweis und Umlaute im Namen** gehen jetzt auch in den Dateien, die `nachweis` selbst liest
+  (Assembler, VHDL, CMake, PowerShell und andere). Bisher fiel ein solcher Verweis still weg. Zählt er jetzt, zählt auch ein
+  durchgefallener Test dahinter.
+- Muster mit Platzhaltern wie `<testname>` und die Dokumentation (`.md`, `.txt`, `.rst`) bleiben ohne Befund. **Nach dem Update
+  einmal `python -m nachweis init` aufrufen,** damit das Projekt den neuen Skill und die neuen Konventionen bekommt.
+
 ## 1.17.0 – 2026-12-24
 
 - **Rust-Tests in Modulen (#49):** Ein Verweis trifft jetzt auch Tests, die cargo-nextest als `tests::alarm_ueber_28_grad`

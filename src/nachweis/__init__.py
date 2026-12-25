@@ -1,3 +1,3 @@
 """Nachweiskette: Anforderungen (OpenSpec) -> Kennungen (OpenFastTrace) -> Belege."""
 
-__version__ = "1.17.0"
+__version__ = "1.17.1"

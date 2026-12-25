@@ -128,6 +128,8 @@ Die Kette: Anforderung → Umsetzung → Beleg.
 | `[outdated] → req~x~2` | Der Verweis nennt eine alte Revision. | Prüfen, ob Code oder Test zur neuen Bedeutung passen, dann die Revision im Verweis heben. |
 | `[orphaned] → req~x~1` | Der Verweis zielt auf eine Kennung, die es nicht gibt. | Tippfehler beheben oder den Verweis entfernen. |
 | `Verweis „…“ wird nicht gelesen, „::“ ist darin nicht erlaubt` | Der Verweis nennt einen Rust-Test, wie Rust ihn schreibt. Ohne den Befund zählte sein Ergebnis nicht, auch kein durchgefallenes. | Die genannte Schreibweise mit Punkten übernehmen. |
+| `Verweis „…“ wird nicht gelesen. Richtig: …` | Ein Schreibfehler, etwa ein Leerzeichen im Testnamen, eine fehlende Revision oder Klammer. Auch hier zählte das Ergebnis des Tests ohne den Befund nicht. | Die genannte Schreibweise übernehmen, statt `<testname>` der Name aus dem JUnit-XML. Nennt sie eine neuere Revision als der Verweis, zuerst prüfen, ob Code oder Test zur neuen Bedeutung passen. |
+| `Verweis „…“ wird nicht gelesen, weil „.rb“ kein bekannter Dateityp ist` | Der Verweis ist richtig, aber weder OpenFastTrace noch `nachweis` liest Dateien dieser Art. | Die genannte Endung unter `[trace] weitere_dateitypen` ergänzen. |
 | `hat keine OpenFastTrace-Kennung`, `hat keine Needs-Zeile` | Feldzeile fehlt. | Im Vorschlag ergänzen. |
 | `die Aussage enthält das Schlüsselwort …` | `MUST` und Co. stehen im Satz. | Aus der Aussage nehmen; als Wort im Text in Backticks setzen. |
 | `Verbindlichkeit „MUST NOT“ gibt es seit 1.13.0 nicht mehr`, ebenso `SHOULD NOT` | Ein Verbot in der früheren Schreibweise. | Umschreiben (Ablauf 14). Nie nur das Wort austauschen: Aus dem Verbot würde eine Pflicht. |
