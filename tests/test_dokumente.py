@@ -1,13 +1,17 @@
 """Freigabedokument und Abnahmeprotokoll als PDF, dazu was alle vier Dokumente gemeinsam haben (ABN-0012)."""
 
+import re
 import subprocess
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 from pypdf import PdfReader
+from reportlab.pdfbase.pdfmetrics import stringWidth
 
+from abbild import Seite
 from hilfen import anforderung_md, anforderung_neu, pdf_seiten, pdf_text, spec_md, vier_dokumente
-from nachweis import __version__, aenderungen, dokumente, freigaben, generator, kennungen, matrix, pdf, stand
+from nachweis import __version__, aenderungen, dokumente, freigaben, generator, gestaltung, kennungen, matrix, pdf, stand
 from nachweis.stand import Stand
 
 SAUBER = Stand("baseline/1.0", "abc123def456", "2026-12-04T18:00:00+01:00", False)
@@ -416,3 +420,88 @@ def test_umbruch_der_quelle_ist_kein_umbruch_im_dokument(tmp_path):
     zeilen = [z for seite in PdfReader(str(datei)).pages for z in seite.extract_text().splitlines()]
     assert "Muss: Das Gerät misst den Wert." in zeilen
     assert "- erstens" in zeilen and "- zweitens" in zeilen
+
+
+# ---------------------------------------------------------------- Baseline und Zeitpunkt auf jeder Seite (ABN-0024)
+
+
+ZUR_UNTERSCHRIFT = ("Freigabe", "Abnahmeprotokoll")
+FUENFTER = Stand("baseline/1.0", "abc123def456", "2026-12-05T14:43:07+01:00", False, tags=("v1.0.0",))
+
+
+def fusszeilen(datei: Path) -> list[tuple[float, list[str]]]:
+    """Je Seite die Schriftgröße der Angaben links und alle Texte unter der Linie von links nach rechts. Keiner überdeckt
+    einen anderen: In derselben Höhe endet jeder vor dem nächsten, sonst liegt mehr als eine Zeile dazwischen."""
+    leser, ergebnis = PdfReader(str(datei)), []
+    for seite in leser.pages:
+        funde = [re.fullmatch(r"([\d.]+) ([\d.]+)  (normal|fett) ([\d.]+) #\w+ „(.*)“", z) for z in Seite(seite, leser).zeilen]
+        texte = sorted((-float(f[2]), float(f[1]), f[3], float(f[4]), f[5]) for f in funde if f and float(f[2]) < 40)
+        for (y, x, schrift, groesse, text), (naechstes_y, naechstes_x, *_) in zip(texte, texte[1:]):
+            ende = x + stringWidth(text, "VeraBd" if schrift == "fett" else "Vera", groesse)
+            assert ende + 5 < naechstes_x if y == naechstes_y else naechstes_y - y > 8, text
+        ergebnis.append((next(g for _, _, _, g, text in texte if "Commit" in text), [text for *_, text in texte]))
+    return ergebnis
+
+
+# [utest~test_jede_seite_nennt_baseline_und_zeitpunkt~1->req~ABN-0024~1]
+def test_jede_seite_nennt_baseline_und_zeitpunkt(tmp_path):
+    viele = lies(*(anforderung_neu(f"req~a{i}~1", f"A{i}") for i in range(30)))
+    seiten = fusszeilen(freigabe(tmp_path, viele, FUENFTER))
+    assert len(seiten) > 3 and seiten == [
+        (7.5, ["Baseline baseline/1.1 · erstellt 05.12.2026, 14:43 Uhr · v1.0.0 · Commit abc123def456", f"Seite {n} von {len(seiten)}"])
+        for n in range(1, len(seiten) + 1)
+    ]
+    for art, datei in vier_dokumente(tmp_path, FUENFTER, []).items():
+        assert all(("Baseline baseline/1.0 · erstellt 05.12." in s[1][0]) == (art in ZUR_UNTERSCHRIFT) for s in fusszeilen(datei)), art
+
+
+# [utest~test_entwurf_mit_eigener_fusszeile~1->req~ABN-0024~1]
+def test_entwurf_mit_eigener_fusszeile(tmp_path):
+    s = replace(FUENFTER, entwurf=True, aenderungen=("src/a.py",))
+    form = gestaltung.Gestaltung(fusszeile="Bestellung 4711 " + "x" * 84)
+    dokumente_ = vier_dokumente(tmp_path, s, [stand.entwurfsgrund(s)], form)
+    for art in ZUR_UNTERSCHRIFT:
+        seiten = fusszeilen(dokumente_[art])
+        for n, (groesse, texte) in enumerate(seiten, 1):
+            assert groesse == 7.5 and texte == [
+                "ENTWURF", "Baseline baseline/1.0 · erstellt 05.12.2026, 14:43 Uhr · v1.0.0 · Commit abc123def456",
+                f"Seite {n} von {len(seiten)}", form.fusszeile,
+            ], art
+
+
+# [utest~test_abnahmeprotokoll_ohne_baseline_nennt_den_zeitpunkt~1->req~ABN-0024~1]
+def test_abnahmeprotokoll_ohne_baseline_nennt_den_zeitpunkt(tmp_path):
+    m = replace(matrix_mit_offenen_punkten(), stand=replace(FUENFTER, baseline=stand.KEINE_BASELINE, tags=()))
+    seiten = fusszeilen(abnahme(tmp_path, m))
+    assert {texte[0] for _, texte in seiten} == {"keine Baseline · erstellt 05.12.2026, 14:43 Uhr · Commit abc123def456"}
+
+
+# [utest~test_tags_entfallen_in_der_fusszeile_zuerst~1->req~ABN-0024~1]
+def test_tags_entfallen_in_der_fusszeile_zuerst(tmp_path):
+    """Alle oder keiner, und die Schrift bleibt: Ein Teil der Tags sähe aus, als wären es alle."""
+    tags = tuple(f"geraet-{i}/v1.0.{i}" for i in range(4))
+    datei = freigabe(tmp_path, s=replace(FUENFTER, tags=tags))
+    ohne = "Baseline baseline/1.1 · erstellt 05.12.2026, 14:43 Uhr · Commit abc123def456"
+    assert {(groesse, texte[0]) for groesse, texte in fusszeilen(datei)} == {(7.5, ohne)}
+    assert f"{' '.join(tags)} Commit abc123def456" in pdf_seiten(datei)[0]
+
+
+# [utest~test_langer_name_der_baseline~1->req~ABN-0024~1]
+def test_langer_name_der_baseline(tmp_path):
+    """Erst kleinere Schrift, dann „…“. Mit jeder Länge bleibt Platz bis zur Seitenzahl, auch im Entwurf."""
+    ende = " · erstellt 05.12.2026, 14:43 Uhr · Commit abc123def456"
+    groessen = []
+    for laenge in (30, 45, 60, 200):
+        name = ("baseline/" + "geraet-" * 30)[:laenge]
+        for entwurf in (False, True):
+            s = replace(FUENFTER, entwurf=entwurf, tags=())
+            datei = dokumente.schreibe_freigabe(DREI, s, name, PROJEKT, tmp_path / "f.pdf")
+            for groesse, texte in fusszeilen(datei):
+                zeile = texte[1 if entwurf else 0]
+                assert zeile.endswith(ende) and 6 <= groesse <= 7.5
+                genannt = zeile.removeprefix("Baseline ").removesuffix(ende)
+                assert genannt == name or (groesse == 6 and genannt[-1] == "…" and len(genannt) > 30 and name.startswith(genannt[:-1]))
+                groessen.append((laenge, entwurf, groesse, genannt == name))
+            assert name in pdf_seiten(datei)[0].replace(" ", "")
+    assert (30, False, 7.5, True) in groessen and (200, False, 6.0, False) in groessen
+    assert any(6 < groesse < 7.5 and ganz for *_, groesse, ganz in groessen), "Zwischengröße"

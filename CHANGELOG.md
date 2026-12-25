@@ -3,6 +3,16 @@
 Alle wesentlichen Änderungen an `nachweis`. Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 Die Version steht nur in `src/nachweis/__init__.py`; ein Release ist der Tag `vX.Y.Z` auf dem Merge-Commit.
 
+## 1.17.2 – 2026-12-25
+
+- **Baseline und Zeitpunkt auf jeder Seite (#67):** Die Fußzeile von Freigabedokument und Abnahmeprotokoll nennt jetzt neben
+  Commit und Seitenzahl auch die Baseline und wann das Dokument erzeugt wurde. Bisher stand beides nur auf der ersten Seite, und
+  ein einzelnes Blatt, etwa ein Scan, ließ sich nicht sicher zuordnen.
+- **Bei wenig Platz** entfallen dort zuerst die Tags, dann wird die Schrift kleiner, zuletzt endet der Name der Baseline mit „…“.
+  Die erste Seite nennt weiter alles vollständig. Bisher liefen viele Tags in die Seitenzahl.
+- Alle übrigen Dokumente bleiben, wie sie sind, ebenso schon unterschriebene. **Nach dem Update einmal
+  `python -m nachweis init` aufrufen,** damit das Projekt die neuen Konventionen bekommt.
+
 ## 1.17.1 – 2026-12-25
 
 - **Kein Verweis fällt still weg (#66, behoben):** Ein Schreibfehler im Verweis, etwa ein Leerzeichen im Testnamen, eine fehlende

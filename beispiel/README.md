@@ -217,7 +217,9 @@ python -m nachweis sichte ausgabe/pruefzeugnis.json
 Ergebnis: „Prüfsumme: passt“ und „Abnahmefähig: ja“.
 
 **5. Dokumente.** In `ausgabe/` liegen jetzt vier PDF: Freigabedokument, Abnahmeprotokoll, Nachweismatrix und
-Prüfzeugnis. Auf jeder Seite stehen die Kopf- und die Fußzeile aus `nachweis.toml`. Das Prüfzeugnis enthält auch die
+Prüfzeugnis. Auf jeder Seite stehen die Kopf- und die Fußzeile aus `nachweis.toml`. Freigabedokument und Abnahmeprotokoll
+werden unterschrieben und nennen unten auf jeder Seite auch Baseline und Zeitpunkt, damit sich ein einzelnes Blatt zuordnen
+lässt. Das Prüfzeugnis enthält auch die
 interne Anforderung `req~MNT-0001`; mit `interne = false` unter `[pruefzeugnis]` wäre es ein Auszug für den Kunden ohne
 sie.
 
