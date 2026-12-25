@@ -6,9 +6,10 @@ Alle vier Dokumente sehen gleich aus:
 - Erste Seite: Logos, darunter klein die Art des Dokuments, groß das Projekt, darunter die Parteien; dann Soll, Ist
   und Zeitpunkt mit der Version des Werkzeugs.
 - Ab Seite 2 oben links Art und Projekt, rechts der Stand („abnahmefähiger Stand“ oder „ENTWURF – …“).
-- Fußzeile jeder Seite: bei einem Entwurf „ENTWURF“, dann Tags und Commit, beim Prüfzeugnis die Dokument-ID; rechts
+- Fußzeile jeder Seite: bei einem Entwurf „ENTWURF“, dann der Commit, beim Prüfzeugnis die Dokument-ID; rechts
   „Seite n von m“. So geht keine einzelne Seite eines Entwurfs als fertig durch. Was jemand unterschreibt, nennt davor
-  Baseline und Zeitpunkt (ABN-0024): So lässt sich auch eine einzelne Seite zuordnen.
+  Baseline und Zeitpunkt (ABN-0024): So lässt sich auch eine einzelne Seite zuordnen. Was nicht in eine Zeile passt,
+  steht in der nächsten (ABN-0025).
 - Eigene Kopf- und Fußzeile aus ``[projekt]`` auf jeder Seite, zusätzlich zu den festen Angaben.
 
 Jedes Ergebnis steht als Wort und mit einem Symbol, dessen Form es unterscheidet: lesbar auch schwarz-weiß gedruckt
@@ -18,7 +19,6 @@ und ohne Farbsehen (PRZ-0007). Kennungen stehen als „SAF-0001 Rev. 1“, nie m
 from __future__ import annotations
 
 import datetime as dt
-import math
 import re
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
@@ -57,8 +57,9 @@ RAND = 18 * mm
 BREITE = HOCH[0] - 2 * RAND
 BREITE_QUER = QUER[0] - 2 * RAND
 LOGO_BREITE, LOGO_HOEHE = 50 * mm, 16 * mm
-FUSS, FUSS_KLEINSTE = 7.5, 6  # Schriftgröße der Fußzeile, die kleinste nur bei wenig Platz
+FUSS, FUSS_ZEILE = 7.5, 3.5 * mm  # Schriftgröße und Zeilenabstand der Fußzeile
 FUSS_ABSTAND = 4 * mm  # mindestens bis zur Seitenzahl
+FUSS_HOEHE = 10.5 * mm  # ihrer untersten Zeile; weitere stehen darüber
 SCHWARZ = colors.HexColor("#24292f")
 GRAU = colors.HexColor("#57606a")
 HELLGRAU = colors.HexColor("#8c959f")
@@ -247,7 +248,7 @@ def ohne_rand(*weitere: tuple) -> TableStyle:
 # ------------------------------------------------------------------------------------------------ Angaben
 
 
-# [impl->req~PRZ-0005~4]
+# [impl->req~PRZ-0005~5]
 # [impl->req~ABN-0012~1]
 def kennung_text(kennung: str, revision: object) -> str:
     """Eine Schreibweise in jedem Dokument: Kurzname und Revision, ohne das ``req~`` von OpenFastTrace."""
@@ -313,7 +314,7 @@ def kennung_zelle(
     return Paragraph(html, art)
 
 
-# [impl->req~PRZ-0005~4]
+# [impl->req~PRZ-0005~5]
 def zeitpunkt(text: str) -> tuple[str, str]:
     """(„15.12.2026, 14:43 Uhr“, „UTC+1“) aus dem ISO-Wert; ein unlesbarer Wert bleibt, wie er ist."""
     try:
@@ -355,7 +356,7 @@ class Kopf:
     stand_entwurf: str = "ENTWURF – nicht abnahmefähig"
     dokument_id: str = ""  # nur beim Prüfzeugnis
     ohne_tag: str = "ohne Tag"  # beim Ist, wenn der Commit keinen Tag trägt
-    fuss: str = ""  # unten links statt Tags und Commit, beim Vergleich beide Stände
+    fuss: tuple[str, ...] = ()  # Angaben unten links statt des Commits, beim Vergleich beide Stände
     zur_unterschrift: bool = False  # dann stehen unten links auch Baseline und Zeitpunkt
 
     @property
@@ -668,7 +669,7 @@ def aussagen(zeilen: list[tuple[str, str, str]], breite: float = BREITE) -> Tabl
     return t
 
 
-# [impl->req~PRZ-0005~4]
+# [impl->req~PRZ-0005~5]
 # [impl->req~ABN-0005~3]
 # [impl->req~KUN-0004~1]
 def urteil(
@@ -898,30 +899,33 @@ def unterschriften(rollen: list[str], breite: float = BREITE) -> Table:
 # ------------------------------------------------------------------------------------------------ Seiten
 
 
-# [impl->req~ABN-0024~1]
-def fuss_links(kopf: Kopf, platz: float) -> tuple[str, float]:
-    """(Text unten links, Schriftgröße). Nennt er Baseline und Zeitpunkt und reicht der Platz nicht, entfallen erst die
-    Tags, dann wird die Schrift kleiner, zuletzt endet der Name der Baseline mit „…“. Ganz steht er auf der ersten Seite."""
-    if not kopf.zur_unterschrift:
-        return lesbar((kopf.fuss or kopf.ist) + (f" · Dokument-ID {kopf.dokument_id}" if kopf.dokument_id else "")), FUSS
-
-    def angaben(baseline: str, ist: str) -> str:
-        return lesbar(f"{baseline} · erstellt {zeitpunkt(kopf.zeitpunkt)[0]} · {ist}")
-
-    baseline, commit = baseline_in_worten(kopf.baseline), f"Commit {kopf.commit}"
-    for text in (angaben(baseline, kopf.ist), angaben(baseline, commit)):
-        breite = pdfmetrics.stringWidth(text, SCHRIFT, FUSS)
-        if breite <= platz:
-            return text, FUSS
-    groesse = max(FUSS_KLEINSTE, math.floor(10 * FUSS * platz / breite) / 10)
-    while baseline and pdfmetrics.stringWidth(text, SCHRIFT, groesse) > platz:
-        baseline = baseline[:-1]
-        text = angaben(f"{baseline}…", commit)
-    return text, groesse
+# [impl->req~ABN-0024~2]
+# [impl->req~ABN-0025~1]
+def fusszeilen(kopf: Kopf, breite: float) -> tuple[float, list[str]]:
+    """(linker Rand, Zeilen unten links). Nichts wird gekürzt: Eine Angabe, die nicht mehr passt, beginnt die nächste Zeile,
+    und nur eine, die allein zu lang ist, bricht mitten im Namen um. Tags nennt die erste Seite."""
+    links = RAND + (pdfmetrics.stringWidth(ENTWURF + "  ", FETT, FUSS) if kopf.entwurf else 0)
+    platz = breite - RAND - pdfmetrics.stringWidth("Seite 999 von 999", SCHRIFT, FUSS) - FUSS_ABSTAND - links
+    angaben = kopf.fuss or (
+        *((baseline_in_worten(kopf.baseline), f"erstellt {zeitpunkt(kopf.zeitpunkt)[0]}") if kopf.zur_unterschrift else ()),
+        f"Commit {kopf.commit}",
+        *((f"Dokument-ID {kopf.dokument_id}",) if kopf.dokument_id else ()),
+    )
+    zeilen: list[str] = []
+    for angabe in map(lesbar, angaben):
+        if zeilen and pdfmetrics.stringWidth(f"{zeilen[-1]} · {angabe}", SCHRIFT, FUSS) <= platz:
+            zeilen[-1] += f" · {angabe}"
+            continue
+        zeilen.append("")
+        for zeichen in angabe:
+            if pdfmetrics.stringWidth(zeilen[-1] + zeichen, SCHRIFT, FUSS) > platz:
+                zeilen.append("")
+            zeilen[-1] += zeichen
+    return links, zeilen
 
 
 # [impl->req~ABN-0012~1]
-# [impl->req~PRZ-0005~4]
+# [impl->req~PRZ-0005~5]
 # [impl->req~PRZ-0008~2]
 def leinwand(kopf: Kopf, gestaltung: Gestaltung, bilder: list[tuple[str, Path]], seite: tuple[float, float]) -> type[Canvas]:
     """Leinwand, die erst am Ende Kopf- und Fußzeile mit „Seite n von m“ auf jede Seite schreibt."""
@@ -946,9 +950,8 @@ def leinwand(kopf: Kopf, gestaltung: Gestaltung, bilder: list[tuple[str, Path]],
         def save(self):
             anzahl = len(self._seiten)
             breite, hoehe = seite
-            x = RAND + (pdfmetrics.stringWidth(ENTWURF + "  ", FETT, FUSS) if kopf.entwurf else 0)
-            seitenzahl = pdfmetrics.stringWidth(f"Seite {anzahl} von {anzahl}", SCHRIFT, FUSS)
-            links_unten, groesse = fuss_links(kopf, breite - RAND - seitenzahl - FUSS_ABSTAND - x)
+            links, zeilen = fusszeilen(kopf, breite)
+            oben = FUSS_HOEHE + (len(zeilen) - 1) * FUSS_ZEILE
             for zustand in self._seiten:
                 self.__dict__.update(zustand)
                 nummer = self._pageNumber
@@ -974,16 +977,16 @@ def leinwand(kopf: Kopf, gestaltung: Gestaltung, bilder: list[tuple[str, Path]],
                     self.line(RAND, hoehe - 12.5 * mm, breite - RAND, hoehe - 12.5 * mm)
                 self.setStrokeColor(LINIE)
                 self.setLineWidth(0.5)
-                self.line(RAND, 14.5 * mm, breite - RAND, 14.5 * mm)
+                self.line(RAND, oben + 4 * mm, breite - RAND, oben + 4 * mm)
                 if kopf.entwurf:
                     self.setFont(FETT, FUSS)
                     self.setFillColor(ROT)
-                    self.drawString(RAND, 10.5 * mm, ENTWURF)
-                self.setFont(SCHRIFT, groesse)
-                self.setFillColor(GRAU)
-                self.drawString(x, 10.5 * mm, links_unten)
+                    self.drawString(RAND, oben, ENTWURF)
                 self.setFont(SCHRIFT, FUSS)
-                self.drawRightString(breite - RAND, 10.5 * mm, f"Seite {nummer} von {anzahl}")
+                self.setFillColor(GRAU)
+                for i, zeile in enumerate(zeilen):
+                    self.drawString(links, oben - i * FUSS_ZEILE, zeile)
+                self.drawRightString(breite - RAND, oben, f"Seite {nummer} von {anzahl}")
                 super().showPage()
             super().save()
 
@@ -1014,13 +1017,14 @@ def setze(ziel: Path | BytesIO, kopf: Kopf, gestaltung: Gestaltung, inhalt: list
     schriften()
     if isinstance(ziel, Path):
         ziel.parent.mkdir(parents=True, exist_ok=True)
+    ab_der_dritten = max(0, len(fusszeilen(kopf, seite[0])[1]) - 2)  # zwei Zeilen passen in den Rand
     dokument = SimpleDocTemplate(
         str(ziel) if isinstance(ziel, Path) else ziel,
         pagesize=seite,
         leftMargin=RAND,
         rightMargin=RAND,
         topMargin=RAND,
-        bottomMargin=RAND + 2 * mm,
+        bottomMargin=RAND + 2 * mm + ab_der_dritten * FUSS_ZEILE,
         title=lesbar(kopf.ueberschrift),
         author="nachweis",
         creator=kopf.erzeugt_mit,

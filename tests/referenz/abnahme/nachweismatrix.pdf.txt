@@ -118,7 +118,7 @@ Bild 900 × 300 (07b3b5385c9f): 51.0 498.9 bis 187.1 544.3
 Bild 900 × 300 (15fdf4a4bf76): 654.8 498.9 bis 790.9 544.3
 731.9 489.8  normal 6.5 #8c959f „AUFTRAGNEHMER“
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 790.9 41.1
-51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222“
+51.0 29.8  normal 7.5 #57606a „Commit 222222222222“
 741.4 29.8  normal 7.5 #57606a „Seite 1 von 2“
 
 == Seite 2 von 2, 841.9 × 595.3
@@ -328,5 +328,5 @@ Linie #57606a 0.9: ab 57.0 156.1, bis 796.9 156.1
 694.0 564.1  fett 7.5 #57606a „abnahmefähiger Stand“
 Linie #d0d7de 0.5: ab 51.0 559.8, bis 790.9 559.8
 Linie #d0d7de 0.5: ab 51.0 41.1, bis 790.9 41.1
-51.0 29.8  normal 7.5 #57606a „v1.0.0 · Commit 222222222222“
+51.0 29.8  normal 7.5 #57606a „Commit 222222222222“
 741.4 29.8  normal 7.5 #57606a „Seite 2 von 2“

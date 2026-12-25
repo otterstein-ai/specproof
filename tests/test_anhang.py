@@ -130,7 +130,7 @@ def test_alle_dokumente_am_release_nennen_commit_und_tag(git_repo, tmp_path, mon
     for name in ("pruefzeugnis.pdf", "abnahmeprotokoll.pdf", "nachweismatrix.pdf"):
         seiten = pdf_seiten(dateien[name])
         assert f"v1.0.0 Commit {commit}" in seiten[0] and am in seiten[0], name
-        assert all(f"v1.0.0 · Commit {commit}" in s for s in seiten), name
+        assert all(f"Commit {commit}" in s for s in seiten), name
 
 
 def test_anhang_nennt_genau_die_dokumente_der_abnahme():

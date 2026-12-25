@@ -56,19 +56,19 @@ NACHWEIS_WORTE = (
 VERWEIS = stil("verweis", fontSize=8, leading=10, textColor=colors.HexColor("#0969da"))
 
 
-# [impl->req~PRZ-0005~4]
+# [impl->req~PRZ-0005~5]
 def kennung(a: dict) -> str:
     """Eine Schreibweise im ganzen Dokument: Kurzname und Revision, ohne das ``req~`` von OpenFastTrace."""
     return kennung_text(a["kennung"], a["revision"])
 
 
-# [impl->req~PRZ-0005~4]
+# [impl->req~PRZ-0005~5]
 def dokument_id(daten: dict) -> str:
     """Die ersten zwölf Hexadezimalzeichen der Prüfsumme – in der vollen Prüfsumme wiederzufinden."""
     return str(daten["pruefsumme"]).removeprefix("sha256:")[:12]
 
 
-# [impl->req~PRZ-0005~4]
+# [impl->req~PRZ-0005~5]
 # [impl->req~TEI-0007~1]
 def nachweis_text(belege: list[dict], teile: int = 0) -> str:
     """Wie eine Anforderung belegt ist, in Worten: „2 Tests, Messung“, eine Oberanforderung mit der Zahl ihrer Teile;
@@ -148,7 +148,7 @@ def _kennung_des_kunden(k: dict) -> str:
     return f"{k['titel']} – {name}" if k["titel"] else name
 
 
-# [impl->req~PRZ-0005~4]
+# [impl->req~PRZ-0005~5]
 # [impl->req~PRZ-0011~1]
 # [impl->req~KUN-0004~1]
 # [impl->req~KUN-0005~1]
@@ -240,7 +240,7 @@ def _testlauf(daten: dict, kopf: Kopf) -> str:
     return f"Die automatischen Tests stammen aus dem Lauf auf {kopf.ist}{am}."
 
 
-# [impl->req~PRZ-0005~4]
+# [impl->req~PRZ-0005~5]
 # [impl->req~PRZ-0008~2]
 # [impl->req~KUN-0005~1]
 # [impl->req~ABN-0009~4]
@@ -296,7 +296,7 @@ def _uebersicht(daten: dict, kopf: Kopf, gestaltung: Gestaltung, seiten: dict[st
     ]
 
 
-# [impl->req~PRZ-0005~4]
+# [impl->req~PRZ-0005~5]
 def _abweichungen(daten: dict) -> list:
     eintraege = [
         (a, b) for a in daten["anforderungen"] if a["ergebnis"] == matrix.BEGRUENDET
@@ -335,7 +335,7 @@ def _szenarien(a: dict) -> list[tuple[str, list[tuple[str, str]]]]:
     return [(s["name"], [(x["wort"], x["text"]) for x in s["schritte"]]) for s in a["szenarien"]]
 
 
-# [impl->req~PRZ-0005~4]
+# [impl->req~PRZ-0005~5]
 # [impl->req~PRZ-0007~1]
 # [impl->req~PRZ-0010~1]
 # [impl->req~KUN-0005~1]
@@ -358,7 +358,7 @@ def _einzelheiten(daten: dict, nach_bereich: bool, seiten: dict[str, int]) -> li
     return teile
 
 
-# [impl->req~PRZ-0005~4]
+# [impl->req~PRZ-0005~5]
 # [impl->req~TEI-0007~1]
 def _einzelne(platz: gliederung.Platz[dict], seiten: dict[str, int]) -> list:
     a = platz.eintrag
@@ -456,7 +456,7 @@ def _inhalt(daten: dict, kopf: Kopf, gestaltung: Gestaltung, mit_logo: bool, sei
     ]
 
 
-# [impl->req~PRZ-0005~4]
+# [impl->req~PRZ-0005~5]
 # [impl->req~PRZ-0008~2]
 def schreibe(
     daten: dict, datei: Path, gestaltung: Gestaltung = Gestaltung(), reihenfolge: list[str] | None = None

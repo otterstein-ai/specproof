@@ -11,7 +11,10 @@ from reportlab.pdfbase.pdfmetrics import stringWidth
 
 from abbild import Seite
 from hilfen import anforderung_md, anforderung_neu, pdf_seiten, pdf_text, spec_md, vier_dokumente
-from nachweis import __version__, aenderungen, dokumente, freigaben, generator, gestaltung, kennungen, matrix, pdf, stand
+from nachweis import (
+    __version__, aenderungen, dokumente, freigaben, generator, gestaltung, historie, kennungen, matrix, pdf, satz, stand,
+    vergleich, vergleichsdokument,
+)
 from nachweis.stand import Stand
 
 SAUBER = Stand("baseline/1.0", "abc123def456", "2026-12-04T18:00:00+01:00", False)
@@ -422,86 +425,138 @@ def test_umbruch_der_quelle_ist_kein_umbruch_im_dokument(tmp_path):
     assert "- erstens" in zeilen and "- zweitens" in zeilen
 
 
-# ---------------------------------------------------------------- Baseline und Zeitpunkt auf jeder Seite (ABN-0024)
+# ---------------------------------------------------------------- Fußzeile (ABN-0024, ABN-0025)
 
 
 ZUR_UNTERSCHRIFT = ("Freigabe", "Abnahmeprotokoll")
 FUENFTER = Stand("baseline/1.0", "abc123def456", "2026-12-05T14:43:07+01:00", False, tags=("v1.0.0",))
+IM_ENTWURF = replace(FUENFTER, entwurf=True, aenderungen=("src/a.py",))
+VIELE = lies(*(anforderung_neu(f"req~a{i}~1", f"A{i}") for i in range(30)))
+BIS_UNTEN = lies(anforderung_neu("req~a~1", "A", "MUST", "Das Gerät misst den Wert. " * 1500))  # füllt jede Seite ganz
+EIGENE = gestaltung.Gestaltung(fusszeile="Bestellung 4711 " + "x" * 84)
 
 
-def fusszeilen(datei: Path) -> list[tuple[float, list[str]]]:
-    """Je Seite die Schriftgröße der Angaben links und alle Texte unter der Linie von links nach rechts. Keiner überdeckt
-    einen anderen: In derselben Höhe endet jeder vor dem nächsten, sonst liegt mehr als eine Zeile dazwischen."""
+def seiten_mit_fuss(datei: Path) -> list[tuple[list[tuple], list[str]]]:
+    """Je Seite der Text über der untersten Linie mit seiner Lage und die Texte darunter, von oben nach unten.
+
+    Geprüft wird dabei, was für jede Fußzeile gilt: feste Schriftgröße, kein Text überdeckt einen anderen oder ragt in den
+    Rand, und der Text der Seite endet über der Linie."""
     leser, ergebnis = PdfReader(str(datei)), []
     for seite in leser.pages:
-        funde = [re.fullmatch(r"([\d.]+) ([\d.]+)  (normal|fett) ([\d.]+) #\w+ „(.*)“", z) for z in Seite(seite, leser).zeilen]
-        texte = sorted((-float(f[2]), float(f[1]), f[3], float(f[4]), f[5]) for f in funde if f and float(f[2]) < 40)
-        for (y, x, schrift, groesse, text), (naechstes_y, naechstes_x, *_) in zip(texte, texte[1:]):
+        zeilen = Seite(seite, leser).zeilen
+        linie = min(float(m[1]) for z in zeilen if (m := re.fullmatch(r"Linie .*: ab [\d.]+ ([\d.]+), bis [\d.]+ \1", z)))
+        funde = (re.fullmatch(r"([\d.]+) ([\d.]+)  (normal|fett) ([\d.]+) #\w+ „(.*)“", z) for z in zeilen)
+        texte = sorted((-float(f[2]), float(f[1]), f[3], float(f[4]), f[5]) for f in funde if f)
+        koerper, fuss = [x for x in texte if -x[0] > linie], [x for x in texte if -x[0] <= linie]
+        assert -koerper[-1][0] > linie + 3, koerper[-1]
+        for (y, x, schrift, groesse, text), (naechstes_y, naechstes_x, *_) in zip(fuss, [*fuss[1:], (0, 0)]):
             ende = x + stringWidth(text, "VeraBd" if schrift == "fett" else "Vera", groesse)
+            assert groesse == (7 if text == EIGENE.fusszeile else 7.5), text
             assert ende + 5 < naechstes_x if y == naechstes_y else naechstes_y - y > 8, text
-        ergebnis.append((next(g for _, _, _, g, text in texte if "Commit" in text), [text for *_, text in texte]))
+            assert ende < float(seite.mediabox.width) - satz.RAND + 0.1, text
+        ergebnis.append((koerper, [text for *_, text in fuss]))
     return ergebnis
 
 
-# [utest~test_jede_seite_nennt_baseline_und_zeitpunkt~1->req~ABN-0024~1]
+def fusszeilen(datei: Path) -> list[list[str]]:
+    return [fuss for _, fuss in seiten_mit_fuss(datei)]
+
+
+# [utest~test_jede_seite_nennt_baseline_und_zeitpunkt~1->req~ABN-0024~2]
 def test_jede_seite_nennt_baseline_und_zeitpunkt(tmp_path):
-    viele = lies(*(anforderung_neu(f"req~a{i}~1", f"A{i}") for i in range(30)))
-    seiten = fusszeilen(freigabe(tmp_path, viele, FUENFTER))
+    seiten = fusszeilen(freigabe(tmp_path, VIELE, FUENFTER))
     assert len(seiten) > 3 and seiten == [
-        (7.5, ["Baseline baseline/1.1 · erstellt 05.12.2026, 14:43 Uhr · v1.0.0 · Commit abc123def456", f"Seite {n} von {len(seiten)}"])
+        ["Baseline baseline/1.1 · erstellt 05.12.2026, 14:43 Uhr · Commit abc123def456", f"Seite {n} von {len(seiten)}"]
         for n in range(1, len(seiten) + 1)
     ]
     for art, datei in vier_dokumente(tmp_path, FUENFTER, []).items():
-        assert all(("Baseline baseline/1.0 · erstellt 05.12." in s[1][0]) == (art in ZUR_UNTERSCHRIFT) for s in fusszeilen(datei)), art
+        assert all(("Baseline baseline/1.0 · erstellt 05.12." in s[0]) == (art in ZUR_UNTERSCHRIFT) for s in fusszeilen(datei)), art
 
 
-# [utest~test_entwurf_mit_eigener_fusszeile~1->req~ABN-0024~1]
+# [utest~test_entwurf_mit_eigener_fusszeile~1->req~ABN-0024~2]
 def test_entwurf_mit_eigener_fusszeile(tmp_path):
-    s = replace(FUENFTER, entwurf=True, aenderungen=("src/a.py",))
-    form = gestaltung.Gestaltung(fusszeile="Bestellung 4711 " + "x" * 84)
-    dokumente_ = vier_dokumente(tmp_path, s, [stand.entwurfsgrund(s)], form)
+    dokumente_ = vier_dokumente(tmp_path, IM_ENTWURF, [stand.entwurfsgrund(IM_ENTWURF)], EIGENE)
     for art in ZUR_UNTERSCHRIFT:
         seiten = fusszeilen(dokumente_[art])
-        for n, (groesse, texte) in enumerate(seiten, 1):
-            assert groesse == 7.5 and texte == [
-                "ENTWURF", "Baseline baseline/1.0 · erstellt 05.12.2026, 14:43 Uhr · v1.0.0 · Commit abc123def456",
-                f"Seite {n} von {len(seiten)}", form.fusszeile,
+        for n, texte in enumerate(seiten, 1):
+            assert texte == [
+                "ENTWURF", "Baseline baseline/1.0 · erstellt 05.12.2026, 14:43 Uhr · Commit abc123def456",
+                f"Seite {n} von {len(seiten)}", EIGENE.fusszeile,
             ], art
 
 
-# [utest~test_abnahmeprotokoll_ohne_baseline_nennt_den_zeitpunkt~1->req~ABN-0024~1]
+# [utest~test_abnahmeprotokoll_ohne_baseline_nennt_den_zeitpunkt~1->req~ABN-0024~2]
 def test_abnahmeprotokoll_ohne_baseline_nennt_den_zeitpunkt(tmp_path):
-    m = replace(matrix_mit_offenen_punkten(), stand=replace(FUENFTER, baseline=stand.KEINE_BASELINE, tags=()))
+    m = replace(matrix_mit_offenen_punkten(), stand=replace(FUENFTER, baseline=stand.KEINE_BASELINE))
     seiten = fusszeilen(abnahme(tmp_path, m))
-    assert {texte[0] for _, texte in seiten} == {"keine Baseline · erstellt 05.12.2026, 14:43 Uhr · Commit abc123def456"}
+    assert {texte[0] for texte in seiten} == {"keine Baseline · erstellt 05.12.2026, 14:43 Uhr · Commit abc123def456"}
 
 
-# [utest~test_tags_entfallen_in_der_fusszeile_zuerst~1->req~ABN-0024~1]
-def test_tags_entfallen_in_der_fusszeile_zuerst(tmp_path):
-    """Alle oder keiner, und die Schrift bleibt: Ein Teil der Tags sähe aus, als wären es alle."""
-    tags = tuple(f"geraet-{i}/v1.0.{i}" for i in range(4))
-    datei = freigabe(tmp_path, s=replace(FUENFTER, tags=tags))
-    ohne = "Baseline baseline/1.1 · erstellt 05.12.2026, 14:43 Uhr · Commit abc123def456"
-    assert {(groesse, texte[0]) for groesse, texte in fusszeilen(datei)} == {(7.5, ohne)}
-    assert f"{' '.join(tags)} Commit abc123def456" in pdf_seiten(datei)[0]
+# [utest~test_kein_tag_in_der_fusszeile~1->req~ABN-0024~2, req~ABN-0025~1]
+@pytest.mark.parametrize("anzahl", [1, 6])
+def test_kein_tag_in_der_fusszeile(tmp_path, anzahl):
+    """In keinem Dokument, auch nicht, wenn Platz wäre. Die erste Seite nennt alle."""
+    s = replace(FUENFTER, tags=tuple(f"geraet-{i}/v1.0.0" for i in range(anzahl)))
+    baseline = "Baseline baseline/1.0 · erstellt 05.12.2026, 14:43 Uhr · Commit abc123def456"
+    dokumente_ = vier_dokumente(tmp_path, s, [])
+    dokumente_["Klärungsliste"] = dokumente.schreibe_klaerungen([], {}, {}, s, PROJEKT, tmp_path / "k.pdf")
+    dokumente_["Änderungsprotokoll"] = dokumente.schreibe_historie(historie.Historie((), s, "main"), PROJEKT, tmp_path / "h.pdf")
+    assert len(dokumente_) == 6
+    for art, datei in dokumente_.items():
+        for texte in fusszeilen(datei):
+            links = re.sub(r"[0-9a-f]{12}$", "…", texte[0]) if art == "Prüfzeugnis" else texte[0]
+            assert links == {"Prüfzeugnis": "Commit abc123def456 · Dokument-ID …"}.get(
+                art, baseline if art in ZUR_UNTERSCHRIFT else "Commit abc123def456"), art
+        assert f"{' '.join(s.tags)} Commit abc123def456" in pdf_seiten(datei)[0], art
 
 
-# [utest~test_langer_name_der_baseline~1->req~ABN-0024~1]
-def test_langer_name_der_baseline(tmp_path):
-    """Erst kleinere Schrift, dann „…“. Mit jeder Länge bleibt Platz bis zur Seitenzahl, auch im Entwurf."""
-    ende = " · erstellt 05.12.2026, 14:43 Uhr · Commit abc123def456"
-    groessen = []
-    for laenge in (30, 45, 60, 200):
-        name = ("baseline/" + "geraet-" * 30)[:laenge]
-        for entwurf in (False, True):
-            s = replace(FUENFTER, entwurf=entwurf, tags=())
-            datei = dokumente.schreibe_freigabe(DREI, s, name, PROJEKT, tmp_path / "f.pdf")
-            for groesse, texte in fusszeilen(datei):
-                zeile = texte[1 if entwurf else 0]
-                assert zeile.endswith(ende) and 6 <= groesse <= 7.5
-                genannt = zeile.removeprefix("Baseline ").removesuffix(ende)
-                assert genannt == name or (groesse == 6 and genannt[-1] == "…" and len(genannt) > 30 and name.startswith(genannt[:-1]))
-                groessen.append((laenge, entwurf, groesse, genannt == name))
-            assert name in pdf_seiten(datei)[0].replace(" ", "")
-    assert (30, False, 7.5, True) in groessen and (200, False, 6.0, False) in groessen
-    assert any(6 < groesse < 7.5 and ganz for *_, groesse, ganz in groessen), "Zwischengröße"
+# [utest~test_sehr_langer_name_der_baseline~1->req~ABN-0024~2]
+def test_sehr_langer_name_der_baseline(tmp_path):
+    """Der Name steht ganz da: Die Zeilen aneinandergehängt ergeben ihn, ohne Trennstrich und ohne „…“."""
+    name = ("baseline/" + "geraet_nord-" * 20)[:200]
+    datei = dokumente.schreibe_freigabe(VIELE, FUENFTER, name, PROJEKT, tmp_path / "f.pdf")
+    seiten = fusszeilen(datei)
+    for n, (erste, seite, *weitere) in enumerate(seiten, 1):
+        assert seite == f"Seite {n} von {len(seiten)}"
+        assert "".join([erste, *weitere]) == f"Baseline {name} · erstellt 05.12.2026, 14:43 Uhr · Commit abc123def456"
+        assert len(weitere) == 2
+
+
+# [utest~test_zweite_zeile_ohne_anderen_seitenumbruch~1->req~ABN-0025~1]
+def test_zweite_zeile_ohne_anderen_seitenumbruch(tmp_path):
+    def seiten(name: str):
+        return seiten_mit_fuss(dokumente.schreibe_freigabe(BIS_UNTEN, FUENFTER, name, PROJEKT, tmp_path / "f.pdf"))
+
+    kurz, lang = seiten("baseline/1.0"), seiten("baseline/temperaturlogger-kunde-muster-2027")
+    assert [texte for _, texte in lang] == [
+        ["Baseline baseline/temperaturlogger-kunde-muster-2027 · erstellt 05.12.2026, 14:43 Uhr", f"Seite {n} von {len(kurz)}",
+         "Commit abc123def456"]
+        for n in range(1, len(kurz) + 1)
+    ]
+    # Die erste und die letzte Seite nennen den Namen auch im Text, dort darf er anders umbrechen.
+    assert len(kurz) > 3 and [k for k, _ in lang[1:-1]] == [k for k, _ in kurz[1:-1]]
+
+
+# [utest~test_text_endet_ueber_mehreren_fusszeilen~1->req~ABN-0025~1]
+def test_text_endet_ueber_mehreren_fusszeilen(tmp_path):
+    name = "baseline/" + "g" * 230
+    datei = dokumente.schreibe_freigabe(BIS_UNTEN, IM_ENTWURF, name, PROJEKT, tmp_path / "f.pdf", gestaltung=EIGENE)
+    seiten = fusszeilen(datei)  # prüft die Abstände
+    assert len(seiten) > 3
+    for n, texte in enumerate(seiten, 1):
+        assert texte[0] == "ENTWURF" and texte[2] == f"Seite {n} von {len(seiten)}" and texte[-1] == EIGENE.fusszeile
+        assert len(texte) >= 7
+
+
+# [utest~test_vergleich_nennt_lange_namen_ganz~1->req~ABN-0025~1]
+def test_vergleich_nennt_lange_namen_ganz(tmp_path):
+    """Bis 1.17.2 blieb von einem langen Namen ohne Bindestrich nur „…“ übrig."""
+    lang = "feature/temperaturlogger_kunde_muster_gmbh_2027_nachtrag"
+    assert len(lang) == 56
+    for von, bis, erwartet in (
+        ("baseline/1.0", "Arbeitsstand", ["bisher: baseline/1.0 · neu: Arbeitsstand", "Seite 1 von 1"]),
+        (lang, f"{lang}_2", [f"bisher: {lang}", "Seite 1 von 1", f"neu: {lang}_2"]),
+    ):
+        seiten = [vergleich.Seite(name, "abc123def456", "2026-12-05T14:43:07+01:00") for name in (von, bis)]
+        datei = vergleichsdokument.schreibe(vergleich.Vergleich(*seiten, (), ()), PROJEKT, tmp_path / "v.pdf")
+        assert fusszeilen(datei) == [erwartet]

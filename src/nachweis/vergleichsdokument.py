@@ -7,7 +7,6 @@ es keine Freigabe ist.
 
 from __future__ import annotations
 
-import textwrap
 from pathlib import Path
 
 from reportlab.lib import colors
@@ -36,7 +35,6 @@ LEGENDE: tuple[tuple[Teile, str], ...] = (
      "Blass mit Hinweis: Der Text ist gleich geblieben und steht jetzt an anderer Stelle."),
     ([("ohne Farbe", GLEICH)], "unverändert"),
 )
-NAME_IM_FUSS = 45  # Zeichen; länger liefe die Fußzeile in die Seitenzahl
 
 
 def _staende(v: Vergleich) -> Table:
@@ -119,6 +117,7 @@ def _begriffe(begriffe: list[Begriffsvergleich]) -> list:
     return [p(BEGRIFFE, H2), tabelle(zeilen, [breite, None, 40]), Spacer(1, 8 * mm)]
 
 
+# [impl->req~ABN-0025~1]
 # [impl->req~VGL-0003~1]
 # [impl->req~VGL-0007~1]
 def schreibe(
@@ -130,9 +129,7 @@ def schreibe(
         art=TITEL, projekt=projekt.name, auftraggeber=projekt.auftraggeber, auftragnehmer=projekt.auftragnehmer, baseline="",
         commit=v.bis.commit, tags=(), zeitpunkt=v.bis.zeitpunkt, erzeugt_mit=f"nachweis {__version__}", entwurf=False,
         stand_fertig="keine Freigabe",
-        fuss=" · ".join(
-            f"{wort}: {textwrap.shorten(s.name, NAME_IM_FUSS, placeholder='…')}" for wort, s in (("bisher", v.von), ("neu", v.bis))
-        ),
+        fuss=(f"bisher: {v.von.name}", f"neu: {v.bis.name}"),
     )
     eintraege = [e for e in v.eintraege if not nur_geaenderte or e.art != UNVERAENDERT]
     begriffe = [b for b in v.begriffe if not nur_geaenderte or b.art != UNVERAENDERT]
