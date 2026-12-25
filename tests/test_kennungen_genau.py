@@ -87,6 +87,25 @@ def test_anforderung_zerlegt():
     )
 
 
+# [utest~test_bilder_einer_zeile~1->req~ABN-0004~4]
+@pytest.mark.parametrize("zeile, bild, andere", [
+    ("  ![Start](a.png) ", kennungen.Bild("Start", "a.png"), ()),
+    ("![Start]()", kennungen.Bild("Start", ""), ()),
+    ("`![x](y)` dann ![Start](a.png) dazu", None, ("![Start](a.png)",)),
+    ("![Start](a.png)![Ende][ziel]", None, ("![Start](a.png)", "![Start](a.png)![Ende][ziel]")),
+])
+def test_bilder_einer_zeile(zeile, bild, andere):
+    """Code davor verschiebt nichts, und gleich hinter einem Bild fällt ein falsch geschriebenes auf."""
+    assert kennungen.bilder_in(zeile) == (bild, andere)
+
+
+# [utest~test_code_in_der_bildbeschreibung~1->req~KET-0007~2]
+def test_code_in_der_bildbeschreibung():
+    """Ein Schlüsselwort in Backticks ist erlaubt, auch in der Beschreibung eines Bilds."""
+    teile = kennungen.zerlege("![Taste `MUST` drücken](a.png)")
+    assert teile.pruefbar == "Taste  drücken" and "Taste `MUST` drücken" in teile.aussage
+
+
 # [utest~test_block_ohne_felder~1->req~ABN-0004~4]
 def test_block_ohne_felder():
     """Weg sind nur Felder vor dem ersten Szenario; in einem Codeblock beginnt weder ein Feld noch ein Szenario."""

@@ -75,7 +75,7 @@ def _wert(roh: str) -> str:
 # [impl->req~ABN-0014~1]
 class _Grundfeld:
     """Erkennt Zeile für Zeile, was zu einem Feld ``Änderungsgrund:`` gehört: von der Feldzeile bis zur nächsten
-    Leerzeile oder Feldzeile. Gefragt wird nur vor dem ersten Szenario und außerhalb von Codeblöcken."""
+    Leerzeile oder Feldzeile. Die Antwort zählt nur vor dem ersten Szenario und außerhalb von Codeblöcken."""
 
     def __init__(self) -> None:
         self._offen = False
@@ -172,7 +172,7 @@ def zerlege(text: str) -> Teile:
             continue
         bild, andere = bilder_in(zeile)
         treffer = SZENARIO.match(zeile)
-        grund = None if treffer or szenarien else grundfeld.lies(zeile)
+        grund = grundfeld.lies(zeile)  # zählt nur vor dem ersten Szenario
         if bild is not None and not szenarien and grund is None:
             bilder.append(bild)
             aussage += ["", BILDSTELLE + bild.beschreibung, ""]

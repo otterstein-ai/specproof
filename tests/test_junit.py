@@ -311,6 +311,12 @@ def test_keine_variante_von_rstest(tmp_path):
     assert treffer(ergebnisse, "nachsatz") == ("b.t.f.case_1", junit.BESTANDEN)
 
 
+# [utest~test_schreibweise_fuer_den_verweis~1->req~KET-0015~2]
+def test_schreibweise_fuer_den_verweis():
+    """Punkte am Rand sind im Verweis nicht erlaubt; ein X am Ende gehört zum Namen."""
+    assert [junit.als_verweis(n) for n in ("tests::grenze::case_1", "::tests::X::", "a/b::c")] == ["tests.grenze", "tests.X", "a.b.c"]
+
+
 # [utest~test_datum_vom_testfall~1->req~MAT-0018~1]
 def test_datum_vom_testfall(tmp_path):
     """Ein Lauf über Mitternacht: Das Datum am Testfall geht vor, ohne Umrechnung der Zeitzone."""

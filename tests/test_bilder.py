@@ -537,6 +537,20 @@ def test_pruefung_nennt_ersetztes_bild_ohne_grund(freigegebenes):
     assert "1 Anforderung seit baseline/1.0 geändert, ohne neuen Änderungsgrund: USE-0001" in hinweis
 
 
+# [utest~test_aufrufe_fuer_viele_bilder~1->req~ABN-0004~4]
+def test_aufrufe_fuer_viele_bilder(monkeypatch):
+    """Jeder Pfad wird einmal gefragt, hinter ``--``. Ein Tabulator im Namen gehört zum Pfad."""
+    monkeypatch.setattr(bilder, "JE_AUFRUF", 2)
+    aufrufe: list[list[str]] = []
+
+    def git(args: list[str]) -> subprocess.CompletedProcess:
+        aufrufe.append(args)
+        return subprocess.CompletedProcess(args, 0, "".join(f"100644 blob k-{p[0]}\t{p}\0" for p in args[4:]), "")
+
+    assert staende._bildkennungen(git, "v1", ["a\tb.png", "c.png", "d.png"]) == {"a\tb.png": "k-a", "c.png": "k-c", "d.png": "k-d"}
+    assert aufrufe == [["ls-tree", "-z", "v1", "--", "a\tb.png", "c.png"], ["ls-tree", "-z", "v1", "--", "d.png"]]
+
+
 # [utest~test_viele_bilder_in_mehreren_aufrufen~1->req~ABN-0004~4]
 def test_viele_bilder_in_mehreren_aufrufen(projekt, monkeypatch):
     """Mehr Bilder, als in einen Git-Aufruf passen; ohne Git rechnet der Vergleich die Kennung selbst aus."""

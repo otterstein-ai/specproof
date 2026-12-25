@@ -216,7 +216,7 @@ def test_mehrere_revisionen_nennen_die_neueste():
     """Als Zahl verglichen, und jedes beteiligte Element zählt einmal, auch bei zwei Fehlern in einem Verweis."""
 
     neun, zehn = (element(f"req~a~{n}", "openspec/specs/x/spec.md") for n in (9, 10))
-    falsch = element("impl~x~0", "./src//a.py", "req~a~8", "req~weg~1")
+    falsch = element("impl~x~0", "./src//a.py", "req~a~10", "req~a~8", "req~weg~1")
     assert pruefung.fehlerhafte_verweise([neun, falsch, zehn], [], "openspec/specs") == ([
         "src/a.py:4: Verweis auf req~a~8 – gültig ist Revision 10", "src/a.py:4: Verweis auf req~weg~1 – diese Anforderung gibt es nicht",
     ], 3)
@@ -230,6 +230,20 @@ def test_fehler_nach_datei_und_zeile_sortiert():
     assert [f.split(": ")[0] for f in fehler] == ["a.py:9", "a.py:10", "b.py:1"]
 
 
+# [utest~test_doppelter_name_nennt_jede_andere_stelle~1->req~KET-0018~1]
+def test_doppelter_name_nennt_jede_andere_stelle():
+    drei = [element("utest~t~1", "t.py", zeile=zeile) for zeile in (1, 5, 9)]
+    fehler, zahl = pruefung.fehlerhafte_verweise(drei, [], "openspec/specs")
+    assert fehler[1] == "t.py:5: Der Name „t“ steht in mehreren Verweisen, auch in t.py:1, t.py:9" and (len(fehler), zahl) == (3, 3)
+
+
+# [utest~test_fundstelle_mit_umgekehrtem_schraegstrich~1->req~KET-0018~1]
+def test_fundstelle_mit_umgekehrtem_schraegstrich():
+    quellen = pruefung.Quellen(["src"], None, "openspec/specs", Path("tmp/abc/verweise"), [("src/a.s", 3), ("src/b.s", 8)])
+    assert quellen.fundstelle("C:\\tmp\\abc\\verweise\\manuell.py", 3) == ("src/b.s", 8)
+    assert quellen.fundstelle("src\\c.py", 3) == ("src\\c.py", 3)
+
+
 # ---------------------------------------------------------------- Bausteine
 
 
@@ -240,7 +254,7 @@ def test_umbruch_nur_zwischen_den_kennungen():
     zeilen = pruefung.Offen((("ohne impl", namen),)).zeilen()[0].split("\n")
     assert zeilen[0].startswith("ohne impl (40): alarm-grenze-x, ") and len(zeilen) > 5
     assert [n for z in zeilen for n in z.removeprefix("ohne impl (40): ").strip().rstrip(",").split(", ")] == list(namen)
-    assert max(map(len, zeilen[:-1])) <= pruefung.BREITE < len(zeilen[-1])
+    assert 100 < max(map(len, zeilen[:-1])) <= pruefung.BREITE < len(zeilen[-1])
 
 
 # [utest~test_ziele_eines_verweises_aus_dem_bericht~1->req~KET-0018~1]
@@ -261,6 +275,9 @@ def test_zeile_der_kennung_im_datensatz(tmp_path, kopf, zeile):
         (nachweis,) = manuell.lies(tmp_path)
         (text,) = manuell.verweise([nachweis], {"req~a~1"}, tmp_path)
         assert (text.datei, text.zeile, str(text)) == (tmp_path / "m.toml", zeile, "# " + verweis("meas~m~1->req~a~1"))
+    # TOML erlaubt Schreibweisen, die niemand sucht. Dann zählt der Anfang der Datei.
+    (tmp_path / "m.toml").write_text(messprotokoll("req~a~1").replace("kennung", '"kennun\\u0067"'), encoding="utf-8")
+    assert [n.zeile for n in manuell.lies(tmp_path)] == [1]
 
 
 # [utest~test_nicht_eingelesene_ist_nicht_offen~1->req~KET-0017~1, req~KET-0005~1]

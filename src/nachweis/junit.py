@@ -142,8 +142,7 @@ class Testergebnisse:
     # [impl->req~MAT-0016~1]
     def _nach_ende_der_gruppe(self, verweis: str) -> list[TestErgebnis]:
         ende, _, name = verweis.rpartition(".")
-        faelle = self._nach_name.get(name, []) if ende else []
-        return [f for f in faelle if f.herkunft is not None and f.gruppe.endswith(f".{ende}")]
+        return [f for f in self._nach_name.get(name, []) if f.herkunft is not None and f.gruppe.endswith(f".{ende}")]
 
 
 def _status(testfall: ET.Element) -> str:
