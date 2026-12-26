@@ -14,6 +14,7 @@ Der Unterschied unter ``tests/referenz/`` gehört dann in denselben Pull Request
 
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import difflib
 import json
@@ -440,3 +441,24 @@ def test_referenz_init(lauf, vergleiche, zustaende, tmp_path):
     l.befehl("init")
     l.befehl("init", ablage="init-erneut")
     vergleiche(l)
+
+
+def test_referenz_angaben_der_kommandozeile(vergleiche):
+    """Jeder Befehl mit jeder Angabe, ihrer Vorgabe und ihrem Hilfetext. Nicht der Text von ``--help``: Dessen Umbruch
+    hängt an der Version von Python und an der Breite des Fensters."""
+    merkmale = {"dest": "Ziel", "nargs": "Anzahl", "default": "Vorgabe", "metavar": "Platzhalter"}
+
+    def angabe(a: argparse.Action) -> str:
+        art = type(a).__name__.strip("_").removesuffix("Action")
+        werte = [f"{wort} {getattr(a, k)}" for k, wort in merkmale.items() if getattr(a, k) not in (None, False)]
+        pflicht = ["Pflicht"] if a.option_strings and a.required else []  # ohne -- sagt es die Anzahl
+        return f"  {' '.join(a.option_strings) or a.dest} [{', '.join([art, *werte, *pflicht])}]\n    {a.help}\n"
+
+    ganz = __main__.parser()
+    version, befehle = [a for a in ganz._actions if a.dest != "help"]
+    hilfe = {a.dest: a.help for a in befehle._choices_actions}
+    text = f"{ganz.prog}: {ganz.description}\n  {version.option_strings[0]}: {version.version.replace(__main__.__version__, '0.0.0')}\n"
+    text += f"  {befehle.dest}{', Pflicht' if befehle.required else ''}\n"
+    for name, unter in befehle.choices.items():
+        text += f"\n{name}: {hilfe[name]}\n" + "".join(angabe(a) for a in unter._actions if a.dest != "help")
+    vergleiche(SimpleNamespace(projekt=SimpleNamespace(name="kommandozeile"), ausgaben={"angaben.txt": text}))

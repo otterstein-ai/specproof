@@ -434,6 +434,20 @@ def test_bild_unter_gleichem_namen_ersetzt(freigegebenes, capsys):
     assert "Wortlaut gleich; Bild geändert: „Startbild“." in text and dokumente.NUR_REIHENFOLGE not in text
 
 
+def test_zwei_bilder_ersetzt(projekt, capsys):
+    """Die Ausgabe nennt jedes geänderte Bild in eigener Klammer."""
+    projekt.schreibe(f"{ORDNER}/spec.md", spec_md(anforderung(f"Text.\n\n{STARTBILD}\n\n![Ende](bilder/ende.png)")))
+    for farbe in ("red", "blue"):
+        for name in ("start", "ende"):
+            projekt.schreibe_bytes(f"{ORDNER}/bilder/{name}.png", bild(farbe, (400, 200 if name == "start" else 100)))
+        projekt.commit()
+        if farbe == "red":
+            freigegeben(projekt)
+            projekt.commit()
+    assert main(["freigabe", "--baseline", "baseline/2.0", "--wurzel", str(projekt.wurzel)]) == 0
+    assert "Bedeutung prüfen (Bild geändert: „Startbild“) (Bild geändert: „Ende“)\n" in capsys.readouterr().out
+
+
 # [utest~test_unveraendertes_bild~1->req~ABN-0004~4]
 def test_unveraendertes_bild(freigegebenes):
     """Auch dann, wenn die Datei neu geschrieben ist und Git Zeilenenden umwandelt."""

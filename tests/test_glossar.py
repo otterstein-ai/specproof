@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from hilfen import anforderung_neu, pdf_seiten, pdf_text, spec_md
-from nachweis import __main__, dokumente, glossar, grundausstattung, kennungen, pruefung
+from nachweis import __main__, dokumente, generator, glossar, grundausstattung, kennungen, pruefung, stand
 from nachweis.glossar import Aenderungen, Begriff, Betroffen, Einstellung, Geaendert, Glossar
 from nachweis.stand import Stand
 from test_aenderungen import freigegeben
@@ -365,6 +365,26 @@ def test_glossar_ueber_zwei_baselines(git_repo, tmp_path, capsys):
     assert "– Rev. 1 -> Rev. 2" in pdf_text(tmp_path / "drei/freigabe-baseline-1.1.pdf")
 
 
+def test_glossar_einer_freigegebenen_baseline_noch_einmal(git_repo, tmp_path, monkeypatch, capsys):
+    """Verglichen wird mit der Baseline davor, nicht mit sich selbst; der Stand trägt den Namen der neuen."""
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2026-12-01T10:00:00+01:00")  # sonst entstehen beide Tags in derselben Sekunde
+    wurzel = projekt(git_repo.wurzel, mit_zeilen(ALARM))
+    git_repo.commit()
+    freigegeben(git_repo)
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2026-12-02T10:00:00+01:00")
+    projekt(wurzel, mit_zeilen("| Alarm | Die Leuchte blinkt rot. | Warnung | SAF-0001 |"))
+    git_repo.commit()
+    freigegeben(git_repo, "baseline/1.1")
+    git_repo.commit()
+    capsys.readouterr()
+    assert freigabe(wurzel, tmp_path / "aus", "baseline/1.1") == 0
+    assert "Begriffe gegenüber baseline/1.0: 0 neu, 1 geändert, 0 entfallen, 0 unverändert\n" in capsys.readouterr().out
+    assert "Die Leuchte ist rot. Kundenwort: Warnung Die Leuchte blinkt rot." in pdf_text(tmp_path / "aus/freigabe-baseline-1.1.pdf")
+    _, s, aend = generator.freigabe(wurzel, stand.git_lauf(wurzel), "baseline/1.2", tmp_path / "aus")
+    commit = git_repo.git("rev-parse", "--short=12", "HEAD").strip()
+    assert (s.baseline, s.commit, aend.von, aend.bis) == ("baseline/1.2", commit, "baseline/1.1", commit)
+
+
 # [itest~test_erstes_glossar_nach_der_ersten_baseline~1->req~GLO-0004~1]
 def test_erstes_glossar_nach_der_ersten_baseline(git_repo, tmp_path, capsys):
     wurzel = projekt(git_repo.wurzel, None, abschnitt=None)
@@ -422,6 +442,14 @@ def test_freigabe_mit_fehlerhaftem_glossar(git_repo, tmp_path, capsys, text, bef
     aus = capsys.readouterr().out
     assert "Glossar mit 1 Befund(en) – kein Freigabedokument erzeugt:\n" in aus and befund in aus
     assert not (tmp_path / "aus").exists()
+
+
+def test_freigabe_mit_unbekannter_kennung_des_kundendokuments(git_repo, tmp_path, capsys):
+    wurzel = projekt(git_repo.wurzel, mit_zeilen("| Alarm | rot | | LH-017, LH-018 |"), kundendokument=True)
+    git_repo.commit()
+    assert freigabe(wurzel, tmp_path / "aus") == 1
+    aus = capsys.readouterr().out
+    assert "Glossar mit 1 Befund(en)" in aus and "LH-018" in aus and "LH-017" not in aus
 
 
 # [utest~test_freigabe_mit_fehlerfreiem_glossar~1->req~GLO-0005~1]

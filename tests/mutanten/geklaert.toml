@@ -343,3 +343,17 @@ funktion = "bilder_in"
 alt = "'x' * len(t.group())"
 neu = "'X' * len(t.group())"
 grund = "Ein Platzhalter gleicher Länge; jedes Wortzeichen gleicht dem anderen."
+
+[[stelle]]
+datei = "__main__.py"
+funktion = "_zwischenspeicher"
+alt = "'NACHWEIS_CACHE'"
+neu = "'nachweis_cache'"
+grund = "Windows unterscheidet bei Umgebungsvariablen nicht zwischen Groß- und Kleinschreibung; unter Linux fällt es auf."
+
+[[stelle]]
+datei = "generator.py"
+funktion = "lies_kundendokument"
+alt = "wurzel / pruefung.KONFIGDATEI"
+neu = "None"
+grund = "Der Pfad steht nur im Text der Befunde; hier zählt nur, ob es welche gibt."

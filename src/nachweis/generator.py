@@ -71,7 +71,7 @@ def _mit_gliederung(
             angaben[kennungen.ohne_revision(x.eintrag.kennungen[0])] = {
                 "nummer": x.nummer, "ebene": x.ebene, "gruppe": name, "gruppe_kuerzel": kurz, "platz": len(angaben),
             }
-    m.zeilen = [replace(z, **angaben.get(z.kennung, {})) for z in m.zeilen]
+    m.zeilen = [replace(z, **angaben[z.kennung]) for z in m.zeilen]
     return m
 
 
@@ -157,7 +157,7 @@ def mutationsvermerk(
     with pruefung.trace_quellen(wurzel, konfig, anforderungen, nachweise) as quellen:
         elemente = pruefung.lies_elemente(oft_lauf, quellen)
     auswertungen = mutation.werte_aus(gelesen, mutation.stellen(elemente, wurzel), mutation.Quelltexte(wurzel))
-    s = stand.ermittle(git, None)
+    s = stand.ermittle(git)
     daten = mutation.vermerk(auswertungen, [b.werkzeug for b in gelesen], s.commit, s.zeitpunkt, __version__)
     datei = vermerk_datei or wurzel / konfig.mutation_vermerk
     mutation.schreibe_vermerk(daten, datei)
@@ -279,7 +279,7 @@ def freigabe(
     kein Dokument (``glossar.GlossarFehler``): Lieber keines als eines, in dem ein Begriff fehlt."""
     konfig = pruefung.lies_konfiguration(wurzel)
     anforderungen = kennungen.sammle(wurzel / konfig.spezifikationen)
-    begriffe = glossar_der_freigabe(wurzel, git, baseline, konfig, anforderungen)
+    begriffe = glossar_der_freigabe(wurzel, git, baseline)
     anforderungen = bilder.im_arbeitsverzeichnis(anforderungen, wurzel, git)
     s = stand.ermittle(git, baseline)
     vorige = next((b for b in gueltige_baselines(wurzel, git) if b.name != baseline), None)
@@ -293,7 +293,7 @@ def freigabe(
     bereiche = konfig.legende.bereiche if konfig.legende is not None else None
     dokument, _ = lies_kundendokument(wurzel, konfig)  # eine fehlerhafte Liste meldet die Kommandozeile
     abdeckung = kundendokument.abdeckung_der_freigabe(dokument, anforderungen) if dokument is not None else None
-    teil, _ = klaerungen_der_freigabe(wurzel, git, baseline, konfig, anforderungen)  # Befunde meldet die Kommandozeile
+    teil, _ = klaerungen_der_freigabe(wurzel, git, baseline)  # Befunde meldet die Kommandozeile
     bestand = dokumente.Bilder({k: bilder.lies(x) for k, x in bilder.inhalte(wurzel, anforderungen, frueher).items()})
     for a in anforderungen:
         for abbildung in bestand.von(a):
@@ -301,8 +301,7 @@ def freigabe(
                 melde(f"{a.bezeichnung}: {abbildung.hinweis} – den Grund nennt python -m nachweis pruefen")
     datei = dokumente.schreibe_freigabe(
         anforderungen, s, baseline, konfig.projekt, ordner / name, aend, form, bereiche, abdeckung, teil,
-        bezugstitel(wurzel, konfig, anforderungen) if teil is not None or begriffe is not None else None,
-        bestand, begriffe,
+        bezugstitel(wurzel, konfig, anforderungen), bestand, begriffe,
     )
     return datei, s, aend
 
@@ -371,15 +370,14 @@ def klaerungen_uebersicht(
         return None
     anforderungen = kennungen.sammle(wurzel / konfig.spezifikationen)
     liste, befunde = lies_klaerungen(wurzel, konfig, anforderungen)
-    s = stand.ermittle(git, None)
+    s = stand.ermittle(git)
     if befunde or liste is None:
         return Uebersicht([], {}, s, [str(b) for b in befunde])
     heute = heute or dt.date.today()
     freigegeben = {f.baseline for f in freigaben.lies(wurzel / konfig.freigaben)}
     gruppen = klaerungen.gruppen(liste, heute, freigegeben, konfig.klaerungen.beteiligte)
-    name = ""
-    if zustaendig:
-        name = _zustaendiger(zustaendig, liste, konfig.klaerungen.beteiligte)
+    name = _zustaendiger(zustaendig, liste, konfig.klaerungen.beteiligte) if zustaendig else ""
+    if name:
         gruppen = [g for g in gruppen if g[0] == name]
     zustaende = {
         x.nr: z for _, punkte in gruppen for x in punkte for z in [klaerungen.zustand(x, heute, freigegeben)] if z
@@ -393,20 +391,13 @@ def klaerungen_uebersicht(
 # [impl->req~KLA-0008~1]
 # [impl->req~KLA-0010~1]
 # [impl->req~KLA-0011~1]
-def klaerungen_der_freigabe(
-    wurzel: Path,
-    git: stand.GitLauf,
-    baseline: str,
-    konfig: pruefung.Konfiguration | None = None,
-    anforderungen: list[kennungen.Anforderung] | None = None,
-) -> tuple[klaerungen.Freigabeteil | None, bool]:
+def klaerungen_der_freigabe(wurzel: Path, git: stand.GitLauf, baseline: str) -> tuple[klaerungen.Freigabeteil | None, bool]:
     """(Teil des Freigabedokuments, fehlerhaft): ohne Abschnitt (None, False), mit Befunden in der Liste (None,
     True). Geklärt heißt: seit der Klärungsliste zum Tag der vorigen Baseline mit gültigem Freigabedatensatz."""
-    konfig = konfig or pruefung.lies_konfiguration(wurzel)
+    konfig = pruefung.lies_konfiguration(wurzel)
     if konfig.klaerungen is None:
         return None, False
-    if anforderungen is None:
-        anforderungen = kennungen.sammle(wurzel / konfig.spezifikationen)
+    anforderungen = kennungen.sammle(wurzel / konfig.spezifikationen)
     liste, befunde = lies_klaerungen(wurzel, konfig, anforderungen)
     if befunde or liste is None:
         return None, True
@@ -419,20 +410,13 @@ def klaerungen_der_freigabe(
 # [impl->req~GLO-0003~1]
 # [impl->req~GLO-0004~1]
 # [impl->req~GLO-0005~1]
-def glossar_der_freigabe(
-    wurzel: Path,
-    git: stand.GitLauf,
-    baseline: str,
-    konfig: pruefung.Konfiguration | None = None,
-    anforderungen: list[kennungen.Anforderung] | None = None,
-) -> glossar.Freigabeteil | None:
+def glossar_der_freigabe(wurzel: Path, git: stand.GitLauf, baseline: str) -> glossar.Freigabeteil | None:
     """Die Begriffe und ihre Änderungen seit der vorigen Baseline mit gültigem Freigabedatensatz; ohne Abschnitt
     [glossar] None. Mit Befunden ``glossar.GlossarFehler``."""
-    konfig = konfig or pruefung.lies_konfiguration(wurzel)
+    konfig = pruefung.lies_konfiguration(wurzel)
     if konfig.glossar is None:
         return None
-    if anforderungen is None:
-        anforderungen = kennungen.sammle(wurzel / konfig.spezifikationen)
+    anforderungen = kennungen.sammle(wurzel / konfig.spezifikationen)
     dokument, _ = lies_kundendokument(wurzel, konfig)
     gelesen, befunde = pruefung.pruefe_glossar(wurzel, konfig, anforderungen, pruefung.kunden_der_liste(dokument, konfig))
     if befunde or gelesen is None:
