@@ -1,0 +1,121 @@
+python -m nachweis: Prüft die Nachweiskette eines Projekts.
+  --version: nachweis 0.0.0
+  befehl, Pflicht
+
+ci: fester Ablauf für jede CI: OpenSpec validieren, prüfen, Abnahmeprotokoll, Matrix und Prüfzeugnis
+  --wurzel [Store, Ziel wurzel, Vorgabe .]
+    Projektordner (Vorgabe: aktueller Ordner)
+  --junit [Append, Ziel junit]
+    JUnit-XML-Datei (mehrfach möglich; Vorgabe aus nachweis.toml)
+  --baseline [Store, Ziel baseline]
+    Name der Baseline (Vorgabe: jüngster vom aktuellen Commit aus erreichbarer Tag baseline/*)
+  --ausgabe [Store, Ziel ausgabe]
+    Ausgabeordner (Vorgabe aus nachweis.toml)
+  --release-anhang [Store, Ziel release_anhang, Platzhalter DATEI]
+    schreibt die Pfade aller Dokumente des Laufs in DATEI, wenn sie an ein Release gehören: jeder Schritt bestanden, kein Vorbehalt, nichts offen; sonst bleibt DATEI leer und die Ausgabe nennt die Gründe
+
+validiere: OpenSpec in fester Version streng validieren (Stufen SHOULD und MAY erlaubt)
+  --wurzel [Store, Ziel wurzel, Vorgabe .]
+    Projektordner (Vorgabe: aktueller Ordner)
+
+sichte: Prüfzeugnis prüfen (Format, Prüfsumme) und seine Angaben ausgeben
+  datei [Store, Ziel datei]
+    Bericht pruefzeugnis.json, etwa ausgabe/pruefzeugnis.json
+
+kennung: nächste freie Kennung eines Bereichskürzels ausgeben, etwa req~SEC-0004~1 (Legende in nachweis.toml)
+  kuerzel [Store, Ziel kuerzel]
+    Kürzel aus dem Abschnitt [kuerzel] in nachweis.toml, etwa SEC
+  --wurzel [Store, Ziel wurzel, Vorgabe .]
+    Projektordner (Vorgabe: aktueller Ordner)
+
+mutation: Ergebnisse von Mutationswerkzeugen lesen und den Mutationsvermerk schreiben
+  --wurzel [Store, Ziel wurzel, Vorgabe .]
+    Projektordner (Vorgabe: aktueller Ordner)
+  --bericht [Append, Ziel bericht]
+    Bericht im offenen Format, z. B. von StrykerJS oder Mull (mehrfach möglich)
+  --mutmut [Append, Ziel mutmut]
+    Arbeitsordner von mutmut 3.10, z. B. mutants (mehrfach möglich)
+  --vermerk [Store, Ziel vermerk]
+    Vermerkdatei (Vorgabe: vermerk unter [mutation] in nachweis.toml)
+
+init: Grundausstattung anlegen (überschreibt nichts außer veralteten Anweisungen für KI-Assistenten)
+  --wurzel [Store, Ziel wurzel, Vorgabe .]
+    Projektordner (Vorgabe: aktueller Ordner)
+  --ohne-code [StoreTrue, Ziel ohne_code]
+    für Projekte ohne Software (nur manuelle Nachweise)
+
+umziehen: bestehendes Projekt: Nachweise, Freigaben, Konventionen und weitere Dateien aus nachweis.toml unter einen Ordner verschieben (git mv, ohne Commit)
+  --ordner [Store, Ziel ordner, Vorgabe nachweis, Platzhalter NAME]
+    Ordner im Projekt (Vorgabe: nachweis)
+  --wurzel [Store, Ziel wurzel, Vorgabe .]
+    Projektordner (Vorgabe: aktueller Ordner)
+
+pruefen: Kennungen prüfen und OpenFastTrace laufen lassen
+  --wurzel [Store, Ziel wurzel, Vorgabe .]
+    Projektordner (Vorgabe: aktueller Ordner)
+
+matrix: Nachweismatrix als PDF und CSV erzeugen
+  --wurzel [Store, Ziel wurzel, Vorgabe .]
+    Projektordner (Vorgabe: aktueller Ordner)
+  --junit [Append, Ziel junit]
+    JUnit-XML-Datei (mehrfach möglich; Vorgabe aus nachweis.toml)
+  --baseline [Store, Ziel baseline]
+    Name der Baseline (Vorgabe: jüngster vom aktuellen Commit aus erreichbarer Tag baseline/*)
+  --ausgabe [Store, Ziel ausgabe]
+    Ausgabeordner (Vorgabe aus nachweis.toml)
+  --streng [StoreTrue, Ziel streng]
+    mit 1 enden, wenn eine Anforderung oder eine Kennung des Kundendokuments offen ist
+
+abnahme: Abnahmeprotokoll, Nachweismatrix und Prüfzeugnis als PDF, dazu CSV und Bericht, aus einem Lauf
+  --wurzel [Store, Ziel wurzel, Vorgabe .]
+    Projektordner (Vorgabe: aktueller Ordner)
+  --junit [Append, Ziel junit]
+    JUnit-XML-Datei (mehrfach möglich; Vorgabe aus nachweis.toml)
+  --baseline [Store, Ziel baseline]
+    Name der Baseline (Vorgabe: jüngster vom aktuellen Commit aus erreichbarer Tag baseline/*)
+  --ausgabe [Store, Ziel ausgabe]
+    Ausgabeordner (Vorgabe aus nachweis.toml)
+  --streng [StoreTrue, Ziel streng]
+    mit 1 enden, wenn eine Anforderung oder eine Kennung des Kundendokuments offen ist
+
+freigabe: Freigabedokument des aktuellen Anforderungsstands als PDF, mit den Änderungen seit der vorigen Baseline
+  --baseline [Store, Ziel baseline, Pflicht]
+    Bezeichnung der neuen Baseline, z. B. baseline/1.0
+  --wurzel [Store, Ziel wurzel, Vorgabe .]
+    Projektordner (Vorgabe: aktueller Ordner)
+  --ausgabe [Store, Ziel ausgabe]
+    Ausgabeordner (Vorgabe aus nachweis.toml)
+
+klaerungen: offene Punkte der Klärungsliste je Zuständigem ausgeben und als PDF zum Verschicken schreiben
+  --wurzel [Store, Ziel wurzel, Vorgabe .]
+    Projektordner (Vorgabe: aktueller Ordner)
+  --ausgabe [Store, Ziel ausgabe]
+    Ausgabeordner (Vorgabe aus nachweis.toml)
+  --zustaendig [Store, Ziel zustaendig, Platzhalter NAME]
+    nur die Punkte dieses Zuständigen, in eine eigene PDF
+
+historie: Änderungsprotokoll je Anforderung aus Git: wer hat wann was geändert, als PDF und CSV (intern)
+  kennung [Store, Ziel kennung, Anzahl *, Platzhalter KENNUNG]
+    etwa SAF-0001 oder req~SAF-0001 (Vorgabe: alle, auch entfallene)
+  --bis [Store, Ziel bis, Vorgabe HEAD, Platzhalter STAND]
+    Tag, Zweig oder Commit, mit dem die Historie endet (Vorgabe: HEAD)
+  --wurzel [Store, Ziel wurzel, Vorgabe .]
+    Projektordner (Vorgabe: aktueller Ordner)
+  --ausgabe [Store, Ziel ausgabe]
+    Ausgabeordner (Vorgabe aus nachweis.toml)
+
+vergleich: zwei Stände der Anforderungen als ein PDF zum Lesen, Änderungen farbig bis auf den Buchstaben
+  von [Store, Ziel von, Anzahl ?, Platzhalter VON]
+    Tag, Branch oder Commit (Vorgabe: letzter Commit)
+  bis [Store, Ziel bis, Anzahl ?, Platzhalter BIS]
+    Tag, Branch oder Commit (Vorgabe: Arbeitsstand, auch nicht eingecheckt)
+  --vorschlag [Store, Ziel vorschlag, Platzhalter NAME]
+    statt zweier Stände: die gültigen Anforderungen und was nach Übernahme von openspec/changes/NAME gälte
+  --nur-geaenderte [StoreTrue, Ziel nur_geaenderte]
+    unveränderte Anforderungen und Begriffe weglassen
+  --wurzel [Store, Ziel wurzel, Vorgabe .]
+    Projektordner (Vorgabe: aktueller Ordner)
+  --ausgabe [Store, Ziel ausgabe]
+    Ausgabeordner (Vorgabe aus nachweis.toml)
+
+oft: OpenFastTrace in der festgelegten Version direkt aufrufen

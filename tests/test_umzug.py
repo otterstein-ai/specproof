@@ -210,7 +210,10 @@ def test_datei_neben_der_kundenliste(git_repo, capsys):
     assert main(["umziehen", "--wurzel", str(wurzel)]) == 0
     assert (wurzel / "kunde/lastenheft.pdf").is_file() and not (wurzel / "kunde/lastenheft.csv").exists()
     ausgabe = capsys.readouterr().out
-    assert "\n  kunde/lastenheft.pdf\n" in ausgabe[ausgabe.index("Neben der Liste des Kundendokuments"):]
+    assert (
+        "\n\nNeben der Liste des Kundendokuments liegen weitere Dateien. Sie bleiben; bitte selbst entscheiden:\n"
+        "  kunde/lastenheft.pdf\n"
+    ) in ausgabe
 
 
 # [utest~test_baseline_bleibt_belegt~1->req~EIN-0018~1]
@@ -298,7 +301,10 @@ def test_alte_kopien_der_vorlage_werden_genannt(git_repo, capsys):
     ausgabe = capsys.readouterr().out
     # Die Konventionen dieser Version nennen in Abschnitt 17 auch die alten Orte; das ist keine verbliebene Stelle.
     assert "nachweis/konventionen.md:" not in ausgabe
-    assert "Aus der Vorlage von nachweis stammen nachweis/nachweise/README.md, nachweis/freigaben/README.md." in ausgabe
+    assert (
+        "\nAus der Vorlage von nachweis stammen nachweis/nachweise/README.md, nachweis/freigaben/README.md. Hat das Projekt "
+        "sie nicht geändert: löschen und\n`python -m nachweis init` aufrufen, dann entstehen sie neu mit den heutigen Pfaden.\n"
+    ) in ausgabe
     for datei in ("nachweise", "freigaben"):
         (wurzel / "nachweis" / datei / "README.md").unlink()
     assert main(["init", "--wurzel", str(wurzel)]) == 0

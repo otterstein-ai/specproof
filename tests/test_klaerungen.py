@@ -392,6 +392,49 @@ def test_unbekannter_zustaendiger_auf_der_kommandozeile(git_repo, tmp_path, caps
     assert "„Niemand“ ist für keinen Punkt" in capsys.readouterr().err
 
 
+def test_wer_zustaendig_ist_im_wortlaut(git_repo, tmp_path):
+    """Die Meldung nennt jeden, nach dem man fragen kann: Zuständige der Liste und Beteiligte ohne eigenen Punkt."""
+    def frage(liste: str, beteiligte: str = "", wer: str = "Niemand") -> generator.Uebersicht:
+        wurzel = im_repo(git_repo, liste, f'datei = "docs/klaerungen.md"\n{beteiligte}')
+        return generator.klaerungen_uebersicht(wurzel, stand.git_lauf(wurzel), tmp_path / "aus", wer)
+
+    satz = "„Niemand“ ist für keinen Punkt der Klärungsliste zuständig (zuständig: "
+    for liste, beteiligte, namen in (
+        (DREI, "", "Auftragnehmer, Muster GmbH"), (KOPF, "", "niemand"), (KOPF, 'beteiligte = ["Zeta", "Alpha"]\n', "Alpha, Zeta"),
+    ):
+        with pytest.raises(klaerungen.KlaerungenFehler) as fehler:
+            frage(liste, beteiligte)
+        assert str(fehler.value) == f"{satz}{namen})"
+    # Ein Beteiligter ohne offenen Punkt bekommt seine leere Übersicht.
+    u = frage(KOPF, 'beteiligte = ["Zeta"]\n', "zeta")
+    assert (u.gruppen, u.datei) == ([], tmp_path / "aus/klaerungen-zeta.pdf") and "Für Zeta" in pdf_text(u.datei)
+
+
+def test_uebersicht_im_ganzen(git_repo, tmp_path, monkeypatch):
+    """Was der Generator zurückgibt: ohne Angaben alle Punkte in eine PDF, mit Befunden nur diese."""
+    fest = Stand("keine Baseline", "abc", "2027-01-20T10:00:00+01:00", False)
+    monkeypatch.setattr(stand, "ermittle", lambda git: fest)
+    wurzel = im_repo(git_repo)
+    u = generator.klaerungen_uebersicht(wurzel, stand.git_lauf(wurzel), tmp_path / "aus")
+    assert [(name, [x.nr for x in punkte]) for name, punkte in u.gruppen] == [("Auftragnehmer", ["K-003"]), ("Muster GmbH", ["K-009", "K-002"])]
+    assert (u.zustaende, u.stand, u.befunde, u.datei) == ({"K-009": klaerungen.UEBERFAELLIG}, fest, [], tmp_path / "aus/klaerungen.pdf")
+    im_repo(git_repo, None, "")
+    u = generator.klaerungen_uebersicht(wurzel, stand.git_lauf(wurzel), tmp_path / "aus")
+    befund = f'{(wurzel / "nachweis.toml").as_posix()}:0: [klaerungen] nennt keine Datei (datei = "…")'
+    assert u == generator.Uebersicht([], {}, fest, [befund], None)
+
+
+def test_bezug_auf_das_kundendokument(git_repo, tmp_path):
+    """Eine Kennung des Kundendokuments ist ein gültiger Bezug, eine unbekannte nicht."""
+    def befunde(bezug: str) -> list[str]:
+        wurzel = projekt(git_repo.wurzel, mit_zeilen(f"| K-1 | Frage | Wer? | {bezug} | Wir | | offen | |"), kundendokument=True)
+        return generator.klaerungen_uebersicht(wurzel, stand.git_lauf(wurzel), tmp_path / "aus").befunde
+
+    assert befunde("LH-017") == []
+    (befund,) = befunde("LH-018")
+    assert "LH-018" in befund
+
+
 def test_dateiname_ohne_umlaute():
     assert klaerungen.dateiname("Müller & Söhne GmbH") == "klaerungen-mueller-soehne-gmbh.pdf"
 
@@ -542,6 +585,31 @@ def test_freigabedokument_ohne_klaerungsliste(git_repo, tmp_path):
     datei, _, _ = generator.freigabe(wurzel, stand.git_lauf(wurzel), "baseline/1.0", tmp_path / "aus")
     text = pdf_text(datei)
     assert "Klärung" not in text and dokumente.FAELLIG not in text
+
+
+def test_dokument_einer_freigegebenen_baseline_noch_einmal(git_repo, tmp_path, monkeypatch, capsys):
+    """Verglichen wird mit der Baseline davor, nicht mit sich selbst; fällig ist, was diese Baseline nennt."""
+    def liste(status: str) -> str:
+        return mit_zeilen(
+            f"| K-001 | Frage | Welche Spannung? | | Muster GmbH | | {status} |", "| K-002 | Frage | Wer? | | Muster GmbH | baseline/1.1 | offen | |"
+        )
+
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2026-12-01T10:00:00+01:00")  # sonst entstehen beide Tags in derselben Sekunde
+    wurzel = im_repo(git_repo, liste("offen | "))
+    freigegeben(git_repo)
+    git_repo.commit()
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2026-12-02T10:00:00+01:00")
+    git_repo.schreibe("docs/klaerungen.md", liste("geklärt | 24 V"))
+    git_repo.commit()
+    freigegeben(git_repo, "baseline/1.1")
+    git_repo.commit()
+    capsys.readouterr()
+    assert __main__.main(["freigabe", "--baseline", "baseline/1.1", "--wurzel", str(wurzel), "--ausgabe", str(tmp_path / "aus")]) == 0
+    aus = capsys.readouterr().out
+    assert "Änderungen gegenüber baseline/1.0: " in aus and "Klärungen: 1 offene Klärung, davon 1 vor dieser Freigabe fällig.\n" in aus
+    assert "  ! K-002 fällig mit dieser Freigabe: Wer? (Muster GmbH)\n" in aus
+    teil = abschnitt(pdf_text(tmp_path / "aus/freigabe-baseline-1.1.pdf"))
+    assert "Seit baseline/1.0 geklärt" in teil and "K-001 Frage Welche Spannung? geklärt 24 V" in teil
 
 
 def test_fehlerhafte_klaerungsliste_im_freigabedokument_mit_hinweis(git_repo, tmp_path, capsys):

@@ -590,6 +590,13 @@ def test_ausgabe_des_befehls(repo, capsys):
     ]
 
 
+def test_ausgabe_nennt_fehlendes_logo(repo, capsys):
+    repo.schreibe("nachweis.toml", TOML.replace("[projekt]\n", '[projekt]\nlogo_auftraggeber = "fehlt.png"\n'))
+    repo.schreibe(SPEC, spec_md(saf(2, WARMER), MESSEN, ANZEIGE))
+    assert befehl(repo) == 0
+    assert "  Hinweis: „logo_auftraggeber“: Logo „fehlt.png“ nicht gefunden – die Dokumente entstehen ohne diese Angabe\n" in capsys.readouterr().out
+
+
 # [utest~test_anderer_ausgabeordner~1->req~VGL-0008~1]
 def test_anderer_ausgabeordner(repo, tmp_path, capsys):
     repo.schreibe(SPEC, spec_md(saf(2, WARMER), MESSEN, ANZEIGE))
